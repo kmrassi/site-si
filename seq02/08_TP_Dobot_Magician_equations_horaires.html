@@ -101,13 +101,43 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 <h2>Scénario 1 : l'effet de l'accélération</h2>
 <div class="card manip">Règle un déplacement en ligne droite de <b>d = 200 mm</b>. Mesure la durée du trajet pour plusieurs réglages d'accélération. Note tes mesures dans le tableau de ton document.</div>
 <div class="lab" id="r200"><div class="titre">Comment régler les 200 mm sur le robot ? (animation pas à pas)</div>
-<svg id="r200svg" viewBox="0 0 860 400" style="width:100%;height:auto;background:#fff;border:1px solid var(--bord);border-radius:8px;display:block" aria-label="Robot vu de dessus"></svg>
+<style>
+#r200 .vues{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+#r200 .vues svg{width:100%;height:auto;background:#fff;border:1px solid var(--bord);border-radius:8px;display:block}
+#r200 .vt{font-size:.8rem;font-weight:700;color:var(--gris);margin:2px 0 4px}
+#r200 .ds{margin-top:10px;border:2px solid #34495e;border-radius:10px;background:#ecf0f3;overflow:hidden;font-size:.86rem}
+#r200 .ds .bar{background:#34495e;color:#fff;padding:5px 10px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#r200 .ds .bar span{font-weight:400;opacity:.9}
+#r200 .ds .zone{padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+#r200 .ds .lbl{font-weight:700;color:#34495e;font-size:.8rem}
+#r200 .ds .row{display:flex;flex-wrap:wrap;gap:5px}
+#r200 .ds .v{background:#fff;border:1px solid #c3ccd6;border-radius:6px;padding:3px 8px;min-width:92px;font-family:Consolas,monospace}
+#r200 .ds .v b{display:inline-block;min-width:24px}
+#r200 .ds .k{background:#fff;border:1px solid #9aa7b4;border-radius:6px;padding:3px 9px;font-weight:700;font-family:Consolas,monospace;color:#34495e;transition:.2s}
+#r200 .ds .k.on{background:#ffd166;border-color:#e07a00;color:#1d2430;box-shadow:0 0 0 3px rgba(224,122,0,.35);transform:scale(1.08)}
+#r200 .cX{color:#d62828}#r200 .cY{color:#2a9d4b}#r200 .cZ{color:#1f77d0}#r200 .cJ1{color:#7b3fbf}#r200 .cJ2{color:#e07a00}#r200 .cJ3{color:#138a8a}
+@media (max-width:620px){#r200 .vues{grid-template-columns:1fr}#r200 .ds .zone{grid-template-columns:1fr}}
+</style>
+<div class="vues">
+ <div><div class="vt">VUE DE DESSUS — axes X et Y, moteur J1</div><svg id="r200svg" viewBox="0 0 860 400" aria-label="Robot vu de dessus"></svg></div>
+ <div><div class="vt">VUE DE CÔTÉ — axe Z, moteurs J2 et J3</div><svg id="r200side" viewBox="0 0 520 400" aria-label="Robot vu de côté"></svg></div>
+</div>
+<div class="ds">
+ <div class="bar">DobotStudio — Teaching &amp; Playback <span>MotionStyle : <b id="r200ms">MOVL</b></span></div>
+ <div class="zone">
+  <div class="lbl">Coordonnées (mm)</div><div class="row"><span class="v cX"><b>X</b> <span id="dsX"></span></span><span class="v cY"><b>Y</b> <span id="dsY"></span></span><span class="v cZ"><b>Z</b> <span id="dsZ"></span></span><span class="v"><b>R</b> 0,0</span></div>
+  <div class="lbl">Angles moteurs (°)</div><div class="row"><span class="v cJ1"><b>J1</b> <span id="dsJ1"></span></span><span class="v cJ2"><b>J2</b> <span id="dsJ2"></span></span><span class="v cJ3"><b>J3</b> <span id="dsJ3"></span></span><span class="v"><b>J4</b> 0,0</span></div>
+  <div class="lbl">Boutons mode Cartesian</div><div class="row"><span class="k cX" data-k="X+">X+</span><span class="k cX" data-k="X-">X−</span><span class="k cY" data-k="Y+">Y+</span><span class="k cY" data-k="Y-">Y−</span><span class="k cZ" data-k="Z+">Z+</span><span class="k cZ" data-k="Z-">Z−</span></div>
+  <div class="lbl">Boutons mode Joint</div><div class="row"><span class="k cJ1" data-k="J1+">J1+</span><span class="k cJ1" data-k="J1-">J1−</span><span class="k cJ2" data-k="J2+">J2+</span><span class="k cJ2" data-k="J2-">J2−</span><span class="k cJ3" data-k="J3+">J3+</span><span class="k cJ3" data-k="J3-">J3−</span></div>
+  <div class="lbl">Actions</div><div class="row"><span class="k" data-k="Home">Home</span><span class="k" data-k="MOVL">MOVL</span><span class="k" data-k="AddPoint">AddPoint</span><span class="k" data-k="Start">▶ Start</span></div>
+ </div>
+</div>
 <div class="card" id="r200txt" style="margin:10px 0 0;min-height:92px"></div>
-<div class="ctrl"><button class="btn sec" id="r200prev">◀ Étape précédente</button><button class="btn" id="r200next">Étape suivante ▶</button><span class="out" id="r200xyz"></span></div>
+<div class="ctrl"><button class="btn sec" id="r200prev">◀ Étape précédente</button><button class="btn" id="r200next">Étape suivante ▶</button></div>
 <div style="margin-top:14px"><b>À toi :</b> choisis deux points et vérifie que le trajet fait bien 200 mm.
 <div class="calc">Point A : X = <input id="r200xa" value="250"> Y = <input id="r200ya" value="-100"> &nbsp; Point B : X = <input id="r200xb" value="250"> Y = <input id="r200yb" value="100"> <button class="btn chk2" id="r200chk">Vérifier</button></div>
 <div class="out" id="r200res">…</div></div>
-<p class="mini">On garde Z identique pour A et B (par exemple Z = 0). Les valeurs X, Y, Z sont en mm et s'affichent dans DobotStudio.</p></div>
+<p class="mini">Schéma simplifié : les angles J1, J2, J3 affichés sont des valeurs approchées, ceux de ton robot seront un peu différents. Ce qui compte : X, Y, Z sont la <b>position de la pince</b> (en mm), J1, J2, J3 sont les <b>angles des moteurs</b> (en degrés). On garde Z identique pour A et B.</p></div>
 <div class="lab"><div class="titre">Simulateur : le robot fait 200 mm (vitesse max 100 mm/s)</div>
 <canvas id="cvS1" width="860" height="300"></canvas>
 <div class="ctrl"><label>Accélération : <input type="range" id="acc" min="10" max="100" step="10" value="10"> <b id="accV"></b></label>
@@ -307,56 +337,95 @@ show('s0');requestAnimationFrame(loop);
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html" style="z-index:99999;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Sommaire</a><a class="btn-precedent" href="../index.html#seq02" onclick="if(history.length>1){history.back();return false}" style="z-index:99999;background:#2e6da4;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">↩ Page précédente</a></div><script>
 /* ===== Animation : régler un trajet de 200 mm ===== */
 (function(){
- var svg=document.getElementById('r200svg');if(!svg)return;
- var O={x:430,y:330},K=0.85,RMIN=150,RMAX=320,HOME={x:260,y:0},A={x:250,y:-100},B={x:250,y:100};
- function P(p){return {x:O.x-p.y*K,y:O.y-p.x*K}} // X vers le haut (devant le robot), Y vers la gauche
+ var svg=document.getElementById('r200svg'),side=document.getElementById('r200side');if(!svg)return;
+ var CX='#d62828',CY='#2a9d4b',CZ='#1f77d0',C1='#7b3fbf',C2='#e07a00',C3='#138a8a';
+ var O={x:430,y:330},K=0.85,RMIN=150,RMAX=320,L2=135,L3=147,OFF=60;
+ var HOME={x:260,y:0,z:0},A={x:250,y:-100,z:0},B={x:250,y:100,z:0};
+ function P(p){return {x:O.x-p.y*K,y:O.y-p.x*K}}
+ function ik(p){var j1=Math.atan2(p.y,p.x),r=Math.hypot(p.x,p.y)-OFF,z=p.z+L2,D=Math.max(1,Math.hypot(r,z));
+  D=Math.min(D,L2+L3-0.01);var a=(L2*L2-L3*L3+D*D)/(2*D),h=Math.sqrt(Math.max(0,L2*L2-a*a)),ur=r/D,uz=z/D;
+  var e1={r:a*ur-h*uz,z:a*uz+h*ur},e2={r:a*ur+h*uz,z:a*uz-h*ur},e=e1.z>e2.z?e1:e2;
+  return {j1:j1,j2:Math.atan2(e.r,e.z),j3:Math.atan2(e.z-z,r-e.r),e:e,w:{r:r,z:z}}}
+ var deg=function(a){return (a*180/Math.PI)},fr=function(v,n){return v.toFixed(n==null?1:n).replace('.',',')};
  var steps=[
-  {t:'<b>Étape 1 — Le repère du robot.</b> Vu de dessus, l\'axe <b style="color:#d62828">X</b> part du robot vers l\'avant, l\'axe <b style="color:#2a9d4b">Y</b> va sur le côté. La zone bleue montre où la pince peut aller (entre 150 mm et 320 mm environ du centre).',p:HOME,show:0},
-  {t:'<b>Étape 2 — Fais le « Home ».</b> Dans DobotStudio, ouvre <b>Teaching &amp; Playback</b> et clique sur <b>Home</b>. Le robot se place devant lui. Lis ses coordonnées X, Y, Z dans le logiciel.',p:HOME,show:0},
-  {t:'<b>Étape 3 — Pourquoi pas sur l\'axe X ?</b> Pour faire 200 mm sur X, il faudrait aller par exemple de X = 120 à X = 320 mm. Mais la pince ne peut pas s\'approcher autant du robot : le trajet sort de la zone (en rouge). <b>On choisit donc l\'axe Y</b>, sur le côté.',p:HOME,show:1},
-  {t:'<b>Étape 4 — Le point A.</b> Choisis le style <b>MOVL</b> (ligne droite). Déplace la pince avec les boutons <b>Y−</b> jusqu\'à <b>X = 250, Y = −100, Z = 0</b> (ou tape ces valeurs dans la liste des points). Clique sur <b>AddPoint</b>.',p:A,show:2},
-  {t:'<b>Étape 5 — Le point B.</b> Déplace la pince avec <b>Y+</b> jusqu\'à <b>X = 250, Y = +100, Z = 0</b>. Ne change ni X ni Z ! Clique sur <b>AddPoint</b>.',p:B,show:3},
-  {t:'<b>Étape 6 — Vérifie la distance.</b> Seul Y change : d = Y<sub>B</sub> − Y<sub>A</sub> = 100 − (−100) = <b>200 mm</b>. Le trajet A → B est une ligne droite de 200 mm, entièrement dans la zone.',p:B,show:4},
-  {t:'<b>Étape 7 — Lance et mesure.</b> Règle l\'<b>accélération (%)</b> dans les paramètres de lecture (Playback), lance la lecture de A vers B et chronomètre le trajet. Recommence pour 10 %, 30 %, 50 % et 80 %.',p:null,show:5}
- ],i=0,cur={x:HOME.x,y:HOME.y},anim=null;
- function arm(p){var q=P(p),dx=q.x-O.x,dy=q.y-O.y,L=Math.hypot(dx,dy),l1=150*K,l2=160*K,
-   c=Math.max(-1,Math.min(1,(l1*l1+L*L-l2*l2)/(2*l1*L))),a=Math.atan2(dy,dx)-Math.acos(c),e={x:O.x+l1*Math.cos(a),y:O.y+l1*Math.sin(a)};
-   return '<line x1="'+O.x+'" y1="'+O.y+'" x2="'+e.x+'" y2="'+e.y+'" stroke="#5b6470" stroke-width="16" stroke-linecap="round"/>'+
-   '<line x1="'+e.x+'" y1="'+e.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#8a94a3" stroke-width="12" stroke-linecap="round"/>'+
-   '<circle cx="'+e.x+'" cy="'+e.y+'" r="8" fill="#1d2430"/><circle cx="'+q.x+'" cy="'+q.y+'" r="9" fill="#e07a00" stroke="#fff" stroke-width="2"/>'}
- function pt(p,n,col){var q=P(p);return '<circle cx="'+q.x+'" cy="'+q.y+'" r="7" fill="'+col+'"/><text x="'+(q.x+(n=='A'?-14:14))+'" y="'+(q.y-12)+'" font-size="15" font-weight="700" fill="'+col+'" text-anchor="middle">'+n+'</text>'}
- function draw(){var s=steps[i],h='';
+  {t:'<b>Étape 1 — Le repère X, Y, Z.</b> La position de la pince se repère avec 3 axes : <b class="cX">X</b> vers l\'avant du robot, <b class="cY">Y</b> sur le côté (vers la gauche du robot), <b class="cZ">Z</b> vers le haut. Ce sont les valeurs <b>X, Y, Z</b> affichées en haut de DobotStudio (en mm). La zone bleue montre où la pince peut aller.',p:HOME,show:0,k:[]},
+  {t:'<b>Étape 2 — Les moteurs J1, J2, J3.</b> Le robot a 3 moteurs principaux : <b class="cJ1">J1</b> fait tourner la base (vue de dessus), <b class="cJ2">J2</b> fait pivoter le bras arrière, <b class="cJ3">J3</b> fait pivoter l\'avant-bras (vue de côté). Leurs angles (en degrés) s\'affichent sous les coordonnées. En mode <b>Joint</b>, les boutons J1±, J2±, J3± font tourner <b>un seul moteur</b> à la fois.',p:HOME,show:0,k:['J1+','J1-','J2+','J2-','J3+','J3-'],demo:1},
+  {t:'<b>Étape 3 — Fais le « Home ».</b> Dans DobotStudio, ouvre <b>Teaching &amp; Playback</b> et clique sur <b>Home</b>. Le robot se place devant lui : Y = 0. Lis X, Y, Z et J1, J2, J3 dans le logiciel.',p:HOME,show:0,k:['Home']},
+  {t:'<b>Étape 4 — Pourquoi pas sur l\'axe X ?</b> Pour faire 200 mm sur <b class="cX">X</b>, il faudrait aller par exemple de X = 120 à X = 320 mm. Mais la pince ne peut pas s\'approcher autant du robot : le trajet sort de la zone (en rouge). <b>On choisit donc l\'axe <span class="cY">Y</span></b>, sur le côté.',p:HOME,show:1,k:[]},
+  {t:'<b>Étape 5 — Le point A.</b> Choisis <b>MOVL</b> (ligne droite). Passe en mode <b>Cartesian</b> et appuie sur <b class="cY">Y−</b> jusqu\'à <b>X = 250, Y = −100, Z = 0</b> (ou tape ces valeurs dans la liste des points). Clique sur <b>AddPoint</b>. Regarde : <b class="cJ1">J1</b> a tourné vers la droite.',p:A,show:2,k:['MOVL','Y-','AddPoint']},
+  {t:'<b>Étape 6 — Le point B.</b> Appuie sur <b class="cY">Y+</b> jusqu\'à <b>X = 250, Y = +100, Z = 0</b>. Ne touche ni à X ni à Z ! Clique sur <b>AddPoint</b>.',p:B,show:3,k:['Y+','AddPoint']},
+  {t:'<b>Étape 7 — Vérifie la distance.</b> Dans les coordonnées, <b>seul <span class="cY">Y</span> change</b> : d = Y<sub>B</sub> − Y<sub>A</sub> = 100 − (−100) = <b>200 mm</b>. Mais attention : pendant ce trajet en ligne droite, <b>les 3 moteurs J1, J2 et J3 tournent</b> en même temps ! C\'est le robot qui calcule leurs angles (mode Cartesian).',p:B,show:4,k:[]},
+  {t:'<b>Étape 8 — Lance et mesure.</b> Règle l\'<b>accélération (%)</b> dans les paramètres de lecture (Playback), clique sur <b>▶ Start</b> pour aller de A vers B et chronomètre le trajet. Recommence pour 10 %, 30 %, 50 % et 80 %.',p:null,show:5,k:['Start']}
+ ],i=0,cur={x:HOME.x,y:HOME.y,z:0},anim=null,demoT=0;
+ function arc(cx,cy,r,a0,a1,col){var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),lg=Math.abs(a1-a0)>Math.PI?1:0,sw=a1>a0?1:0;
+  return '<path d="M'+x0+','+y0+' A'+r+','+r+' 0 '+lg+' '+sw+' '+x1+','+y1+'" fill="none" stroke="'+col+'" stroke-width="3"/>'}
+ function arrowDefs(){return '<defs>'+[['ax',CX],['ay',CY],['az',CZ]].map(function(m){return '<marker id="'+m[0]+'" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+m[1]+'"/></marker>'}).join('')+'</defs>'}
+ function drawTop(s,q){var h=arrowDefs();
   h+='<path d="M'+(O.x-RMAX*K)+','+O.y+' A'+RMAX*K+','+RMAX*K+' 0 0 1 '+(O.x+RMAX*K)+','+O.y+' L'+(O.x+RMIN*K)+','+O.y+' A'+RMIN*K+','+RMIN*K+' 0 0 0 '+(O.x-RMIN*K)+','+O.y+' Z" fill="rgba(31,78,140,.08)" stroke="#9db8dc" stroke-dasharray="6 4"/>';
-  h+='<text x="'+(O.x+RMAX*K-6)+'" y="'+(O.y-8)+'" font-size="12" fill="#5b6470" text-anchor="end">zone atteignable</text>';
-  h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+O.x+'" y2="25" stroke="#d62828" stroke-width="2" marker-end="url(#fx)"/><text x="'+(O.x+8)+'" y="34" fill="#d62828" font-weight="700" font-size="16">X</text>';
-  h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+(O.x-380)+'" y2="'+O.y+'" stroke="#2a9d4b" stroke-width="2" marker-end="url(#fy)"/><text x="'+(O.x-392)+'" y="'+(O.y-8)+'" fill="#2a9d4b" font-weight="700" font-size="16">Y</text>';
-  h+='<defs><marker id="fx" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62828"/></marker><marker id="fy" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a9d4b"/></marker></defs>';
-  if(s.show==1){var p1=P({x:120,y:0}),p2=P({x:320,y:0});h+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="#d62828" stroke-width="6" stroke-dasharray="10 6" opacity=".8"/><text x="'+(p1.x+12)+'" y="'+(p1.y+4)+'" fill="#d62828" font-size="14" font-weight="700">✗ X de 120 à 320 : trop près du robot</text>'}
-  if(s.show>=2)h+=pt(A,'A','#1f4e8c');
-  if(s.show>=3)h+=pt(B,'B','#1f4e8c');
-  if(s.show>=4){var a=P(A),b=P(B);h+='<line x1="'+a.x+'" y1="'+(a.y-30)+'" x2="'+b.x+'" y2="'+(b.y-30)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+a.x+'" y1="'+(a.y-38)+'" x2="'+a.x+'" y2="'+(a.y-22)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+b.x+'" y1="'+(b.y-38)+'" x2="'+b.x+'" y2="'+(b.y-22)+'" stroke="#e07a00" stroke-width="2"/><text x="'+((a.x+b.x)/2)+'" y="'+(a.y-40)+'" text-anchor="middle" fill="#e07a00" font-weight="700" font-size="16">d = 200 mm</text><line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#e07a00" stroke-width="3" stroke-dasharray="6 5"/>'}
-  h+=arm(cur);h+='<rect x="'+(O.x-22)+'" y="'+(O.y-4)+'" width="44" height="40" rx="8" fill="#1f4e8c"/><text x="'+O.x+'" y="'+(O.y+24)+'" fill="#fff" font-size="11" text-anchor="middle">robot</text>';
-  svg.innerHTML=h;
+  h+='<text x="'+(O.x+RMAX*K-6)+'" y="'+(O.y-8)+'" font-size="20" fill="#5b6470" text-anchor="end">zone atteignable</text>';
+  h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+O.x+'" y2="22" stroke="'+CX+'" stroke-width="2.5" marker-end="url(#ax)"/><text x="'+(O.x+10)+'" y="30" fill="'+CX+'" font-weight="700" font-size="30">X</text>';
+  h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+(O.x-385)+'" y2="'+O.y+'" stroke="'+CY+'" stroke-width="2.5" marker-end="url(#ay)"/><text x="'+(O.x-395)+'" y="'+(O.y-10)+'" fill="'+CY+'" font-weight="700" font-size="30">Y</text>';
+  h+='<circle cx="'+(O.x+40)+'" cy="'+(O.y+40)+'" r="9" fill="#fff" stroke="'+CZ+'" stroke-width="2.5"/><circle cx="'+(O.x+40)+'" cy="'+(O.y+40)+'" r="3" fill="'+CZ+'"/><text x="'+(O.x+54)+'" y="'+(O.y+46)+'" fill="'+CZ+'" font-weight="700" font-size="22">Z (vers le haut)</text>';
+  if(s.show==1){var p1=P({x:120,y:0}),p2=P({x:320,y:0});h+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="'+CX+'" stroke-width="6" stroke-dasharray="10 6" opacity=".8"/><text x="'+(p1.x+12)+'" y="'+(p1.y+4)+'" fill="'+CX+'" font-size="22" font-weight="700">✗ X de 120 à 320 : trop près</text>'}
+  [[A,'A',2],[B,'B',3]].forEach(function(m){if(s.show>=m[2]){var t=P(m[0]);h+='<circle cx="'+t.x+'" cy="'+t.y+'" r="7" fill="#1f4e8c"/><text x="'+(t.x+(m[1]=='A'?-14:14))+'" y="'+(t.y-12)+'" font-size="24" font-weight="700" fill="#1f4e8c" text-anchor="middle">'+m[1]+'</text>'}});
+  if(s.show>=4){var a=P(A),b=P(B);h+='<line x1="'+a.x+'" y1="'+(a.y-30)+'" x2="'+b.x+'" y2="'+(b.y-30)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+a.x+'" y1="'+(a.y-38)+'" x2="'+a.x+'" y2="'+(a.y-22)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+b.x+'" y1="'+(b.y-38)+'" x2="'+b.x+'" y2="'+(b.y-22)+'" stroke="#e07a00" stroke-width="2"/><text x="'+((a.x+b.x)/2)+'" y="'+(a.y-40)+'" text-anchor="middle" fill="#e07a00" font-weight="700" font-size="24">d = 200 mm (sur Y)</text><line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#e07a00" stroke-width="3" stroke-dasharray="6 5"/>'}
+  // bras vu de dessus (direction J1)
+  var dir=-q.j1,ux=-Math.sin(q.j1),uy=-Math.cos(q.j1),re=q.e.r*K,rw=q.w.r*K,rt=(q.w.r+OFF)*K;
+  var E={x:O.x+ux*re,y:O.y+uy*re},W={x:O.x+ux*rw,y:O.y+uy*rw},T={x:O.x+ux*rt,y:O.y+uy*rt};
+  h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+E.x+'" y2="'+E.y+'" stroke="'+C2+'" stroke-width="16" stroke-linecap="round" opacity=".85"/>';
+  h+='<line x1="'+E.x+'" y1="'+E.y+'" x2="'+W.x+'" y2="'+W.y+'" stroke="'+C3+'" stroke-width="12" stroke-linecap="round" opacity=".85"/>';
+  h+='<line x1="'+W.x+'" y1="'+W.y+'" x2="'+T.x+'" y2="'+T.y+'" stroke="#8a94a3" stroke-width="8" stroke-linecap="round"/><circle cx="'+T.x+'" cy="'+T.y+'" r="9" fill="#e07a00" stroke="#fff" stroke-width="2"/>';
+  // angle J1 entre X et le bras
+  var a0=-Math.PI/2,a1=-Math.PI/2-q.j1;h+=Math.abs(q.j1)>0.01?arc(O.x,O.y,70,Math.min(a0,a1),Math.max(a0,a1),C1):'';
+  var mid=-Math.PI/2-q.j1/2,lx=O.x+(Math.abs(q.j1)>0.2?105:0)*Math.cos(mid)+(Math.abs(q.j1)>0.2?0:-120),ly=O.y-(Math.abs(q.j1)>0.2?-105*Math.sin(mid):40);h+='<text x="'+lx+'" y="'+ly+'" fill="'+C1+'" font-weight="700" font-size="24" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">J1 = '+fr(deg(q.j1),0)+'°</text>';
+  h+='<circle cx="'+O.x+'" cy="'+O.y+'" r="22" fill="'+C1+'" opacity=".25"/><rect x="'+(O.x-22)+'" y="'+(O.y-4)+'" width="44" height="40" rx="8" fill="#1f4e8c"/><text x="'+O.x+'" y="'+(O.y+26)+'" fill="#fff" font-size="13" text-anchor="middle">robot</text>';
+  svg.innerHTML=h}
+ function drawSide(q){var S={x:90,y:250},k=0.95,h=arrowDefs();
+  var R=function(r){return S.x+r*k},Zp=function(z){return S.y-z*k};
+  h+='<line x1="20" y1="'+(S.y+120)+'" x2="510" y2="'+(S.y+120)+'" stroke="#9aa7b4" stroke-width="2"/><text x="25" y="'+(S.y+114)+'" font-size="13" fill="#5b6470">table</text>';
+  h+='<rect x="'+(S.x-32)+'" y="'+(S.y+40)+'" width="64" height="80" rx="6" fill="#1f4e8c"/><rect x="'+(S.x-18)+'" y="'+(S.y-6)+'" width="36" height="50" rx="5" fill="#2f6fbf"/>';
+  var zt=Zp(q.w.z-L2);
+  h+='<line x1="'+R(-20)+'" y1="'+Zp(q.w.z+0)+'" x2="'+R(-20)+'" y2="25" stroke="'+CZ+'" stroke-width="2.5" marker-end="url(#az)" opacity="0"/>';
+  // axe Z au niveau de la pince + axe horizontal
+  var tx=R(q.w.r+OFF),ty=Zp(q.w.z)+48;
+  h+='<line x1="470" y1="350" x2="470" y2="250" stroke="'+CZ+'" stroke-width="2.5" marker-end="url(#az)"/><text x="480" y="262" fill="'+CZ+'" font-weight="700" font-size="20">Z</text>';
+  h+='<line x1="470" y1="350" x2="510" y2="350" stroke="#5b6470" stroke-width="2"/><text x="505" y="370" fill="#5b6470" font-size="13" text-anchor="end">vers la pince</text>';
+  var E={x:R(q.e.r),y:Zp(q.e.z)},W={x:R(q.w.r),y:Zp(q.w.z)},T={x:R(q.w.r+OFF),y:Zp(q.w.z)};
+  h+='<line x1="'+S.x+'" y1="'+(S.y-130)+'" x2="'+S.x+'" y2="'+S.y+'" stroke="#c3ccd6" stroke-dasharray="4 4"/>';
+  h+='<line x1="'+S.x+'" y1="'+S.y+'" x2="'+E.x+'" y2="'+E.y+'" stroke="'+C2+'" stroke-width="16" stroke-linecap="round"/>';
+  h+='<line x1="'+E.x+'" y1="'+E.y+'" x2="'+W.x+'" y2="'+W.y+'" stroke="'+C3+'" stroke-width="12" stroke-linecap="round"/>';
+  h+='<line x1="'+(E.x)+'" y1="'+E.y+'" x2="'+(E.x+90)+'" y2="'+E.y+'" stroke="#c3ccd6" stroke-dasharray="4 4"/>';
+  h+='<line x1="'+W.x+'" y1="'+W.y+'" x2="'+T.x+'" y2="'+T.y+'" stroke="#8a94a3" stroke-width="8" stroke-linecap="round"/><line x1="'+T.x+'" y1="'+T.y+'" x2="'+T.x+'" y2="'+(T.y+45)+'" stroke="#8a94a3" stroke-width="8"/><circle cx="'+T.x+'" cy="'+(T.y+48)+'" r="9" fill="#e07a00" stroke="#fff" stroke-width="2"/>';
+  h+=arc(S.x,S.y,46,-Math.PI/2,-Math.PI/2+q.j2,C2)+'<text x="'+(S.x-12)+'" y="'+(S.y-60)+'" fill="'+C2+'" font-weight="700" font-size="17" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4">J2 = '+fr(deg(q.j2),0)+'°</text>';
+  h+=(Math.abs(q.j3)>0.01?arc(E.x,E.y,40,Math.min(0,q.j3),Math.max(0,q.j3),C3):'')+'<text x="'+(E.x+50)+'" y="'+(E.y+36)+'" fill="'+C3+'" font-weight="700" font-size="17" paint-order="stroke" stroke="#fff" stroke-width="4">J3 = '+fr(deg(q.j3),0)+'°</text>';
+  h+='<circle cx="'+S.x+'" cy="'+S.y+'" r="8" fill="#1d2430"/><circle cx="'+E.x+'" cy="'+E.y+'" r="7" fill="#1d2430"/>';
+  h+='<text x="'+(T.x+14)+'" y="'+(T.y+52)+'" fill="'+CZ+'" font-weight="700" font-size="13">Z = '+fr(cur.z,0)+'</text>';
+  side.innerHTML=h}
+ function draw(){var s=steps[i],q=ik(cur);
+  if(s.demo){q.j1+=0.35*Math.sin(demoT);q.j2+=0.18*Math.sin(demoT*1.3);q.j3+=0.18*Math.sin(demoT*0.9)}
+  drawTop(s,q);drawSide(q);
   document.getElementById('r200txt').innerHTML=s.t;
-  document.getElementById('r200xyz').innerHTML='Pince : X = '+Math.round(cur.x)+' mm · Y = '+Math.round(cur.y)+' mm · Z = 0 mm';
+  document.getElementById('dsX').textContent=fr(cur.x);document.getElementById('dsY').textContent=fr(cur.y);document.getElementById('dsZ').textContent=fr(cur.z);
+  document.getElementById('dsJ1').textContent=fr(deg(q.j1));document.getElementById('dsJ2').textContent=fr(deg(q.j2));document.getElementById('dsJ3').textContent=fr(deg(q.j3));
+  document.querySelectorAll('#r200 .k').forEach(function(b){b.classList.toggle('on',s.k.indexOf(b.dataset.k)>-1)});
   document.getElementById('r200prev').disabled=i==0;document.getElementById('r200next').textContent=i==steps.length-1?'↺ Recommencer':'Étape suivante ▶'}
- function go(to,done){if(anim)cancelAnimationFrame(anim);var f={x:cur.x,y:cur.y},t0=null,D=1200;
-  function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur={x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e};draw();if(k<1)anim=requestAnimationFrame(st);else if(done)done()}
+ function go(to,done){if(anim)cancelAnimationFrame(anim);var f={x:cur.x,y:cur.y,z:cur.z},t0=null,D=1400;
+  function st(ts){if(!t0)t0=ts;var kk=Math.min(1,(ts-t0)/D),e=kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2;cur={x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,z:f.z+(to.z-f.z)*e};draw();if(kk<1)anim=requestAnimationFrame(st);else if(done)done()}
   anim=requestAnimationFrame(st)}
- function show(){var s=steps[i];if(s.p)go(s.p);else{cur={x:A.x,y:A.y};go(B)}draw()}
- document.getElementById('r200next').onclick=function(){i=i==steps.length-1?0:i+1;if(i==0)cur={x:HOME.x,y:HOME.y};show()};
+ function demo(){if(anim)cancelAnimationFrame(anim);var t0=null;function st(ts){if(!t0)t0=ts;demoT=(ts-t0)/600;draw();if(steps[i].demo&&demoT<6*Math.PI)anim=requestAnimationFrame(st);else{demoT=0;draw()}}anim=requestAnimationFrame(st)}
+ function show(){var s=steps[i];demoT=0;if(s.demo){cur={x:HOME.x,y:HOME.y,z:0};demo()}else if(s.p)go(s.p);else{cur={x:A.x,y:A.y,z:0};go(B)}draw()}
+ document.getElementById('r200next').onclick=function(){i=i==steps.length-1?0:i+1;if(i==0)cur={x:HOME.x,y:HOME.y,z:0};show()};
  document.getElementById('r200prev').onclick=function(){if(i>0){i--;show()}};
  document.getElementById('r200chk').onclick=function(){
   var v=function(id){return parseFloat(String(document.getElementById(id).value).replace(',','.'))},xa=v('r200xa'),ya=v('r200ya'),xb=v('r200xb'),yb=v('r200yb'),out=document.getElementById('r200res');
   if([xa,ya,xb,yb].some(isNaN)){out.innerHTML='<span class="ko">Remplis les quatre cases avec des nombres.</span>';return}
   var d=Math.hypot(xb-xa,yb-ya),ok=true,m=[];
   for(var k=0;k<=20;k++){var x=xa+(xb-xa)*k/20,y=ya+(yb-ya)*k/20,r=Math.hypot(x,y);if(r<RMIN||r>RMAX)ok=false}
-  m.push('Distance A → B = <b>'+(Math.round(d*10)/10).toString().replace('.',',')+' mm</b>');
-  if(Math.abs(d-200)>1)m.push('<span class="ko">✗ il faut 200 mm.</span>');else m.push('<span class="ok">✓ 200 mm, c\'est bon.</span>');
-  if(!ok)m.push('<span class="ko">✗ une partie du trajet sort de la zone atteignable (entre 150 et 320 mm du robot).</span>');
-  else m.push('<span class="ok">✓ tout le trajet est dans la zone.</span>');
+  m.push('Distance A → B = <b>'+fr(d)+' mm</b>');
+  m.push(Math.abs(d-200)>1?'<span class="ko">✗ il faut 200 mm.</span>':'<span class="ok">✓ 200 mm, c\'est bon.</span>');
+  m.push(ok?'<span class="ok">✓ tout le trajet est dans la zone.</span>':'<span class="ko">✗ une partie du trajet sort de la zone atteignable (entre 150 et 320 mm du robot).</span>');
   out.innerHTML=m.join(' &nbsp; ');
-  if(ok&&Math.abs(d-200)<=1){A={x:xa,y:ya};B={x:xb,y:yb};i=5;cur={x:A.x,y:A.y};go(B)}};
+  if(ok&&Math.abs(d-200)<=1){A={x:xa,y:ya,z:0};B={x:xb,y:yb,z:0};i=6;cur={x:A.x,y:A.y,z:0};go(B)}};
  show();
 })();
 </script>
