@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Pilote automatique de bateau — équations horaires (2025)</title>
+<style>
+:root{--bleu:#1f4e8c;--rouge:#d62828;--vert:#2a9d4b;--orange:#e07a00;--gris:#5b6470;--fond:#f6f8fb;--carte:#fff;--bord:#d5dde8;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:#1d2430;line-height:1.55;padding-bottom:60px}
+header{background:linear-gradient(135deg,#1f4e8c,#2f6fbf);color:#fff;padding:18px 20px 14px}
+header .tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 2px;font-size:1.5rem}
+header p{margin:0;opacity:.9;font-size:.95rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:5}
+nav a{flex:0 0 auto;border:1px solid var(--bord);background:#fff;border-radius:20px;padding:7px 14px;font-size:.9rem;color:var(--bleu);font-weight:600;text-decoration:none}
+nav a:hover{background:var(--bleu);color:#fff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section{scroll-margin-top:60px;margin-bottom:28px}
+h2{color:var(--bleu);border-left:6px solid var(--bleu);padding-left:10px;margin:18px 0 14px}
+h3{color:var(--bleu);margin:20px 0 8px;font-size:1.1rem}
+.card{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.def{border-left:6px solid var(--rouge)}
+.consigne{background:#fff8e1;border-color:#f3d27a}
+.consigne::before{content:"📝 Consigne : ";font-weight:700;color:#a86b00}
+.manip{background:#fdf0f6;border-color:#efb7d0}
+.manip::before{content:"🛠️ Sur le système réel : ";font-weight:700;color:#a2275f}
+.clair{background:#eaf7ee;border-color:#b6e2c2}
+.clair::before{content:"💡 En clair : ";font-weight:700;color:var(--vert)}
+.q{margin:14px 0;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px 16px}
+.q > b:first-child{color:var(--bleu)}
+.btn{border:none;background:var(--bleu);color:#fff;padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.btn.sec{background:#fff;color:var(--bleu);border:1px solid var(--bleu)}
+.reveal{display:none;margin-top:8px;background:#eaf7ee;border:1px solid #b6e2c2;border-radius:8px;padding:8px 12px}
+.reveal.on{display:block}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.calc input,.calc select{width:110px;padding:5px;border:1px solid var(--bord);border-radius:6px;font-size:.95rem}
+.calc select{width:auto}
+.bon{background:#e3f6e8!important;border-color:var(--vert)!important}
+.faux{background:#fde8e8!important;border-color:var(--rouge)!important}
+.aide{font-size:.88rem;color:var(--rouge)}
+.fm{font-family:"Cambria Math",Georgia,serif;font-weight:bold;color:var(--bleu)}
+.big{font-family:"Cambria Math",Georgia,serif;font-size:1.2rem;font-weight:bold;color:var(--rouge);text-align:center;margin:8px 0}
+.mini{font-size:.86rem;color:var(--gris)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:#fff;margin:8px 0}
+th,td{border:1px solid var(--bord);padding:7px 8px;text-align:left;vertical-align:middle}
+th{background:var(--bleu);color:#fff}
+.chaine{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.bloc{border:2px solid var(--bleu);border-radius:10px;background:#eef4fb;padding:8px;text-align:center}
+.bloc .f{font-weight:800;color:var(--bleu);font-size:.85rem;letter-spacing:.05em}
+.bloc select{width:100%;margin-top:6px;padding:5px;border:1px solid var(--bord);border-radius:6px;font-size:.88rem}
+.fleche{display:flex;align-items:center;justify-content:center;color:var(--bleu);font-size:1.4rem}
+.lab{background:#eef4fb;border:1px dashed #9db8dc;border-radius:12px;padding:12px;margin:14px 0}
+.lab .titre{font-weight:700;color:var(--bleu);margin-bottom:6px}
+.lab .titre::before{content:"🔬 "}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--bord);border-radius:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:.93rem}
+input[type=range]{width:220px;accent-color:var(--bleu)}
+.out{font-weight:600;padding:6px 10px;border-radius:6px;background:#fff;border:1px solid var(--bord);display:inline-block;margin-top:6px}
+@media (max-width:620px){.chaine{grid-template-columns:1fr 1fr}header h1{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">Séquence 2 · Cinématique · TP</div>
+ <h1>TP Pilote automatique de bateau (2025)</h1>
+ <p>Chaîne de puissance, transmission, équations horaires et validation des performances</p>
+</header>
+<nav>
+ <a href="#s1">1. Chaîne de puissance</a>
+ <a href="#s2">2. Transmission</a>
+ <a href="#s3">3. Calcul des vitesses</a>
+ <a href="#s4">4. Simulation</a>
+ <a href="#s5">5. Expérience et validation</a>
+</nav>
+<main>
+
+<div class="card def"><b style="color:var(--rouge)">Le système</b><br>
+Le <b>pilote automatique</b> tient la barre du bateau à la place du marin. Un moteur électrique fait sortir ou rentrer une <b>tige</b>, qui pousse la barre. Dans ce TP, tu étudies comment l'énergie arrive jusqu'à la tige, puis tu calcules sa vitesse et tu compares avec la simulation et la mesure.</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+<h2>1. La chaîne de puissance</h2>
+<div class="card consigne">Complète la chaîne de puissance du pilote automatique : choisis le bon composant sous chaque fonction.</div>
+<div class="chaine">
+ <div class="bloc"><div class="f">ALIMENTER</div><select data-ans="bat"><option value="">— choisir —</option><option value="moteur">Moteur électrique 12 V CC</option><option value="bat">Batterie du bateau (12 V continu)</option><option value="poulie">Poulie-courroie + vis-écrou</option><option value="carte">Carte électronique de commande</option></select></div>
+ <div class="bloc"><div class="f">DISTRIBUER</div><select data-ans="carte"><option value="">— choisir —</option><option value="moteur">Moteur électrique 12 V CC</option><option value="bat">Batterie du bateau (12 V continu)</option><option value="poulie">Poulie-courroie + vis-écrou</option><option value="carte">Carte électronique de commande</option></select></div>
+ <div class="bloc"><div class="f">CONVERTIR</div><select data-ans="moteur"><option value="">— choisir —</option><option value="moteur">Moteur électrique 12 V CC</option><option value="bat">Batterie du bateau (12 V continu)</option><option value="poulie">Poulie-courroie + vis-écrou</option><option value="carte">Carte électronique de commande</option></select></div>
+ <div class="bloc"><div class="f">TRANSMETTRE</div><select data-ans="poulie"><option value="">— choisir —</option><option value="moteur">Moteur électrique 12 V CC</option><option value="bat">Batterie du bateau (12 V continu)</option><option value="poulie">Poulie-courroie + vis-écrou</option><option value="carte">Carte électronique de commande</option></select></div>
+</div>
+<p style="text-align:center;margin:4px 0" class="mini">➡ <b>AGIR</b> : la tige pousse la barre et le bateau est barré automatiquement.</p>
+<button class="btn" id="chkChaine">Vérifier</button> <span class="out" id="outChaine" style="display:none"></span>
+<button class="btn sec" data-rev="r1">Voir la correction</button>
+<div class="reveal" id="r1">
+ <b>Alimenter</b> : batterie du bateau (12 V continu).<br>
+ <b>Distribuer</b> : carte électronique de commande, avec ses boutons de réglage (NAV, AUTO…).<br>
+ <b>Convertir</b> : moteur électrique 12 V à courant continu.<br>
+ <b>Transmettre</b> : système poulie-courroie (pièces 12, 16, 18) puis système vis-écrou (pièces 5, 6, 4).<br>
+ <b>Agir</b> : la tige déplace la barre du bateau.</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+<h2>2. Étude de la transmission du mouvement</h2>
+<div class="card">La fonction <b>TRANSMETTRE</b> se découpe en plusieurs constituants, du moteur jusqu'à la barre (figure 3 du dossier).</div>
+<div class="chaine" style="grid-template-columns:repeat(4,1fr)">
+ <div class="bloc"><div class="f">1</div>Moteur</div>
+ <div class="bloc"><div class="f">2</div><select data-ans="acc"><option value="">— ? —</option><option value="acc">Accouplement / réducteur</option><option value="arbre">Arbre de transmission</option></select></div>
+ <div class="bloc"><div class="f">3</div><select data-ans="arbre"><option value="">— ? —</option><option value="acc">Accouplement / réducteur</option><option value="arbre">Arbre de transmission</option></select></div>
+ <div class="bloc"><div class="f">4</div>Barre + gouvernail</div>
+</div>
+<p class="mini">Entre les blocs circule l'énergie mécanique : un couple (en N·m) et une vitesse de rotation.</p>
+<button class="btn" id="chkTrans">Vérifier</button> <span class="out" id="outTrans" style="display:none"></span>
+<button class="btn sec" data-rev="r2">Voir la correction</button>
+<div class="reveal" id="r2">Constituant 1 : <b>moteur</b> · Constituant 2 : <b>accouplement / réducteur</b> · Constituant 3 : <b>arbre de transmission</b> · Constituant 4 : <b>barre + gouvernail</b>.</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+<h2>3. Calcul théorique : étude des vitesses</h2>
+<div class="card def"><b style="color:var(--rouge)">Donnée de départ</b> : la vitesse maximale de la tige est <span class="fm">V<sub>max</sub> = 4,03 m/min</span>, soit <span class="fm">67,16 mm/s</span>.<br>
+Le mouvement de la tige se fait en <b>3 phases</b> (figure 4) : elle accélère, avance à vitesse constante, puis freine.</div>
+
+<div class="lab"><div class="titre">Le mouvement de la tige en 3 phases</div>
+<svg id="gV" viewBox="0 0 700 300" aria-label="Vitesse et position de la tige"></svg>
+<div class="ctrl"><label>Temps : <input type="range" id="tt" min="0" max="4.8" step="0.01" value="0"></label><button class="btn" id="play">▶ Animer</button></div>
+<div class="out" id="tOut"></div>
+<p class="mini">Phase 1 : de 0 à 0,1 s · Phase 2 : de 0,1 à 4,6 s · Phase 3 : de 4,6 à 4,8 s</p></div>
+
+<div class="q"><b>Question 1.</b> Pour chaque phase, donne le type de mouvement, l'accélération, puis les équations v(t) et x(t).
+<table><tr><th>Phase</th><th>Type de mouvement</th><th>Accélération a (mm/s²)</th></tr>
+<tr><td>1 (0 → 0,1 s)</td><td><select class="sel" data-ans="mruv"><option value="">—</option><option value="mru">MRU (vitesse constante)</option><option value="mruv">MRUV (vitesse qui varie)</option></select></td><td><span class="calc" style="margin:0"><input data-ans="671.6" data-tol="1"></span></td></tr>
+<tr><td>2 (0,1 → 4,6 s)</td><td><select class="sel" data-ans="mru"><option value="">—</option><option value="mru">MRU (vitesse constante)</option><option value="mruv">MRUV (vitesse qui varie)</option></select></td><td><span class="calc" style="margin:0"><input data-ans="0" data-tol="0.01"></span></td></tr>
+<tr><td>3 (4,6 → 4,8 s)</td><td><select class="sel" data-ans="mruv"><option value="">—</option><option value="mru">MRU (vitesse constante)</option><option value="mruv">MRUV (vitesse qui varie)</option></select></td><td><span class="calc" style="margin:0"><input data-ans="-335.8" data-tol="1"></span></td></tr></table>
+<button class="btn chkT">Vérifier</button> <span class="aide"></span>
+<p class="mini">Aide : a = (variation de vitesse) ÷ (durée de la phase).</p>
+<button class="btn sec" data-rev="r3">Voir la correction</button>
+<div class="reveal" id="r3">
+<b>Phase 1 (0 → 0,1 s)</b> : MRUV. a = 67,16 / 0,1 = <b>671,6 mm/s²</b>. v(t) = 671,6 · t et x(t) = ½ · 671,6 · t² = <b>335,8 · t²</b>.<br>
+<b>Phase 2 (0,1 → 4,6 s)</b> : MRU. a = <b>0</b>. v = 67,16 mm/s (constante) et <b>x(t) = 67,16 · t − 3,358</b> (à t = 0,1 s, la tige a déjà parcouru 3,358 mm).<br>
+<b>Phase 3 (4,6 → 4,8 s)</b> : MRUV. a = (0 − 67,16) / 0,2 = <b>−335,8 mm/s²</b> : la vitesse baisse de 67,16 mm/s jusqu'à 0.</div></div>
+
+<div class="q"><b>Question 2.</b> Calcule la course totale parcourue par la tige. Respecte-t-elle le minimum de 250 mm demandé ?
+<div class="calc">Course = <input data-ans="312.3" data-tol="0.5"> mm <button class="btn chk" data-aide="Additionne les distances des 3 phases : ½·V·0,1 + V·4,5 + ½·V·0,2 avec V = 67,16 mm/s.">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r4">Voir la correction</button>
+<div class="reveal" id="r4">Phase 1 : ½ × 67,16 × 0,1 = 3,358 mm · Phase 2 : 67,16 × 4,5 = 302,22 mm · Phase 3 : ½ × 67,16 × 0,2 = 6,716 mm.<br>
+Course totale = <b>312,3 mm</b>, supérieure au minimum de <b>250 mm</b> demandé : l'exigence est respectée.</div></div>
+
+<div class="q"><b>Question 3.</b> Calcule la vitesse moyenne de la tige.
+<div class="calc">V<sub>moy</sub> = <input data-ans="65.06" data-tol="0.1"> mm/s <button class="btn chk" data-aide="Vitesse moyenne = distance totale ÷ durée totale (4,8 s).">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r5">Voir la correction</button>
+<div class="reveal" id="r5">V<sub>moy</sub> = distance totale ÷ durée totale = 312,3 / 4,8 = <b>65,06 mm/s</b>.</div></div>
+
+<div class="q"><b>Question 4.</b> Le pas de la vis 5 est de 3 mm (à chaque tour, l'écrou avance de 3 mm). Calcule la fréquence de rotation N<sub>5</sub> de la vis.
+<div class="calc">N<sub>5</sub> = <input data-ans="22.39" data-tol="0.05"> tr/s, soit <input data-ans="1343" data-tol="3"> tr/min <button class="btn chk" data-aide="N5 = V ÷ pas = 67,16 ÷ 3, puis × 60 pour avoir des tr/min.">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r6">Voir la correction</button>
+<div class="reveal" id="r6">N<sub>5</sub> = V<sub>max</sub> / pas = 67,16 / 3 = <b>22,39 tr/s</b>, soit 22,39 × 60 ≈ <b>1 343 tr/min</b>.</div></div>
+
+<div class="q"><b>Question 5.</b> La petite poulie a 20 dents et la grande poulie 71 dents. Calcule le rapport de réduction r.
+<div class="calc">r = <input data-ans="0.2817" data-tol="0.001"> <button class="btn chk" data-aide="r = nombre de dents de la petite poulie ÷ nombre de dents de la grande poulie.">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r7">Voir la correction</button>
+<div class="reveal" id="r7">r = 20 / 71 ≈ <b>0,2817</b>. r est inférieur à 1 : la vis tourne moins vite que le moteur.</div></div>
+
+<div class="q"><b>Question 6.</b> Calcule la fréquence de rotation N<sub>29</sub> de l'arbre moteur 29, puis sa vitesse angulaire ω<sub>29</sub>.
+<div class="calc">N<sub>29</sub> = <input data-ans="79.48" data-tol="0.2"> tr/s = <input data-ans="4769" data-tol="10"> tr/min · ω<sub>29</sub> = <input data-ans="499" data-tol="2"> rad/s <button class="btn chk" data-aide="Le moteur tourne plus vite que la vis : N29 = N5 ÷ r. Puis ω = 2 × π × N (N en tr/s).">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r8">Voir la correction</button>
+<div class="reveal" id="r8"><span class="fm">ω<sub>29</sub> = ω<sub>5</sub> / r</span>, donc N<sub>29</sub> = N<sub>5</sub> / r = 22,39 / 0,2817 ≈ <b>79,48 tr/s</b>.<br>
+En tr/min : 79,48 × 60 ≈ <b>4 770 tr/min</b>.<br>
+Vitesse angulaire : ω<sub>29</sub> = 2 × π × 79,48 ≈ <b>499 rad/s</b>.</div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+<h2>4. Simulation</h2>
+<div class="card consigne">Lance la simulation du pilote et relève la vitesse de la tige. Vérifie qu'elle est en accord avec ta valeur calculée (67,16 mm/s).</div>
+<div class="card">Le logiciel affiche : <span class="fm">V<sub>sim</sub> = −6,52042 × 10⁻² m·s⁻¹</span>. Le signe « − » indique seulement le sens du déplacement.</div>
+<div class="q"><b>Question 7.</b> Convertis V<sub>sim</sub> en mm/s, puis calcule l'écart avec ta valeur calculée.
+<div class="calc">V<sub>sim</sub> = <input data-ans="65.20" data-tol="0.05"> mm/s · écart = <input data-ans="2.9" data-tol="0.15"> % <button class="btn chk" data-aide="0,0652042 m/s × 1000 = … mm/s. Écart (%) = |calcul − simulation| ÷ calcul × 100.">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r9">Voir la correction</button>
+<div class="reveal" id="r9">−6,52042 × 10⁻² m/s = −0,0652042 m/s → en valeur : <b>65,20 mm/s</b>.<br>
+Écart = (67,16 − 65,20) / 67,16 × 100 ≈ <b>2,9 %</b> : la simulation est en accord avec le calcul.</div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+<h2>5. Méthode expérimentale et validation</h2>
+<div class="card manip"><b>Matériel</b> : un tachymètre optique (il mesure une vitesse de rotation).<br>
+<b>Méthode</b> : on vise la poulie motrice 12 avec le tachymètre et on note la fréquence de rotation affichée en tr/min.</div>
+<div class="card">Résultat de la mesure : <span class="fm">N<sub>moy</sub> = 4 650 tr/min</span>.</div>
+
+<div class="q"><b>Question 8.</b> Calcule la vitesse angulaire mesurée ω<sub>12</sub>.
+<div class="calc">ω<sub>12</sub> = <input data-ans="486.9" data-tol="0.5"> rad/s <button class="btn chk" data-aide="ω = N × 2 × π ÷ 60 (avec N en tr/min).">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r10">Voir la correction</button>
+<div class="reveal" id="r10">ω<sub>12</sub> = 4 650 × 2 × π / 60 ≈ <b>486,9 rad/s</b>.</div></div>
+
+<div class="q"><b>Question 9.</b> Calcule l'écart relatif entre la théorie (4 769 tr/min) et la mesure (4 650 tr/min). Le modèle est-il validé si on accepte 5 % d'écart ?
+<div class="calc">écart = <input data-ans="2.5" data-tol="0.1"> % · modèle validé ? <select class="sel1" data-ans="oui"><option value="">—</option><option value="oui">Oui</option><option value="non">Non</option></select> <button class="btn chk" data-aide="Écart (%) = |théorie − mesure| ÷ théorie × 100.">Vérifier</button><span class="aide"></span></div>
+<button class="btn sec" data-rev="r11">Voir la correction</button>
+<div class="reveal" id="r11">Écart = (4 769 − 4 650) / 4 769 × 100 ≈ <b>2,5 %</b>.<br>
+<b>Conclusion</b> : l'écart est inférieur à 5 %, donc <b>le modèle est validé</b>. Le pilote de bateau est performant et conforme aux attentes.</div></div>
+
+<div class="card clair">calcul (67,16 mm/s), simulation (65,20 mm/s) et mesure (4 650 tr/min au lieu de 4 769) donnent presque les mêmes résultats : moins de 3 % d'écart. Le modèle est donc fiable.</div>
+</section>
+
+</main>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function num(v){return parseFloat(String(v).replace(/\s/g,'').replace(',','.'))}
+ document.querySelectorAll('[data-rev]').forEach(function(b){b.onclick=function(){var r=$(b.dataset.rev);r.classList.toggle('on');b.textContent=r.classList.contains('on')?'Masquer la correction':'Voir la correction'}});
+ function checkSel(sel){var ok=true;sel.forEach(function(s){var g=s.value===s.dataset.ans;s.classList.toggle('bon',g);s.classList.toggle('faux',!g);if(!g)ok=false});return ok}
+ function checkIn(inp){var ok=true;inp.forEach(function(i){var v=num(i.value),g=!isNaN(v)&&Math.abs(v-num(i.dataset.ans))<=num(i.dataset.tol);i.classList.toggle('bon',g);i.classList.toggle('faux',!g);if(!g)ok=false});return ok}
+ $('chkChaine').onclick=function(){var ok=checkSel(document.querySelectorAll('#s1 select'));var o=$('outChaine');o.style.display='inline-block';o.innerHTML=ok?'<span style="color:#2a9d4b">✓ Bravo, la chaîne est complète !</span>':'<span style="color:#d62828">Certaines cases sont fausses (en rouge).</span>'};
+ $('chkTrans').onclick=function(){var ok=checkSel(document.querySelectorAll('#s2 select'));var o=$('outTrans');o.style.display='inline-block';o.innerHTML=ok?'<span style="color:#2a9d4b">✓ Correct !</span>':'<span style="color:#d62828">Ce n\'est pas le bon ordre.</span>'};
+ document.querySelectorAll('.chkT').forEach(function(b){b.onclick=function(){var q=b.closest('.q');var ok=checkSel(q.querySelectorAll('select'))&checkIn(q.querySelectorAll('input'));b.nextElementSibling.textContent=ok?'':'Regarde les cases en rouge.'}});
+ document.querySelectorAll('.chk').forEach(function(b){b.onclick=function(){var c=b.closest('.calc');var ok=checkIn(c.querySelectorAll('input'));if(c.querySelector('select'))ok=checkSel(c.querySelectorAll('select'))&&ok;c.querySelector('.aide').textContent=ok?'':'💡 '+b.dataset.aide;if(ok)c.querySelector('.aide').innerHTML='<span style="color:#2a9d4b">✓ Bravo !</span>'}});
+
+ /* graphique v(t) et x(t) */
+ var V=67.16,T1=0.1,T2=4.6,T3=4.8,svg=$('gV');
+ function v(t){return t<T1?V*t/T1:t<T2?V:t<T3?V*(T3-t)/(T3-T2):0}
+ function x(t){if(t<T1)return 335.8*t*t;if(t<T2)return V*t-3.358;var d=t-T2;return V*T2-3.358+V*d-0.5*335.8*d*d}
+ var L=60,R=680,top1=30,h1=105,top2=185,h2=95;
+ function X(t){return L+(R-L)*t/T3}
+ function path(f,top,h,max){var s='';for(var k=0;k<=480;k++){var t=k/100;s+=(k?'L':'M')+X(t).toFixed(1)+','+(top+h-h*f(t)/max).toFixed(1)}return s}
+ function draw(t){var s='';
+  [[top1,h1,'v (mm/s)'],[top2,h2,'x (mm)']].forEach(function(a){s+='<line x1="'+L+'" y1="'+(a[0]+a[1])+'" x2="'+R+'" y2="'+(a[0]+a[1])+'" stroke="#5b6470"/><line x1="'+L+'" y1="'+a[0]+'" x2="'+L+'" y2="'+(a[0]+a[1])+'" stroke="#5b6470"/><text x="'+(L+6)+'" y="'+(a[0]-8)+'" font-size="12" fill="#5b6470">'+a[2]+'</text>'});
+  [[0,T1,'#fde8e8','1'],[T1,T2,'#eaf7ee','2'],[T2,T3,'#fde8e8','3']].forEach(function(p){s+='<rect x="'+X(p[0])+'" y="'+top1+'" width="'+(X(p[1])-X(p[0]))+'" height="'+h1+'" fill="'+p[2]+'" opacity=".7"/>'});
+  s+='<text x="'+X(2.35)+'" y="'+(top1+h1-12)+'" font-size="13" fill="#2a9d4b" text-anchor="middle">Phase 2 : vitesse constante (MRU)</text>';
+  s+='<text x="'+(L+6)+'" y="'+(top1+h1+16)+'" font-size="11" fill="#d62828">Phase 1</text><text x="'+(R-4)+'" y="'+(top1+h1+16)+'" font-size="11" fill="#d62828" text-anchor="end">Phase 3</text>';
+  s+='<path d="'+path(v,top1,h1,80)+'" fill="none" stroke="#1f4e8c" stroke-width="3"/>';
+  s+='<path d="'+path(x,top2,h2,330)+'" fill="none" stroke="#e07a00" stroke-width="3"/>';
+  s+='<text x="'+(L-6)+'" y="'+(top1+h1-h1*V/80+4)+'" font-size="11" text-anchor="end" fill="#1f4e8c">67,16</text>';
+  s+='<text x="'+(L-6)+'" y="'+(top2+h2-h2*312.3/330+4)+'" font-size="11" text-anchor="end" fill="#e07a00">312,3</text>';
+  s+='<text x="'+R+'" y="'+(top2+h2+18)+'" font-size="12" text-anchor="end" fill="#5b6470">t (s) — 4,8 s</text>';
+  s+='<line x1="'+X(t)+'" y1="'+top1+'" x2="'+X(t)+'" y2="'+(top2+h2)+'" stroke="#d62828" stroke-dasharray="4 3"/>';
+  s+='<circle cx="'+X(t)+'" cy="'+(top1+h1-h1*v(t)/80)+'" r="5" fill="#1f4e8c"/><circle cx="'+X(t)+'" cy="'+(top2+h2-h2*x(t)/330)+'" r="5" fill="#e07a00"/>';
+  svg.innerHTML=s;
+  var ph=t<T1?'Phase 1 : la tige accélère':t<T2?'Phase 2 : vitesse constante':t<T3?'Phase 3 : la tige freine':'Arrêt';
+  $('tOut').innerHTML='t = '+t.toFixed(2).replace('.',',')+' s · v = '+v(t).toFixed(2).replace('.',',')+' mm/s · x = '+x(t).toFixed(1).replace('.',',')+' mm · '+ph}
+ var tt=$('tt');tt.oninput=function(){draw(+tt.value)};draw(0);
+ var an=null;$('play').onclick=function(){if(an)cancelAnimationFrame(an);var t0=null;function st(ts){if(!t0)t0=ts;var t=Math.min(4.8,(ts-t0)/1000);tt.value=t;draw(t);if(t<4.8)an=requestAnimationFrame(st)}an=requestAnimationFrame(st)};
+})();
+</script>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js"></script>
+</body>
+</html>
