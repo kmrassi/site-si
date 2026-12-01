@@ -144,7 +144,7 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 <canvas id="cvS1" width="860" height="300"></canvas>
 <div class="ctrl"><label>Accélération : <input type="range" id="acc" min="10" max="100" step="10" value="10"> <b id="accV"></b></label>
 <button class="btn" id="s1Go">▶ Lancer</button><span class="out" id="s1Out"></span></div>
-<p class="mini">Dans ce simulateur, 10 % correspond à 100 mm/s² et 50 % à 500 mm/s². Les durées du vrai robot seront un peu différentes.</p></div>
+<p class="mini">Ce simulateur est réglé d'après des mesures faites sur le Dobot Magician du lycée : avec Speed = 50, la vitesse maximale est d'environ 100 mm/s, et l'accélération vaut environ <b>2 mm/s² par %</b> (10 % → 20 mm/s², 50 % → 100 mm/s²). Tes mesures peuvent être un peu différentes.</p></div>
 <table><tr><th>Accélération</th><th>10 %</th><th>30 %</th><th>50 %</th><th>80 %</th></tr>
 <tr><td>Durée simulée (s)</td><td id="tb10">…</td><td id="tb30">…</td><td id="tb50">…</td><td id="tb80">…</td></tr></table>
 <div class="q"><b>Question 2.</b> Pourquoi, au-delà d'un certain réglage, augmenter l'accélération ne fait presque plus gagner de temps ?
@@ -296,11 +296,11 @@ document.querySelectorAll('#segMode button').forEach(b=>b.onclick=()=>{document.
 $('armGo').onclick=()=>{arm.p=0;arm.trace=[];arm.run=true;};
 /* scénario 1 */
 const s1={t:0,run:false};
-function s1draw(){const a=$('acc').value*10,P=prof(200,a,VM);$('accV').textContent=$('acc').value+' % (a = '+a+' mm/s²)';
-  const t=Math.min(s1.t,P.T);const g=plot($('cvS1'),{x0:0,x1:3.2,y0:0,y1:120,nx:8,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',
+function s1draw(){const a=$('acc').value*2,P=prof(200,a,VM);$('accV').textContent=$('acc').value+' % (a = '+a+' mm/s²)';
+  const t=Math.min(s1.t,P.T);const g=plot($('cvS1'),{x0:0,x1:7,y0:0,y1:120,nx:7,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',
     s:[{a:0,b:t,f:P.vt,col:'#1f4e8c'},{pts:[[2,0],[2,120]],col:'#d62828',dash:[6,5],w:1.5}],dots:[{x:t,y:P.vt(t),col:'#d62828',r:5}]});
   const c=$('cvS1').getContext('2d');c.fillStyle='#d62828';c.font='12px Segoe UI';c.fillText('2 s = durée si le robot allait à 100 mm/s tout le temps',g.X(2)+6,30);
-  const bx=g.X(0.15),bw=g.X(3.0)-bx;c.fillStyle='#eef4fb';c.fillRect(bx,40,bw,16);c.fillStyle='#e07a00';c.fillRect(bx,40,bw*P.x(t)/200,16);c.fillStyle='#1d2430';c.fillText('x = '+P.x(t).toFixed(0)+' mm',bx+bw*P.x(t)/200+6,53);
+  const bx=g.X(0.15),bw=g.X(6.6)-bx;c.fillStyle='#eef4fb';c.fillRect(bx,40,bw,16);c.fillStyle='#e07a00';c.fillRect(bx,40,bw*P.x(t)/200,16);c.fillStyle='#1d2430';c.fillText('x = '+P.x(t).toFixed(0)+' mm',bx+bw*P.x(t)/200+6,53);
   if(s1.t>=P.T&&s1.run){s1.run=false;$('s1Out').innerHTML='Durée du trajet : <b>'+P.T.toFixed(2)+' s</b>';const id='tb'+$('acc').value;if($(id))$(id).textContent=P.T.toFixed(2);}}
 $('acc').oninput=()=>{s1.t=0;s1.run=false;$('s1Out').textContent='';s1draw();};
 $('s1Go').onclick=()=>{s1.t=0;s1.run=true;$('s1Out').textContent='…';};
