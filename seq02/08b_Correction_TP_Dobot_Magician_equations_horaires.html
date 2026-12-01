@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correction — TP Dobot Magician : trajectoires et équations horaires</title>
+<style>
+:root{--bleu:#1f4e8c;--rouge:#d62828;--vert:#2a9d4b;--orange:#e07a00;--gris:#5b6470;--fond:#f6f8fb;--carte:#fff;--bord:#d5dde8;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:#1d2430;line-height:1.55;padding-bottom:60px}
+header{background:linear-gradient(135deg,#1f4e8c,#2f6fbf);color:#fff;padding:18px 20px 14px}
+header .tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 2px;font-size:1.5rem}
+header p{margin:0;opacity:.9;font-size:.95rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:5}
+nav a{flex:0 0 auto;border:1px solid var(--bord);background:#fff;border-radius:20px;padding:7px 14px;font-size:.9rem;color:var(--bleu);font-weight:600;text-decoration:none}
+nav a:hover{background:var(--bleu);color:#fff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section{scroll-margin-top:60px;margin-bottom:26px}
+h2{color:var(--bleu);border-left:6px solid var(--bleu);padding-left:10px;margin:18px 0 14px}
+.card{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.q{font-weight:700;color:var(--bleu);margin:0 0 6px}
+.rep{background:#eaf7ee;border:1px solid #b6e2c2;border-left:6px solid var(--vert);border-radius:10px;padding:10px 14px;margin-top:8px}
+.rep::before{content:"✅ Réponse";display:block;font-weight:700;color:var(--vert);margin-bottom:4px}
+.obs{background:#fff8e1;border:1px solid #f3d27a;border-left:6px solid var(--orange);border-radius:10px;padding:10px 14px;margin-top:8px}
+.obs::before{content:"👀 Ce qu'on observe";display:block;font-weight:700;color:#a86b00;margin-bottom:4px}
+.clair{background:#eef4fb;border:1px dashed #9db8dc;border-radius:10px;padding:10px 14px;margin-top:8px}
+.clair::before{content:"💡 En clair : ";font-weight:700;color:var(--bleu)}
+.big{font-family:"Cambria Math",Georgia,serif;font-size:1.25rem;font-weight:bold;color:var(--rouge);text-align:center;margin:10px 0}
+.fm{font-family:"Cambria Math",Georgia,serif;font-weight:bold;color:var(--bleu)}
+ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+pre.code{background:#1e2533;color:#e6edf7;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.9rem;line-height:1.5;margin:8px 0}
+pre.code .c{color:#8fa3bf}
+pre.code .r{background:#2a9d4b;color:#fff;border-radius:4px;padding:0 4px}
+.lab{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:.93rem}
+.ctrl label{display:flex;align-items:center;gap:6px}
+input[type=range]{width:180px;accent-color:var(--bleu)}
+.out{font-weight:600;padding:6px 10px;border-radius:6px;background:#f6f8fb;border:1px solid var(--bord);display:inline-block;margin-top:8px}
+svg{width:100%;height:auto;display:block}
+.mini{font-size:.86rem;color:var(--gris)}
+.retour{display:inline-block;margin-top:10px;color:var(--bleu);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">Séquence 2 · Cinématique · Correction</div>
+ <h1>Correction — TP Dobot Magician</h1>
+ <p>Trajectoires et équations horaires · 1re Sciences de l'ingénieur</p>
+</header>
+<nav>
+ <a href="#s0">Pilotage manuel</a>
+ <a href="#s1">Scénario 1</a>
+ <a href="#s2">Scénario 2</a>
+ <a href="#s3">Scénario 3</a>
+ <a href="#s4">Scénario 4</a>
+ <a href="#s5">Synthèse</a>
+</nav>
+<main>
+
+<section id="s0">
+ <h2>1. Analyse du système et pilotage manuel</h2>
+ <div class="card">
+  <p class="q">Quelle est la différence visuelle majeure entre un mouvement piloté par les axes (Joint) et un mouvement en ligne droite (X, Y, Z) ?</p>
+  <div class="rep">
+   <ul>
+    <li><b>Mode Joint (articulaire)</b> : le robot fait tourner ses moteurs d'un angle à un autre. L'outil (l'effecteur) décrit des <b>arcs de cercle</b>. C'est le mouvement naturel du robot, mais la trajectoire n'est pas rectiligne.</li>
+    <li><b>Mode Cartesian (linéaire)</b> : le contrôleur calcule en permanence la position de chaque moteur (cinématique inverse) pour que l'outil se déplace en <b>ligne droite</b> entre deux points.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="s1">
+ <h2>2. Scénario 1 : expérimentation (approche « boîte noire »)</h2>
+ <div class="card">
+  <p class="q">1. Pourquoi l'augmentation de l'accélération ne réduit plus le temps de trajet de façon importante au-delà d'un certain seuil ?</p>
+  <div class="rep">
+   <p style="margin:0">Le robot possède une <b>vitesse maximale</b> (v<sub>max</sub>) qu'il ne peut pas dépasser.</p>
+   <ul>
+    <li>Si l'accélération est <b>faible</b>, le robot passe beaucoup de temps à accélérer avant d'atteindre v<sub>max</sub>.</li>
+    <li>Si l'accélération est <b>très forte</b>, il atteint v<sub>max</sub> presque tout de suite.</li>
+   </ul>
+   <p style="margin:0">Quand le robot parcourt déjà presque tout le trajet à v<sub>max</sub>, augmenter encore l'accélération ne fait gagner que quelques millisecondes au démarrage et au freinage : ce gain devient <b>négligeable</b>.</p>
+  </div>
+ </div>
+ <div class="card">
+  <p class="q">2. Observations à 80 % d'accélération (arrêt du robot)</p>
+  <div class="obs">
+   <ul>
+    <li>Des <b>vibrations</b> importantes du bras.</li>
+    <li>Un <b>bruit</b> plus fort (claquements des moteurs et de la mécanique).</li>
+    <li>Une perte de <b>précision</b> : le robot dépasse un peu sa position d'arrivée à cause de son <b>inertie</b>.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="s2">
+ <h2>3. Scénario 2 : analyse graphique (la dérivée)</h2>
+ <div class="card">
+  <p class="q">1. Zone droite</p>
+  <div class="rep">Sur le graphique de position x(t), la partie où la courbe est une <b>droite</b> correspond à la phase de <b>vitesse constante</b> (au milieu du mouvement).</div>
+ </div>
+ <div class="card">
+  <p class="q">2. Calcul de la pente</p>
+  <div class="rep">La pente de la courbe de position est égale à la <b>vitesse</b> :
+   <div class="big">v = Δx / Δt</div>
+  </div>
+ </div>
+ <div class="card">
+  <p class="q">3. Vérification</p>
+  <div class="rep">La valeur calculée doit être égale au <b>plateau</b> visible sur le graphique de vitesse (100 mm/s dans l'exemple).</div>
+ </div>
+</section>
+
+<section id="s3">
+ <h2>4. Scénario 3 : modélisation (équations horaires)</h2>
+ <p>Données : <span class="fm">a = 500 mm/s²</span> et <span class="fm">v<sub>max</sub> = 100 mm/s</span>.</p>
+ <div class="card">
+  <p class="q">1. Temps t<sub>acc</sub> pour atteindre la vitesse maximale</p>
+  <div class="rep">On utilise <span class="fm">v(t) = a · t</span> (le robot part de l'arrêt, v<sub>0</sub> = 0) :
+   <div class="big">t<sub>acc</sub> = v<sub>max</sub> / a = 100 / 500 = 0,2 s</div>
+  </div>
+ </div>
+ <div class="card">
+  <p class="q">2. Distance d<sub>acc</sub> parcourue pendant l'accélération</p>
+  <div class="rep">On utilise <span class="fm">x(t) = ½ · a · t²</span> :
+   <div class="big">d<sub>acc</sub> = ½ × 500 × 0,2² = 250 × 0,04 = 10 mm</div>
+  </div>
+ </div>
+ <div class="card">
+  <p class="q">3. Défi : pourquoi le robot n'atteint jamais 100 mm/s sur un trajet de 5 mm ?</p>
+  <div class="rep">Le calcul précédent montre qu'il faut <b>10 mm</b> rien que pour accélérer jusqu'à 100 mm/s. Sur un trajet de <b>5 mm</b>, le robot doit commencer à freiner bien avant d'avoir atteint sa vitesse maximale.
+   Le profil de vitesse est donc <b>triangulaire</b> (il accélère puis freine tout de suite), et non <b>trapézoïdal</b>.</div>
+  <div class="clair">sur un trajet court, le robot n'a pas la place de prendre toute sa vitesse.</div>
+ </div>
+</section>
+
+<section id="s4">
+ <h2>5. Scénario 4 : simulation Python et graphique</h2>
+ <div class="card">
+  <p class="q">Code complété (les réponses sont surlignées en vert)</p>
+<pre class="code"><span class="c"># Paramètres initiaux</span>
+dist  = 200    <span class="c"># Distance totale (mm)</span>
+v_max = 100    <span class="c"># Vitesse max (mm/s)</span>
+accel = 500    <span class="c"># Accélération (mm/s²)</span>
+
+<span class="c"># --- Phase 1 : accélération ---</span>
+<span class="c"># Temps pour atteindre v_max</span>
+t_acc = <span class="r">v_max / accel</span>              <span class="c"># Résultat : 0.2 s</span>
+
+<span class="c"># Distance parcourue pendant l'accélération</span>
+d_acc = <span class="r">0.5 * accel * (t_acc**2)</span>   <span class="c"># Résultat : 10 mm</span>
+
+<span class="c"># --- Phase 2 : croisière (vitesse constante) ---</span>
+<span class="c"># Distance restante = distance totale - accélération - décélération</span>
+<span class="c"># (la décélération est symétrique de l'accélération)</span>
+d_reste = <span class="r">dist - (2 * d_acc)</span>        <span class="c"># Résultat : 180 mm</span>
+
+<span class="c"># Temps de croisière : t = d / v</span>
+t_crois = <span class="r">d_reste / v_max</span>          <span class="c"># Résultat : 1.8 s</span>
+
+<span class="c"># --- Phase 3 : position pendant la phase 2 ---</span>
+<span class="c"># x(t) = x_initial + v * delta_t</span>
+<span class="c"># x_initial = fin de la phase 1 (d_acc), temps écoulé = (t - t_acc)</span>
+x = <span class="r">v_max * (t - t_acc) + d_acc</span></pre>
+ </div>
+
+ <div class="lab">
+  <p class="q" style="margin-top:0">🔬 Profil de vitesse : change la distance et observe la forme</p>
+  <svg id="graph" viewBox="0 0 640 280" aria-label="Profil de vitesse du robot"></svg>
+  <div class="ctrl">
+   <label>Distance : <input type="range" id="d" min="2" max="300" value="200"> <b id="dv">200 mm</b></label>
+   <label>Accélération : <input type="range" id="a" min="100" max="1500" step="50" value="500"> <b id="av">500 mm/s²</b></label>
+  </div>
+  <div class="out" id="res"></div>
+  <p class="mini">v<sub>max</sub> = 100 mm/s. Mets la distance à 5 mm : le trapèze devient un triangle.</p>
+ </div>
+ <p class="mini">On voit les trois phases : montée (accélération), plateau (vitesse constante) et descente (décélération).</p>
+</section>
+
+<section id="s5">
+ <h2>6. Synthèse</h2>
+ <div class="card">
+  <p style="margin-top:0">En robotique industrielle, il faut toujours trouver un <b>compromis</b> :</p>
+  <ul>
+   <li><b>Productivité</b> : pour aller vite, on augmente l'accélération et la vitesse, ce qui réduit le temps de cycle.</li>
+   <li><b>Maintenance et qualité</b> : une accélération trop forte use la mécanique plus vite (courroies, moteurs) et réduit la précision à cause des vibrations.</li>
+  </ul>
+  <div class="clair">le bon réglage est l'accélération la plus forte possible <b>sans</b> abîmer le robot ni dégrader la qualité du travail.</div>
+ </div>
+ <a class="retour" href="08_TP_Dobot_Magician_equations_horaires.html">← Retour au TP Dobot Magician</a>
+</section>
+
+</main>
+<script>
+(function(){
+ var V=100,svg=document.getElementById('graph'),D=document.getElementById('d'),A=document.getElementById('a');
+ function f(n){return (Math.round(n*1000)/1000).toString().replace('.',',')}
+ function draw(){
+  var d=+D.value,a=+A.value,ta=V/a,da=0.5*a*ta*ta,vp,tc,tt,tri;
+  if(2*da>=d){tri=true;ta=Math.sqrt(d/a);vp=a*ta;tc=0;tt=2*ta}else{tri=false;vp=V;tc=(d-2*da)/V;tt=2*ta+tc}
+  document.getElementById('dv').textContent=d+' mm';document.getElementById('av').textContent=a+' mm/s²';
+  var x0=60,y0=240,W=550,H=190,sx=W/tt,sy=H/120;
+  function X(t){return x0+t*sx}function Y(v){return y0-v*sy}
+  var p=tri?[[0,0],[ta,vp],[2*ta,0]]:[[0,0],[ta,V],[ta+tc,V],[tt,0]];
+  var pts=p.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ');
+  var s='<line x1="'+x0+'" y1="'+y0+'" x2="'+(x0+W+10)+'" y2="'+y0+'" stroke="#5b6470"/>'+
+   '<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="30" stroke="#5b6470"/>'+
+   '<line x1="'+x0+'" y1="'+Y(V)+'" x2="'+(x0+W)+'" y2="'+Y(V)+'" stroke="#d62828" stroke-dasharray="5 4"/>'+
+   '<text x="'+(x0-8)+'" y="'+(Y(V)+4)+'" text-anchor="end" font-size="13" fill="#d62828">vmax</text>'+
+   '<text x="'+(x0-8)+'" y="'+(y0+4)+'" text-anchor="end" font-size="13" fill="#5b6470">0</text>'+
+   '<text x="20" y="22" font-size="13" fill="#5b6470">Vitesse (mm/s)</text>'+
+   '<text x="'+(x0+W)+'" y="'+(y0+32)+'" text-anchor="end" font-size="13" fill="#5b6470">Temps (s)</text>'+
+   '<polygon points="'+pts+'" fill="rgba(31,78,140,.12)" stroke="#1f4e8c" stroke-width="3"/>'+
+   '<text x="'+X(ta)+'" y="'+(y0+18)+'" text-anchor="middle" font-size="12" fill="#1f4e8c">'+f(ta)+' s</text>'+
+   '<text x="'+X(tt)+'" y="'+(y0+18)+'" text-anchor="middle" font-size="12" fill="#1f4e8c">'+f(tt)+' s</text>';
+  svg.innerHTML=s;
+  document.getElementById('res').innerHTML=tri?
+   'Profil <b>triangulaire</b> : vitesse maximale atteinte = '+f(vp)+' mm/s (moins que 100 mm/s), durée totale = '+f(tt)+' s':
+   'Profil <b>trapézoïdal</b> : t<sub>acc</sub> = '+f(ta)+' s, d<sub>acc</sub> = '+f(da)+' mm, croisière = '+f(tc)+' s, durée totale = '+f(tt)+' s';
+ }
+ D.oninput=A.oninput=draw;draw();
+})();
+</script>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js"></script>
+</body>
+</html>
