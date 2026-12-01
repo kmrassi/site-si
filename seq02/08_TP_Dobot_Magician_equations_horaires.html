@@ -113,8 +113,8 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 #r200 .ds .row{display:flex;flex-wrap:wrap;gap:5px}
 #r200 .ds .v{background:#fff;border:1px solid #c3ccd6;border-radius:6px;padding:3px 8px;min-width:92px;font-family:Consolas,monospace}
 #r200 .ds .v b{display:inline-block;min-width:24px}
-#r200 .ds .k{background:#fff;border:1px solid #9aa7b4;border-radius:6px;padding:3px 9px;font-weight:700;font-family:Consolas,monospace;color:#34495e;transition:.2s}
-#r200 .ds .k.on{background:#ffd166;border-color:#e07a00;color:#1d2430;box-shadow:0 0 0 3px rgba(224,122,0,.35);transform:scale(1.08)}
+#r200 .ds .k{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;background:#fff;border:1px solid #9aa7b4;border-radius:6px;padding:3px 9px;font-weight:700;font-family:Consolas,monospace;color:#34495e;transition:.2s}
+#r200 .ds .k:active{background:#dfe7f0}#r200 .ds .pts{font-family:Consolas,monospace;font-size:.82rem}#r200 .ds .k.on{background:#ffd166;border-color:#e07a00;color:#1d2430;box-shadow:0 0 0 3px rgba(224,122,0,.35);transform:scale(1.08)}
 #r200 .cX{color:#d62828}#r200 .cY{color:#2a9d4b}#r200 .cZ{color:#1f77d0}#r200 .cJ1{color:#7b3fbf}#r200 .cJ2{color:#e07a00}#r200 .cJ3{color:#138a8a}
 @media (max-width:620px){#r200 .vues{grid-template-columns:1fr}#r200 .ds .zone{grid-template-columns:1fr}}
 </style>
@@ -124,12 +124,14 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 </div>
 <div class="ds">
  <div class="bar">DobotStudio — Teaching &amp; Playback <span>MotionStyle : <b id="r200ms">MOVL</b></span></div>
+ <div style="background:#fff8e1;border-bottom:1px solid #f3d27a;padding:6px 10px;font-size:.84rem">🕹️ <b>Ce panneau est un simulateur :</b> clique (ou reste appuyé) sur les boutons pour piloter le robot virtuel, comme dans DobotStudio. Les boutons en <b style="background:#ffd166;padding:0 4px;border-radius:4px">jaune</b> sont ceux de l'étape en cours.</div>
  <div class="zone">
   <div class="lbl">Coordonnées (mm)</div><div class="row"><span class="v cX"><b>X</b> <span id="dsX"></span></span><span class="v cY"><b>Y</b> <span id="dsY"></span></span><span class="v cZ"><b>Z</b> <span id="dsZ"></span></span><span class="v"><b>R</b> 0,0</span></div>
   <div class="lbl">Angles moteurs (°)</div><div class="row"><span class="v cJ1"><b>J1</b> <span id="dsJ1"></span></span><span class="v cJ2"><b>J2</b> <span id="dsJ2"></span></span><span class="v cJ3"><b>J3</b> <span id="dsJ3"></span></span><span class="v"><b>J4</b> 0,0</span></div>
   <div class="lbl">Boutons mode Cartesian</div><div class="row"><span class="k cX" data-k="X+">X+</span><span class="k cX" data-k="X-">X−</span><span class="k cY" data-k="Y+">Y+</span><span class="k cY" data-k="Y-">Y−</span><span class="k cZ" data-k="Z+">Z+</span><span class="k cZ" data-k="Z-">Z−</span></div>
   <div class="lbl">Boutons mode Joint</div><div class="row"><span class="k cJ1" data-k="J1+">J1+</span><span class="k cJ1" data-k="J1-">J1−</span><span class="k cJ2" data-k="J2+">J2+</span><span class="k cJ2" data-k="J2-">J2−</span><span class="k cJ3" data-k="J3+">J3+</span><span class="k cJ3" data-k="J3-">J3−</span></div>
-  <div class="lbl">Actions</div><div class="row"><span class="k" data-k="Home">Home</span><span class="k" data-k="MOVL">MOVL</span><span class="k" data-k="AddPoint">AddPoint</span><span class="k" data-k="Start">▶ Start</span></div>
+  <div class="lbl">Actions</div><div class="row"><span class="k" data-k="Home">Home</span><span class="k" data-k="MOVL">MOVL</span><span class="k" data-k="AddPoint">AddPoint</span><span class="k" data-k="Start">▶ Start</span><span class="k" data-k="Clear">Effacer les points</span></div>
+  <div class="lbl">Points enregistrés</div><div class="pts" id="r200pts">aucun point — place la pince puis clique sur AddPoint</div>
  </div>
 </div>
 <div class="card" id="r200txt" style="margin:10px 0 0;min-height:92px"></div>
@@ -426,6 +428,32 @@ show('s0');requestAnimationFrame(loop);
   m.push(ok?'<span class="ok">✓ tout le trajet est dans la zone.</span>':'<span class="ko">✗ une partie du trajet sort de la zone atteignable (entre 150 et 320 mm du robot).</span>');
   out.innerHTML=m.join(' &nbsp; ');
   if(ok&&Math.abs(d-200)<=1){A={x:xa,y:ya,z:0};B={x:xb,y:yb,z:0};i=6;cur={x:A.x,y:A.y,z:0};go(B)}};
+
+ /* ---- panneau DobotStudio cliquable ---- */
+ var pts=[],hold=null,J={j1:[-125,125],j2:[-5,85],j3:[-10,85]};
+ function fk(j1,j2,j3){var r=L2*Math.sin(j2)+L3*Math.cos(j3)+OFF,z=L2*Math.cos(j2)-L3*Math.sin(j3)-L2;return {x:r*Math.cos(j1),y:r*Math.sin(j1),z:z}}
+ function okPos(p){var r=Math.hypot(p.x,p.y),D=Math.hypot(r-OFF,p.z+L2);return r>=RMIN&&r<=RMAX&&p.z>=-120&&p.z<=150&&D<L2+L3-1}
+ function listPts(){var el=document.getElementById('r200pts');if(!pts.length){el.innerHTML='aucun point — place la pince puis clique sur AddPoint';return}
+  var h=pts.map(function(p,n){return 'P'+(n+1)+' : X '+fr(p.x)+' · Y '+fr(p.y)+' · Z '+fr(p.z)}).join('<br>');
+  if(pts.length>1){var a=pts[pts.length-2],b=pts[pts.length-1];h+='<br><b style="color:#e07a00">Distance P'+(pts.length-1)+' → P'+pts.length+' = '+fr(Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z))+' mm</b>'}
+  el.innerHTML=h}
+ function free(){if(anim){cancelAnimationFrame(anim);anim=null}if(steps[i].demo){steps[i]=Object.assign({},steps[i],{demo:0})}}
+ function jog(k){var st=2,da=0.6*Math.PI/180,q=ik(cur),n=null;
+  if(k[0]=='J'){var j={j1:q.j1,j2:q.j2,j3:q.j3},key='j'+k[1],sg=k[2]=='+'?1:-1;j[key]+=sg*da;
+   if(deg(j[key])<J[key][0]||deg(j[key])>J[key][1])return;n=fk(j.j1,j.j2,j.j3)}
+  else{n={x:cur.x,y:cur.y,z:cur.z};n[k[0].toLowerCase()]+=(k[1]=='+'?1:-1)*st}
+  if(okPos(n)){cur=n;draw()}}
+ function act(k){free();
+  if(k=='Home'){go({x:HOME.x,y:HOME.y,z:HOME.z})}
+  else if(k=='AddPoint'){pts.push({x:cur.x,y:cur.y,z:cur.z});listPts()}
+  else if(k=='Clear'){pts=[];listPts()}
+  else if(k=='Start'){if(pts.length<2){document.getElementById('r200pts').innerHTML='Il faut au moins 2 points (AddPoint) avant de lancer ▶ Start.';return}
+   var a=pts[pts.length-2],b=pts[pts.length-1];cur={x:a.x,y:a.y,z:a.z};go(b)}
+  else if(k=='MOVL'){document.getElementById('r200ms').textContent='MOVL'}}
+ document.querySelectorAll('#r200 .k').forEach(function(b){var k=b.dataset.k;
+  if(/^[XYZJ]/.test(k)){b.addEventListener('pointerdown',function(e){e.preventDefault();free();jog(k);clearInterval(hold);hold=setInterval(function(){jog(k)},30)});
+   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){clearInterval(hold)})})}
+  else b.addEventListener('click',function(){act(k)})});
  show();
 })();
 </script>
