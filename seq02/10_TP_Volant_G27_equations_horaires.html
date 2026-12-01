@@ -83,10 +83,7 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 <ul><li><b>Moteur à courant continu</b> : il crée la rotation.</li>
 <li><b>Engrenages à denture hélicoïdale</b> : ils transmettent la rotation au volant (plus silencieux que des dents droites).</li>
 <li><b>Codeur optique</b> en bout d'arbre moteur : il compte des impulsions pour connaître l'angle à 0,1° près.</li></ul></div>
-<div class="q"><b>Question 1.</b> Quel est le type de transmission entre le moteur et le volant ? Pourquoi utilise-t-on un réducteur ?
-<br><button class="btn sec" data-rev="r1">Voir la correction</button>
-<div class="reveal" id="r1">Transmission par <b>engrenages</b> (denture hélicoïdale) qui forme un <b>réducteur</b>.<br>
-Le moteur tourne vite mais avec peu de couple. Le réducteur <b>diminue la vitesse</b> et <b>augmente le couple</b> : le volant tourne moins vite mais avec plus de force, assez pour résister aux mains du joueur.</div></div>
+<div class="q"><b>Question 1.</b> Quel est le type de transmission entre le moteur et le volant ? Pourquoi utilise-t-on un réducteur ?</div>
 </section>
 
 <section id="s1" data-titre="1. Rapport k">
@@ -98,10 +95,7 @@ Le moteur tourne vite mais avec peu de couple. Le réducteur <b>diminue la vites
 <div class="lab"><div class="titre">Calculateur avec ta mesure</div>
 <div class="calc">N<sub>volant</sub> = 2 tours &nbsp; N<sub>moteur</sub> = <input type="number" id="nMot" value="12" style="width:80px"> tours <button class="btn" id="kGo">Calculer k</button></div><div class="out" id="kOut"></div></div>
 <div class="q"><b>Question 2.</b> Avec la simulation (12 tours du moteur), calcule k et l'écart avec la valeur théorique k = 1/6.
-<div class="calc">k = <input data-ans="0.1667" data-tol="0.002"> &nbsp; écart = <input data-ans="0" data-tol="0.3"> % <button class="btn chk" data-aide="k = N_volant / N_moteur = 2 / 12.">Vérifier</button></div>
-<button class="btn sec" data-rev="r2">Voir la correction</button>
-<div class="reveal" id="r2">k = 2 / 12 = 1/6 ≈ <b>0,167</b> : écart <b>0 %</b>.<br>Sur le vrai volant, le comptage n'est jamais parfait (on arrondit les fractions de tour) : un écart de quelques % est normal.<br>
-Écart (%) = |k<sub>mesuré</sub> − k<sub>théorique</sub>| / k<sub>théorique</sub> × 100</div></div>
+<div class="calc">k = <input data-ans="0.1667" data-tol="0.002"> &nbsp; écart = <input data-ans="0" data-tol="0.3"> % <button class="btn chk" data-aide="k = N_volant / N_moteur = 2 / 12.">Vérifier</button></div></div>
 </section>
 
 <section id="s2" data-titre="2. Acquisition">
@@ -113,9 +107,7 @@ Le moteur tourne vite mais avec peu de couple. Le réducteur <b>diminue la vites
 <button class="btn" id="aGo">▶ Lâcher le volant</button></div>
 <p class="mini">Les points sont des mesures simulées (avec un peu de « bruit », comme sur un vrai capteur). Les résultats de ton volant seront différents : utilise tes propres mesures.</p></div>
 <div class="q"><b>Question 3.</b> Sur la courbe θ(t), repère la zone d'accélération (forme de parabole) et relève le temps t<sub>fin</sub> pour revenir à 0 (réglage Force = 12).
-<div class="calc">t<sub>fin</sub> = <input data-ans="0.51" data-tol="0.03"> s <button class="btn chk" data-aide="regarde où la courbe coupe l'axe θ = 0.">Vérifier</button></div>
-<button class="btn sec" data-rev="r3">Voir la correction</button>
-<div class="reveal" id="r3">Toute la courbe de retour est une <b>parabole</b> (elle s'incurve de plus en plus) : la vitesse augmente, le volant accélère.<br>Elle coupe θ = 0 vers <b>t<sub>fin</sub> ≈ 0,51 s</b>.</div></div>
+<div class="calc">t<sub>fin</sub> = <input data-ans="0.51" data-tol="0.03"> s <button class="btn chk" data-aide="regarde où la courbe coupe l'axe θ = 0.">Vérifier</button></div></div>
 </section>
 
 <section id="s3" data-titre="3. Modéliser">
@@ -129,14 +121,9 @@ Le moteur tourne vite mais avec peu de couple. Le réducteur <b>diminue la vites
 <div class="out" id="mOut"></div></div>
 <div class="q"><b>Question 4.</b> Note les valeurs de A, B et C (réglage Force = 12) et leurs unités.
 <div class="calc">A = <input data-ans="-6" data-tol="0.3"> &nbsp; B = <input data-ans="0" data-tol="0.1"> &nbsp; C = <input data-ans="1.57" data-tol="0.03">
-<button class="btn chk" data-aide="ajuste les curseurs jusqu'à ce que la courbe passe au milieu des points (écart le plus petit).">Vérifier</button></div>
-<button class="btn sec" data-rev="r4">Voir la correction</button>
-<div class="reveal" id="r4">A ≈ <b>−6 rad/s²</b> &nbsp; B ≈ <b>0 rad/s</b> &nbsp; C ≈ <b>1,57 rad</b><br>Pour que θ soit en radians : A·t² doit être en rad, donc A est en rad/s² ; B·t aussi, donc B est en rad/s ; C est en rad.</div></div>
+<button class="btn chk" data-aide="ajuste les curseurs jusqu'à ce que la courbe passe au milieu des points (écart le plus petit).">Vérifier</button></div></div>
 <div class="q"><b>Question 5.</b> Compare avec l'équation théorique <span class="fm">θ(t) = ½·α·t² + ω<sub>0</sub>·t + θ<sub>0</sub></span>. Calcule α et donne ω<sub>0</sub>.
-<div class="calc">α = <input data-ans="-12" data-tol="0.5"> rad/s² &nbsp; ω<sub>0</sub> = <input data-ans="0" data-tol="0.1"> rad/s <button class="btn chk" data-aide="A correspond à ½·α, donc α = 2 × A. B correspond à ω0.">Vérifier</button></div>
-<button class="btn sec" data-rev="r5">Voir la correction</button>
-<div class="reveal" id="r5">A = ½·α donc α = 2 × A = 2 × (−6) = <b>−12 rad/s²</b> (négatif car le volant revient vers 0).<br>
-ω<sub>0</sub> = B ≈ <b>0 rad/s</b> : c'est <b>cohérent</b>, car on a lâché le volant sans élan, il partait de l'arrêt.<br>θ<sub>0</sub> = C = 1,57 rad = 90° : la position de départ.</div></div>
+<div class="calc">α = <input data-ans="-12" data-tol="0.5"> rad/s² &nbsp; ω<sub>0</sub> = <input data-ans="0" data-tol="0.1"> rad/s <button class="btn chk" data-aide="A correspond à ½·α, donc α = 2 × A. B correspond à ω0.">Vérifier</button></div></div>
 </section>
 
 <section id="s4" data-titre="4. Vitesses">
@@ -147,22 +134,19 @@ Le moteur tourne vite mais avec peu de couple. Le réducteur <b>diminue la vites
 <div class="q"><b>Question 6a.</b> Calcule la vitesse moyenne sur tout le mouvement (de 1,57 rad à 0 en 0,51 s).
 <div class="calc">ω<sub>moy</sub> = <input data-ans="-3.08" data-tol="0.08"> rad/s <button class="btn chk" data-aide="ω_moy = Δθ / Δt = (0 − 1,57) / 0,51.">Vérifier</button></div></div>
 <div class="q"><b>Question 6b.</b> Écris ω(t) en dérivant θ(t), puis calcule ω à t = 0,1 s.
-<div class="calc">ω(0,1) = <input data-ans="-1.2" data-tol="0.05"> rad/s <button class="btn chk" data-aide="ω(t) = 2·A·t + B = −12·t.">Vérifier</button></div>
-<button class="btn sec" data-rev="r6">Voir la correction</button>
-<div class="reveal" id="r6">ω<sub>moy</sub> = (0 − 1,57) / 0,51 ≈ <b>−3,08 rad/s</b><br>
-ω(t) = dθ/dt = 2·A·t + B = <b>−12·t</b> (c'est aussi α·t + ω<sub>0</sub>)<br>
-ω(0,1) = −12 × 0,1 = <b>−1,2 rad/s</b><br>
-Elle est plus petite (en valeur) que la vitesse moyenne car à 0,1 s le volant <b>vient juste de démarrer</b> : sa vitesse augmente pendant tout le mouvement. La vitesse moyenne « lisse » tout le trajet.</div></div>
+<div class="calc">ω(0,1) = <input data-ans="-1.2" data-tol="0.05"> rad/s <button class="btn chk" data-aide="ω(t) = 2·A·t + B = −12·t.">Vérifier</button></div></div>
 </section>
 
 <section id="s5" data-titre="5. Synthèse">
 <h2>Synthèse</h2>
 <div class="q"><b>Question 7 (bonus).</b> Si on augmente le réglage « Force » dans le logiciel, quel coefficient (A, B ou C) change le plus ? Vérifie avec le simulateur de l'onglet 2.
-<div class="calc"><select data-ans="A"><option value="">…</option><option>A</option><option>B</option><option>C</option></select> <button class="btn chk" data-aide="plus de force = plus de couple = plus d'accélération. Quel coefficient est lié à α ?">Vérifier</button></div>
-<button class="btn sec" data-rev="r7">Voir la correction</button>
-<div class="reveal" id="r7">C'est <b>A</b>. Plus de force = un couple moteur plus grand = une <b>accélération α plus grande</b>. Or A = ½·α.<br>
-B reste à 0 (on lâche toujours sans élan) et C reste à 1,57 rad (on part toujours de 90°). Le volant revient donc plus vite au centre.</div></div>
+<div class="calc"><select data-ans="A"><option value="">…</option><option>A</option><option>B</option><option>C</option></select> <button class="btn chk" data-aide="plus de force = plus de couple = plus d'accélération. Quel coefficient est lié à α ?">Vérifier</button></div></div>
 <div class="card clair">Accélération constante → vitesse en <b>droite</b> (ω = α·t + ω<sub>0</sub>) → position en <b>parabole</b> (θ = ½·α·t² + ω<sub>0</sub>·t + θ<sub>0</sub>). La vitesse instantanée est la <b>pente</b> de la courbe de position à un instant précis.</div>
+</section>
+
+<section id="s6" data-titre="6. Rendre mon travail">
+<h2>Rendre mon travail</h2>
+<div class="card">Quand tu as répondu à toutes les questions, rends ton travail avec le formulaire, en te connectant avec ton compte <b>@ert.tn</b>.<br>La correction s'ouvrira le <b>vendredi 4 décembre à 15 h</b>, seulement pour les élèves qui ont rendu.<br><br><a class="btn" id="formLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📤 Rendre mon travail (lien bientôt disponible)</a></div>
 </section>
 
 </main>
