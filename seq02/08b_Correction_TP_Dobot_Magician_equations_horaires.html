@@ -86,6 +86,17 @@ svg{width:100%;height:auto;display:block}
   </div>
  </div>
  <div class="card">
+  <p class="q">Mesures faites sur le Dobot du lycée (Speed = 50, trajet de 200 mm)</p>
+  <table style="width:100%;border-collapse:collapse;font-size:.93rem">
+   <tr style="background:#1f4e8c;color:#fff"><th style="padding:6px;border:1px solid #d5dde8">Acc</th><th style="padding:6px;border:1px solid #d5dde8">Durée mesurée</th><th style="padding:6px;border:1px solid #d5dde8">Accélération</th><th style="padding:6px;border:1px solid #d5dde8">Vitesse max atteinte</th></tr>
+   <tr><td style="padding:6px;border:1px solid #d5dde8">10 %</td><td style="padding:6px;border:1px solid #d5dde8"><b>≈ 6,2 s</b></td><td style="padding:6px;border:1px solid #d5dde8">≈ 20 mm/s²</td><td style="padding:6px;border:1px solid #d5dde8">≈ 64 mm/s (profil triangle)</td></tr>
+   <tr><td style="padding:6px;border:1px solid #d5dde8">30 %</td><td style="padding:6px;border:1px solid #d5dde8"><b>≈ 3,4 s</b></td><td style="padding:6px;border:1px solid #d5dde8">≈ 70 mm/s²</td><td style="padding:6px;border:1px solid #d5dde8">100 mm/s</td></tr>
+   <tr><td style="padding:6px;border:1px solid #d5dde8">50 %</td><td style="padding:6px;border:1px solid #d5dde8"><b>≈ 3,0 s</b></td><td style="padding:6px;border:1px solid #d5dde8">≈ 100 mm/s²</td><td style="padding:6px;border:1px solid #d5dde8">100 mm/s</td></tr>
+   <tr><td style="padding:6px;border:1px solid #d5dde8">80 %</td><td style="padding:6px;border:1px solid #d5dde8"><b>≈ 2,7 s</b></td><td style="padding:6px;border:1px solid #d5dde8">≈ 135 mm/s²</td><td style="padding:6px;border:1px solid #d5dde8">100 mm/s</td></tr>
+  </table>
+  <div class="clair">la durée baisse beaucoup entre 10 % et 30 %, puis presque plus. Elle ne peut jamais descendre sous 2 s (200 mm à 100 mm/s). Tes mesures peuvent être un peu différentes (± 0,2 s au chronomètre).</div>
+ </div>
+ <div class="card">
   <p class="q">2. Observations à 80 % d'accélération (arrêt du robot)</p>
   <div class="obs">
    <ul>
@@ -117,22 +128,22 @@ svg{width:100%;height:auto;display:block}
 
 <section id="s3">
  <h2>4. Scénario 3 : modélisation (équations horaires)</h2>
- <p>Données : <span class="fm">a = 500 mm/s²</span> et <span class="fm">v<sub>max</sub> = 100 mm/s</span>.</p>
+ <p>Données : <span class="fm">a = 100 mm/s²</span> (Acc = 50 % sur notre robot) et <span class="fm">v<sub>max</sub> = 100 mm/s</span>.</p>
  <div class="card">
   <p class="q">1. Temps t<sub>acc</sub> pour atteindre la vitesse maximale</p>
   <div class="rep">On utilise <span class="fm">v(t) = a · t</span> (le robot part de l'arrêt, v<sub>0</sub> = 0) :
-   <div class="big">t<sub>acc</sub> = v<sub>max</sub> / a = 100 / 500 = 0,2 s</div>
+   <div class="big">t<sub>acc</sub> = v<sub>max</sub> / a = 100 / 100 = 1 s</div>
   </div>
  </div>
  <div class="card">
   <p class="q">2. Distance d<sub>acc</sub> parcourue pendant l'accélération</p>
   <div class="rep">On utilise <span class="fm">x(t) = ½ · a · t²</span> :
-   <div class="big">d<sub>acc</sub> = ½ × 500 × 0,2² = 250 × 0,04 = 10 mm</div>
+   <div class="big">d<sub>acc</sub> = ½ × 100 × 1² = 50 mm</div>
   </div>
  </div>
  <div class="card">
-  <p class="q">3. Défi : pourquoi le robot n'atteint jamais 100 mm/s sur un trajet de 5 mm ?</p>
-  <div class="rep">Le calcul précédent montre qu'il faut <b>10 mm</b> rien que pour accélérer jusqu'à 100 mm/s. Sur un trajet de <b>5 mm</b>, le robot doit commencer à freiner bien avant d'avoir atteint sa vitesse maximale.
+  <p class="q">3. Défi : pourquoi le robot n'atteint jamais 100 mm/s sur un trajet de 60 mm ?</p>
+  <div class="rep">Le calcul précédent montre qu'il faut <b>50 mm</b> rien que pour accélérer jusqu'à 100 mm/s, et 50 mm pour freiner : au moins <b>100 mm</b> au total. Sur un trajet de <b>60 mm</b>, le robot doit commencer à freiner avant d'avoir atteint sa vitesse maximale (il plafonne à environ 77 mm/s).
    Le profil de vitesse est donc <b>triangulaire</b> (il accélère puis freine tout de suite), et non <b>trapézoïdal</b>.</div>
   <div class="clair">sur un trajet court, le robot n'a pas la place de prendre toute sa vitesse.</div>
  </div>
@@ -145,27 +156,30 @@ svg{width:100%;height:auto;display:block}
 <pre class="code"><span class="c"># Paramètres initiaux</span>
 dist  = 200    <span class="c"># Distance totale (mm)</span>
 v_max = 100    <span class="c"># Vitesse max (mm/s)</span>
-accel = 500    <span class="c"># Accélération (mm/s²)</span>
+accel = 100    <span class="c"># Accélération (mm/s²), Acc = 50 %</span>
 
 <span class="c"># --- Phase 1 : accélération ---</span>
 <span class="c"># Temps pour atteindre v_max</span>
-t_acc = <span class="r">v_max / accel</span>              <span class="c"># Résultat : 0.2 s</span>
+t_acc = <span class="r">v_max / accel</span>              <span class="c"># Résultat : 1.0 s</span>
 
 <span class="c"># Distance parcourue pendant l'accélération</span>
-d_acc = <span class="r">0.5 * accel * (t_acc**2)</span>   <span class="c"># Résultat : 10 mm</span>
+d_acc = <span class="r">0.5 * accel * (t_acc**2)</span>   <span class="c"># Résultat : 50 mm</span>
 
 <span class="c"># --- Phase 2 : croisière (vitesse constante) ---</span>
 <span class="c"># Distance restante = distance totale - accélération - décélération</span>
 <span class="c"># (la décélération est symétrique de l'accélération)</span>
-d_reste = <span class="r">dist - (2 * d_acc)</span>        <span class="c"># Résultat : 180 mm</span>
+d_reste = <span class="r">dist - (2 * d_acc)</span>        <span class="c"># Résultat : 100 mm</span>
 
 <span class="c"># Temps de croisière : t = d / v</span>
-t_crois = <span class="r">d_reste / v_max</span>          <span class="c"># Résultat : 1.8 s</span>
+t_crois = <span class="r">d_reste / v_max</span>          <span class="c"># Résultat : 1.0 s</span>
 
 <span class="c"># --- Phase 3 : position pendant la phase 2 ---</span>
 <span class="c"># x(t) = x_initial + v * delta_t</span>
 <span class="c"># x_initial = fin de la phase 1 (d_acc), temps écoulé = (t - t_acc)</span>
-x = <span class="r">v_max * (t - t_acc) + d_acc</span></pre>
+x = <span class="r">v_max * (t - t_acc) + d_acc</span>
+
+<span class="c"># Durée totale = t_acc + t_crois + t_acc = 1 + 1 + 1 = 3.0 s</span>
+<span class="c"># → identique à la durée mesurée sur le robot (≈ 3,0 s) : modèle validé</span></pre>
  </div>
 
  <div class="lab">
@@ -173,10 +187,10 @@ x = <span class="r">v_max * (t - t_acc) + d_acc</span></pre>
   <svg id="graph" viewBox="0 0 640 280" aria-label="Profil de vitesse du robot"></svg>
   <div class="ctrl">
    <label>Distance : <input type="range" id="d" min="2" max="300" value="200"> <b id="dv">200 mm</b></label>
-   <label>Accélération : <input type="range" id="a" min="100" max="1500" step="50" value="500"> <b id="av">500 mm/s²</b></label>
+   <label>Accélération : <input type="range" id="a" min="10" max="300" step="10" value="100"> <b id="av">100 mm/s²</b></label>
   </div>
   <div class="out" id="res"></div>
-  <p class="mini">v<sub>max</sub> = 100 mm/s. Mets la distance à 5 mm : le trapèze devient un triangle.</p>
+  <p class="mini">v<sub>max</sub> = 100 mm/s. Mets la distance à 60 mm, ou l'accélération à 20 mm/s² (Acc = 10 %) : le trapèze devient un triangle.</p>
  </div>
  <p class="mini">On voit les trois phases : montée (accélération), plateau (vitesse constante) et descente (décélération).</p>
 </section>

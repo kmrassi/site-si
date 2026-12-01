@@ -159,17 +159,17 @@ Avec une forte accélération, il atteint vite la vitesse maximale : il fait pre
 
 <section id="s2" data-titre="2. Lire les courbes">
 <h2>Scénario 2 : la vitesse est la pente de la position</h2>
-<div class="card">Voici les courbes du trajet de 200 mm avec a = 500 mm/s² et v<sub>max</sub> = 100 mm/s. Déplace les points A et B sur la partie <b>droite</b> de la courbe de position.</div>
+<div class="card">Voici les courbes du trajet de 200 mm avec a = 100 mm/s² et v<sub>max</sub> = 100 mm/s (réglage Acc = 50 % de notre robot). Déplace les points A et B sur la partie <b>droite</b> de la courbe de position.</div>
 <div class="lab"><div class="titre">Position x(t)</div><canvas id="cvX" width="860" height="300"></canvas>
-<div class="ctrl"><label>t<sub>A</sub> : <input type="range" id="tA" min="0" max="2.2" step="0.05" value="0.5"> <b id="tAv"></b></label>
-<label>t<sub>B</sub> : <input type="range" id="tB" min="0" max="2.2" step="0.05" value="1.5"> <b id="tBv"></b></label></div>
+<div class="ctrl"><label>t<sub>A</sub> : <input type="range" id="tA" min="0" max="3" step="0.05" value="1.2"> <b id="tAv"></b></label>
+<label>t<sub>B</sub> : <input type="range" id="tB" min="0" max="3" step="0.05" value="1.8"> <b id="tBv"></b></label></div>
 <div class="out" id="penteOut"></div></div>
 <div class="lab"><div class="titre">Vitesse v(t)</div><canvas id="cvV" width="860" height="240"></canvas></div>
 <div class="q"><b>Question 4.</b> Calcule la pente de la partie droite : <span class="fm">v = Δx / Δt = (x<sub>B</sub> − x<sub>A</sub>) / (t<sub>B</sub> − t<sub>A</sub>)</span>
 <div class="calc">v = <input data-ans="100" data-tol="3"> mm/s <button class="btn chk" data-aide="lis x_A et x_B sur la courbe, puis divise par la durée.">Vérifier</button></div>
 <button class="btn sec" data-rev="r4">Voir la correction</button>
-<div class="reveal" id="r4">Sur la partie droite, par exemple t<sub>A</sub> = 0,5 s → x<sub>A</sub> = 40 mm et t<sub>B</sub> = 1,5 s → x<sub>B</sub> = 140 mm.<br>
-v = (140 − 40) / (1,5 − 0,5) = <b>100 mm/s</b>. C'est bien la hauteur du <b>palier</b> sur la courbe de vitesse.</div></div>
+<div class="reveal" id="r4">Sur la partie droite, par exemple t<sub>A</sub> = 1,2 s → x<sub>A</sub> = 70 mm et t<sub>B</sub> = 1,8 s → x<sub>B</sub> = 130 mm.<br>
+v = (130 − 70) / (1,8 − 1,2) = 60 / 0,6 = <b>100 mm/s</b>. C'est bien la hauteur du <b>palier</b> sur la courbe de vitesse.</div></div>
 <div class="card clair">Là où la position est une <b>droite</b>, la vitesse est <b>constante</b>. Là où la position est <b>courbée</b> (au début et à la fin), la vitesse change : le robot accélère ou freine.</div>
 </section>
 
@@ -178,21 +178,21 @@ v = (140 − 40) / (1,5 − 0,5) = <b>100 mm/s</b>. C'est bien la hauteur du <b>
 <div class="card def"><b>Mouvement uniformément accéléré (MUA)</b><br>
 <span class="fm">v(t) = a·t + v<sub>0</sub></span> &nbsp;&nbsp;&nbsp; <span class="fm">x(t) = ½·a·t² + v<sub>0</sub>·t + x<sub>0</sub></span><br>
 Ici le robot part à l'arrêt de l'origine : v<sub>0</sub> = 0 et x<sub>0</sub> = 0.</div>
-<div class="q"><b>Question 5.</b> Avec a = 500 mm/s² et v<sub>max</sub> = 100 mm/s, calcule le temps t<sub>acc</sub> pour atteindre la vitesse maximale.
-<div class="calc">t<sub>acc</sub> = <input data-ans="0.2" data-tol="0.005"> s <button class="btn chk" data-aide="v_max = a × t_acc, donc t_acc = v_max / a.">Vérifier</button></div>
+<div class="q"><b>Question 5.</b> Avec a = 100 mm/s² (mesuré sur notre robot avec Acc = 50 %) et v<sub>max</sub> = 100 mm/s, calcule le temps t<sub>acc</sub> pour atteindre la vitesse maximale.
+<div class="calc">t<sub>acc</sub> = <input data-ans="1" data-tol="0.01"> s <button class="btn chk" data-aide="v_max = a × t_acc, donc t_acc = v_max / a.">Vérifier</button></div>
 <button class="btn sec" data-rev="r5">Voir la correction</button>
-<div class="reveal" id="r5">v<sub>max</sub> = a·t<sub>acc</sub> donc t<sub>acc</sub> = v<sub>max</sub> / a = 100 / 500 = <b>0,2 s</b>.</div></div>
+<div class="reveal" id="r5">v<sub>max</sub> = a·t<sub>acc</sub> donc t<sub>acc</sub> = v<sub>max</sub> / a = 100 / 100 = <b>1 s</b>.</div></div>
 <div class="q"><b>Question 6.</b> Calcule la distance d<sub>acc</sub> parcourue pendant cette phase.
-<div class="calc">d<sub>acc</sub> = <input data-ans="10" data-tol="0.3"> mm <button class="btn chk" data-aide="d_acc = ½ × a × t_acc².">Vérifier</button></div>
+<div class="calc">d<sub>acc</sub> = <input data-ans="50" data-tol="0.5"> mm <button class="btn chk" data-aide="d_acc = ½ × a × t_acc².">Vérifier</button></div>
 <button class="btn sec" data-rev="r6">Voir la correction</button>
-<div class="reveal" id="r6">d<sub>acc</sub> = ½ × 500 × 0,2² = 250 × 0,04 = <b>10 mm</b>.</div></div>
+<div class="reveal" id="r6">d<sub>acc</sub> = ½ × 100 × 1² = <b>50 mm</b>.</div></div>
 <h3>Défi</h3>
-<div class="q"><b>Question 7.</b> Pourquoi le robot ne peut-il jamais atteindre 100 mm/s si on lui demande un trajet de seulement 5 mm ?</div>
+<div class="q"><b>Question 7.</b> Pourquoi le robot ne peut-il jamais atteindre 100 mm/s si on lui demande un trajet de seulement 60 mm ?</div>
 <div class="lab"><div class="titre">Simulateur : change la longueur du trajet</div><canvas id="cvD" width="860" height="260"></canvas>
-<div class="ctrl"><label>Trajet : <input type="range" id="dist" min="2" max="60" step="1" value="5"> <b id="distV"></b></label><span class="out" id="dOut"></span></div></div>
+<div class="ctrl"><label>Trajet : <input type="range" id="dist" min="10" max="250" step="5" value="60"> <b id="distV"></b></label><span class="out" id="dOut"></span></div></div>
 <button class="btn sec" data-rev="r7">Voir la correction</button>
-<div class="reveal" id="r7">Il faut <b>10 mm pour accélérer</b> jusqu'à 100 mm/s, et encore <b>10 mm pour freiner</b>. Sur un trajet de 5 mm, le robot doit commencer à freiner avant d'avoir atteint sa vitesse maximale (il plafonne à 50 mm/s).<br>
-Le profil de vitesse est alors un <b>triangle</b> et non un <b>trapèze</b>. Il faut au moins 20 mm pour atteindre 100 mm/s.</div>
+<div class="reveal" id="r7">Il faut <b>50 mm pour accélérer</b> jusqu'à 100 mm/s, et encore <b>50 mm pour freiner</b>. Sur un trajet de 60 mm, le robot doit commencer à freiner avant d'avoir atteint sa vitesse maximale (il plafonne à environ 77 mm/s).<br>
+Le profil de vitesse est alors un <b>triangle</b> et non un <b>trapèze</b>. Il faut au moins 100 mm pour atteindre 100 mm/s. C'est ce qui arrive sur notre robot avec Acc = 10 % : même sur 200 mm, il n'atteint pas 100 mm/s.</div>
 </section>
 
 <section id="s4" data-titre="4. Python">
@@ -201,7 +201,7 @@ Le profil de vitesse est alors un <b>triangle</b> et non un <b>trapèze</b>. Il 
 <pre class="code"><span class="c"># --- Paramètres ---</span>
 dist  = 200   <span class="c"># distance totale (mm)</span>
 v_max = 100   <span class="c"># vitesse maximale (mm/s)</span>
-accel = 500   <span class="c"># accélération (mm/s²)</span>
+accel = 100   <span class="c"># accélération (mm/s²), mesurée avec Acc = 50 %</span>
 
 <span class="c"># --- Phase 1 : accélération ---</span>
 t_acc = v_max / accel
@@ -218,9 +218,9 @@ x = <input id="py2" placeholder="à compléter"></pre>
 <div class="ctrl"><button class="btn" id="pyRun">▶ Exécuter</button><button class="btn sec" data-rev="r8">Voir la correction</button></div>
 <div class="out" id="pyOut" style="display:block;white-space:pre-wrap;font-family:monospace"></div>
 <canvas id="cvPy" width="860" height="260" style="margin-top:10px"></canvas>
-<div class="reveal" id="r8"><code>t_crois = d_reste / v_max</code> → d<sub>reste</sub> = 200 − 2×10 = 180 mm, donc t<sub>crois</sub> = 180 / 100 = <b>1,8 s</b>.<br>
-<code>x = v_max * (t - t_acc) + d_acc</code> : au début de la phase 2, le robot a déjà parcouru d<sub>acc</sub> = 10 mm, puis il avance à 100 mm/s pendant (t − t<sub>acc</sub>).<br>
-Durée totale : 0,2 + 1,8 + 0,2 = <b>2,2 s</b> (accélération + croisière + freinage). Le profil de vitesse est un <b>trapèze</b>.</div>
+<div class="reveal" id="r8"><code>t_crois = d_reste / v_max</code> → d<sub>reste</sub> = 200 − 2×50 = 100 mm, donc t<sub>crois</sub> = 100 / 100 = <b>1 s</b>.<br>
+<code>x = v_max * (t - t_acc) + d_acc</code> : au début de la phase 2, le robot a déjà parcouru d<sub>acc</sub> = 50 mm, puis il avance à 100 mm/s pendant (t − t<sub>acc</sub>).<br>
+Durée totale : 1 + 1 + 1 = <b>3,0 s</b> (accélération + croisière + freinage). Le profil de vitesse est un <b>trapèze</b>. C'est exactement la durée mesurée sur notre robot avec Acc = 50 % : le modèle est validé !</div>
 </section>
 
 <section id="s5" data-titre="5. Synthèse">
@@ -305,17 +305,17 @@ function s1draw(){const a=$('acc').value*2,P=prof(200,a,VM);$('accV').textConten
 $('acc').oninput=()=>{s1.t=0;s1.run=false;$('s1Out').textContent='';s1draw();};
 $('s1Go').onclick=()=>{s1.t=0;s1.run=true;$('s1Out').textContent='…';};
 /* scénario 2 */
-const P2=prof(200,500,VM);
+const P2=prof(200,100,VM);
 function s2draw(){const tA=+$('tA').value,tB=+$('tB').value;$('tAv').textContent=tA.toFixed(2)+' s';$('tBv').textContent=tB.toFixed(2)+' s';
   const xA=P2.x(tA),xB=P2.x(tB);
-  plot($('cvX'),{x0:0,x1:2.4,y0:0,y1:220,nx:12,ny:11,xl:'temps t (s)',yl:'position x (mm)',s:[{a:0,b:2.4,f:P2.x,col:'#1f4e8c'},{pts:[[tA,xA],[tB,xA],[tB,xB]],col:'#e07a00',dash:[5,4],w:2}],
+  plot($('cvX'),{x0:0,x1:3.2,y0:0,y1:220,nx:16,ny:11,xl:'temps t (s)',yl:'position x (mm)',s:[{a:0,b:3.2,f:P2.x,col:'#1f4e8c'},{pts:[[tA,xA],[tB,xA],[tB,xB]],col:'#e07a00',dash:[5,4],w:2}],
     dots:[{x:tA,y:xA,col:'#2a9d4b',r:6,t:'A ('+xA.toFixed(1)+' mm)'},{x:tB,y:xB,col:'#d62828',r:6,t:'B ('+xB.toFixed(1)+' mm)'}]});
-  plot($('cvV'),{x0:0,x1:2.4,y0:0,y1:120,nx:12,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',s:[{a:0,b:2.4,f:P2.vt,col:'#2a9d4b'}]});
+  plot($('cvV'),{x0:0,x1:3.2,y0:0,y1:120,nx:16,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',s:[{a:0,b:3.2,f:P2.vt,col:'#2a9d4b'}]});
   $('penteOut').innerHTML=Math.abs(tB-tA)<0.01?'Écarte les deux points.':`Δx = ${(xB-xA).toFixed(1)} mm &nbsp; Δt = ${(tB-tA).toFixed(2)} s &nbsp; → pente = <b>${((xB-xA)/(tB-tA)).toFixed(1)} mm/s</b>`;}
 $('tA').oninput=s2draw;$('tB').oninput=s2draw;
 /* défi distance */
-function s3draw(){const D=+$('dist').value,P=prof(D,500,VM);$('distV').textContent=D+' mm';
-  plot($('cvD'),{x0:0,x1:0.8,y0:0,y1:120,nx:8,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',s:[{pts:[[0,100],[0.8,100]],col:'#d62828',dash:[6,5],w:1.5},{a:0,b:0.8,f:P.vt,col:'#1f4e8c'}]});
+function s3draw(){const D=+$('dist').value,P=prof(D,100,VM);$('distV').textContent=D+' mm';
+  plot($('cvD'),{x0:0,x1:3.6,y0:0,y1:120,nx:9,ny:6,xl:'temps t (s)',yl:'vitesse v (mm/s)',s:[{pts:[[0,100],[3.6,100]],col:'#d62828',dash:[6,5],w:1.5},{a:0,b:3.6,f:P.vt,col:'#1f4e8c'}]});
   $('dOut').innerHTML=P.vp<99.9?`Profil <b>triangle</b> : vitesse max atteinte = <b>${P.vp.toFixed(0)} mm/s</b> (pas 100)`:`Profil <b>trapèze</b> : le robot atteint 100 mm/s`;}
 $('dist').oninput=s3draw;
 /* python */
@@ -324,8 +324,8 @@ $('pyRun').onclick=()=>{const a=norm($('py1').value),b=norm($('py2').value);
   const g1=a==='d_reste/v_max',g2=['v_max*t-t_acc+d_acc','d_acc+v_max*t-t_acc'].includes(b);
   $('py1').classList.toggle('bon',g1);$('py1').classList.toggle('faux',!g1);$('py2').classList.toggle('bon',g2);$('py2').classList.toggle('faux',!g2);
   if(!g1||!g2){$('pyOut').innerHTML='<span class="ko">Erreur :</span> '+(!g1?'temps = distance / vitesse. ':'')+(!g2?'au début de la phase 2, x vaut déjà d_acc ; ensuite il augmente de v_max à chaque seconde depuis t_acc.':'');return;}
-  $('pyOut').innerHTML='>>> t_acc = 0.2 s\n>>> d_acc = 10.0 mm\n>>> d_reste = 180.0 mm\n>>> t_crois = 1.8 s\n>>> durée totale = 2.2 s  ✓';
-  plot($('cvPy'),{x0:0,x1:2.4,y0:0,y1:220,nx:12,ny:11,xl:'temps t (s)',yl:'position x (mm)',s:[{a:0,b:2.4,f:P2.x,col:'#1f4e8c'},{a:0.2,b:2.0,f:t=>100*(t-0.2)+10,col:'#e07a00',dash:[6,4],w:3}]});};
+  $('pyOut').innerHTML='>>> t_acc = 1.0 s\n>>> d_acc = 50.0 mm\n>>> d_reste = 100.0 mm\n>>> t_crois = 1.0 s\n>>> durée totale = 3.0 s  ✓ (durée mesurée sur le robot : ≈ 3,0 s)';
+  plot($('cvPy'),{x0:0,x1:3.2,y0:0,y1:220,nx:16,ny:11,xl:'temps t (s)',yl:'position x (mm)',s:[{a:0,b:3.2,f:P2.x,col:'#1f4e8c'},{a:1,b:2,f:t=>100*(t-1)+50,col:'#e07a00',dash:[6,4],w:3}]});};
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(arm.run){arm.p=Math.min(1,arm.p+dt*0.45);const [,w]=fk(armPos(arm.p));arm.trace.push(w);if(arm.p>=1)arm.run=false;drawArm();}
