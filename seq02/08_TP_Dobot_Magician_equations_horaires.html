@@ -127,19 +127,19 @@ pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
  <div style="background:#fff8e1;border-bottom:1px solid #f3d27a;padding:6px 10px;font-size:.84rem">🕹️ <b>Ce panneau est un simulateur :</b> clique (ou reste appuyé) sur les boutons pour piloter le robot virtuel, comme dans DobotStudio. Les boutons en <b style="background:#ffd166;padding:0 4px;border-radius:4px">jaune</b> sont ceux de l'étape en cours.</div>
  <div class="zone">
   <div class="lbl">Coordonnées (mm)</div><div class="row"><span class="v cX"><b>X</b> <span id="dsX"></span></span><span class="v cY"><b>Y</b> <span id="dsY"></span></span><span class="v cZ"><b>Z</b> <span id="dsZ"></span></span><span class="v"><b>R</b> 0,0</span></div>
-  <div class="lbl">Angles moteurs (°)</div><div class="row"><span class="v cJ1"><b>J1</b> <span id="dsJ1"></span></span><span class="v cJ2"><b>J2</b> <span id="dsJ2"></span></span><span class="v cJ3"><b>J3</b> <span id="dsJ3"></span></span><span class="v"><b>J4</b> 0,0</span></div>
+  <div class="lbl">Angles moteurs (°)</div><div class="row"><span class="v cJ1"><b>Joint1</b> <span id="dsJ1"></span></span><span class="v cJ2"><b>Joint2</b> <span id="dsJ2"></span></span><span class="v cJ3"><b>Joint3</b> <span id="dsJ3"></span></span><span class="v"><b>Joint4</b> 0,0</span></div>
   <div class="lbl">Boutons mode Cartesian</div><div class="row"><span class="k cX" data-k="X+">X+</span><span class="k cX" data-k="X-">X−</span><span class="k cY" data-k="Y+">Y+</span><span class="k cY" data-k="Y-">Y−</span><span class="k cZ" data-k="Z+">Z+</span><span class="k cZ" data-k="Z-">Z−</span></div>
   <div class="lbl">Boutons mode Joint</div><div class="row"><span class="k cJ1" data-k="J1+">J1+</span><span class="k cJ1" data-k="J1-">J1−</span><span class="k cJ2" data-k="J2+">J2+</span><span class="k cJ2" data-k="J2-">J2−</span><span class="k cJ3" data-k="J3+">J3+</span><span class="k cJ3" data-k="J3-">J3−</span></div>
-  <div class="lbl">Actions</div><div class="row"><span class="k" data-k="Home">Home</span><span class="k" data-k="MOVL">MOVL</span><span class="k" data-k="AddPoint">AddPoint</span><span class="k" data-k="Start">▶ Start</span><span class="k" data-k="Clear">Effacer les points</span></div>
-  <div class="lbl">Points enregistrés</div><div class="pts" id="r200pts">aucun point — place la pince puis clique sur AddPoint</div>
+  <div class="lbl">Actions</div><div class="row"><span class="k" data-k="Home">Home</span><span class="k" data-k="MOVL">MOVL</span><span class="k" data-k="AddPoint">+Point</span><span class="k" data-k="Start">▶ Start</span><span class="k" data-k="Clear">Effacer les points</span></div>
+  <div class="lbl">Points enregistrés</div><div class="pts" id="r200pts">aucun point — place la pince puis clique sur +Point</div>
  </div>
 </div>
 <div class="card" id="r200txt" style="margin:10px 0 0;min-height:92px"></div>
 <div class="ctrl"><button class="btn sec" id="r200prev">◀ Étape précédente</button><button class="btn" id="r200next">Étape suivante ▶</button></div>
 <div style="margin-top:14px"><b>À toi :</b> choisis deux points et vérifie que le trajet fait bien 200 mm.
-<div class="calc">Point A : X = <input id="r200xa" value="250"> Y = <input id="r200ya" value="-100"> &nbsp; Point B : X = <input id="r200xb" value="250"> Y = <input id="r200yb" value="100"> <button class="btn chk2" id="r200chk">Vérifier</button></div>
+<div class="calc">Point A : X = <input id="r200xa" value="199.4"> Y = <input id="r200ya" value="-100"> &nbsp; Point B : X = <input id="r200xb" value="199.4"> Y = <input id="r200yb" value="100"> <button class="btn chk2" id="r200chk">Vérifier</button></div>
 <div class="out" id="r200res">…</div></div>
-<p class="mini">Schéma simplifié : les angles J1, J2, J3 affichés sont des valeurs approchées, ceux de ton robot seront un peu différents. Ce qui compte : X, Y, Z sont la <b>position de la pince</b> (en mm), J1, J2, J3 sont les <b>angles des moteurs</b> (en degrés). On garde Z identique pour A et B.</p></div>
+<p class="mini">Les valeurs X, Y, Z et Joint1, Joint2, Joint3 sont calculées avec les dimensions du Dobot Magician : elles doivent être très proches de celles de DobotStudio. Ce qui compte : X, Y, Z sont la <b>position de la pince</b> (en mm), J1, J2, J3 sont les <b>angles des moteurs</b> (en degrés). On garde Z identique pour A et B.</p></div>
 <div class="lab"><div class="titre">Simulateur : le robot fait 200 mm (vitesse max 100 mm/s)</div>
 <canvas id="cvS1" width="860" height="300"></canvas>
 <div class="ctrl"><label>Accélération : <input type="range" id="acc" min="10" max="100" step="10" value="10"> <b id="accV"></b></label>
@@ -341,34 +341,34 @@ show('s0');requestAnimationFrame(loop);
 (function(){
  var svg=document.getElementById('r200svg'),side=document.getElementById('r200side');if(!svg)return;
  var CX='#d62828',CY='#2a9d4b',CZ='#1f77d0',C1='#7b3fbf',C2='#e07a00',C3='#138a8a';
- var O={x:430,y:330},K=0.85,RMIN=150,RMAX=320,L2=135,L3=147,OFF=60;
- var HOME={x:260,y:0,z:0},A={x:250,y:-100,z:0},B={x:250,y:100,z:0};
+ var O={x:430,y:330},K=0.85,RMIN=140,RMAX=240,L2=135,L3=147,OFF=0;
+ var HOME={x:199.4,y:0,z:-8.5},A={x:199.4,y:-100,z:-8.5},B={x:199.4,y:100,z:-8.5};
  function P(p){return {x:O.x-p.y*K,y:O.y-p.x*K}}
- function ik(p){var j1=Math.atan2(p.y,p.x),r=Math.hypot(p.x,p.y)-OFF,z=p.z+L2,D=Math.max(1,Math.hypot(r,z));
+ function ik(p){var j1=Math.atan2(p.y,p.x),r=Math.hypot(p.x,p.y)-OFF,z=p.z,D=Math.max(1,Math.hypot(r,z));
   D=Math.min(D,L2+L3-0.01);var a=(L2*L2-L3*L3+D*D)/(2*D),h=Math.sqrt(Math.max(0,L2*L2-a*a)),ur=r/D,uz=z/D;
   var e1={r:a*ur-h*uz,z:a*uz+h*ur},e2={r:a*ur+h*uz,z:a*uz-h*ur},e=e1.z>e2.z?e1:e2;
   return {j1:j1,j2:Math.atan2(e.r,e.z),j3:Math.atan2(e.z-z,r-e.r),e:e,w:{r:r,z:z}}}
  var deg=function(a){return (a*180/Math.PI)},fr=function(v,n){return v.toFixed(n==null?1:n).replace('.',',')};
  var steps=[
-  {t:'<b>Étape 1 — Le repère X, Y, Z.</b> La position de la pince se repère avec 3 axes : <b class="cX">X</b> vers l\'avant du robot, <b class="cY">Y</b> sur le côté (vers la gauche du robot), <b class="cZ">Z</b> vers le haut. Ce sont les valeurs <b>X, Y, Z</b> affichées en haut de DobotStudio (en mm). La zone bleue montre où la pince peut aller.',p:HOME,show:0,k:[]},
-  {t:'<b>Étape 2 — Les moteurs J1, J2, J3.</b> Le robot a 3 moteurs principaux : <b class="cJ1">J1</b> fait tourner la base (vue de dessus), <b class="cJ2">J2</b> fait pivoter le bras arrière, <b class="cJ3">J3</b> fait pivoter l\'avant-bras (vue de côté). Leurs angles (en degrés) s\'affichent sous les coordonnées. En mode <b>Joint</b>, les boutons J1±, J2±, J3± font tourner <b>un seul moteur</b> à la fois.',p:HOME,show:0,k:['J1+','J1-','J2+','J2-','J3+','J3-'],demo:1},
-  {t:'<b>Étape 3 — Fais le « Home ».</b> Dans DobotStudio, ouvre <b>Teaching &amp; Playback</b> et clique sur <b>Home</b>. Le robot se place devant lui : Y = 0. Lis X, Y, Z et J1, J2, J3 dans le logiciel.',p:HOME,show:0,k:['Home']},
-  {t:'<b>Étape 4 — Pourquoi pas sur l\'axe X ?</b> Pour faire 200 mm sur <b class="cX">X</b>, il faudrait aller par exemple de X = 120 à X = 320 mm. Mais la pince ne peut pas s\'approcher autant du robot : le trajet sort de la zone (en rouge). <b>On choisit donc l\'axe <span class="cY">Y</span></b>, sur le côté.',p:HOME,show:1,k:[]},
-  {t:'<b>Étape 5 — Le point A.</b> Choisis <b>MOVL</b> (ligne droite). Passe en mode <b>Cartesian</b> et appuie sur <b class="cY">Y−</b> jusqu\'à <b>X = 250, Y = −100, Z = 0</b> (ou tape ces valeurs dans la liste des points). Clique sur <b>AddPoint</b>. Regarde : <b class="cJ1">J1</b> a tourné vers la droite.',p:A,show:2,k:['MOVL','Y-','AddPoint']},
-  {t:'<b>Étape 6 — Le point B.</b> Appuie sur <b class="cY">Y+</b> jusqu\'à <b>X = 250, Y = +100, Z = 0</b>. Ne touche ni à X ni à Z ! Clique sur <b>AddPoint</b>.',p:B,show:3,k:['Y+','AddPoint']},
+  {t:'<b>Étape 1 — Le repère X, Y, Z.</b> La position de la pince se repère avec 3 axes : <b class="cX">X</b> vers l\'avant du robot, <b class="cY">Y</b> sur le côté (vers la gauche du robot), <b class="cZ">Z</b> vers le haut. Ce sont les valeurs <b>X, Y, Z</b> affichées en haut de DobotStudio (en mm). La zone bleue montre où la pince peut aller sans erreur de limite.',p:HOME,show:0,k:[]},
+  {t:'<b>Étape 2 — Les moteurs J1, J2, J3.</b> Le robot a 3 moteurs principaux : <b class="cJ1">J1</b> fait tourner la base (vue de dessus), <b class="cJ2">J2</b> fait pivoter le bras arrière, <b class="cJ3">J3</b> fait pivoter l\'avant-bras (vue de côté). Dans DobotStudio, leurs angles s\'affichent sous les coordonnées : <b>Joint1, Joint2, Joint3</b> (en degrés). Les cercles <b>J1± / J4±</b> et <b>J2± / J3±</b> font tourner <b>un seul moteur</b> à la fois.',p:HOME,show:0,k:['J1+','J1-','J2+','J2-','J3+','J3-'],demo:1},
+  {t:'<b>Étape 3 — Fais le « Home ».</b> Dans DobotStudio, ouvre <b>Teaching &amp; Playback</b> et clique sur <b>Home</b>. Le robot se place devant lui. Dans l\'<b>Operation Panel</b>, tu lis : <b>X ≈ 199,4</b> ; <b>Y = 0</b> ; <b>Z ≈ −8,5</b> et <b>Joint1 = 0°</b> ; <b>Joint2 ≈ 45°</b> ; <b>Joint3 ≈ 45°</b>.',p:HOME,show:0,k:['Home']},
+  {t:'<b>Étape 4 — Pourquoi pas sur l\'axe X ?</b> Pour faire 200 mm sur <b class="cX">X</b>, il faudrait aller par exemple de X = 100 à X = 300 mm. C\'est trop près puis trop loin du robot : le trajet sort de la zone (en rouge) et le robot affiche une <b>erreur de limite</b>. <b>On choisit donc l\'axe <span class="cY">Y</span></b>, sur le côté.',p:HOME,show:1,k:[]},
+  {t:'<b>Étape 5 — Le point A.</b> Dans <b>+Point</b>, coche <b>PTP Point</b> puis Move Mode <b>MOVL</b> (ligne droite). Dans le cercle X/Y, appuie sur <b class="cY">Y−</b> (en bas du cercle) jusqu\'à <b>Y = −100</b>. X (199,4) et Z (−8,5) ne bougent pas : ce sont ceux du Home. Clique sur <b>+Point</b>. Regarde : <b class="cJ1">J1</b> a tourné vers la droite.',p:A,show:2,k:['MOVL','Y-','AddPoint']},
+  {t:'<b>Étape 6 — Le point B.</b> Appuie sur <b class="cY">Y+</b> (en haut du cercle X/Y) jusqu\'à <b>Y = +100</b>. Ne touche ni à X ni à Z ! Clique sur <b>+Point</b>.',p:B,show:3,k:['Y+','AddPoint']},
   {t:'<b>Étape 7 — Vérifie la distance.</b> Dans les coordonnées, <b>seul <span class="cY">Y</span> change</b> : d = Y<sub>B</sub> − Y<sub>A</sub> = 100 − (−100) = <b>200 mm</b>. Mais attention : pendant ce trajet en ligne droite, <b>les 3 moteurs J1, J2 et J3 tournent</b> en même temps ! C\'est le robot qui calcule leurs angles (mode Cartesian).',p:B,show:4,k:[]},
-  {t:'<b>Étape 8 — Lance et mesure.</b> Règle l\'<b>accélération (%)</b> dans les paramètres de lecture (Playback), clique sur <b>▶ Start</b> pour aller de A vers B et chronomètre le trajet. Recommence pour 10 %, 30 %, 50 % et 80 %.',p:null,show:5,k:['Start']}
- ],i=0,cur={x:HOME.x,y:HOME.y,z:0},anim=null,demoT=0;
+  {t:'<b>Étape 8 — Lance et mesure.</b> Règle l\'<b>accélération (%)</b> dans les paramètres de lecture (Playback), lance la lecture (<b>▶</b>) pour aller de A vers B et chronomètre le trajet. Recommence pour 10 %, 30 %, 50 % et 80 %.',p:null,show:5,k:['Start']}
+ ],i=0,cur={x:HOME.x,y:HOME.y,z:HOME.z},anim=null,demoT=0;
  function arc(cx,cy,r,a0,a1,col){var x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),lg=Math.abs(a1-a0)>Math.PI?1:0,sw=a1>a0?1:0;
   return '<path d="M'+x0+','+y0+' A'+r+','+r+' 0 '+lg+' '+sw+' '+x1+','+y1+'" fill="none" stroke="'+col+'" stroke-width="3"/>'}
  function arrowDefs(){return '<defs>'+[['ax',CX],['ay',CY],['az',CZ]].map(function(m){return '<marker id="'+m[0]+'" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+m[1]+'"/></marker>'}).join('')+'</defs>'}
  function drawTop(s,q){var h=arrowDefs();
   h+='<path d="M'+(O.x-RMAX*K)+','+O.y+' A'+RMAX*K+','+RMAX*K+' 0 0 1 '+(O.x+RMAX*K)+','+O.y+' L'+(O.x+RMIN*K)+','+O.y+' A'+RMIN*K+','+RMIN*K+' 0 0 0 '+(O.x-RMIN*K)+','+O.y+' Z" fill="rgba(31,78,140,.08)" stroke="#9db8dc" stroke-dasharray="6 4"/>';
-  h+='<text x="'+(O.x+RMAX*K-6)+'" y="'+(O.y-8)+'" font-size="20" fill="#5b6470" text-anchor="end">zone atteignable</text>';
+  h+='<text x="'+(O.x+RMAX*K-6)+'" y="'+(O.y-8)+'" font-size="20" fill="#5b6470" text-anchor="end">zone conseillée</text>';
   h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+O.x+'" y2="22" stroke="'+CX+'" stroke-width="2.5" marker-end="url(#ax)"/><text x="'+(O.x+10)+'" y="30" fill="'+CX+'" font-weight="700" font-size="30">X</text>';
   h+='<line x1="'+O.x+'" y1="'+O.y+'" x2="'+(O.x-385)+'" y2="'+O.y+'" stroke="'+CY+'" stroke-width="2.5" marker-end="url(#ay)"/><text x="'+(O.x-395)+'" y="'+(O.y-10)+'" fill="'+CY+'" font-weight="700" font-size="30">Y</text>';
   h+='<circle cx="'+(O.x+40)+'" cy="'+(O.y+40)+'" r="9" fill="#fff" stroke="'+CZ+'" stroke-width="2.5"/><circle cx="'+(O.x+40)+'" cy="'+(O.y+40)+'" r="3" fill="'+CZ+'"/><text x="'+(O.x+54)+'" y="'+(O.y+46)+'" fill="'+CZ+'" font-weight="700" font-size="22">Z (vers le haut)</text>';
-  if(s.show==1){var p1=P({x:120,y:0}),p2=P({x:320,y:0});h+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="'+CX+'" stroke-width="6" stroke-dasharray="10 6" opacity=".8"/><text x="'+(p1.x+12)+'" y="'+(p1.y+4)+'" fill="'+CX+'" font-size="22" font-weight="700">✗ X de 120 à 320 : trop près</text>'}
+  if(s.show==1){var p1=P({x:100,y:0}),p2=P({x:300,y:0});h+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" stroke="'+CX+'" stroke-width="6" stroke-dasharray="10 6" opacity=".8"/><text x="'+(p1.x+12)+'" y="'+(p1.y+4)+'" fill="'+CX+'" font-size="22" font-weight="700">✗ X de 100 à 300 : hors zone</text>'}
   [[A,'A',2],[B,'B',3]].forEach(function(m){if(s.show>=m[2]){var t=P(m[0]);h+='<circle cx="'+t.x+'" cy="'+t.y+'" r="7" fill="#1f4e8c"/><text x="'+(t.x+(m[1]=='A'?-14:14))+'" y="'+(t.y-12)+'" font-size="24" font-weight="700" fill="#1f4e8c" text-anchor="middle">'+m[1]+'</text>'}});
   if(s.show>=4){var a=P(A),b=P(B);h+='<line x1="'+a.x+'" y1="'+(a.y-30)+'" x2="'+b.x+'" y2="'+(b.y-30)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+a.x+'" y1="'+(a.y-38)+'" x2="'+a.x+'" y2="'+(a.y-22)+'" stroke="#e07a00" stroke-width="2"/><line x1="'+b.x+'" y1="'+(b.y-38)+'" x2="'+b.x+'" y2="'+(b.y-22)+'" stroke="#e07a00" stroke-width="2"/><text x="'+((a.x+b.x)/2)+'" y="'+(a.y-40)+'" text-anchor="middle" fill="#e07a00" font-weight="700" font-size="24">d = 200 mm (sur Y)</text><line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#e07a00" stroke-width="3" stroke-dasharray="6 5"/>'}
   // bras vu de dessus (direction J1)
@@ -415,8 +415,8 @@ show('s0');requestAnimationFrame(loop);
   function st(ts){if(!t0)t0=ts;var kk=Math.min(1,(ts-t0)/D),e=kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2;cur={x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,z:f.z+(to.z-f.z)*e};draw();if(kk<1)anim=requestAnimationFrame(st);else if(done)done()}
   anim=requestAnimationFrame(st)}
  function demo(){if(anim)cancelAnimationFrame(anim);var t0=null;function st(ts){if(!t0)t0=ts;demoT=(ts-t0)/600;draw();if(steps[i].demo&&demoT<6*Math.PI)anim=requestAnimationFrame(st);else{demoT=0;draw()}}anim=requestAnimationFrame(st)}
- function show(){var s=steps[i];demoT=0;if(s.demo){cur={x:HOME.x,y:HOME.y,z:0};demo()}else if(s.p)go(s.p);else{cur={x:A.x,y:A.y,z:0};go(B)}draw()}
- document.getElementById('r200next').onclick=function(){i=i==steps.length-1?0:i+1;if(i==0)cur={x:HOME.x,y:HOME.y,z:0};show()};
+ function show(){var s=steps[i];demoT=0;if(s.demo){cur={x:HOME.x,y:HOME.y,z:HOME.z};demo()}else if(s.p)go(s.p);else{cur={x:A.x,y:A.y,z:A.z};go(B)}draw()}
+ document.getElementById('r200next').onclick=function(){i=i==steps.length-1?0:i+1;if(i==0)cur={x:HOME.x,y:HOME.y,z:HOME.z};show()};
  document.getElementById('r200prev').onclick=function(){if(i>0){i--;show()}};
  document.getElementById('r200chk').onclick=function(){
   var v=function(id){return parseFloat(String(document.getElementById(id).value).replace(',','.'))},xa=v('r200xa'),ya=v('r200ya'),xb=v('r200xb'),yb=v('r200yb'),out=document.getElementById('r200res');
@@ -425,15 +425,15 @@ show('s0');requestAnimationFrame(loop);
   for(var k=0;k<=20;k++){var x=xa+(xb-xa)*k/20,y=ya+(yb-ya)*k/20,r=Math.hypot(x,y);if(r<RMIN||r>RMAX)ok=false}
   m.push('Distance A → B = <b>'+fr(d)+' mm</b>');
   m.push(Math.abs(d-200)>1?'<span class="ko">✗ il faut 200 mm.</span>':'<span class="ok">✓ 200 mm, c\'est bon.</span>');
-  m.push(ok?'<span class="ok">✓ tout le trajet est dans la zone.</span>':'<span class="ko">✗ une partie du trajet sort de la zone atteignable (entre 150 et 320 mm du robot).</span>');
+  m.push(ok?'<span class="ok">✓ tout le trajet est dans la zone.</span>':'<span class="ko">✗ une partie du trajet sort de la zone atteignable (entre 140 et 240 mm du centre du robot).</span>');
   out.innerHTML=m.join(' &nbsp; ');
-  if(ok&&Math.abs(d-200)<=1){A={x:xa,y:ya,z:0};B={x:xb,y:yb,z:0};i=6;cur={x:A.x,y:A.y,z:0};go(B)}};
+  if(ok&&Math.abs(d-200)<=1){A={x:xa,y:ya,z:HOME.z};B={x:xb,y:yb,z:HOME.z};i=6;cur={x:A.x,y:A.y,z:A.z};go(B)}};
 
  /* ---- panneau DobotStudio cliquable ---- */
  var pts=[],hold=null,J={j1:[-125,125],j2:[-5,85],j3:[-10,85]};
- function fk(j1,j2,j3){var r=L2*Math.sin(j2)+L3*Math.cos(j3)+OFF,z=L2*Math.cos(j2)-L3*Math.sin(j3)-L2;return {x:r*Math.cos(j1),y:r*Math.sin(j1),z:z}}
- function okPos(p){var r=Math.hypot(p.x,p.y),D=Math.hypot(r-OFF,p.z+L2);return r>=RMIN&&r<=RMAX&&p.z>=-120&&p.z<=150&&D<L2+L3-1}
- function listPts(){var el=document.getElementById('r200pts');if(!pts.length){el.innerHTML='aucun point — place la pince puis clique sur AddPoint';return}
+ function fk(j1,j2,j3){var r=L2*Math.sin(j2)+L3*Math.cos(j3)+OFF,z=L2*Math.cos(j2)-L3*Math.sin(j3);return {x:r*Math.cos(j1),y:r*Math.sin(j1),z:z}}
+ function okPos(p){var r=Math.hypot(p.x,p.y),D=Math.hypot(r-OFF,p.z);return r>=RMIN&&r<=RMAX&&p.z>=-120&&p.z<=150&&D<L2+L3-1}
+ function listPts(){var el=document.getElementById('r200pts');if(!pts.length){el.innerHTML='aucun point — place la pince puis clique sur +Point';return}
   var h=pts.map(function(p,n){return 'P'+(n+1)+' : X '+fr(p.x)+' · Y '+fr(p.y)+' · Z '+fr(p.z)}).join('<br>');
   if(pts.length>1){var a=pts[pts.length-2],b=pts[pts.length-1];h+='<br><b style="color:#e07a00">Distance P'+(pts.length-1)+' → P'+pts.length+' = '+fr(Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z))+' mm</b>'}
   el.innerHTML=h}
@@ -447,7 +447,7 @@ show('s0');requestAnimationFrame(loop);
   if(k=='Home'){go({x:HOME.x,y:HOME.y,z:HOME.z})}
   else if(k=='AddPoint'){pts.push({x:cur.x,y:cur.y,z:cur.z});listPts()}
   else if(k=='Clear'){pts=[];listPts()}
-  else if(k=='Start'){if(pts.length<2){document.getElementById('r200pts').innerHTML='Il faut au moins 2 points (AddPoint) avant de lancer ▶ Start.';return}
+  else if(k=='Start'){if(pts.length<2){document.getElementById('r200pts').innerHTML='Il faut au moins 2 points (+Point) avant de lancer ▶ Start.';return}
    var a=pts[pts.length-2],b=pts[pts.length-1];cur={x:a.x,y:a.y,z:a.z};go(b)}
   else if(k=='MOVL'){document.getElementById('r200ms').textContent='MOVL'}}
  document.querySelectorAll('#r200 .k').forEach(function(b){var k=b.dataset.k;
