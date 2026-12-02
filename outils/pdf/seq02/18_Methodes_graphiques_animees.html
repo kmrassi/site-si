@@ -1,0 +1,117 @@
+<!-- Cinématique graphique : les méthodes pas à pas | Séquence 2 · 2_e · Synthèse animée | Équiprojectivité, composition des vitesses (vérin, glissement), triangle des vitesses -->
+<div class="card"><p>Chaque méthode se construit <b>étape par étape</b>, comme au tableau. Clique sur <b>Étape suivante ▶</b> et refais le tracé sur ta feuille en même temps (règle, équerre, compas).</p>
+<div class="toc"><a href="#equi">1. Équiprojectivité</a><a href="#verin">2. Composition : cas du vérin</a><a href="#glissement">3. Composition : vitesse de glissement</a><a href="#triangle">4. Triangle des vitesses</a><a href="17_Synthese_Cinematique_graphique.html">📘 Le cours</a></div>
+<p style="font-size:.9rem;color:var(--gris)">Échelle des vitesses sur toutes les figures : <b>1 cm ↔ 1 cm/s</b>. Les valeurs affichées sont mesurées sur la figure.</p></div>
+
+<div class="card" id="equi"><h2>1. Équiprojectivité des vecteurs vitesses</h2>
+<p>Compresseur monocylindre : vilebrequin <b>1</b> (pivot en A sur le carter <b>0</b>), bielle <b>2</b>, piston <b>3</b>. On connaît <b>V(B,2/0)</b>, on cherche <b>V(C,2/0)</b>.</p>
+<figure><svg viewBox="0 0 560 380" width="560" data-m="equi"></svg></figure><div class="etxt"></div><div class="player"></div></div>
+
+<div class="card" id="verin"><h2>2. Loi de composition des vitesses — cas du vérin</h2>
+<p>0 : châssis · 1 : corps du vérin · 2 : tige du vérin · 3 : basculeur. La tige sort à <b>5 cm/s</b>. On cherche <b>V(B,3/0)</b>.</p>
+<figure><svg viewBox="0 0 560 380" width="560" data-m="verin"></svg></figure><div class="etxt"></div><div class="player"></div></div>
+
+<div class="card" id="glissement"><h2>3. Loi de composition des vitesses — vitesse de glissement</h2>
+<p>0 : châssis et corps du vérin · 1 : tige du vérin · 2 : basculeur. La tige sort à <b>5 cm/s</b> et pousse le basculeur (contact ponctuel en B). On cherche <b>V(B,2/0)</b>.</p>
+<figure><svg viewBox="0 0 560 380" width="560" data-m="glis"></svg></figure><div class="etxt"></div><div class="player"></div></div>
+
+<div class="card" id="triangle"><h2>4. Méthode du triangle des vitesses</h2>
+<p>Valable pour <b>tout solide en rotation</b> : à partir d'une vitesse connue, on trouve celle de n'importe quel autre point. Exemple : une hélice 1 qui tourne autour de C.</p>
+<figure><svg viewBox="0 0 560 380" width="560" data-m="tri"></svg></figure><div class="etxt"></div><div class="player"></div></div>
+
+<div class="retenir">🧠 <b>À retenir</b><br>
+• <b>Équiprojectivité</b> : deux points d'un <b>même solide</b> ont des vitesses dont les projections sur la droite qui les relie sont <b>égales</b>.<br>
+• <b>Composition</b> : V(B,2/0) = V(B,2/1) + V(B,1/0). On construit un <b>parallélogramme</b> : la vitesse absolue est la <b>diagonale</b>, les deux autres sont les <b>côtés</b>.<br>
+• <b>Triangle des vitesses</b> : en rotation, V = ω × R. La vitesse est <b>perpendiculaire au rayon</b> et <b>proportionnelle</b> au rayon.</div>
+<p class="src">Source : diaporamas « équiprojectivité », « loi de composition — cas du vérin », « loi de composition — vitesse de glissement » et « triangle des vitesses » (E. Salvan, esalvan.free.fr) — PDF d'origine dans les Archives.</p>
+
+<script>
+(function(){
+const K=12; // px par cm/s
+const P=(x,y)=>({x,y}),add=(a,b)=>P(a.x+b.x,a.y+b.y),sub=(a,b)=>P(a.x-b.x,a.y-b.y),mul=(a,k)=>P(a.x*k,a.y*k),dot=(a,b)=>a.x*b.x+a.y*b.y,len=a=>Math.hypot(a.x,a.y),unit=a=>mul(a,1/len(a)),perp=a=>P(-a.y,a.x);
+const fr=x=>x.toFixed(1).replace('.',',');
+const C={v:'#a32a39',k:'#2f5d8f',r:'#1f7a3d',g:'#6b7785',o:'#e8913a',m:'#1d2733'};
+const ln=(a,b,c=C.g,w=1.5,d='')=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const lnInf=(a,dir,c,w=1.2,d='6 4')=>{const u=unit(dir);return ln(add(a,mul(u,-600)),add(a,mul(u,600)),c,w,d)};
+const ar=(a,b,c,lab,dx=6,dy=-6)=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="3" marker-end="url(#h${c.slice(1)})"/>`+(lab?`<text x="${b.x+dx}" y="${b.y+dy}" font-size="13" font-weight="700" fill="${c}">${lab}</text>`:'');
+const pt=(a,l,dx=8,dy=-8,c=C.m)=>`<circle cx="${a.x}" cy="${a.y}" r="4" fill="${c}"/><text x="${a.x+dx}" y="${a.y+dy}" font-size="14" font-weight="700" fill="${c}">${l}</text>`;
+const tx=(a,t,c=C.m,s=13)=>`<text x="${a.x}" y="${a.y}" font-size="${s}" fill="${c}">${t}</text>`;
+const pivot=a=>`<circle cx="${a.x}" cy="${a.y}" r="9" fill="#fff" stroke="${C.m}" stroke-width="2"/><path d="M${a.x-14} ${a.y+20}H${a.x+14}M${a.x} ${a.y+9}V${a.y+20}" stroke="${C.m}" stroke-width="2"/>`;
+const defs=`<defs>${Object.values(C).map(c=>`<marker id="h${c.slice(1)}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+const inter=(p1,d1,p2,d2)=>{const den=d1.x*d2.y-d1.y*d2.x,t=((p2.x-p1.x)*d2.y-(p2.y-p1.y)*d2.x)/den;return add(p1,mul(d1,t))};
+
+const M={};
+/* 1. Équiprojectivité */
+(function(){const A=P(200,310),r=70,B=P(A.x+r*Math.cos(0.87),A.y-r*Math.sin(0.87)),Cc=P(200,B.y-Math.sqrt(160*160-Math.pow(B.x-200,2)));
+ const VB=mul(unit(perp(sub(B,A))),-90);const VBt=add(B,VB.x>0?mul(VB,-1):VB);const vb=sub(VBt,B);
+ const u=unit(sub(Cc,B)),p=dot(vb,u),Mp=add(B,mul(u,p)),N=add(Cc,mul(u,p)),VC=inter(N,perp(u),Cc,P(0,1));
+ const base=()=>defs+`<circle cx="${A.x}" cy="${A.y}" r="${r}" fill="none" stroke="${C.g}" stroke-dasharray="5 4"/>`+tx(P(A.x+r+4,A.y+30),'T(B,2/0)',C.g,12)+
+  ln(P(200,20),P(200,370),C.g,1,'5 4')+tx(P(206,365),'T(C,2/0)',C.g,12)+`<rect x="${Cc.x-30}" y="${Cc.y-22}" width="60" height="44" rx="4" fill="#eef3f9" stroke="${C.m}"/>`+tx(P(Cc.x+34,Cc.y+20),'3')+
+  ln(A,B,C.m,7)+ln(B,Cc,C.m,5)+pivot(A)+pt(A,'A',-22,4)+pt(B,'B',10,12)+pt(Cc,'C',10,-10)+tx(P((A.x+B.x)/2+8,(A.y+B.y)/2+12),'1')+tx(P((B.x+Cc.x)/2+8,(B.y+Cc.y)/2),'2')+tx(P(80,350),'0 (carter)',C.g,12)+ar(B,VBt,C.k,'V(B,2/0)',-60,-8);
+ M.equi=[
+  ['On connaît les trajectoires <b>T(B,2/0)</b> (cercle de centre A) et <b>T(C,2/0)</b> (droite), et la vitesse <b>V(B,2/0)</b>. ⚠️ La méthode ne marche que pour deux points d\'une <b>même pièce</b> : ici B et C sont sur la bielle 2.',()=>base()],
+  ['On trace la droite <b>(BC)</b>.',()=>base()+lnInf(B,u,C.o,1.5)],
+  ['On <b>projette</b> V(B,2/0) sur (BC) : perpendiculaire à (BC) passant par l\'extrémité du vecteur. On obtient le point <b>M</b>.',()=>base()+lnInf(B,u,C.o,1.5)+ln(VBt,Mp,C.o,1.5,'3 3')+ln(B,Mp,C.r,4)+pt(Mp,'M',-22,6,C.r)],
+  ['Au <b>compas</b>, on reporte [BM] à partir de C : on obtient <b>N</b>, avec <b>[BM] = [CN]</b>.',()=>base()+lnInf(B,u,C.o,1.5)+ln(VBt,Mp,C.o,1.5,'3 3')+ln(B,Mp,C.r,4)+pt(Mp,'M',-22,6,C.r)+ln(Cc,N,C.r,4)+pt(N,'N',-22,6,C.r)+tx(P((B.x+Mp.x)/2-24,(B.y+Mp.y)/2),'//',C.r,14)+tx(P((Cc.x+N.x)/2-24,(Cc.y+N.y)/2),'//',C.r,14)],
+  ['On connaît le <b>support</b> de V(C,2/0) : la droite T(C,2/0). On trace la <b>perpendiculaire à (BC) en N</b> : elle coupe le support à l\'extrémité de V(C,2/0).',()=>M.equi[3][1]()+lnInf(N,perp(u),C.o,1.5)],
+  [`Résultat : on trace <b>V(C,2/0)</b>. Sur la figure : ||V(B,2/0)|| = ${fr(len(vb)/K)} cm/s et <b>||V(C,2/0)|| ≈ ${fr(len(sub(VC,Cc))/K)} cm/s</b>.`,()=>M.equi[4][1]()+ar(Cc,VC,C.v,'V(C,2/0)',8,4)]];
+})();
+/* 2. Vérin */
+(function(){const A=P(90,320),B=P(330,150),Cc=P(300,345);
+ const e=unit(sub(B,Cc)),n=perp(e),p0=unit(perp(sub(B,A))),p=dot(p0,e)>0?p0:mul(p0,-1);
+ const V21=add(B,mul(e,5*K)),lam=5*K/dot(p,e),V20=add(B,mul(p,lam)),V10=add(B,sub(V20,V21));
+ const base=()=>defs+ln(A,B,C.m,8)+ln(Cc,add(Cc,mul(e,110)),C.m,16)+ln(add(Cc,mul(e,100)),B,C.m,5)+pivot(A)+pivot(Cc)+pt(A,'A',-24,4)+pt(B,'B',8,-10)+pt(Cc,'C',14,4)+
+  tx(P((A.x+B.x)/2-10,(A.y+B.y)/2-12),'3')+tx(add(Cc,add(mul(e,60),mul(n,-22))),'1')+tx(add(B,add(mul(e,-40),mul(n,-18))),'2')+tx(P(30,360),'0 (châssis)',C.g,12);
+ const s1=()=>base()+lnInf(B,p,C.o,1.3)+tx(add(B,mul(p,150)),'Δ ⟂ (AB)',C.o,12);
+ const s2=()=>s1()+ar(B,V21,C.r,'V(B,2/1)',10,4);
+ const s3=()=>s2()+lnInf(V21,n,C.g,1.2,'3 3')+tx(add(V21,mul(n,70)),'// à Δ\' ⟂ (BC)',C.g,12);
+ const s4=()=>s3()+ar(B,V20,C.v,'V(B,2/0)',-80,-6)+ar(B,V10,C.k,'V(B,1/0)',-78,20)+ln(V10,V20,C.g,1,'3 3');
+ M.verin=[
+  ['On connaît <b>V(B,2/1)</b> : la vitesse de sortie de la tige (5 cm/s). On cherche <b>V(B,3/0)</b>.',base],
+  ['<b>Mvt(3/0)</b> : rotation autour de (A,z) (articulation entre 3 et 0). Donc V(B,3/0) est <b>perpendiculaire à (AB)</b> : on trace son support Δ. Comme B est le centre de l\'articulation entre 3 et 2, <b>V(B,3/0) = V(B,2/0)</b>.',s1],
+  ['<b>Mvt(2/1)</b> : translation suivant (BC) (pivot glissant). Donc <b>V(B,2/1) est sur (BC)</b> : on le trace, 5 cm de long.',s2],
+  ['<b>Mvt(1/0)</b> : rotation autour de (C,z). Donc <b>V(B,1/0) ⟂ (BC)</b>. On trace cette direction à l\'extrémité de V(B,2/1).',s3],
+  ['On écrit <b>V(B,2/0) = V(B,2/1) + V(B,1/0)</b> et on ferme le <b>parallélogramme</b> : V(B,2/0) est la <b>diagonale</b> (sur Δ), les deux autres sont les <b>côtés</b>.',s4],
+  [`Résultat : <b>||V(B,3/0)|| = ||V(B,2/0)|| ≈ ${fr(lam/K)} cm/s</b> et ||V(B,1/0)|| ≈ ${fr(len(sub(V10,B))/K)} cm/s.`,s4]];
+})();
+/* 3. Glissement */
+(function(){const A=P(120,140),d=unit(P(Math.cos(0.35),Math.sin(0.35))),B=add(A,mul(d,260));
+ const V10=add(B,P(0,-5*K)),p0=perp(d),p=p0.y<0?p0:mul(p0,-1),lam=dot(sub(V10,B),p),V20=add(B,mul(p,lam)),V21=add(B,sub(V20,V10));
+ const base=()=>defs+ln(add(A,mul(d,-20)),add(B,mul(d,40)),C.m,8)+pivot(A)+pt(A,'A',-10,-16)+`<rect x="${B.x-9}" y="${B.y+4}" width="18" height="150" fill="#eef3f9" stroke="${C.m}"/>`+`<rect x="${B.x-24}" y="${B.y+110}" width="48" height="120" fill="#e2e8f0" stroke="${C.m}"/>`+
+  pt(B,'B',12,-6)+tx(P(A.x+90,A.y+20),'2')+tx(P(B.x+14,B.y+70),'1')+tx(P(B.x+30,B.y+140),'0',C.m)+tx(P(30,370),'0 : châssis et corps du vérin',C.g,12);
+ const s1=()=>base()+ar(B,V10,C.r,'V(B,1/0)',-78,-2);
+ const s2=()=>s1()+lnInf(B,p,C.o,1.3)+tx(add(B,mul(p,120)),'Δ ⟂ (AB)',C.o,12);
+ const s3=()=>s2()+lnInf(V10,d,C.g,1.2,'3 3')+tx(add(V10,mul(d,-150)),'// au plan tangent',C.g,12);
+ const s4=()=>s3()+ar(B,V20,C.v,'V(B,2/0)',10,0)+ar(B,V21,C.k,'V(B,2/1)',8,18)+ln(V21,V20,C.g,1,'3 3');
+ M.glis=[
+  ['La tige 1 sort à 5 cm/s : on connaît <b>V(B,1/0)</b>. On cherche <b>V(B,2/0)</b>.',base],
+  ['<b>Mvt(1/0)</b> : translation suivant (B,y) (pivot glissant). <b>V(B,1/0) est sur la droite (B,y)</b> : on le trace, 5 cm de long.',s1],
+  ['<b>Mvt(2/0)</b> : rotation autour de (A,z). Donc <b>V(B,2/0) ⟂ (AB)</b> : on trace son support Δ.',s2],
+  ['Contact ponctuel en B entre 2 et 1 : la vitesse de <b>glissement V(B,2/1)</b> est dans le <b>plan tangent au contact</b> (ici la face du basculeur). On trace cette direction à l\'extrémité de V(B,1/0).',s3],
+  ['<b>V(B,2/0) = V(B,2/1) + V(B,1/0)</b> : on ferme le <b>parallélogramme</b>. V(B,2/0) est la <b>diagonale</b>.',s4],
+  [`Résultat : <b>||V(B,2/0)|| ≈ ${fr(Math.abs(lam)/K)} cm/s</b> et la vitesse de glissement ||V(B,2/1)|| ≈ ${fr(len(sub(V21,B))/K)} cm/s.`,s4]];
+})();
+/* 4. Triangle */
+(function(){const Cc=P(110,320),dB=P(Math.cos(0.44),-Math.sin(0.44)),B=add(Cc,mul(dB,150)),A2=add(Cc,mul(dB,220)),dA=P(Math.cos(1.22),-Math.sin(1.22)),A=add(Cc,mul(dA,220));
+ const nB=perp(dB).y<0?perp(dB):mul(perp(dB),-1),nA=perp(dA).x<0?perp(dA):mul(perp(dA),-1),VB=add(B,mul(nB,5*K)),VA2=add(A2,mul(nB,5*K*220/150)),VA=add(A,mul(nA,5*K*220/150));
+ const base=()=>defs+`<circle cx="${Cc.x}" cy="${Cc.y}" r="150" fill="none" stroke="${C.g}" stroke-dasharray="5 4"/><circle cx="${Cc.x}" cy="${Cc.y}" r="220" fill="none" stroke="${C.g}" stroke-dasharray="5 4"/>`+
+  ln(Cc,A2,C.m,7)+ln(Cc,A,C.m,7)+pivot(Cc)+pt(Cc,'C',-24,4)+pt(B,'B',8,14)+pt(A,'A',-22,-6)+tx(add(Cc,mul(dB,262)),'T(A,1/0)',C.g,12)+tx(add(Cc,P(150,30)),'T(B,1/0)',C.g,12)+ar(B,VB,C.k,'V(B,1/0)',6,-2);
+ const s1=()=>base()+pt(Cc,'V(C,1/0) = 0',-30,44,C.v);
+ const s2=()=>s1()+pt(A2,"A'",10,12)+ln(Cc,add(Cc,mul(sub(VB,Cc),1.6)),C.o,1.5,'6 4');
+ const s3=()=>s2()+ar(A2,VA2,C.r,"V(A',1/0)",8,0);
+ const s4=()=>s3()+`<path d="M${A2.x} ${A2.y}A220 220 0 0 0 ${A.x} ${A.y}" fill="none" stroke="${C.o}" stroke-width="2"/>`+ar(A,VA,C.v,'V(A,1/0)',-70,-8);
+ M.tri=[
+  ['L\'hélice 1 tourne autour de C. On connaît <b>V(B,1/0)</b>, on cherche <b>V(A,1/0)</b>.',base],
+  ['C est sur l\'axe de rotation : <b>V(C,1/0) = 0</b>.',s1],
+  ['La vitesse est <b>proportionnelle au rayon</b> (V = ω × R) et <b>perpendiculaire au rayon</b>. Les vitesses des points d\'un même rayon forment donc des <b>triangles semblables</b> : on trace la droite qui part de C et passe par l\'extrémité de V(B,1/0). A\' est sur le rayon (CB), à la même distance de C que A.',s2],
+  ['La vitesse de <b>A\'</b> est perpendiculaire à (CA\') et s\'arrête sur cette droite : on obtient <b>V(A\',1/0)</b>.',s3],
+  [`A et A\' sont sur la <b>même trajectoire</b> (même rayon) : <b>||V(A,1/0)|| = ||V(A\',1/0)||</b>. On reporte la longueur et on trace V(A,1/0) ⟂ (CA). Ici ≈ <b>${fr(5*220/150)} cm/s</b>.`,s4]];
+})();
+
+document.querySelectorAll('svg[data-m]').forEach(svg=>{const card=svg.closest('.card'),E=card.querySelector('.etxt'),Pl=card.querySelector('.player'),st=M[svg.dataset.m];let i=0;
+ Pl.innerHTML='<button class="b alt">◀ Précédent</button><span class="st"></span><button class="b">Étape suivante ▶</button><button class="b alt">↺ Recommencer</button>';
+ const [bp,sp,bn,br]=Pl.children;
+ function show(){svg.innerHTML=st[i][1]();E.innerHTML=st[i][0];sp.textContent=`Étape ${i+1} / ${st.length}`;bp.disabled=i===0;bn.disabled=i===st.length-1}
+ bp.onclick=()=>{if(i>0){i--;show()}};bn.onclick=()=>{if(i<st.length-1){i++;show()}};br.onclick=()=>{i=0;show()};show()});
+})();
+</script>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Dobot — sujet bac 37A : fidélité de positionnement</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 2 · 2_d · Épreuve pratique du bac</div><h1>TP Dobot — sujet bac 37A : fidélité de positionnement</h1><p>Système pluritechnologique : bras de robot Dobot Magician</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="card"><h2>🎯 Le problème posé</h2>
+<p>On veut savoir si le bras <b>Dobot Magician</b> revient <b>toujours au même endroit</b> quand il répète un mouvement. C'est la <b>fidélité de positionnement</b> (ou répétabilité).</p>
+<p>Le mouvement étudié est une <b>rotation autour de l'axe vertical de la base</b> du robot.</p>
+<div class="info">🧭 Tu vas comparer <b>trois valeurs</b> :<br>
+• la performance <b>attendue</b> (cahier des charges) → Δ<sub>attendu</sub><br>
+• la performance <b>mesurée</b> sur le vrai robot → Δ<sub>mesuré</sub><br>
+• la performance <b>simulée</b> avec Matlab → Δ<sub>simulé</sub></div>
+<p>👉 Garde le <a href="15_TP_Dobot_Dossier_ressources_37A.html"><b>dossier ressources 37A</b></a> ouvert dans un autre onglet.</p></div>
+
+<div class="card"><h2>1. Prise en main du système</h2>
+<p>À l'aide du dossier ressources, <b>mets en marche</b> le bras et lance le mouvement proposé (programme « Prise en main du système.py »).</p></div>
+
+<div class="card"><h2>2. Performance attendue (cahier des charges)</h2>
+<p>Dans le <b>diagramme des exigences</b>, relève la performance attendue en <b>mm</b>. Cette erreur autorisée s'appelle Δ<sub>attendu</sub>.</p>
+<p>Δ<sub>attendu</sub> = <input class="r" id="da"> mm</p></div>
+
+<div class="card"><h2>3. Performance mesurée (système réel)</h2>
+<p>On fait <b>10 mesures</b> de position avec le comparateur.</p>
+<ol><li>Réalise le <b>protocole expérimental</b> (dossier ressources, partie 3) et fais-le <b>vérifier par le professeur</b> (le jury, le jour du bac).</li>
+<li>Relève les <b>10 erreurs</b> lues sur le comparateur.</li>
+<li>Calcule l'<b>écart moyen</b> Δ<sub>mesuré</sub>.</li></ol>
+<table id="tm"><tr><th>Mesure</th><th>Erreur lue (mm)</th></tr></table>
+<p>Δ<sub>mesuré</sub> = somme des écarts ÷ nombre de relevés = <span class="res" id="dm">—</span></p>
+<p style="font-size:.9rem;color:var(--gris)">Le calcul se fait tout seul quand tu remplis le tableau (utilise la valeur absolue de chaque erreur).</p></div>
+
+<div class="card"><h2>4. Performance simulée (système virtuel)</h2>
+<ol type="a"><li>Dans le bloc <b>moteur pas à pas</b> du modèle Matlab, règle : le <b>nombre de phases</b>, l'<b>inductance</b>, la <b>résistance</b> et l'<b>angle de pas</b> (valeurs constructeur dans le dossier ressources).</li>
+<li>Lance la simulation et lis la <b>différence de position</b> entre le début et la fin du mouvement, en <b>degrés</b>.</li>
+<li>Calcule l'écart Δ<sub>simulé</sub> en mm au bout du bras, situé à <b>d = 210 mm</b> de l'axe :</li></ol>
+<p class="f">Δ<sub>simulé</sub> = 2π × d × θ / 360</p>
+<p>θ lu dans la simulation = <input class="r" id="th"> ° → Δ<sub>simulé</sub> = <span class="res" id="ds">—</span></p></div>
+
+<div class="card"><h2>5. Validation de la performance</h2>
+<p>Calcule les trois <b>écarts relatifs</b> :</p>
+<table><tr><th>Écart</th><th>Comparaison</th><th>Ma valeur</th></tr>
+<tr><td>ε<sub>1</sub></td><td>attendu / mesuré</td><td><input class="r"> %</td></tr>
+<tr><td>ε<sub>2</sub></td><td>mesuré / simulé</td><td><input class="r"> %</td></tr>
+<tr><td>ε<sub>3</sub></td><td>attendu / simulé</td><td><input class="r"> %</td></tr></table>
+<p class="f">écart relatif = |valeur 1 − valeur 2| ÷ valeur de référence × 100</p>
+<p><b>Conclus</b> : donne les <b>causes possibles</b> des écarts et réponds au problème : la répétabilité du bras permet-elle un positionnement efficace ?</p>
+<textarea placeholder="Ma conclusion…"></textarea>
+<div class="info">💡 Besoin d'aide pour analyser les écarts ? Voir la <a href="../seq07/12_Methode_Analyse_des_ecarts.html">méthode « Analyser les écarts »</a>.</div></div>
+<p class="src">Source : épreuve pratique du baccalauréat SI, sujet 37A (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const t=document.getElementById('tm');
+for(let i=1;i<=10;i++){const r=t.insertRow();r.innerHTML=`<td>${i}</td><td><input class="r m" inputmode="decimal"></td>`}
+const n=x=>parseFloat(String(x).replace(',','.')),fr=x=>x.toFixed(3).replace('.',',');
+function calc(){const v=[...document.querySelectorAll('input.m')].map(e=>n(e.value)).filter(x=>!isNaN(x));
+ document.getElementById('dm').textContent=v.length?fr(v.reduce((a,b)=>a+Math.abs(b),0)/v.length)+' mm ('+v.length+' relevé'+(v.length>1?'s':'')+')':'—';
+ const th=n(document.getElementById('th').value);document.getElementById('ds').textContent=isNaN(th)?'—':fr(2*Math.PI*210*th/360)+' mm'}
+document.addEventListener('input',calc);
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq02" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

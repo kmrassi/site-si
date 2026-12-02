@@ -1,0 +1,53 @@
+<!-- Document ressource — volant Logitech G27 | Séquence 2 · 2_d · Document ressource | Cinématique : de la mesure au modèle -->
+<div class="card"><h2>1. Architecture mécanique</h2>
+<p>Le volant <b>G27</b> simule les efforts ressentis en conduite. Sa chaîne de transmission comprend :</p>
+<ul><li><b>Motorisation</b> : un moteur à courant continu haute performance.</li>
+<li><b>Transmission</b> : des engrenages à <b>denture hélicoïdale</b> (plus silencieux et avec une meilleure surface de contact que les dentures droites).</li>
+<li><b>Codeur</b> : un capteur optique en bout d'arbre moteur compte des impulsions pour connaître la position angulaire, avec une précision de <b>0,1°</b>.</li></ul>
+<figure><svg viewBox="0 0 560 120" width="560"><g font-size="13" text-anchor="middle">
+<rect x="10" y="40" width="110" height="44" rx="8" fill="#e2ecfa" stroke="#1f4f8f"/><text x="65" y="67">Moteur CC</text>
+<rect x="160" y="40" width="130" height="44" rx="8" fill="#fdeedd" stroke="#a65411"/><text x="225" y="60">Engrenages</text><text x="225" y="76" font-size="11">hélicoïdaux (k)</text>
+<rect x="330" y="40" width="110" height="44" rx="8" fill="#e5f5ea" stroke="#1f7a3d"/><text x="385" y="67">Volant</text>
+<rect x="10" y="98" width="110" height="20" rx="5" fill="#fff" stroke="#6b7785"/><text x="65" y="113" font-size="11">codeur optique</text>
+<path d="M120 62H160M290 62H330" stroke="#1d2733" stroke-width="2"/><text x="140" y="54" font-size="11">ω<tspan font-size="9">moteur</tspan></text><text x="310" y="54" font-size="11">ω<tspan font-size="9">volant</tspan></text>
+<text x="500" y="67" font-size="12" fill="#6b7785">θ, ω, α</text></g></svg></figure></div>
+
+<div class="card"><h2>2. Le rapport de réduction k</h2>
+<p>C'est une caractéristique <b>géométrique</b> du système : il relie l'entrée (moteur) à la sortie (volant).</p>
+<p class="f">k = vitesse de sortie ÷ vitesse d'entrée = ω<sub>volant</sub> ÷ ω<sub>moteur</sub></p>
+<p class="f">k = nombre de dents menant ÷ nombre de dents mené = Z<sub>moteur</sub> ÷ Z<sub>volant</sub></p>
+<div class="info">💡 Pour un réducteur, k est <b>plus petit que 1</b> : le volant tourne moins vite que le moteur.</div></div>
+
+<div class="card"><h2>3. Cinématique : de la mesure au modèle</h2>
+<h3>3.1 Position et radian</h3>
+<p>Le logiciel d'acquisition donne souvent des <b>degrés</b>, mais les équations utilisent des <b>radians</b> (rad).</p>
+<p class="f">180° = π rad</p>
+<p>Convertisseur : <input class="r" id="deg" value="90"> ° = <span class="res" id="rad"></span> rad</p>
+<h3>3.2 Équations horaires (accélération constante)</h3>
+<p>Quand on lâche le volant, on considère que le <b>couple moteur est constant</b> : l'accélération angulaire α est <b>constante</b>.</p>
+<table><tr><th>Grandeur</th><th>Équation</th><th>Forme</th></tr>
+<tr><td>Accélération α(t)</td><td>α = constante (rad/s²)</td><td>droite horizontale</td></tr>
+<tr><td>Vitesse ω(t)</td><td>ω(t) = α·t + ω<sub>0</sub></td><td>droite (fonction affine)</td></tr>
+<tr><td>Position θ(t)</td><td>θ(t) = ½·α·t² + ω<sub>0</sub>·t + θ<sub>0</sub></td><td>parabole</td></tr></table>
+<figure><svg id="gp" viewBox="0 0 560 240" width="560"></svg><figcaption>Exemple : α = <input class="r" id="al" value="20" style="width:60px"> rad/s², ω<sub>0</sub> = 0, θ<sub>0</sub> = 0. En bleu θ(t), en orange la tangente à t = 0,5 s.</figcaption></figure></div>
+
+<div class="card"><h2>4. Vitesse moyenne ou vitesse instantanée ?</h2>
+<ul><li><b>Vitesse moyenne</b> ω<sub>moy</sub> : calculée sur un <b>intervalle de temps</b>.
+<p class="f">ω<sub>moy</sub> = (θ<sub>final</sub> − θ<sub>initial</sub>) ÷ (t<sub>final</sub> − t<sub>initial</sub>)</p></li>
+<li><b>Vitesse instantanée</b> ω(t) : la vitesse à un <b>instant précis</b>. C'est la <b>dérivée</b> de θ(t). Sur le graphe, c'est la <b>pente de la tangente</b> à la courbe de position à cet instant.</li></ul>
+<div class="retenir">🧠 Sur une parabole, la vitesse moyenne entre 0 et t n'est <b>pas</b> la vitesse instantanée à t : avec ω<sub>0</sub> = 0, elle vaut exactement la <b>moitié</b>.</div></div>
+<p class="src">Source : document ressource « TP volant G27 — équations horaires » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const f=x=>String(+x.toFixed(4)).replace('.',','),n=x=>parseFloat(String(x).replace(',','.'));
+const d=document.getElementById('deg'),r=document.getElementById('rad');function cv(){const v=n(d.value);r.textContent=isNaN(v)?'—':f(v*Math.PI/180)}d.oninput=cv;cv();
+const g=document.getElementById('gp'),al=document.getElementById('al');
+function dr(){const a=n(al.value)||0,L=50,B=210,R=540,T=15,tm=1,ym=Math.max(1,a/2*tm*tm*1.1);const X=t=>L+(R-L)*t/tm,Y=y=>B-(B-T)*y/ym;
+ let s=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#1d2733"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#1d2733"/><text x="${R}" y="${B+18}" font-size="12" text-anchor="end">t (s)</text><text x="${L+5}" y="${T+10}" font-size="12">θ (rad)</text>`;
+ for(let t=0;t<=1.001;t+=0.25)s+=`<text x="${X(t)}" y="${B+16}" font-size="11" text-anchor="middle" fill="#6b7785">${f(t)}</text>`;
+ let p='';for(let t=0;t<=1.0001;t+=0.01)p+=(p?'L':'M')+X(t).toFixed(1)+','+Y(a/2*t*t).toFixed(1);s+=`<path d="${p}" fill="none" stroke="#2f5d8f" stroke-width="3"/>`;
+ const t0=0.5,y0=a/2*t0*t0,w=a*t0;s+=`<line x1="${X(0.2)}" y1="${Y(y0+w*(0.2-t0))}" x2="${X(0.8)}" y2="${Y(y0+w*(0.8-t0))}" stroke="#e8913a" stroke-width="2.5"/><circle cx="${X(t0)}" cy="${Y(y0)}" r="5" fill="#e8913a"/>`;
+ s+=`<text x="${X(0.05)}" y="${T+30}" font-size="12" fill="#e8913a">pente = ω(0,5) = ${f(w)} rad/s</text>`;g.innerHTML=s}
+al.oninput=dr;dr();
+})();
+</script>

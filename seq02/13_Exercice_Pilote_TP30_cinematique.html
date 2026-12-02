@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilote de bateau TP30 : cinématique</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 2 · 2_c · Exercice</div><h1>Pilote de bateau TP30 : cinématique</h1><p>Comment représenter par des équations le mouvement de la tige du vérin ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="card"><h2>📌 La situation</h2>
+<p>Le pilote automatique <b>TP30</b> équipe les voiliers. Il est fixé en deux points du bateau : le <b>cockpit</b> et la <b>barre</b>. Un <b>compas</b> mesure le cap du bateau.</p>
+<ul><li>Tant que le bateau suit la route voulue, la barre reste en place.</li>
+<li>Si le bateau quitte sa route, le pilote <b>pousse ou tire sa tige</b> reliée à la barre, et ramène le bateau sur son cap.</li></ul>
+<p>Le système a été modélisé dans <b>Matlab</b>. Une simulation du déplacement de la tige pendant <b>4 secondes</b> donne :</p>
+<table><tr><th>Grandeur simulée</th><th>Valeur</th></tr>
+<tr><td>Déplacement total de la tige d<sub>simulée</sub></td><td><b>0,2252 m</b></td></tr>
+<tr><td>Vitesse de la tige en régime établi V<sub>simulée</sub></td><td><b>0,0643 m/s</b></td></tr></table>
+<figure><svg id="g" viewBox="0 0 640 330" width="640"></svg><figcaption>Graphe des vitesses de la tige V<sub>tige</sub> = f(t) obtenu par simulation (allure redessinée à partir du sujet).</figcaption></figure>
+<div class="player"><button class="b alt" id="bm">✏️ Afficher / cacher mon modèle (question 2)</button><span id="bmsg" style="color:#a32a39;font-weight:600"></span></div>
+<div class="info">💡 Le bouton affiche <b>ton</b> tracé à partir des valeurs que tu entres à la question 3 : c'est à toi de les trouver !</div>
+</div>
+
+<div class="card"><h2>✏️ Questions</h2>
+<div class="q"><b class="n">1</b>À l'aide du graphe des vitesses, <b>décris les différentes phases</b> du mouvement de la tige.<textarea></textarea></div>
+<p>On modélise le mouvement en <b>2 phases</b> :</p>
+<ul><li><b>Phase 1</b> (de t<sub>0</sub> = 0 s à t<sub>1</sub> = 1 s) : mouvement rectiligne <b>uniformément accéléré</b>, de l'arrêt jusqu'à la vitesse V du régime établi.</li>
+<li><b>Phase 2</b> (de t<sub>1</sub> = 1 s à t<sub>2</sub> = 4 s) : mouvement rectiligne <b>uniforme</b>.</li></ul>
+<div class="q"><b class="n">2</b>Trace, sur le graphe, la courbe des vitesses du <b>modèle</b> (sur ta feuille, puis vérifie l'allure avec le bouton).</div>
+<div class="q"><b class="n">3</b>Détermine l'<b>accélération</b> a<sub>1</sub> de la phase 1 et écris ses <b>équations de mouvement</b> a(t), v(t), x(t). Déduis-en le déplacement d<sub>1</sub>.
+<p>a<sub>1</sub> = <input class="r" id="a1"> m/s² &nbsp; d<sub>1</sub> = <input class="r"> m</p><textarea placeholder="a(t) = …   v(t) = …   x(t) = …"></textarea></div>
+<div class="q"><b class="n">4</b>Écris les équations de mouvement de la <b>phase 2</b>. Déduis-en le déplacement d<sub>2</sub>.
+<p>d<sub>2</sub> = <input class="r"> m</p><textarea placeholder="a(t) = …   v(t) = …   x(t) = …"></textarea></div>
+<div class="q"><b class="n">5</b>Déduis-en le <b>déplacement total d</b> de la tige à t<sub>2</sub> = 4 s. <b>Compare</b> avec la valeur simulée (calcule l'écart en %).
+<p>d = <input class="r"> m &nbsp; écart = <input class="r"> %</p><textarea placeholder="Ma comparaison…"></textarea></div>
+<div class="retenir">📤 Je rends mon travail avec le <b>formulaire</b> indiqué sur le site. La correction s'ouvrira seulement pour les élèves qui ont rendu.</div>
+</div>
+
+<div class="card"><h2>📘 Rappel</h2>
+<table><tr><th>Mouvement</th><th>a(t)</th><th>v(t)</th><th>x(t)</th></tr>
+<tr><td>Uniformément accéléré (MRUV)</td><td>a = constante</td><td>v = a·t + v<sub>0</sub></td><td>x = ½·a·t² + v<sub>0</sub>·t + x<sub>0</sub></td></tr>
+<tr><td>Uniforme (MRU)</td><td>a = 0</td><td>v = constante</td><td>x = v·t + x<sub>0</sub></td></tr></table>
+<p>Sur un graphe v(t), le <b>déplacement</b> est l'<b>aire sous la courbe</b>.</p></div>
+<p class="src">Source : sujet « Pilote de bateau : cinématique — exercice » (PDF d'origine dans les Archives).</p>
+
+<script>
+(function(){
+const g=document.getElementById('g'),V=0.0643,W=640,H=330,L=60,B=290,T=30,R=610;
+const X=t=>L+(R-L)*t/4.5,Y=v=>B-(B-T)*v/0.08;
+let s='';
+for(let t=0;t<=4.5;t+=0.5){s+=`<line x1="${X(t)}" y1="${T}" x2="${X(t)}" y2="${B}" stroke="#eef2f6"/><text x="${X(t)}" y="${B+18}" font-size="12" text-anchor="middle" fill="#6b7785">${String(t).replace('.',',')}</text>`}
+for(let v=0;v<=0.08;v+=0.01){s+=`<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="#6b7785">${v.toFixed(2).replace('.',',')}</text>`}
+s+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#1d2733"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#1d2733"/>`;
+s+=`<text x="${R}" y="${B-6}" font-size="13" text-anchor="end">t (s)</text><text x="${L+6}" y="${T+4}" font-size="13">V (m/s)</text>`;
+let p='';for(let t=0;t<=4.001;t+=0.02){p+=(p?'L':'M')+X(t).toFixed(1)+','+Y(V*(1-Math.exp(-t/0.5))).toFixed(1)}
+s+=`<path d="${p}" fill="none" stroke="#2f5d8f" stroke-width="3"/><text x="${X(2.6)}" y="${Y(V)-10}" font-size="13" fill="#2f5d8f">simulation</text>`;
+s+=`<g id="mod" style="display:none"><path id="mp" fill="none" stroke="#e8913a" stroke-width="3" stroke-dasharray="8 5"/><text id="mt" font-size="13" fill="#e8913a">mon modèle</text></g>`;
+g.innerHTML=s;
+document.getElementById('bm').onclick=()=>{const m=document.getElementById('mod'),a=parseFloat((document.getElementById('a1').value||'').replace(',','.'));
+ if(m.style.display==='none'){document.getElementById('bmsg').textContent='';if(!(a>0)){document.getElementById('bmsg').textContent='Entre d\'abord ta valeur de a1 (question 3).';return}
+  const v1=a*1;document.getElementById('mp').setAttribute('d',`M${X(0)},${Y(0)}L${X(1)},${Y(v1)}L${X(4)},${Y(v1)}`);
+  const t=document.getElementById('mt');t.setAttribute('x',X(1.2));t.setAttribute('y',Y(v1)+20);m.style.display=''}else m.style.display='none'};
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq02" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinématique graphique</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 2 · 2_e · Cours de synthèse</div><h1>Cinématique graphique</h1><p>Mouvements, trajectoires, vitesses et méthodes graphiques</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#intro">Introduction</a><a href="#mvt">Mouvements</a><a href="#traj">Trajectoires</a><a href="#vit">Vitesses</a><a href="#compo">Composition</a><a href="#equi">Équiprojectivité</a><a href="#cir">CIR</a><a href="18_Methodes_graphiques_animees.html">▶ Méthodes animées</a></div><br>
+
+<div class="card" id="intro"><h2>Introduction</h2>
+<p>La <b>cinématique</b> étudie les <b>mouvements</b> des objets au cours du temps, sans s'occuper des efforts.</p>
+<p>Dans ce cours :</p><ul><li>les pièces sont <b>rigides</b> (indéformables) ;</li><li>les liaisons sont <b>parfaites</b> (sans jeu) ;</li><li>les mouvements sont toujours <b>plans</b>.</li></ul></div>
+
+<div class="card" id="mvt"><h2>1. Les mouvements</h2>
+<p>On note <b>Mvt(1/0)</b> le mouvement de l'objet 1 <b>par rapport à</b> l'objet 0.</p>
+<table><tr><th>Mouvement</th><th>Comment le reconnaître ?</th></tr>
+<tr><td>🔄 <b>Rotation</b></td><td>la pièce tourne autour d'un axe fixe.</td></tr>
+<tr><td>➡️ <b>Translation rectiligne</b></td><td>la pièce glisse en ligne droite sans tourner.</td></tr>
+<tr><td>🎡 <b>Translation circulaire</b></td><td>la pièce ne tourne pas, mais ses points décrivent des cercles (ex. nacelle de grande roue).</td></tr>
+<tr><td>🌀 <b>Mouvement plan quelconque</b></td><td>mélange de rotation et de translation (ex. bielle).</td></tr></table>
+<div class="alerte">⚠️ Il faut <b>toujours préciser « par rapport à… »</b> : un mouvement n'a pas de sens tout seul.</div></div>
+
+<div class="card" id="traj"><h2>2. Les trajectoires</h2>
+<p>On note <b>T(A,1/0)</b> la trajectoire du point A de l'objet 1 par rapport à l'objet 0. Selon le mouvement, c'est un <b>cercle</b> (de centre … passant par …), une <b>droite</b>, ou une courbe quelconque.</p>
+<h3>Exemple : le compresseur monocylindre</h3>
+<figure><svg viewBox="0 0 520 330" width="520"><defs><marker id="m" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#2f5d8f"/></marker></defs>
+<circle cx="200" cy="270" r="60" fill="none" stroke="#6b7785" stroke-dasharray="5 4"/><line x1="200" y1="20" x2="200" y2="320" stroke="#6b7785" stroke-dasharray="5 4"/>
+<rect x="165" y="60" width="70" height="50" rx="5" fill="#eef3f9" stroke="#1d2733"/><line x1="200" y1="270" x2="242" y2="227" stroke="#1d2733" stroke-width="8"/><line x1="242" y1="227" x2="200" y2="85" stroke="#1d2733" stroke-width="5"/>
+<circle cx="200" cy="270" r="8" fill="#fff" stroke="#1d2733" stroke-width="2"/><circle cx="242" cy="227" r="5" fill="#1d2733"/><circle cx="200" cy="85" r="5" fill="#1d2733"/>
+<g font-size="14" font-weight="700"><text x="176" y="275">A</text><text x="250" y="232">B</text><text x="210" y="80">C</text><text x="225" y="262" font-weight="400">1</text><text x="228" y="160" font-weight="400">2</text><text x="242" y="100" font-weight="400">3</text><text x="290" y="300" font-weight="400" fill="#6b7785">0 (carter)</text></g>
+<g font-size="12" fill="#2f5d8f"><text x="300" y="60">1 : vilebrequin</text><text x="300" y="80">2 : bielle</text><text x="300" y="100">3 : piston</text></g></svg>
+<figcaption>Compresseur monocylindre (schéma simplifié).</figcaption></figure>
+<table><tr><th>Mouvement</th><th>Nature</th></tr>
+<tr><td>Mvt(1/0)</td><td>rotation (continue) autour de (A, x)</td></tr>
+<tr><td>Mvt(3/0)</td><td>translation rectiligne (alternée) suivant (C, z)</td></tr>
+<tr><td>Mvt(2/0)</td><td>mouvement plan quelconque</td></tr>
+<tr><td>Mvt(2/3)</td><td>rotation autour de (C, x)</td></tr>
+<tr><td>Mvt(2/1)</td><td>rotation autour de (B, x)</td></tr></table>
+<table><tr><th>Trajectoire</th><th>Nature</th></tr>
+<tr><td>T(B,1/0)</td><td>cercle de centre A passant par B</td></tr>
+<tr><td>T(B,2/0)</td><td>cercle de centre A passant par B (B est le centre de la liaison entre 1 et 2)</td></tr>
+<tr><td>T(C,3/0) = T(C,2/0)</td><td>droite (C, z) (C est le centre de la liaison entre 2 et 3)</td></tr></table>
+<h3>Positions extrêmes</h3>
+<p>On note B' et C' les positions au <b>point mort haut</b>, B" et C" au <b>point mort bas</b>. B et C sont sur la même pièce 2, donc la longueur ne change pas : <b>[BC] = [B'C'] = [B"C"]</b>.</p>
+<h3>Reconnaître une translation circulaire</h3>
+<ul><li>les trajectoires sont des <b>cercles de même rayon</b> mais de <b>centres différents</b> ;</li><li>la pièce <b>ne tourne pas</b> : un segment de la pièce reste <b>parallèle</b> à lui-même.</li></ul></div>
+
+<div class="card" id="vit"><h2>3. Les vitesses</h2>
+<table><tr><th>Grandeur</th><th>Symbole</th><th>Unité</th></tr>
+<tr><td>Vitesse linéaire (moyenne ou instantanée)</td><td>V</td><td>m/s</td></tr>
+<tr><td>Fréquence de rotation</td><td>N</td><td>tr/min</td></tr>
+<tr><td>Vitesse angulaire</td><td>ω</td><td>rad/s</td></tr></table>
+<p class="f">ω = 2π × N / 60 &nbsp;&nbsp;&nbsp; V = ω × r</p>
+<p>🧮 N = <input class="r" id="N" value="1500"> tr/min, r = <input class="r" id="rr" value="0,05"> m → ω = <span class="res" id="w"></span> rad/s et V = <span class="res" id="V"></span> m/s</p>
+<h3>Le vecteur vitesse</h3>
+<p>On note <b>V(A,1/0)</b> la vitesse du point A appartenant à 1 dans son mouvement par rapport à 0. On le trace avec une <b>échelle</b> (… cm pour … m/s).</p>
+<ul><li><b>Cas général</b> : le vecteur vitesse est <b>tangent à la trajectoire</b>.</li>
+<li><b>Translation rectiligne</b> : il est <b>sur</b> la trajectoire.</li>
+<li><b>Rotation</b> : il est <b>perpendiculaire au rayon</b> et <b>proportionnel au rayon</b> (V = ω × r) → <a href="18_Methodes_graphiques_animees.html#triangle">méthode du triangle des vitesses ▶</a></li></ul></div>
+
+<div class="card" id="compo"><h2>4. Loi de composition</h2>
+<p class="f">Mvt(2/0) = Mvt(2/1) + Mvt(1/0) &nbsp;&nbsp;⇒&nbsp;&nbsp; V(A,2/0) = V(A,2/1) + V(A,1/0)</p>
+<table><tr><th>Vecteur</th><th>Nom</th></tr><tr><td>V(A,2/0)</td><td>vitesse <b>absolue</b></td></tr><tr><td>V(A,2/1)</td><td>vitesse <b>relative</b></td></tr><tr><td>V(A,1/0)</td><td>vitesse d'<b>entraînement</b></td></tr></table>
+<p>Exemple : un passager (2) marche dans un wagon (1) qui roule sur les rails (0).</p>
+<h3>1er cas — vitesse relative nulle (centre d'une articulation)</h3>
+<p>Dans le compresseur, il y a une articulation d'axe (B, z) entre 2 et 1, donc V(B,2/1) = 0 et <b>V(B,2/0) = V(B,1/0)</b>.</p>
+<h3>2e cas — vitesse relative non nulle : le vérin</h3>
+<p>La tige sort du corps : V(B,2/1) est sur l'axe du vérin. On construit un parallélogramme → <a href="18_Methodes_graphiques_animees.html#verin">voir pas à pas ▶</a></p>
+<h3>3e cas — vitesse relative non nulle : le glissement</h3>
+<p>Contact ponctuel : V(B,2/1) est dans le <b>plan tangent</b> au contact → <a href="18_Methodes_graphiques_animees.html#glissement">voir pas à pas ▶</a></p>
+<div class="retenir">🧠 Dans le parallélogramme, la vitesse <b>absolue</b> est la <b>diagonale</b> ; les vitesses relative et d'entraînement sont les <b>côtés</b>.</div></div>
+
+<div class="card" id="equi"><h2>5. Équiprojectivité</h2>
+<p>Pour deux points B et C d'un <b>même solide</b> : les projections de V(B) et de V(C) sur la droite (BC) sont <b>égales</b>.</p>
+<p>Utile pour trouver V(C,2/0) quand on connaît V(B,2/0) et le <b>support</b> de V(C,2/0) → <a href="18_Methodes_graphiques_animees.html#equi">voir pas à pas ▶</a></p></div>
+
+<div class="card" id="cir"><h2>6. Le centre instantané de rotation (CIR)</h2>
+<p>À un instant donné, tout mouvement plan peut être vu comme une <b>rotation</b> autour d'un point : le <b>centre instantané de rotation</b>, noté <b>I(2/0)</b>. Sa position change au cours du temps.</p>
+<div class="retenir">🧠 Le CIR est à l'<b>intersection des perpendiculaires aux vitesses</b> de deux points du solide.</div>
+<p>Dans le compresseur : on trace la perpendiculaire à V(B,2/0) en B (c'est la droite (AB)) et la perpendiculaire à V(C,2/0) en C (horizontale). Elles se coupent en <b>I(2/0)</b>. Ensuite, on applique la <b>méthode du triangle des vitesses</b> autour de I.</p>
+<figure><svg viewBox="0 0 520 300" width="520"><line x1="200" y1="20" x2="200" y2="290" stroke="#6b7785" stroke-dasharray="5 4"/>
+<line x1="200" y1="270" x2="242" y2="227" stroke="#1d2733" stroke-width="7"/><line x1="242" y1="227" x2="200" y2="85" stroke="#1d2733" stroke-width="5"/>
+<line x1="200" y1="270" x2="420" y2="45" stroke="#e8913a" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="140" y1="85" x2="470" y2="85" stroke="#e8913a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="381" cy="85" r="6" fill="#a32a39"/><text x="390" y="78" font-size="14" font-weight="700" fill="#a32a39">I(2/0)</text>
+<circle cx="200" cy="270" r="8" fill="#fff" stroke="#1d2733" stroke-width="2"/><g font-size="14" font-weight="700"><text x="176" y="275">A</text><text x="250" y="240">B</text><text x="180" y="80">C</text></g></svg>
+<figcaption>Le CIR de la bielle 2 : intersection de (AB) et de la perpendiculaire en C à la trajectoire du piston.</figcaption></figure></div>
+<p class="src">Source : cours « Cinématique graphique » (E. Salvan, esalvan.free.fr) — PDF d'origine dans les Archives.</p>
+<script>
+(function(){const n=x=>parseFloat(String(x).replace(',','.')),f=x=>String(+x.toFixed(3)).replace('.',',');
+function c(){const N=n(document.getElementById('N').value),r=n(document.getElementById('rr').value),w=2*Math.PI*N/60;document.getElementById('w').textContent=isNaN(w)?'—':f(w);document.getElementById('V').textContent=isNaN(w*r)?'—':f(w*r)}
+document.getElementById('N').oninput=c;document.getElementById('rr').oninput=c;c()})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq02" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

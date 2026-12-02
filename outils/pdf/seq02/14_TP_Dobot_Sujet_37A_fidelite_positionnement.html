@@ -1,0 +1,55 @@
+<!-- TP Dobot — sujet bac 37A : fidélité de positionnement | Séquence 2 · 2_d · Épreuve pratique du bac | Système pluritechnologique : bras de robot Dobot Magician -->
+<div class="card"><h2>🎯 Le problème posé</h2>
+<p>On veut savoir si le bras <b>Dobot Magician</b> revient <b>toujours au même endroit</b> quand il répète un mouvement. C'est la <b>fidélité de positionnement</b> (ou répétabilité).</p>
+<p>Le mouvement étudié est une <b>rotation autour de l'axe vertical de la base</b> du robot.</p>
+<div class="info">🧭 Tu vas comparer <b>trois valeurs</b> :<br>
+• la performance <b>attendue</b> (cahier des charges) → Δ<sub>attendu</sub><br>
+• la performance <b>mesurée</b> sur le vrai robot → Δ<sub>mesuré</sub><br>
+• la performance <b>simulée</b> avec Matlab → Δ<sub>simulé</sub></div>
+<p>👉 Garde le <a href="15_TP_Dobot_Dossier_ressources_37A.html"><b>dossier ressources 37A</b></a> ouvert dans un autre onglet.</p></div>
+
+<div class="card"><h2>1. Prise en main du système</h2>
+<p>À l'aide du dossier ressources, <b>mets en marche</b> le bras et lance le mouvement proposé (programme « Prise en main du système.py »).</p></div>
+
+<div class="card"><h2>2. Performance attendue (cahier des charges)</h2>
+<p>Dans le <b>diagramme des exigences</b>, relève la performance attendue en <b>mm</b>. Cette erreur autorisée s'appelle Δ<sub>attendu</sub>.</p>
+<p>Δ<sub>attendu</sub> = <input class="r" id="da"> mm</p></div>
+
+<div class="card"><h2>3. Performance mesurée (système réel)</h2>
+<p>On fait <b>10 mesures</b> de position avec le comparateur.</p>
+<ol><li>Réalise le <b>protocole expérimental</b> (dossier ressources, partie 3) et fais-le <b>vérifier par le professeur</b> (le jury, le jour du bac).</li>
+<li>Relève les <b>10 erreurs</b> lues sur le comparateur.</li>
+<li>Calcule l'<b>écart moyen</b> Δ<sub>mesuré</sub>.</li></ol>
+<table id="tm"><tr><th>Mesure</th><th>Erreur lue (mm)</th></tr></table>
+<p>Δ<sub>mesuré</sub> = somme des écarts ÷ nombre de relevés = <span class="res" id="dm">—</span></p>
+<p style="font-size:.9rem;color:var(--gris)">Le calcul se fait tout seul quand tu remplis le tableau (utilise la valeur absolue de chaque erreur).</p></div>
+
+<div class="card"><h2>4. Performance simulée (système virtuel)</h2>
+<ol type="a"><li>Dans le bloc <b>moteur pas à pas</b> du modèle Matlab, règle : le <b>nombre de phases</b>, l'<b>inductance</b>, la <b>résistance</b> et l'<b>angle de pas</b> (valeurs constructeur dans le dossier ressources).</li>
+<li>Lance la simulation et lis la <b>différence de position</b> entre le début et la fin du mouvement, en <b>degrés</b>.</li>
+<li>Calcule l'écart Δ<sub>simulé</sub> en mm au bout du bras, situé à <b>d = 210 mm</b> de l'axe :</li></ol>
+<p class="f">Δ<sub>simulé</sub> = 2π × d × θ / 360</p>
+<p>θ lu dans la simulation = <input class="r" id="th"> ° → Δ<sub>simulé</sub> = <span class="res" id="ds">—</span></p></div>
+
+<div class="card"><h2>5. Validation de la performance</h2>
+<p>Calcule les trois <b>écarts relatifs</b> :</p>
+<table><tr><th>Écart</th><th>Comparaison</th><th>Ma valeur</th></tr>
+<tr><td>ε<sub>1</sub></td><td>attendu / mesuré</td><td><input class="r"> %</td></tr>
+<tr><td>ε<sub>2</sub></td><td>mesuré / simulé</td><td><input class="r"> %</td></tr>
+<tr><td>ε<sub>3</sub></td><td>attendu / simulé</td><td><input class="r"> %</td></tr></table>
+<p class="f">écart relatif = |valeur 1 − valeur 2| ÷ valeur de référence × 100</p>
+<p><b>Conclus</b> : donne les <b>causes possibles</b> des écarts et réponds au problème : la répétabilité du bras permet-elle un positionnement efficace ?</p>
+<textarea placeholder="Ma conclusion…"></textarea>
+<div class="info">💡 Besoin d'aide pour analyser les écarts ? Voir la <a href="../seq07/12_Methode_Analyse_des_ecarts.html">méthode « Analyser les écarts »</a>.</div></div>
+<p class="src">Source : épreuve pratique du baccalauréat SI, sujet 37A (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const t=document.getElementById('tm');
+for(let i=1;i<=10;i++){const r=t.insertRow();r.innerHTML=`<td>${i}</td><td><input class="r m" inputmode="decimal"></td>`}
+const n=x=>parseFloat(String(x).replace(',','.')),fr=x=>x.toFixed(3).replace('.',',');
+function calc(){const v=[...document.querySelectorAll('input.m')].map(e=>n(e.value)).filter(x=>!isNaN(x));
+ document.getElementById('dm').textContent=v.length?fr(v.reduce((a,b)=>a+Math.abs(b),0)/v.length)+' mm ('+v.length+' relevé'+(v.length>1?'s':'')+')':'—';
+ const th=n(document.getElementById('th').value);document.getElementById('ds').textContent=isNaN(th)?'—':fr(2*Math.PI*210*th/360)+' mm'}
+document.addEventListener('input',calc);
+})();
+</script>
