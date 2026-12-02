@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les réseaux informatiques</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · 4_a · Apports de connaissances</div><h1>Les réseaux informatiques</h1><p>Classification, topologies, modèle OSI, composants, adressage IP, routeur, services</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#intro">1. Introduction</a><a href="#classe">2. Classification</a><a href="#topo">3. Topologies</a><a href="#osi">4. Modèle OSI</a><a href="#comp">5. Composants</a><a href="#sup">6. Supports</a><a href="#ip">7. Adressage IP</a><a href="#calc">🧮 Calculateur IP</a><a href="#rout">8. Routeur</a><a href="#serv">9. Services</a></div><br>
+
+<div class="card" id="intro"><h2>1. Introduction</h2>
+<p>Un réseau, c'est un <b>échange d'informations</b>. Un réseau informatique fonctionne comme un réseau d'humains, mais avec des machines : elles <b>communiquent</b>. Là où les humains ont un langage, les machines ont un <b>protocole</b>.</p>
+<p>Dans tout réseau, il y a au moins : un <b>émetteur</b> (source), un <b>récepteur</b> (destinataire) et un <b>canal</b> (support de communication) pour transporter le message.</p></div>
+
+<div class="card" id="classe"><h2>2. La classification des réseaux (selon leur portée)</h2>
+<table><tr><th>Réseau</th><th>Portée</th><th>Exemples</th></tr>
+<tr><td><b>Bus / réseau de terrain</b></td><td>une machine, un atelier : relie capteurs, actionneurs, automates ; protocoles robustes aux perturbations</td><td>bus CAN, I2C, DMX 512</td></tr>
+<tr><td><b>LAN</b> (Local Area Network)</td><td>une salle, une maison, un bâtiment, un site ; un même sous-réseau IP</td><td>réseau du lycée</td></tr>
+<tr><td><b>MAN</b> (Metropolitan Area Network)</td><td>un campus, une ville ; souvent en fibre optique</td><td>réseau d'une université</td></tr>
+<tr><td><b>WAN</b> (Wide Area Network)</td><td>un pays, un continent, la planète</td><td><b>Internet</b> (le plus grand WAN)</td></tr></table></div>
+
+<div class="card" id="topo"><h2>3. Les topologies (architecture du réseau)</h2>
+<div class="player"><button class="b" data-t="anneau">Anneau</button><button class="b alt" data-t="bus">Bus</button><button class="b alt" data-t="etoile">Étoile</button><button class="b alt" data-t="maille">Maillé</button></div>
+<figure><svg id="tp" viewBox="0 0 420 230" width="420"></svg></figure><div class="etxt" id="tpt"></div></div>
+
+<div class="card" id="osi"><h2>4. La communication : le modèle OSI</h2>
+<p>Les équipements échangent des <b>données numériques</b> selon des <b>protocoles</b> : des règles qui permettent à des machines différentes (systèmes d'exploitation différents) de se comprendre.</p>
+<p>Le <b>modèle OSI</b> (Open Systems Interconnection), proposé par l'ISO et normalisé en 1984, découpe la communication en <b>7 couches</b>. Clique sur une couche :</p>
+<div id="osil" style="display:grid;gap:4px;max-width:520px;margin:auto"></div><div class="etxt" id="osit" style="margin-top:8px">Clique sur une couche pour voir son rôle.</div>
+<h3>Encapsulation</h3>
+<p>À l'émission, chaque couche <b>ajoute ses informations</b> (un en-tête) autour des données de la couche du dessus : c'est l'<b>encapsulation</b>. À la réception, chaque couche enlève son en-tête : la <b>désencapsulation</b>. Dans un réseau local, le protocole de la couche 2 est <b>Ethernet</b>.</p></div>
+
+<div class="card" id="comp"><h2>5. Les composants d'un réseau</h2>
+<table><tr><th>Composant</th><th>Rôle</th><th>Couche OSI</th></tr>
+<tr><td><b>Carte réseau</b></td><td>interface entre l'ordinateur et le réseau ; code et décode le signal. Identifiée par une adresse <b>MAC</b> unique sur <b>48 bits</b>.</td><td>1–2</td></tr>
+<tr><td><b>Concentrateur</b> (hub)</td><td>répète chaque trame sur <b>tous</b> les ports : aucune protection des données</td><td>1</td></tr>
+<tr><td><b>Commutateur</b> (switch)</td><td>envoie chaque trame <b>uniquement</b> vers le port du destinataire, grâce aux adresses MAC</td><td>2</td></tr>
+<tr><td><b>Routeur</b></td><td>fait passer les paquets d'un réseau à un autre, selon sa <b>table de routage</b></td><td>3</td></tr></table>
+<h3>Comment le switch apprend</h3>
+<ol><li>Il reçoit une trame : il note l'<b>adresse MAC source</b> et le port d'arrivée dans sa <b>table</b>.</li>
+<li>Il cherche l'<b>adresse MAC destination</b> dans sa table : s'il ne la connaît pas (premier envoi), il envoie la trame sur <b>tous les ports</b> sauf celui d'arrivée ; sinon, il l'envoie <b>seulement</b> au destinataire.</li></ol></div>
+
+<div class="card" id="sup"><h2>6. Les supports de transmission</h2>
+<table><tr><th>Famille</th><th>Transmission</th><th>Exemples</th></tr><tr><td>Cuivre</td><td>électrique</td><td>câble à paires torsadées (le coaxial est obsolète)</td></tr><tr><td>Fibre optique</td><td>lumière</td><td>verre ou plastique</td></tr><tr><td>Air</td><td>ondes radio</td><td>Wi-Fi, Bluetooth, infrarouge</td></tr></table>
+<p>Câble Ethernet <b>droit</b> : relie deux équipements <b>différents</b> (PC ↔ switch). Câble <b>croisé</b> : relie deux équipements <b>semblables</b> (PC ↔ PC, switch ↔ switch).</p></div>
+
+<div class="card" id="ip"><h2>7. L'adressage IP</h2>
+<p>Chaque équipement a une adresse <b>IP</b> unique (logique) ; chaque carte réseau a une adresse <b>MAC</b> unique (physique).</p>
+<h3>Adresses publiques et privées</h3>
+<p>À la maison, seule la <b>box</b> a une adresse IP <b>publique</b> (donnée par le fournisseur d'accès, unique sur Internet). Les autres appareils ont des adresses <b>privées</b>, choisies dans ces plages (non routables sur Internet) :</p>
+<table><tr><th>Classe</th><th>Masque</th><th>Plage privée</th></tr><tr><td>A</td><td>255.0.0.0</td><td>10.0.0.0 à 10.255.255.255</td></tr><tr><td>B</td><td>255.255.0.0</td><td>172.16.0.0 à 172.31.255.255</td></tr><tr><td>C</td><td>255.255.255.0</td><td>192.168.0.0 à 192.168.255.255</td></tr></table>
+<h3>Format IPv4</h3>
+<p>Une adresse IPv4 = <b>4 octets = 32 bits</b>, écrite en <b>notation décimale pointée</b> : 10101100 00010000 00000100 00010100 → <b>172.16.4.20</b>.</p>
+<ul><li>La <b>partie réseau</b> (bits de gauche) est commune à tous les hôtes du réseau.</li><li>La <b>partie hôte</b> (bits de droite) est unique dans le réseau.</li></ul>
+<h3>Le masque de sous-réseau</h3>
+<p>Il a des <b>1</b> sur la partie réseau et des <b>0</b> sur la partie hôte. Notation <b>préfixe</b> : /24 = 255.255.255.0 (24 bits à 1).</p>
+<ul><li><b>Adresse réseau</b> = adresse IP <b>ET</b> masque (bit à bit).</li><li><b>Numéro d'hôte</b> = adresse IP <b>ET</b> (NON masque).</li></ul>
+<p>Exemple : 172.16.4.1 / 255.255.255.0 → réseau <b>172.16.4.0</b>, hôte n° <b>1</b>.</p>
+<table style="max-width:260px"><tr><th>A</th><th>B</th><th>A ET B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div>
+
+<div class="card" id="calc"><h2>🧮 Calculateur d'adresses IP</h2>
+<p>Adresse IP <input class="r" id="cip" value="172.16.4.1" style="width:150px"> / préfixe <input class="r" id="cpf" value="24" style="width:50px"></p>
+<table id="ctab"></table></div>
+
+<div class="card" id="rout"><h2>8. L'interconnexion des réseaux : le routeur</h2>
+<p>Le <b>routeur</b> relie <b>au moins deux réseaux</b>. Il reçoit des trames sur une interface, en extrait les <b>paquets IP</b>, consulte sa <b>table de routage</b> (la carte des réseaux qu'il connaît) et renvoie les paquets sur la bonne interface dans de nouvelles trames. Il travaille à la <b>couche 3</b>.</p></div>
+
+<div class="card" id="serv"><h2>9. TCP/IP et les services réseau</h2>
+<p>Le modèle <b>TCP/IP</b> (1974, 4 couches) s'est imposé à la place du modèle OSI. <b>IP</b> achemine les paquets ; <b>TCP</b> (transport) assure qu'ils arrivent bien.</p>
+<p>Un <b>service réseau</b> est une application de la couche Application (client-serveur ou pair à pair). Exemples :</p>
+<ul><li><b>DNS</b> : traduit un <b>nom de domaine</b> (www.exemple.fr) en <b>adresse IP</b>.</li><li><b>HTTP</b> : protocole du Web ; <b>HTTPS</b> = version sécurisée (SSL/TLS).</li></ul>
+<h3>Glossaire</h3>
+<ul><li><b>Point à point</b> : le câble ne relie que deux équipements.</li><li><b>Diffusion (broadcast)</b> : un message reçu sur un port est renvoyé sur tous les autres ports.</li></ul></div>
+<p class="src">Source : « Apports de connaissances — introduction aux réseaux » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+/* topologies */
+const T={anneau:['<b>Anneau</b> : chaque poste est relié au suivant, le dernier au premier. Chaque poste relaie les trames. Si un poste tombe en panne, l\'anneau peut être coupé.',n=>{let s='',P=[];for(let i=0;i<6;i++){const a=i/6*2*Math.PI-Math.PI/2;P.push([210+85*Math.cos(a),115+85*Math.sin(a)])}P.forEach((p,i)=>{const q=P[(i+1)%6];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#2f5d8f" stroke-width="3"/>`});return s+P.map(p=>pc(p)).join('')}],
+ bus:['<b>Bus</b> : tous les postes sont branchés sur un seul câble. Si un poste tombe en panne, le réseau continue de fonctionner. La longueur du câble est limitée.',n=>{let s=`<line x1="30" y1="115" x2="390" y2="115" stroke="#2f5d8f" stroke-width="4"/>`;[70,150,230,310].forEach((x,i)=>{const y=i%2?170:60;s+=`<line x1="${x}" y1="115" x2="${x}" y2="${y}" stroke="#2f5d8f" stroke-width="2"/>`+pc([x,y])});return s}],
+ etoile:['<b>Étoile</b> : tous les postes sont reliés à un équipement central (switch). C\'est la plus courante (Ethernet). La panne d\'un poste ne gêne pas les autres, mais si l\'équipement central tombe en panne, plus rien ne marche.',n=>{let s='',P=[];for(let i=0;i<6;i++){const a=i/6*2*Math.PI;P.push([210+90*Math.cos(a),115+90*Math.sin(a)])}P.forEach(p=>s+=`<line x1="210" y1="115" x2="${p[0]}" y2="${p[1]}" stroke="#2f5d8f" stroke-width="2"/>`);return s+`<rect x="185" y="100" width="50" height="30" rx="5" fill="#e8913a"/><text x="210" y="120" font-size="11" text-anchor="middle" fill="#fff">switch</text>`+P.map(p=>pc(p)).join('')}],
+ maille:['<b>Maillé</b> : les postes sont reliés entre eux par plusieurs chemins. L\'information peut passer par différents itinéraires (c\'est le cas d\'Internet). Inconvénient : beaucoup de liaisons.',n=>{let s='',P=[];for(let i=0;i<6;i++){const a=i/6*2*Math.PI;P.push([210+90*Math.cos(a),115+85*Math.sin(a)])}for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)s+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="#2f5d8f" stroke-width="1.5"/>`;return s+P.map(p=>pc(p)).join('')}]};
+function pc(p){return `<rect x="${p[0]-16}" y="${p[1]-12}" width="32" height="22" rx="3" fill="#fff" stroke="#1d2733" stroke-width="2"/><rect x="${p[0]-8}" y="${p[1]+10}" width="16" height="4" fill="#1d2733"/>`}
+function topo(k){document.getElementById('tp').innerHTML=T[k][1]();document.getElementById('tpt').innerHTML=T[k][0];document.querySelectorAll('[data-t]').forEach(b=>b.className='b'+(b.dataset.t===k?'':' alt'))}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>topo(b.dataset.t));topo('anneau');
+/* OSI */
+const O=[[7,'Application','Les logiciels de l\'utilisateur (navigateur, messagerie) : HTTP, DNS, FTP…'],[6,'Présentation','Mise en forme des données : codage, compression, chiffrement.'],[5,'Session','Ouvre, gère et ferme le dialogue entre deux applications.'],[4,'Transport','Découpe les données en <b>segments</b>, vérifie qu\'ils arrivent tous (TCP) ; utilise les ports.'],[3,'Réseau','Achemine les <b>paquets</b> d\'un réseau à l\'autre grâce aux adresses <b>IP</b> (routeur).'],[2,'Liaison de données','Transmet les <b>trames</b> entre machines voisines grâce aux adresses <b>MAC</b> (switch, Ethernet).'],[1,'Physique','Transmet les <b>bits</b> sur le support : câble, fibre, ondes (hub, carte réseau).']];
+const ol=document.getElementById('osil');O.forEach(([n,l,d],i)=>{const b=document.createElement('button');b.className='b alt';b.style.cssText=`border-radius:8px;background:hsl(${210-i*22},70%,${92-i*2}%);color:#1d2733`;b.innerHTML=`${n} — ${l}`;b.onclick=()=>{document.getElementById('osit').innerHTML=`<b>Couche ${n} : ${l}</b> — ${d}`};ol.appendChild(b)});
+/* calculateur IP */
+function ip2n(s){const p=s.trim().split('.').map(Number);if(p.length!==4||p.some(x=>!(x>=0&&x<=255)||!Number.isInteger(x)))return null;return((p[0]<<24)>>>0)+(p[1]<<16)+(p[2]<<8)+p[3]}
+const n2ip=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.'),bin=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].map(x=>x.toString(2).padStart(8,'0')).join('.');
+function calc(){const a=ip2n(cip.value),p=parseInt(cpf.value),t=document.getElementById('ctab');if(a===null||!(p>=1&&p<=30)){t.innerHTML='<tr><td>Entre une adresse IP valide et un préfixe entre 1 et 30.</td></tr>';return}
+ const m=p===0?0:(0xFFFFFFFF<<(32-p))>>>0,net=(a&m)>>>0,bc=(net|(~m>>>0))>>>0,h=(a&~m)>>>0,c=a>>>24,cl=c<128?'A':c<192?'B':c<224?'C':c<240?'D':'E';
+ t.innerHTML=[['Adresse IP',n2ip(a),bin(a)],['Masque (/'+p+')',n2ip(m),bin(m)],['<b>Adresse réseau</b> (IP ET masque)',n2ip(net),bin(net)],['Numéro d\'hôte',h,''],['Adresse de diffusion (broadcast)',n2ip(bc),bin(bc)],['Première adresse d\'hôte',n2ip(net+1),''],['Dernière adresse d\'hôte',n2ip(bc-1),''],['Nombre d\'hôtes possibles','2<sup>'+(32-p)+'</sup> − 2 = '+(2**(32-p)-2),''],['Classe (ancienne notation)',cl,'']].map(r=>`<tr><th>${r[0]}</th><td><b>${r[1]}</b></td><td style="font-family:monospace;font-size:.85rem">${r[2]}</td></tr>`).join('')}
+cip.oninput=calc;cpf.oninput=calc;calc();
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq04" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

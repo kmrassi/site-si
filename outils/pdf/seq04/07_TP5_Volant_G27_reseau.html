@@ -1,0 +1,64 @@
+<!-- TP5 Volant G27 : réseau et représentation des informations | Séquence 4 · 4_b · TP Terminale (2 h) | Comment le client et le serveur du volant communiquent-ils, et comment les données sont-elles codées ? -->
+<div class="card"><h2>Problématique</h2>
+<p>Le volant Logitech G27 didactisé permet à plusieurs groupes de mesurer et piloter <b>en même temps</b>, grâce à un fonctionnement <b>client / serveur</b>. Objectif : découvrir comment le client et le serveur communiquent, et comment les informations sont <b>codées</b>.</p>
+<table><tr><th>Matériel</th><td>volant + boîtier blanc relié au réseau ; plusieurs ordinateurs en réseau</td></tr><tr><th>Logiciels</th><td><b>ClientVolant</b> (avec le dossier technique) et <b>Wireshark</b> — installateur et fichiers Wireshark sur la page de la séquence 4</td></tr></table></div>
+
+<div class="card"><h2>Activité 1 — Lancer un pilotage depuis un poste client</h2>
+<ol><li>Vérifie que la LED <b>« État serveur »</b> du boîtier blanc est allumée (sinon, rebranche le volant).</li>
+<li>Lance <b>ClientVolant</b>, menu <b>Pilotage</b> : coche « Activation », choisis une <b>boucle fermée de position</b>, gain proportionnel <b>3000</b> (0 pour les autres), consigne en <b>échelon</b> de <b>100°</b>, durée d'acquisition <b>2 s</b>.</li>
+<li>Retourne dans le menu <b>Acquisition</b> et lance la mesure.</li></ol>
+<div class="q"><b class="n">1</b>Observe la courbe de l'angle du volant et de la consigne. Commente le comportement.<br>Le volant tourne d'un angle environ <input class="r" style="width:90px"> à la consigne de <input class="r" style="width:60px">°. Il est donc <input class="r" style="width:110px"> dans ce mode. On observe un léger <input class="r" style="width:110px"> et le volant ne <input class="r" style="width:200px">.</div>
+<div class="q"><b class="n">2</b>Quelles informations ont été envoyées du client (ton ordinateur) au serveur (boîtier) pour que le volant bouge ? Et du serveur vers le client ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 2 — Les paramètres du réseau</h2>
+<p>Le serveur (une carte <b>Raspberry Pi 2</b> dans le boîtier blanc) gère le réseau et récupère les mesures d'une carte <b>Arduino Mega</b>. Client et serveur dialoguent en <b>Ethernet TCP/IP</b> : le client doit être dans une plage IP compatible et connaître l'adresse IP du serveur.</p>
+<p>Dans une console Windows (tape <code>cmd</code> dans le menu Démarrer) :</p>
+<ul><li><code>ping VOLANT</code> (ou le nom de ton volant)</li><li><code>ipconfig /all</code></li></ul>
+<div class="q"><b class="n">3</b>Relève l'adresse IP du serveur et les caractéristiques de ton PC. Justifie que ton ordinateur peut dialoguer avec le serveur.
+<table><tr><td>IP du serveur</td><td><input class="r" id="ips" style="width:150px"></td></tr><tr><td>IP de ton PC</td><td><input class="r" id="ipp" style="width:150px"></td></tr><tr><td>Masque</td><td><input class="r" id="msk" style="width:150px" value="255.255.255.0"></td></tr><tr><td>Passerelle</td><td><input class="r" style="width:150px"></td></tr></table>
+<p id="memeres" style="font-weight:700"></p><textarea placeholder="Ma justification…"></textarea></div>
+<div class="info">Le serveur « écoute » le <b>port 9999</b>. Dès qu'il reçoit une donnée sur ce port, il la traite et répond au client.</div></div>
+
+<div class="card"><h2>Activité 3 — Les trames réseau avec Wireshark</h2>
+<div class="alerte">⚠️ À l'installation de Wireshark, accepte que <b>WinPCap</b> démarre automatiquement. Sinon : console DOS en administrateur → <code>sc start npf</code>.</div>
+<ol><li>Lance <b>Wireshark</b> → <b>Capture / Options</b> → « capture filter » : <code>host</code> + l'adresse IP du serveur. Coche « Connexion au réseau local » → <b>Start</b>.</li>
+<li>Lance une nouvelle mesure dans ClientVolant et <b>enregistre-la</b> (on s'en sert plus loin).</li><li>Dans Wireshark, clique sur <b>Stop</b>. Zone du haut : les trames ; zone du milieu : le détail ; zone du bas : le contenu en hexadécimal.</li></ol>
+<div class="q"><b class="n">4</b>Choisis une trame et observe son contenu. Compare avec le cours (repère les <b>20 octets</b> du protocole IP et les <b>20 octets</b> du protocole TCP).<textarea placeholder="On observe que le premier élément est l'adresse du destinataire, puis celle de la source et …"></textarea></div>
+<p>Filtre les trames qui contiennent des données : zone <b>Filter</b> → <code>data</code> → <b>Apply</b>. En cliquant sur <b>Data</b>, les données sont surlignées en bas. Les premières données sont du <b>texte</b> : chaque caractère est codé sur <b>1 octet</b> (2 symboles hexadécimaux) selon la table <b>ASCII</b>. Le code <b>0A</b> = nouvelle ligne.</p>
+<h3>🔤 Convertisseur ASCII ↔ hexadécimal</h3>
+<p>Texte : <input class="r" id="atx" value="OK" style="width:140px"> → hexadécimal : <span class="res" id="ahx"></span></p>
+<p>Hexadécimal : <input class="r" id="hx" value="41" style="width:180px"> → texte : <span class="res" id="htx"></span></p>
+<div class="q"><b class="n">5</b>Avec la table ASCII, vérifie la première donnée envoyée (<b>41</b> dans l'exemple). Quel code hexadécimal correspond au mot <b>OK</b> ? <input class="r" style="width:120px"></div>
+<div class="q"><b class="n">6</b>Retrouve le dialogue entre le client et le serveur jusqu'à l'envoi des données mesurées (au moins 5 trames).<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Représente ce dialogue par un <b>diagramme de séquence</b> (ou un algorigramme) : ce qui se passe dans ClientVolant et sur le serveur.<textarea style="min-height:120px"></textarea></div>
+<p>Les trames suivantes contiennent les mesures : le serveur envoie des <b>paquets de 11 réels codés sur 32 bits</b>. Un paquet de données ne peut pas dépasser <b>1500 octets</b> (sinon il est découpé).</p>
+<div class="q"><b class="n">8</b>Justifie que les données soient des <b>multiples de 44 octets</b>. Relève le nombre de données du premier paquet (il peut être coupé en 2).<textarea></textarea></div></div>
+
+<div class="card"><h2>Le codage des nombres réels (32 bits, IEEE 754)</h2>
+<p>L'instant de la mesure est codé sur les 4 premiers octets, par exemple <code>00 00 7d 45</code>. Windows range les octets en <b>« little endian »</b> (octet de poids faible à gauche) : le vrai code est <code>45 7d 00 00</code>.</p>
+<p>Un réel s'écrit <b>1,xxxx × 2<sup>y</sup></b> :</p>
+<ul><li><b>1 bit</b> de signe (0 = positif, 1 = négatif) ;</li><li><b>8 bits</b> pour l'exposant, codé avec un décalage : on code <b>y + 127</b> ;</li><li><b>23 bits</b> pour la mantisse réduite (les « xxxx ») : le 1er bit vaut 2<sup>−1</sup>, le 2e 2<sup>−2</sup>…</li></ul>
+<p>Exemple : 01000101 01111101 00000000 00000000 → signe 0 (positif), exposant 10001010 = 138 − 127 = <b>11</b>, mantisse 2⁻¹+2⁻²+2⁻³+2⁻⁴+2⁻⁵+2⁻⁷ = 0,9765625 → <b>1,9765625 × 2¹¹ = 4048</b>.</p>
+<h3>🧮 Décodeur pas à pas</h3>
+<p>4 octets tels que Wireshark les affiche : <input class="r" id="fx" value="00 00 7d 45" style="width:160px"> <label><input type="checkbox" id="le" checked> little endian (inverser l'ordre)</label></p>
+<div id="fdec" class="etxt"></div>
+<div class="q"><b class="n">9</b>Choisis les 4 premiers octets du paquet de 11 nombres suivant (exemple : <code>00 40 9c 45</code>). Écris-les en hexadécimal puis en binaire (dans le bon ordre), trouve le signe, l'exposant (− 127), la mantisse, puis le nombre transmis. Vérifie avec le décodeur.
+<p>Exposant = <input class="r" data-a="12" style="width:60px"> · nombre = <input class="r" data-a="5000"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">10</b>Ouvre le fichier de mesure enregistré avec le Bloc-notes. La 1re colonne est le temps. Vérifie que le premier temps vaut bien 4048 µs. Relève le temps suivant et soustrais le précédent : retrouves-tu le nombre décodé ?<textarea></textarea></div></div>
+<p class="src">Source : TP5 « Réseau et représentation des informations — volant G27 » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const ip2n=s=>{const p=s.trim().split('.').map(Number);return p.length===4&&p.every(x=>x>=0&&x<=255)?((p[0]<<24)>>>0)+(p[1]<<16)+(p[2]<<8)+p[3]:null};
+function mr(){const a=ip2n(ips.value),b=ip2n(ipp.value),m=ip2n(msk.value),e=document.getElementById('memeres');if(a===null||b===null||m===null){e.textContent='';return}
+ const same=((a&m)>>>0)===((b&m)>>>0);e.textContent=same?'✅ Même réseau : ils peuvent communiquer directement.':'❌ Réseaux différents : il faudrait passer par un routeur.';e.style.color=same?'#1f7a3d':'#a32a39'}
+['ips','ipp','msk'].forEach(i=>document.getElementById(i).oninput=mr);
+function asc(){ahx.textContent=[...atx.value].map(c=>c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0')).join(' ');
+ const h=hx.value.replace(/[^0-9a-fA-F]/g,'');htx.textContent=(h.match(/../g)||[]).map(x=>{const c=parseInt(x,16);return c===10?'⏎':c<32?'·':String.fromCharCode(c)}).join('')}
+atx.oninput=asc;hx.oninput=asc;asc();
+function fl(){let h=fx.value.replace(/[^0-9a-fA-F]/g,'');const d=document.getElementById('fdec');if(h.length!==8){d.innerHTML='Entre exactement 4 octets (8 symboles hexadécimaux).';return}
+ let by=h.match(/../g);if(le.checked)by=by.reverse();const bits=by.map(x=>parseInt(x,16).toString(2).padStart(8,'0')).join(''),s=bits[0],e=bits.slice(1,9),m=bits.slice(9),E=parseInt(e,2),M=[...m].reduce((a,b,i)=>a+(+b)*2**-(i+1),0),v=(s==='1'?-1:1)*(1+M)*2**(E-127);
+ const pw=[...m].map((b,i)=>b==='1'?'2<sup>−'+(i+1)+'</sup>':null).filter(Boolean).join(' + ')||'0';
+ d.innerHTML=`Ordre réel : <b>${by.join(' ').toUpperCase()}</b><br>Binaire : <code><span style="color:#a32a39">${s}</span> <span style="color:#1f7a3d">${e}</span> <span style="color:#2f5d8f">${m}</span></code><br>Signe : <b>${s==='0'?'+ (0)':'− (1)'}</b> · Exposant : ${e} = ${E} → ${E} − 127 = <b>${E-127}</b><br>Mantisse : ${pw} = <b>${String(+M.toFixed(10)).replace('.',',')}</b><br>Nombre = ${s==='1'?'−':''}${String(+(1+M).toFixed(10)).replace('.',',')} × 2<sup>${E-127}</sup> = <b>${String(+v.toPrecision(10)).replace('.',',')}</b>`}
+fx.oninput=fl;le.onchange=fl;fl();
+})();
+</script>

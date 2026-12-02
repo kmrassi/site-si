@@ -1,0 +1,50 @@
+<!-- TP IoT : App Inventor et Bluetooth | Séquence 4 · 4_b · TP | Programmer un objet connecté : piloter une LED à distance avec un smartphone -->
+<style>.blk{display:inline-block;border-radius:8px;padding:6px 10px;margin:3px 0;color:#fff;font-size:.9rem;line-height:1.5}.ev{background:#c88330}.set{background:#3a7a3a}.bt{background:#7a4fa0}.ind{margin-left:24px}pre{background:#0f2a1d;color:#d3f9d8;border-radius:10px;padding:10px 14px;overflow:auto;font-size:.88rem}</style>
+<div class="card"><h2>1. Introduction</h2>
+<p>Trois parties :</p><ol><li>créer l'application <b>App Inventor</b> qui pilote une LED à distance ;</li><li>écrire le programme <b>Arduino</b> qui gère le module Bluetooth ;</li><li>câbler la carte et <b>tester</b>.</li></ol>
+<p>Le smartphone et l'Arduino communiquent avec le module Bluetooth <b>HC-05</b>.</p>
+<figure><svg viewBox="0 0 560 110" width="560" font-size="12" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g fill="#fff" stroke="#1d2733" stroke-width="1.5"><rect x="10" y="30" width="110" height="50" rx="10"/><rect x="200" y="35" width="90" height="40" rx="5" fill="#e2ecfa"/><rect x="350" y="30" width="110" height="50" rx="5" fill="#e5f5ea"/><circle cx="520" cy="55" r="18" fill="#ffd43b"/></g>
+<text x="65" y="52" font-weight="700">Smartphone</text><text x="65" y="68">App Inventor</text><text x="245" y="60" font-weight="700">HC-05</text><text x="405" y="52" font-weight="700">Arduino</text><text x="405" y="68">programme</text><text x="520" y="59">LED</text>
+<path d="M120 55H200" stroke="#7a4fa0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/><path d="M290 55H350M460 55H502" stroke="#1d2733" stroke-width="2" marker-end="url(#a)"/><text x="160" y="45" fill="#7a4fa0">Bluetooth</text><text x="320" y="45">série</text></svg></figure></div>
+
+<div class="card"><h2>2. L'application</h2>
+<ol><li>Va sur <a href="http://ai2.appinventor.mit.edu" target="_blank" rel="noopener"><b>ai2.appinventor.mit.edu</b> ↗</a> (compte Gmail nécessaire) et passe en <b>Français</b>.</li>
+<li>Ouvre ton projet <b>« Piloter une lampe »</b> (<a href="08_TP_AppInventor_initiation.html">TP précédent</a>) et enregistre-le sous un nouveau nom : <b>PILOT_DEL_BT</b>.</li>
+<li>Ajoute deux images : le <b>logo Bluetooth</b> et le logo de l'application. Modifie le nom de l'application, l'icône et le titre.</li>
+<li>Sous le bandeau, ajoute un <b>arrangement horizontal</b> avec : une <b>Image</b> (logo Bluetooth), un <b>Sélectionneur de liste</b> (ListPicker, pour choisir l'appareil Bluetooth) et un <b>Bouton</b> (pour se déconnecter).</li>
+<li>Ajoute le composant non visible <b>ClientBluetooth</b> (dans « Connectivité »).</li></ol>
+<h3>Les blocs (exemple de programme)</h3>
+<div><span class="blk ev">quand <b>ListPicker1</b>.AvantPrise faire</span><br><span class="ind blk set">mettre ListPicker1.Éléments à <span class="blk bt">ClientBluetooth1.AdressesEtNoms</span></span></div><br>
+<div><span class="blk ev">quand <b>ListPicker1</b>.AprèsPrise faire</span><br><span class="ind blk bt">appeler ClientBluetooth1.Connecter adresse = ListPicker1.Sélection</span></div><br>
+<div><span class="blk ev">quand <b>BP_ON</b>.Clic faire</span><br><span class="ind blk bt">appeler ClientBluetooth1.EnvoyerTexte texte = « 1 »</span><br><span class="ind blk set">mettre LAMPE_ON.Visible à vrai · LAMPE_OFF.Visible à faux</span></div><br>
+<div><span class="blk ev">quand <b>BP_OFF</b>.Clic faire</span><br><span class="ind blk bt">appeler ClientBluetooth1.EnvoyerTexte texte = « 0 »</span><br><span class="ind blk set">mettre LAMPE_ON.Visible à faux · LAMPE_OFF.Visible à vrai</span></div><br>
+<div><span class="blk ev">quand <b>Bouton_Deconnecter</b>.Clic faire</span><br><span class="ind blk bt">appeler ClientBluetooth1.Déconnecter</span></div>
+<p style="font-size:.9rem;color:var(--gris)">Blocs reconstitués : le sujet papier peut utiliser d'autres noms ou caractères. L'important : l'application envoie un caractère que l'Arduino reconnaît.</p></div>
+
+<div class="card"><h2>3. Programme Arduino et câblage</h2>
+<p>Complète puis recopie le programme dans l'IDE Arduino. Fais <b>vérifier le câblage</b> par le professeur avant de brancher.</p>
+<pre>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial BT(10, 11);   // RX de l'Arduino (relié au TX du HC-05), TX de l'Arduino (relié au RX du HC-05)
+const int LED = …;           // broche de la LED
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  BT.begin(9600);            // vitesse par défaut du HC-05
+}
+
+void loop() {
+  if (BT.available()) {      // une donnée est arrivée ?
+    char c = BT.read();      // on la lit
+    if (c == '…') { digitalWrite(LED, HIGH); }
+    if (c == '…') { digitalWrite(LED, …); }
+  }
+}</pre>
+<table><tr><th>HC-05</th><th>Arduino</th></tr><tr><td>VCC</td><td>5 V</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>TXD</td><td>broche 10 (RX logiciel)</td></tr><tr><td>RXD</td><td>broche 11 (TX logiciel) — idéalement via un pont diviseur (le HC-05 attend 3,3 V)</td></tr></table>
+<p>LED : anode → broche choisie via une résistance de 220 Ω, cathode → GND.</p>
+<div class="q">Explique en 2 lignes comment l'information va du bouton du smartphone jusqu'à la LED.<textarea></textarea></div></div>
+
+<div class="card"><h2>4. Application au robot facteur 2.0 du challenge</h2>
+<p>Réutilise ton application pour <b>démarrer le programme du robot</b> à distance : quand l'Arduino reçoit le caractère de départ, il lance la mise en marche du robot. Complète le programme fourni par le professeur.</p>
+<textarea placeholder="Mes notes sur le programme du robot…" style="min-height:100px"></textarea></div>
+<p class="src">Source : activité « Objet connecté — App Inventor et Bluetooth » (PDF d'origine dans les Archives). Le programme Arduino et les blocs sont reconstitués.</p>

@@ -1,0 +1,51 @@
+<!-- TP Packet Tracer — niveau 2 : interconnexion de réseaux | Séquence 4 · 4_b · TP | Routeur, Wi-Fi, interconnexion de réseaux locaux, services DNS et HTTP -->
+<div class="info">🎯 Objectif : faire communiquer plusieurs réseaux locaux. Fais d'abord le <a href="05_TP_Packet_Tracer_niveau1.html">TP niveau 1</a>.</div>
+
+<div class="card"><h2>1. Le fonctionnement d'un routeur</h2>
+<p>Pour passer d'un réseau à un autre, il faut une <b>passerelle</b> : un appareil avec deux interfaces réseau. À la couche 3 du modèle OSI, cette passerelle s'appelle un <b>routeur</b>.</p>
+<figure><svg viewBox="0 0 560 120" width="560" font-size="12" text-anchor="middle">
+<g fill="#fff" stroke="#1d2733" stroke-width="1.5"><rect x="20" y="40" width="90" height="36" rx="4"/><rect x="450" y="40" width="90" height="36" rx="4"/></g><circle cx="280" cy="58" r="26" fill="#e8913a"/><text x="280" y="62" fill="#fff" font-weight="700">Router0</text>
+<line x1="110" y1="58" x2="254" y2="58" stroke="#1d2733" stroke-width="2"/><line x1="306" y1="58" x2="450" y2="58" stroke="#1d2733" stroke-width="2"/>
+<text x="65" y="63" font-weight="700">PC0</text><text x="495" y="63" font-weight="700">PC1</text><text x="65" y="95">192.168.1.1 /24</text><text x="495" y="95">172.18.0.1 /16</text><text x="190" y="48">Fa0/0 : 192.168.1.254</text><text x="375" y="48">Fa0/1 : 172.18.255.254</text></svg>
+<figcaption>Le réseau à construire (adresses à vérifier avec ton professeur).</figcaption></figure>
+<ol><li>Lance <b>Packet Tracer</b>.</li><li>Place les équipements : clique sur une catégorie (routeurs, switchs, hubs, terminaux, connexions, sans fil…), puis sur l'équipement, puis dans la zone de schéma.</li>
+<li>Relie les équipements : choisis la connexion, clique sur l'équipement et choisis le bon port (pour un PC en Ethernet : <b>FastEthernet</b>, pas RS232).</li>
+<li>Configure les adresses :<ul><li><b>PC</b> : clique dessus → onglet <b>Bureau</b> → <b>Configuration IP</b> → saisis l'adresse et le masque.</li>
+<li><b>Routeur</b> : clique dessus → onglet <b>Config</b> → interface <b>FastEthernet0/0</b> (puis 0/1) → <b>Port Status : On</b> → saisis l'adresse IP et le masque.</li></ul></li></ol>
+<div class="q"><b class="n">3</b>En mode <b>Simulation</b>, filtre tout sauf <b>ICMP</b> et <b>ARP</b>. Envoie un PDU de PC0 vers PC1. Décris ce que tu observes. Quel est le résultat ?<textarea></textarea></div>
+<div class="info">📘 Pour joindre le réseau de PC1, PC0 doit envoyer ses requêtes au routeur, sur son interface <b>192.168.1.254</b> : c'est la <b>passerelle par défaut</b> de PC0. Pour PC1, c'est <b>172.18.255.254</b>.</div>
+<div class="q"><b class="n">4</b>Configure la <b>passerelle par défaut</b> (Default Gateway) de PC0 et PC1, puis refais le test. Résultat ?<textarea></textarea></div>
+<div class="q"><b>Conclusion</b> — complète :<br>Un routeur fait transiter des paquets d'une <input class="r" style="width:180px"> vers une autre, selon sa table de routage. Il doit être connecté à au moins <input class="r" style="width:60px"> réseaux pour être utile. Sa table de routage mémorise les meilleures routes vers les <input class="r" style="width:150px">.</div></div>
+
+<div class="card"><h2>2. Un réseau sans fil (Wi-Fi)</h2>
+<ol><li>Nouveau fichier : place un <b>ordinateur portable</b> (Laptop-PT), un <b>serveur</b> (Server-PT) et un <b>point d'accès Wi-Fi</b> (AccessPoint-PT, dans « Périphériques sans fil »).</li>
+<li>En mode <b>Realtime</b>, envoie un PDU de Laptop0 vers Server0.</li></ol>
+<div class="q">Résultat ? Pourquoi selon toi ?<textarea></textarea></div>
+<ol start="3"><li>Clique sur le serveur → onglet <b>Physique</b>. <b>Éteins</b>-le (bouton), remplace par glisser-déposer la carte <b>PT-HOST-NM-1CFE</b> (Ethernet) par la carte <b>PT-HOST-NM-1W</b> (sans fil). <b>Rallume</b>-le.</li>
+<li>Onglet <b>Config</b> → interface <b>Wireless</b> → IP <b>Static</b> : <b>192.168.0.1</b> (le masque 255.255.255.0 se remplit). Le serveur est maintenant relié au point d'accès.</li>
+<li>Fais de même pour l'ordinateur portable, avec l'adresse <b>192.168.0.2</b> (réseau 192.168.0.0, poste n° 2).</li>
+<li>Ajoute une <b>tablette</b> (192.168.0.3) et un <b>PDA</b> (192.168.0.4) et configure-les.</li></ol>
+<div class="q">Envoie des PDU entre ces appareils. Communiquent-ils tous entre eux ?<textarea></textarea></div></div>
+
+<div class="card"><h2>3. Interconnexion de réseaux locaux</h2>
+<p>Ajoute un réseau de <b>4 postes</b> reliés par un <b>switch</b> (Switch-PT). Adresse réseau : <b>10.0.0.0/8</b>.</p>
+<ol><li>Adresses : PC0 <b>10.0.0.1</b>, PC1 <b>10.0.0.2</b>, PC2 <b>10.0.0.3</b>, PC3 <b>10.0.0.4</b>.</li><li>Fais 4 tests de connectivité entre ces PC et note le « dernier statut ».</li>
+<li>Ajoute et configure l'équipement qui fait communiquer les réseaux <b>192.168.0.0</b> et <b>10.0.0.0</b>. Quel équipement ? <input class="r" style="width:150px"></li>
+<li>Teste la connectivité entre des équipements des deux réseaux.</li></ol>
+<div class="q">Tous ces appareils communiquent-ils entre eux ?<textarea></textarea></div></div>
+
+<div class="card"><h2>4. Les services réseau : HTTP et DNS</h2>
+<ol><li>Ajoute un <b>serveur</b> dans le réseau 10.0.0.0 et donne-lui une adresse IP. Ce sera un serveur <b>Web</b>.</li>
+<li>Serveur → <b>Config</b> → <b>Services</b> → <b>HTTP</b> : vérifie qu'il est sur <b>ON</b>. Tu vois le code de la page <b>index.html</b>.</li>
+<li>Sur la tablette : <b>Bureau</b> → <b>Navigateur Web</b> → tape <code>http://adresse-IP-du-serveur</code> → <b>GO</b>.</li></ol>
+<div class="q">Que s'affiche-t-il ?<textarea></textarea></div>
+<ol start="4"><li>Sur le serveur, modifie le code de index.html : remplace le texte « Welcome to Cisco Packet Tracer… » par le texte de ton choix.</li><li>Depuis le portable, recharge la page.</li></ol>
+<div class="q">Que s'affiche-t-il ?<textarea></textarea></div>
+<ol start="6"><li>Sur le serveur sans fil (192.168.0.1) : <b>Config</b> → <b>Services</b> → <b>DNS</b>. Associe un <b>nom</b> à l'adresse IP de ton serveur Web, puis <b>ADD</b>.</li>
+<li>Sur le portable : <b>Bureau</b> → <b>Configuration IP</b> → <b>DNS Server</b> = adresse du serveur DNS.</li><li>Dans le navigateur du portable, tape le <b>nom</b> choisi. Recommence pour les autres postes.</li></ol></div>
+
+<div class="card"><h2>5. Synthèse du TP</h2>
+<p><b>Interconnexion de réseaux</b> : faire dialoguer des sous-réseaux isolés grâce à des concentrateurs, commutateurs et routeurs, pour former un réseau étendu.</p>
+<p><b>Routeur</b> : relie au moins deux réseaux ; extrait les paquets IP des trames reçues, consulte sa table de routage et les renvoie sur la bonne interface (couche 3).</p>
+<p><b>Services réseau</b> : applications de la couche Application (client-serveur ou pair à pair). <b>DNS</b> traduit un nom de domaine en adresse IP ; <b>HTTP</b> (et HTTPS, sécurisé) est le protocole du Web.</p></div>
+<p class="src">Source : TP « Interconnexion de réseaux — Packet Tracer niveau 2 » (PDF d'origine dans les Archives).</p>

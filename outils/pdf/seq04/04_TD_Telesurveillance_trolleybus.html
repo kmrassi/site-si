@@ -1,0 +1,45 @@
+<!-- TD Télésurveillance du réseau de trolleybus | Séquence 4 · 4_a · TD | Localisation des bus en temps réel et plan d'adressage IP -->
+<div class="card"><h2>1. Localisation des véhicules et information des voyageurs</h2>
+<ul><li>Chaque véhicule a un <b>ordinateur de bord</b> avec un récepteur <b>GPS</b>. Il se connecte au réseau de téléphonie mobile (<b>GSM/GPRS</b>).</li>
+<li>Toutes les <b>20 secondes</b>, il envoie au <b>centre de régulation</b> une trame : n° de véhicule, heure, position, vitesse…</li>
+<li>Le centre traite ces données et les envoie en temps réel (GSM/GPRS) vers les <b>bornes d'affichage</b> des arrêts. Les bornes affichent le temps d'attente ; si le réseau GSM est saturé, elles affichent l'heure théorique (grilles horaires téléchargées à chaque changement de période).</li>
+<li>Le centre envoie aussi les positions vers le <b>serveur</b> de l'application smartphone <b>« BusInfo Limoges »</b> : le client voit les bus les plus proches et le temps d'attente.</li></ul>
+<figure><svg viewBox="0 0 640 300" width="640" font-size="12" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g fill="#fff" stroke="#1d2733" stroke-width="1.5"><rect x="10" y="20" width="110" height="40" rx="6"/><rect x="10" y="130" width="110" height="40" rx="6"/><rect x="260" y="130" width="130" height="40" rx="6" fill="#e2ecfa"/><rect x="510" y="70" width="120" height="40" rx="6"/><rect x="510" y="190" width="120" height="40" rx="6"/><rect x="260" y="240" width="130" height="40" rx="6"/></g>
+<g font-weight="700"><text x="65" y="45">Satellites GPS</text><text x="65" y="155">Véhicule</text><text x="325" y="155">Centre de régulation</text><text x="570" y="95">Borne d'affichage</text><text x="570" y="215">Serveur BusInfo</text><text x="325" y="265">Smartphone client</text></g>
+<g stroke="#1d2733" stroke-width="1.5"><path d="M65 60V130" marker-end="url(#a)" stroke-dasharray="5 4"/><path d="M120 150H260" marker-end="url(#a)"/><path d="M390 145L510 95" marker-end="url(#a)"/><path d="M390 160L510 205" marker-end="url(#a)"/><path d="M510 220L390 255" marker-end="url(#a)"/><path d="M260 255H160V200" marker-end="url(#a)" stroke-dasharray="3 3"/></g>
+<g font-size="11" fill="#6b7785"><text x="100" y="95">signaux GPS</text><text x="190" y="142">GSM/GPRS</text><text x="455" y="110">GSM/GPRS</text><text x="455" y="195">Internet</text><text x="455" y="255">Internet / 3G</text></g></svg>
+<figcaption>Figure 1 (simplifiée) : échanges entre les acteurs.</figcaption></figure>
+<div class="q"><b class="n">Q1</b>Pour chaque message du diagramme de séquence, choisis son intitulé et coche son support :
+<p style="font-size:.9rem">Propositions : <b>a)</b> signaux GPS · <b>b)</b> trames de position des véhicules · <b>c)</b> information prochains bus à proximité du client · <b>d)</b> situation complète du réseau de bus en temps réel · <b>e)</b> situation de la ligne de bus en temps réel.</p>
+<table><tr><th>N°</th><th>Intitulé du message</th><th>Internet</th><th>GSM / téléphonie 3G</th><th>Radio GPRS (ou Wi-Fi)</th><th>Satellite GPS</th></tr>
+<tr><td>1</td><td>Grilles horaires locales</td><td></td><td></td><td>✔</td><td></td></tr><tr><td>2</td><td>Grilles horaires toutes lignes</td><td>✔</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>4</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>5</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>6</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>7</td><td>Informations locales actualisées</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>8</td><td>Localisation client</td><td>✔</td><td>✔</td><td></td><td></td></tr>
+<tr><td>9</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr></table>
+<p style="font-size:.9rem;color:var(--gris)">Le diagramme de séquence SysML complet est donné sur le sujet papier.</p></div></div>
+
+<div class="card"><h2>2. Le réseau de télésurveillance</h2>
+<p>Chaque véhicule a des équipements de sécurité (caméras…) dont l'état est collecté par un réseau <b>Wi-Fi</b> spécifique. Chaque véhicule a un <b>numéro à trois chiffres</b>.</p>
+<p>Adresse IP d'un véhicule : <b>10.0.y.z</b> · masque du réseau : <b>255.255.252.0</b></p>
+<div class="q"><b class="n">Q2</b>Écris en binaire l'adresse du véhicule <b>10.0.3.19</b> et le masque. Déduis-en les adresses possibles pour les hôtes (1 et 0 pour la partie réseau, x pour la partie hôte).
+<table style="font-family:monospace;font-size:.9rem"><tr><th></th><th>1er octet</th><th>2e octet</th><th>3e octet</th><th>4e octet</th></tr>
+<tr><th>@IP 10.0.3.19</th><td><input class="r b8" data-a="1010" style="width:90px"></td><td>0000 0000</td><td>0000 0011</td><td><input class="r b8" data-a="10011" style="width:90px"></td></tr>
+<tr><th>Masque</th><td><input class="r b8" data-a="11111111" style="width:90px"></td><td><input class="r b8" data-a="11111111" style="width:90px"></td><td><input class="r b8" data-a="11111100" style="width:90px"></td><td><input class="r b8" data-a="0" style="width:90px"></td></tr>
+<tr><th>@ hôtes</th><td>0000 1010</td><td>0000 0000</td><td>0000 00xx</td><td>xxxx xxxx</td></tr></table>
+<button class="b chk">Vérifier</button> <span style="font-size:.85rem;color:var(--gris)">(tu peux écrire avec ou sans espaces ; les 0 à gauche ne comptent pas)</span></div>
+<div class="q"><b class="n">Q3</b>Donne en décimal l'adresse de <b>diffusion</b> (broadcast) de ce réseau. Pourquoi ne doit-on pas la donner à un hôte ?
+<p>10.0.<input class="r" data-a="3" style="width:50px">.<input class="r" data-a="255" style="width:60px"> <button class="b chk">Vérifier</button></p><textarea></textarea></div>
+<div class="q"><b class="n">Q4</b>Plus petite et plus grande adresse d'hôte, en décimal :
+<p>de 10.0.<input class="r" data-a="0" style="width:50px">.<input class="r" data-a="1" style="width:50px"> à 10.0.<input class="r" data-a="3" style="width:50px">.<input class="r" data-a="254" style="width:60px"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">Q5</b>Combien d'hôtes (véhicules) peut-on adresser avec ce réseau ? <input class="r" data-a="1022"> <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Compte les bits « x » de la partie hôte, puis enlève l'adresse réseau et l'adresse de diffusion.</div></div>
+<p>En réalité, chaque véhicule a une adresse fixe <b>10.0.y.z</b> où <b>y</b> = chiffre des centaines du numéro et <b>z</b> = valeur de 0 à 99. Exemple : le véhicule n° 319 a l'adresse <b>10.0.3.19</b>.</p>
+<div class="q"><b class="n">Q6</b>Combien de véhicules peut-on adresser ainsi ? Combien d'adresses restent pour les caméras et équipements fixes ?
+<p>véhicules : <input class="r" data-a="400|399" data-t="0"> &nbsp; adresses restantes : <input class="r" data-a="622|623" data-t="0"> <button class="b chk">Vérifier</button></p><textarea placeholder="Mon raisonnement…"></textarea></div></div>
+<p class="src">Source : TD « Télésurveillance — réseau de trolleybus » (PDF d'origine dans les Archives).</p>
+

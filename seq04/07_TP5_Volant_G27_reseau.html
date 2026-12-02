@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP5 Volant G27 : réseau et représentation des informations</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · 4_b · TP Terminale (2 h)</div><h1>TP5 Volant G27 : réseau et représentation des informations</h1><p>Comment le client et le serveur du volant communiquent-ils, et comment les données sont-elles codées ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="card"><h2>Problématique</h2>
+<p>Le volant Logitech G27 didactisé permet à plusieurs groupes de mesurer et piloter <b>en même temps</b>, grâce à un fonctionnement <b>client / serveur</b>. Objectif : découvrir comment le client et le serveur communiquent, et comment les informations sont <b>codées</b>.</p>
+<table><tr><th>Matériel</th><td>volant + boîtier blanc relié au réseau ; plusieurs ordinateurs en réseau</td></tr><tr><th>Logiciels</th><td><b>ClientVolant</b> (avec le dossier technique) et <b>Wireshark</b> — installateur et fichiers Wireshark sur la page de la séquence 4</td></tr></table></div>
+
+<div class="card"><h2>Activité 1 — Lancer un pilotage depuis un poste client</h2>
+<ol><li>Vérifie que la LED <b>« État serveur »</b> du boîtier blanc est allumée (sinon, rebranche le volant).</li>
+<li>Lance <b>ClientVolant</b>, menu <b>Pilotage</b> : coche « Activation », choisis une <b>boucle fermée de position</b>, gain proportionnel <b>3000</b> (0 pour les autres), consigne en <b>échelon</b> de <b>100°</b>, durée d'acquisition <b>2 s</b>.</li>
+<li>Retourne dans le menu <b>Acquisition</b> et lance la mesure.</li></ol>
+<div class="q"><b class="n">1</b>Observe la courbe de l'angle du volant et de la consigne. Commente le comportement.<br>Le volant tourne d'un angle environ <input class="r" style="width:90px"> à la consigne de <input class="r" style="width:60px">°. Il est donc <input class="r" style="width:110px"> dans ce mode. On observe un léger <input class="r" style="width:110px"> et le volant ne <input class="r" style="width:200px">.</div>
+<div class="q"><b class="n">2</b>Quelles informations ont été envoyées du client (ton ordinateur) au serveur (boîtier) pour que le volant bouge ? Et du serveur vers le client ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 2 — Les paramètres du réseau</h2>
+<p>Le serveur (une carte <b>Raspberry Pi 2</b> dans le boîtier blanc) gère le réseau et récupère les mesures d'une carte <b>Arduino Mega</b>. Client et serveur dialoguent en <b>Ethernet TCP/IP</b> : le client doit être dans une plage IP compatible et connaître l'adresse IP du serveur.</p>
+<p>Dans une console Windows (tape <code>cmd</code> dans le menu Démarrer) :</p>
+<ul><li><code>ping VOLANT</code> (ou le nom de ton volant)</li><li><code>ipconfig /all</code></li></ul>
+<div class="q"><b class="n">3</b>Relève l'adresse IP du serveur et les caractéristiques de ton PC. Justifie que ton ordinateur peut dialoguer avec le serveur.
+<table><tr><td>IP du serveur</td><td><input class="r" id="ips" style="width:150px"></td></tr><tr><td>IP de ton PC</td><td><input class="r" id="ipp" style="width:150px"></td></tr><tr><td>Masque</td><td><input class="r" id="msk" style="width:150px" value="255.255.255.0"></td></tr><tr><td>Passerelle</td><td><input class="r" style="width:150px"></td></tr></table>
+<p id="memeres" style="font-weight:700"></p><textarea placeholder="Ma justification…"></textarea></div>
+<div class="info">Le serveur « écoute » le <b>port 9999</b>. Dès qu'il reçoit une donnée sur ce port, il la traite et répond au client.</div></div>
+
+<div class="card"><h2>Activité 3 — Les trames réseau avec Wireshark</h2>
+<div class="alerte">⚠️ À l'installation de Wireshark, accepte que <b>WinPCap</b> démarre automatiquement. Sinon : console DOS en administrateur → <code>sc start npf</code>.</div>
+<ol><li>Lance <b>Wireshark</b> → <b>Capture / Options</b> → « capture filter » : <code>host</code> + l'adresse IP du serveur. Coche « Connexion au réseau local » → <b>Start</b>.</li>
+<li>Lance une nouvelle mesure dans ClientVolant et <b>enregistre-la</b> (on s'en sert plus loin).</li><li>Dans Wireshark, clique sur <b>Stop</b>. Zone du haut : les trames ; zone du milieu : le détail ; zone du bas : le contenu en hexadécimal.</li></ol>
+<div class="q"><b class="n">4</b>Choisis une trame et observe son contenu. Compare avec le cours (repère les <b>20 octets</b> du protocole IP et les <b>20 octets</b> du protocole TCP).<textarea placeholder="On observe que le premier élément est l'adresse du destinataire, puis celle de la source et …"></textarea></div>
+<p>Filtre les trames qui contiennent des données : zone <b>Filter</b> → <code>data</code> → <b>Apply</b>. En cliquant sur <b>Data</b>, les données sont surlignées en bas. Les premières données sont du <b>texte</b> : chaque caractère est codé sur <b>1 octet</b> (2 symboles hexadécimaux) selon la table <b>ASCII</b>. Le code <b>0A</b> = nouvelle ligne.</p>
+<h3>🔤 Convertisseur ASCII ↔ hexadécimal</h3>
+<p>Texte : <input class="r" id="atx" value="OK" style="width:140px"> → hexadécimal : <span class="res" id="ahx"></span></p>
+<p>Hexadécimal : <input class="r" id="hx" value="41" style="width:180px"> → texte : <span class="res" id="htx"></span></p>
+<div class="q"><b class="n">5</b>Avec la table ASCII, vérifie la première donnée envoyée (<b>41</b> dans l'exemple). Quel code hexadécimal correspond au mot <b>OK</b> ? <input class="r" style="width:120px"></div>
+<div class="q"><b class="n">6</b>Retrouve le dialogue entre le client et le serveur jusqu'à l'envoi des données mesurées (au moins 5 trames).<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Représente ce dialogue par un <b>diagramme de séquence</b> (ou un algorigramme) : ce qui se passe dans ClientVolant et sur le serveur.<textarea style="min-height:120px"></textarea></div>
+<p>Les trames suivantes contiennent les mesures : le serveur envoie des <b>paquets de 11 réels codés sur 32 bits</b>. Un paquet de données ne peut pas dépasser <b>1500 octets</b> (sinon il est découpé).</p>
+<div class="q"><b class="n">8</b>Justifie que les données soient des <b>multiples de 44 octets</b>. Relève le nombre de données du premier paquet (il peut être coupé en 2).<textarea></textarea></div></div>
+
+<div class="card"><h2>Le codage des nombres réels (32 bits, IEEE 754)</h2>
+<p>L'instant de la mesure est codé sur les 4 premiers octets, par exemple <code>00 00 7d 45</code>. Windows range les octets en <b>« little endian »</b> (octet de poids faible à gauche) : le vrai code est <code>45 7d 00 00</code>.</p>
+<p>Un réel s'écrit <b>1,xxxx × 2<sup>y</sup></b> :</p>
+<ul><li><b>1 bit</b> de signe (0 = positif, 1 = négatif) ;</li><li><b>8 bits</b> pour l'exposant, codé avec un décalage : on code <b>y + 127</b> ;</li><li><b>23 bits</b> pour la mantisse réduite (les « xxxx ») : le 1er bit vaut 2<sup>−1</sup>, le 2e 2<sup>−2</sup>…</li></ul>
+<p>Exemple : 01000101 01111101 00000000 00000000 → signe 0 (positif), exposant 10001010 = 138 − 127 = <b>11</b>, mantisse 2⁻¹+2⁻²+2⁻³+2⁻⁴+2⁻⁵+2⁻⁷ = 0,9765625 → <b>1,9765625 × 2¹¹ = 4048</b>.</p>
+<h3>🧮 Décodeur pas à pas</h3>
+<p>4 octets tels que Wireshark les affiche : <input class="r" id="fx" value="00 00 7d 45" style="width:160px"> <label><input type="checkbox" id="le" checked> little endian (inverser l'ordre)</label></p>
+<div id="fdec" class="etxt"></div>
+<div class="q"><b class="n">9</b>Choisis les 4 premiers octets du paquet de 11 nombres suivant (exemple : <code>00 40 9c 45</code>). Écris-les en hexadécimal puis en binaire (dans le bon ordre), trouve le signe, l'exposant (− 127), la mantisse, puis le nombre transmis. Vérifie avec le décodeur.
+<p>Exposant = <input class="r" data-a="12" style="width:60px"> · nombre = <input class="r" data-a="5000"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">10</b>Ouvre le fichier de mesure enregistré avec le Bloc-notes. La 1re colonne est le temps. Vérifie que le premier temps vaut bien 4048 µs. Relève le temps suivant et soustrais le précédent : retrouves-tu le nombre décodé ?<textarea></textarea></div></div>
+<p class="src">Source : TP5 « Réseau et représentation des informations — volant G27 » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const ip2n=s=>{const p=s.trim().split('.').map(Number);return p.length===4&&p.every(x=>x>=0&&x<=255)?((p[0]<<24)>>>0)+(p[1]<<16)+(p[2]<<8)+p[3]:null};
+function mr(){const a=ip2n(ips.value),b=ip2n(ipp.value),m=ip2n(msk.value),e=document.getElementById('memeres');if(a===null||b===null||m===null){e.textContent='';return}
+ const same=((a&m)>>>0)===((b&m)>>>0);e.textContent=same?'✅ Même réseau : ils peuvent communiquer directement.':'❌ Réseaux différents : il faudrait passer par un routeur.';e.style.color=same?'#1f7a3d':'#a32a39'}
+['ips','ipp','msk'].forEach(i=>document.getElementById(i).oninput=mr);
+function asc(){ahx.textContent=[...atx.value].map(c=>c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0')).join(' ');
+ const h=hx.value.replace(/[^0-9a-fA-F]/g,'');htx.textContent=(h.match(/../g)||[]).map(x=>{const c=parseInt(x,16);return c===10?'⏎':c<32?'·':String.fromCharCode(c)}).join('')}
+atx.oninput=asc;hx.oninput=asc;asc();
+function fl(){let h=fx.value.replace(/[^0-9a-fA-F]/g,'');const d=document.getElementById('fdec');if(h.length!==8){d.innerHTML='Entre exactement 4 octets (8 symboles hexadécimaux).';return}
+ let by=h.match(/../g);if(le.checked)by=by.reverse();const bits=by.map(x=>parseInt(x,16).toString(2).padStart(8,'0')).join(''),s=bits[0],e=bits.slice(1,9),m=bits.slice(9),E=parseInt(e,2),M=[...m].reduce((a,b,i)=>a+(+b)*2**-(i+1),0),v=(s==='1'?-1:1)*(1+M)*2**(E-127);
+ const pw=[...m].map((b,i)=>b==='1'?'2<sup>−'+(i+1)+'</sup>':null).filter(Boolean).join(' + ')||'0';
+ d.innerHTML=`Ordre réel : <b>${by.join(' ').toUpperCase()}</b><br>Binaire : <code><span style="color:#a32a39">${s}</span> <span style="color:#1f7a3d">${e}</span> <span style="color:#2f5d8f">${m}</span></code><br>Signe : <b>${s==='0'?'+ (0)':'− (1)'}</b> · Exposant : ${e} = ${E} → ${E} − 127 = <b>${E-127}</b><br>Mantisse : ${pw} = <b>${String(+M.toFixed(10)).replace('.',',')}</b><br>Nombre = ${s==='1'?'−':''}${String(+(1+M).toFixed(10)).replace('.',',')} × 2<sup>${E-127}</sup> = <b>${String(+v.toPrecision(10)).replace('.',',')}</b>`}
+fx.oninput=fl;le.onchange=fl;fl();
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq04" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

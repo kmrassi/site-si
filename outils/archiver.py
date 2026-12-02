@@ -43,6 +43,22 @@ REMPLACE = {
  "1torGQgsRO6R1rxo4Ij75q_cOgDEUC9oS": ("seq03/12_Fiches_a_retenir.html#spectre", "Fiche interactive : fondamental et harmoniques"),
  "1AofuGDhIAQZAFGX-30GqIxs--BnGDD3h": ("seq03/12_Fiches_a_retenir.html#modul", "Fiche interactive : AM et FM animées"),
  "1uHVQ0FBFK36t1fzr9zD7xV3eqZ7aT_ww": ("seq03/12_Fiches_a_retenir.html#antenne", "Fiche interactive : calcul de la longueur d'onde"),
+ # Séquence 4
+ "1nMPV_NuNEMg6dZtuKU1tbiFdIHH7imz7": ("seq04/01_Activite_decouverte_reseaux.html", "9 animations vidéo et 21 questions — modèle OSI à remettre dans l'ordre"),
+ "1f2BaUUSPlHuGe2nKI_dvWNmN2GpyIVzd": ("seq04/02_Cours_Reseaux.html", "Classification, topologies animées, modèle OSI, composants, adressage — calculateur IP"),
+ "19GhIQL2US1BU7w9LqCNEZVfxYEiIXI-8": ("seq04/03_TD_Reseaux_adressage_IP.html", "Binaire ↔ décimal, classes, réseau d'un lycée — réponses vérifiées dans la page"),
+ "1qp3aB3Mv_uS6yhKeJO39A9VcOByP0rwX": ("seq04/04_TD_Telesurveillance_trolleybus.html", "Localisation des bus, plan d'adressage 10.0.y.z /22 — réponses vérifiées dans la page"),
+ "1h8K2r0jWI1-WruiGFr7lgg4D83Zkejpk": ("seq04/05_TP_Packet_Tracer_niveau1.html", "Deux PC en pair à pair : IP, MAC, ping, PDU en mode simulation"),
+ "1PtGiFlJRXS7LyMFpFMXT2ymWv0_Iq_Ek": ("seq04/06_TP_Packet_Tracer_niveau2.html", "Routeur et passerelle, Wi-Fi, interconnexion, services HTTP et DNS"),
+ "1UipIt8XhlccIDbf6zdNmAuVUEYGLmPtx": ("seq04/07_TP5_Volant_G27_reseau.html", "Client/serveur, Wireshark, ASCII, réels IEEE 754 — convertisseurs intégrés"),
+ "1hlgXuUJBcYpbyq4-1I0xMRY7-F3gB20p": ("seq04/08_TP_AppInventor_initiation.html", "Première application, puis « piloter une lampe » — blocs à reproduire"),
+ "1mwxiJhgoqesTvx51zhwGZH_bf9IyKiAo": ("seq04/09_TP_AppInventor_Bluetooth.html", "Smartphone → HC-05 → Arduino → LED : application, programme et câblage"),
+ "1NLjDpR0nPUm3pvDVaRt54RwcYg5JhT6x": ("seq04/10_Fiches_reseaux.html#synth", "Fiche"),
+ "1bgvisXLiv_CjvGecEKJjcOUpJ_C-r8Wd": ("seq04/10_Fiches_reseaux.html#r1", "Fiche"),
+ "1Qhp6ue-vLDOHJHcRVST74CAr29A65l2p": ("seq04/10_Fiches_reseaux.html#r2", "Fiche"),
+ "13fcLVlwmrsQs91pAbEdTdmbs1u5xcZVz": ("seq04/10_Fiches_reseaux.html#r3", "Fiche"),
+ "1lN_ZSPc-y0XIaf3OxVwyWEV280LcpjvE": ("seq04/10_Fiches_reseaux.html#r4", "Fiche"),
+ "1rQiiRFHtl8gnRSQdkaxXhEA0wwkKv54F": ("seq04/10_Fiches_reseaux.html#iot", "Fiche"),
 }
 
 src = open(IDX, encoding="utf-8").read()

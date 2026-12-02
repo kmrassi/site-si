@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD Adressage IP</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · 4_a · TD</div><h1>TD Adressage IP</h1><p>Adresse binaire et décimale pointée, classes, Net-ID et Host-ID</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="info">📘 Aide : le <a href="02_Cours_Reseaux.html#ip">cours, partie adressage IP</a>. Fais les calculs sur ta feuille, puis vérifie. Le <a href="02_Cours_Reseaux.html#calc">calculateur IP</a> sert seulement à vérifier à la fin !</div>
+
+<div class="card"><h2>Exercice 1 — L'adresse IP binaire et décimale pointée</h2>
+<p>Les adresses IP sont écrites avec <b>4 nombres décimaux</b> de 0 à 255. Mais les ordinateurs ne travaillent qu'en <b>binaire</b> : une adresse IP = 4 octets = <b>32 bits</b>.</p>
+<ul><li><b>BIT</b> : BInary digiT (chiffre binaire). <b>8 bits = 1 octet</b> (en anglais : 1 byte).</li><li><b>MSB</b> : bit de poids le plus fort (à gauche). <b>LSB</b> : bit de poids le plus faible (à droite).</li></ul>
+<p>Valeur de chaque bit d'un octet (on multiplie par 2 à chaque fois en allant vers la gauche) :</p>
+<table style="text-align:center"><tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<div class="q"><b class="n">1</b>Convertis l'adresse binaire en adresse décimale :
+<p style="font-family:monospace;font-size:1.05rem;text-align:center">11000000 . 10101000 . 00000001 . 00000001</p>
+<p style="text-align:center"><input class="r" data-a="192" style="width:60px"> . <input class="r" data-a="168" style="width:60px"> . <input class="r" data-a="1" style="width:60px"> . <input class="r" data-a="1" style="width:60px"> <button class="b chk">Vérifier</button></p></div>
+<h3>🧪 Entraîne-toi : clique sur les bits</h3>
+<div id="bits" style="text-align:center"></div><p style="text-align:center">Valeur décimale : <span class="res" id="bv">0</span></p></div>
+
+<div class="card"><h2>Exercice 2 — Net-ID et Host-ID selon les classes</h2>
+<p>Le début de l'adresse indique la <b>classe</b> :</p>
+<table><tr><th>Classe</th><th>1ers bits</th><th>Net-ID (réseau)</th><th>Host-ID (hôte)</th></tr>
+<tr><td>A</td><td><b>0</b>…</td><td>1er octet</td><td>3 derniers octets</td></tr><tr><td>B</td><td><b>10</b>…</td><td>2 premiers octets</td><td>2 derniers octets</td></tr><tr><td>C</td><td><b>110</b>…</td><td>3 premiers octets</td><td>dernier octet</td></tr></table>
+<div class="alerte">⚠️ Le Net-ID <b>127</b> (classe A) est inutilisable : c'est une adresse particulière (boucle locale, 127.0.0.1). Une adresse dont le Host-ID n'a que des <b>1</b> n'est pas utilisable pour un hôte : c'est l'adresse de <b>diffusion</b>.</div>
+<div class="q"><b class="n">1</b>Complète le tableau (premier octet de la première et de la dernière adresse réseau, nombres) :
+<table><tr><th>Classe</th><th>1re adresse réseau</th><th>Dernière adresse réseau</th><th>Nombre de réseaux</th><th>Hôtes par réseau</th></tr>
+<tr><td>A</td><td><input class="r" data-a="1" style="width:50px">.0.0.0</td><td><input class="r" data-a="126" style="width:50px">.0.0.0</td><td>2<sup>7</sup> − 2 = <input class="r" data-a="126" style="width:70px"></td><td>2<sup>24</sup> − 2 = <input class="r" data-a="16777214" style="width:110px"></td></tr>
+<tr><td>B</td><td><input class="r" data-a="128" style="width:50px">.0.0.0</td><td><input class="r" data-a="191" style="width:50px">.255.0.0</td><td>2<sup>14</sup> = <input class="r" data-a="16384" style="width:70px"></td><td>2<sup>16</sup> − 2 = <input class="r" data-a="65534" style="width:110px"></td></tr>
+<tr><td>C</td><td><input class="r" data-a="192" style="width:50px">.0.0.0</td><td><input class="r" data-a="223" style="width:50px">.255.255.0</td><td>2<sup>21</sup> = <input class="r" data-a="2097152" style="width:90px"></td><td>2<sup>8</sup> − 2 = <input class="r" data-a="254" style="width:110px"></td></tr></table>
+<button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — Le réseau d'un lycée</h2>
+<figure><svg viewBox="0 0 620 230" width="620" font-size="12" text-anchor="middle">
+<g fill="#eef3f9" stroke="#2f5d8f" stroke-width="2"><ellipse cx="110" cy="120" rx="95" ry="45"/><ellipse cx="510" cy="120" rx="100" ry="45"/></g>
+<text x="110" y="115" font-weight="700">Réseau du lycée</text><text x="110" y="132">172.16.0.0 / 16</text><text x="510" y="115" font-weight="700">Réseau SEN</text><text x="510" y="132">192.168.222.0 / 24</text>
+<circle cx="310" cy="120" r="30" fill="#e8913a"/><text x="310" y="124" fill="#fff" font-weight="700">R1</text><text x="310" y="170">routeur Netgear FVS318G</text>
+<line x1="205" y1="120" x2="280" y2="120" stroke="#1d2733" stroke-width="2"/><line x1="340" y1="120" x2="410" y2="120" stroke="#1d2733" stroke-width="2"/>
+<text x="245" y="110">WAN</text><text x="375" y="110">LAN</text><text x="240" y="60">172.16.123.111</text><text x="380" y="60">192.168.222.1</text>
+<rect x="470" y="185" width="80" height="26" rx="4" fill="#fff" stroke="#1d2733"/><text x="510" y="202">Poste prof</text><rect x="70" y="185" width="80" height="26" rx="4" fill="#fff" stroke="#1d2733"/><text x="110" y="202">Serv. WEB</text></svg></figure>
+<table><tr><th>Interface</th><th>@ MAC</th><th>@ IP</th></tr><tr><td>Poste prof</td><td>00:01:AE:34:56:66</td><td>192.168.222.60</td></tr><tr><td>LAN de R1</td><td>00:0C:EF:93:45:5E</td><td>192.168.222.1</td></tr><tr><td>WAN de R1</td><td>00:0C:EF:93:45:5F</td><td>172.16.123.111</td></tr><tr><td>Serveur WEB Admin</td><td>00:0D:58:62:EF:22</td><td>172.16.0.252</td></tr></table>
+<div class="q"><b class="n">3.1</b>Quelle est la <b>classe</b> du « Réseau SEN » ? Justifie. <select class="r" data-s="C" style="width:70px"><option>—</option><option>A</option><option>B</option><option>C</option></select><textarea placeholder="Justification…"></textarea></div>
+<div class="q"><b class="n">3.2</b>Combien de réseaux sont disponibles dans cette classe ? <input class="r" data-a="2097152" style="width:120px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3.3</b>Combien de machines peut-on connecter sur le « Réseau SEN » ? <input class="r" data-a="254"> <button class="b chk">Vérifier</button></div></div>
+<p class="src">Source : TD « Adressage IP » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const b=document.getElementById('bits');for(let i=7;i>=0;i--){const x=document.createElement('button');x.className='b alt';x.style.cssText='width:56px;margin:2px;font-family:monospace';x.dataset.v=2**i;x.innerHTML='0<br><small>'+2**i+'</small>';x.onclick=()=>{x.classList.toggle('alt');x.innerHTML=(x.classList.contains('alt')?'0':'1')+'<br><small>'+x.dataset.v+'</small>';document.getElementById('bv').textContent=[...b.children].filter(y=>!y.classList.contains('alt')).reduce((a,y)=>a+ +y.dataset.v,0)};b.appendChild(x)}
+document.querySelectorAll('select[data-s]').forEach(s=>s.onchange=()=>{s.style.background=s.value===s.dataset.s?'#e5f5ea':'#fbe4e6'})})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq04" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!-- TD Adressage IP | Séquence 4 · 4_a · TD | Adresse binaire et décimale pointée, classes, Net-ID et Host-ID -->
+<div class="info">📘 Aide : le <a href="02_Cours_Reseaux.html#ip">cours, partie adressage IP</a>. Fais les calculs sur ta feuille, puis vérifie. Le <a href="02_Cours_Reseaux.html#calc">calculateur IP</a> sert seulement à vérifier à la fin !</div>
+
+<div class="card"><h2>Exercice 1 — L'adresse IP binaire et décimale pointée</h2>
+<p>Les adresses IP sont écrites avec <b>4 nombres décimaux</b> de 0 à 255. Mais les ordinateurs ne travaillent qu'en <b>binaire</b> : une adresse IP = 4 octets = <b>32 bits</b>.</p>
+<ul><li><b>BIT</b> : BInary digiT (chiffre binaire). <b>8 bits = 1 octet</b> (en anglais : 1 byte).</li><li><b>MSB</b> : bit de poids le plus fort (à gauche). <b>LSB</b> : bit de poids le plus faible (à droite).</li></ul>
+<p>Valeur de chaque bit d'un octet (on multiplie par 2 à chaque fois en allant vers la gauche) :</p>
+<table style="text-align:center"><tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<div class="q"><b class="n">1</b>Convertis l'adresse binaire en adresse décimale :
+<p style="font-family:monospace;font-size:1.05rem;text-align:center">11000000 . 10101000 . 00000001 . 00000001</p>
+<p style="text-align:center"><input class="r" data-a="192" style="width:60px"> . <input class="r" data-a="168" style="width:60px"> . <input class="r" data-a="1" style="width:60px"> . <input class="r" data-a="1" style="width:60px"> <button class="b chk">Vérifier</button></p></div>
+<h3>🧪 Entraîne-toi : clique sur les bits</h3>
+<div id="bits" style="text-align:center"></div><p style="text-align:center">Valeur décimale : <span class="res" id="bv">0</span></p></div>
+
+<div class="card"><h2>Exercice 2 — Net-ID et Host-ID selon les classes</h2>
+<p>Le début de l'adresse indique la <b>classe</b> :</p>
+<table><tr><th>Classe</th><th>1ers bits</th><th>Net-ID (réseau)</th><th>Host-ID (hôte)</th></tr>
+<tr><td>A</td><td><b>0</b>…</td><td>1er octet</td><td>3 derniers octets</td></tr><tr><td>B</td><td><b>10</b>…</td><td>2 premiers octets</td><td>2 derniers octets</td></tr><tr><td>C</td><td><b>110</b>…</td><td>3 premiers octets</td><td>dernier octet</td></tr></table>
+<div class="alerte">⚠️ Le Net-ID <b>127</b> (classe A) est inutilisable : c'est une adresse particulière (boucle locale, 127.0.0.1). Une adresse dont le Host-ID n'a que des <b>1</b> n'est pas utilisable pour un hôte : c'est l'adresse de <b>diffusion</b>.</div>
+<div class="q"><b class="n">1</b>Complète le tableau (premier octet de la première et de la dernière adresse réseau, nombres) :
+<table><tr><th>Classe</th><th>1re adresse réseau</th><th>Dernière adresse réseau</th><th>Nombre de réseaux</th><th>Hôtes par réseau</th></tr>
+<tr><td>A</td><td><input class="r" data-a="1" style="width:50px">.0.0.0</td><td><input class="r" data-a="126" style="width:50px">.0.0.0</td><td>2<sup>7</sup> − 2 = <input class="r" data-a="126" style="width:70px"></td><td>2<sup>24</sup> − 2 = <input class="r" data-a="16777214" style="width:110px"></td></tr>
+<tr><td>B</td><td><input class="r" data-a="128" style="width:50px">.0.0.0</td><td><input class="r" data-a="191" style="width:50px">.255.0.0</td><td>2<sup>14</sup> = <input class="r" data-a="16384" style="width:70px"></td><td>2<sup>16</sup> − 2 = <input class="r" data-a="65534" style="width:110px"></td></tr>
+<tr><td>C</td><td><input class="r" data-a="192" style="width:50px">.0.0.0</td><td><input class="r" data-a="223" style="width:50px">.255.255.0</td><td>2<sup>21</sup> = <input class="r" data-a="2097152" style="width:90px"></td><td>2<sup>8</sup> − 2 = <input class="r" data-a="254" style="width:110px"></td></tr></table>
+<button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — Le réseau d'un lycée</h2>
+<figure><svg viewBox="0 0 620 230" width="620" font-size="12" text-anchor="middle">
+<g fill="#eef3f9" stroke="#2f5d8f" stroke-width="2"><ellipse cx="110" cy="120" rx="95" ry="45"/><ellipse cx="510" cy="120" rx="100" ry="45"/></g>
+<text x="110" y="115" font-weight="700">Réseau du lycée</text><text x="110" y="132">172.16.0.0 / 16</text><text x="510" y="115" font-weight="700">Réseau SEN</text><text x="510" y="132">192.168.222.0 / 24</text>
+<circle cx="310" cy="120" r="30" fill="#e8913a"/><text x="310" y="124" fill="#fff" font-weight="700">R1</text><text x="310" y="170">routeur Netgear FVS318G</text>
+<line x1="205" y1="120" x2="280" y2="120" stroke="#1d2733" stroke-width="2"/><line x1="340" y1="120" x2="410" y2="120" stroke="#1d2733" stroke-width="2"/>
+<text x="245" y="110">WAN</text><text x="375" y="110">LAN</text><text x="240" y="60">172.16.123.111</text><text x="380" y="60">192.168.222.1</text>
+<rect x="470" y="185" width="80" height="26" rx="4" fill="#fff" stroke="#1d2733"/><text x="510" y="202">Poste prof</text><rect x="70" y="185" width="80" height="26" rx="4" fill="#fff" stroke="#1d2733"/><text x="110" y="202">Serv. WEB</text></svg></figure>
+<table><tr><th>Interface</th><th>@ MAC</th><th>@ IP</th></tr><tr><td>Poste prof</td><td>00:01:AE:34:56:66</td><td>192.168.222.60</td></tr><tr><td>LAN de R1</td><td>00:0C:EF:93:45:5E</td><td>192.168.222.1</td></tr><tr><td>WAN de R1</td><td>00:0C:EF:93:45:5F</td><td>172.16.123.111</td></tr><tr><td>Serveur WEB Admin</td><td>00:0D:58:62:EF:22</td><td>172.16.0.252</td></tr></table>
+<div class="q"><b class="n">3.1</b>Quelle est la <b>classe</b> du « Réseau SEN » ? Justifie. <select class="r" data-s="C" style="width:70px"><option>—</option><option>A</option><option>B</option><option>C</option></select><textarea placeholder="Justification…"></textarea></div>
+<div class="q"><b class="n">3.2</b>Combien de réseaux sont disponibles dans cette classe ? <input class="r" data-a="2097152" style="width:120px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3.3</b>Combien de machines peut-on connecter sur le « Réseau SEN » ? <input class="r" data-a="254"> <button class="b chk">Vérifier</button></div></div>
+<p class="src">Source : TD « Adressage IP » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const b=document.getElementById('bits');for(let i=7;i>=0;i--){const x=document.createElement('button');x.className='b alt';x.style.cssText='width:56px;margin:2px;font-family:monospace';x.dataset.v=2**i;x.innerHTML='0<br><small>'+2**i+'</small>';x.onclick=()=>{x.classList.toggle('alt');x.innerHTML=(x.classList.contains('alt')?'0':'1')+'<br><small>'+x.dataset.v+'</small>';document.getElementById('bv').textContent=[...b.children].filter(y=>!y.classList.contains('alt')).reduce((a,y)=>a+ +y.dataset.v,0)};b.appendChild(x)}
+document.querySelectorAll('select[data-s]').forEach(s=>s.onchange=()=>{s.style.background=s.value===s.dataset.s?'#e5f5ea':'#fbe4e6'})})();
+</script>

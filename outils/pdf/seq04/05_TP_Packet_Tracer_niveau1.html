@@ -1,0 +1,42 @@
+<!-- TP Packet Tracer — niveau 1 : deux ordinateurs en réseau | Séquence 4 · 4_b · TP | Découvrir l'adresse IP, l'adresse MAC et tester une connexion -->
+<div class="card"><h2>1. Introduction</h2>
+<p>Pour que 2 ordinateurs échangent des informations, on les relie : on crée un réseau <b>pair à pair</b> (peer-to-peer). Mais cela ne suffit pas : chaque machine doit avoir une <b>adresse unique</b>, comme une maison. Objectif : découvrir cette adresse.</p>
+<p>On utilise le logiciel <b>Cisco Packet Tracer</b>.</p></div>
+
+<div class="card"><h2>2. Simuler une communication entre 2 ordinateurs</h2>
+<h3>Étape 1 — Insérer un ordinateur</h3>
+<p>En bas à gauche, choisis la catégorie <b>« Terminaux »</b> (End Devices), puis l'ordinateur <b>PC</b>, et clique dans la zone de travail. L'ordinateur <b>PC0</b> apparaît.</p>
+<h3>Étape 2 — Lui donner une adresse</h3>
+<ol><li>Clique sur <b>PC0</b>, onglet <b>« Bureau »</b> (Desktop), puis <b>« Configuration IP »</b>.</li><li>Dans « IP Address », tape <b>192.168.1.1</b>.</li><li>Clique dans le champ « Subnet Mask » : il se remplit tout seul (<b>255.255.255.0</b>).</li></ol>
+<div class="info">📘 <b>IP</b> = Internet Protocol. Un <b>protocole</b> est un ensemble de règles pour faire communiquer des équipements. L'<b>adresse IP</b> est unique dans un réseau. Le <b>masque de sous-réseau</b> sépare le numéro du réseau et le numéro de la machine.</div>
+<h3>Étape 3 — Vérifier l'adresse</h3>
+<ol><li>Clique sur PC0 → onglet <b>« Bureau »</b> → <b>« Invite de commande »</b> (Command Prompt).</li><li>Tape <code>ipconfig</code> puis Entrée.</li></ol>
+<div class="q">Adresse IP lue : <input class="r" style="width:160px"></div>
+<ol start="3"><li>Tape <code>ipconfig /all</code> puis Entrée. Une nouvelle adresse apparaît :</li></ol>
+<div class="q">Adresse physique de PC0 : <input class="r" style="width:200px" placeholder="____.____.____"></div>
+<div class="info">C'est l'<b>adresse MAC</b> : l'adresse physique unique de la carte réseau. Sa première moitié indique le <b>constructeur</b>. Une carte réseau, un routeur, un switch, une clé Wi-Fi ont une adresse MAC.</div>
+<h3>Étape 4 — Ajouter un deuxième ordinateur</h3>
+<p>Refais les étapes 1 et 2 avec l'adresse <b>192.168.1.2</b>, puis vérifie avec l'étape 3.</p>
+<div class="q">Adresse physique de PC1 : <input class="r" style="width:200px" placeholder="____.____.____"></div>
+<h3>Étape 5 — Relier les deux ordinateurs</h3>
+<p>Catégorie <b>« Connexions »</b> (éclair), choisis le <b>câble croisé</b> (Copper Cross-Over), clique sur PC0 → <b>FastEthernet0</b>, puis sur PC1 → <b>FastEthernet0</b>. Des <b>points verts</b> = connexion réussie.</p>
+<div class="info">On utilise un câble <b>croisé</b> car les deux machines sont de la même catégorie (deux PC). Un réseau <b>pair à pair</b> permet de partager directement des fichiers sans serveur central.</div>
+<h3>Étape 6 — Tester avec la commande ping</h3>
+<p>Sur PC0, dans l'invite de commande, tape <code>ping 192.168.1.2</code>.</p>
+<div class="q">D'après le résultat :
+<table><tr><td>Quel ordinateur est l'<b>émetteur</b> ?</td><td><input class="r" style="width:150px"></td></tr><tr><td>Quel ordinateur est le <b>récepteur</b> ?</td><td><input class="r" style="width:150px"></td></tr>
+<tr><td>Quel type d'information ont-ils échangé ?</td><td><input class="r" style="width:220px"></td></tr><tr><td>Que signifie « byte » ? (cherche sur Internet)</td><td><input class="r" style="width:220px"></td></tr>
+<tr><td>Taille d'un paquet en bytes ? en octets ?</td><td><input class="r" style="width:150px"></td></tr><tr><td>Temps moyen d'envoi d'un paquet ?</td><td><input class="r" style="width:150px"></td></tr>
+<tr><td>Le récepteur a-t-il tout reçu ? Quelle information le confirme ?</td><td><input class="r" style="width:220px"></td></tr></table></div>
+<h3>Étape 7 — Envoyer un PDU</h3>
+<p>Un <b>PDU</b> (Protocol Data Unit) est un bloc d'informations qui circule sur le réseau : ici, c'est le message.</p>
+<ol><li>Clique sur l'icône <b>« Add Simple PDU »</b> (enveloppe fermée).</li><li>Clique sur l'émetteur, puis sur le destinataire. Le résultat s'affiche sous <b>« Realtime »</b>.</li></ol>
+<div class="q">Le PDU a-t-il été reçu ? Quelle information le montre ? As-tu eu le temps de voir quelque chose ? Pourquoi ?<textarea></textarea></div>
+<p>Refais la même chose en mode <b>« Simulation »</b> :</p>
+<ol><li>Clique sur <b>« Simulation »</b> (en bas à droite).</li><li>« Éditer filtres » : décoche « montrer tout » et coche <b>uniquement ICMP</b>.</li><li>Clique sur <b>« Capture automatique / jouer »</b> et observe. (« Capture / faire suivre » = mode pas à pas ; « Effacer » pour recommencer.)</li></ol>
+<div class="q">Qu'observes-tu ? Combien d'échanges y a-t-il eu ?<textarea></textarea></div>
+<p>Quand l'échange est fini (coche verte), clique sur le PDU pour l'ouvrir, onglet <b>« Modèle OSI »</b> :</p>
+<div class="q"><table>
+<tr><td>Couche 3 : quel type d'adresse lit-on ?</td><td><input class="r" style="width:150px"></td></tr><tr><td>Adresse source (Src. IP) — de quel PC s'agit-il ?</td><td><input class="r" style="width:200px"></td></tr><tr><td>Adresse destination (Dest. IP) — de quel PC ?</td><td><input class="r" style="width:200px"></td></tr>
+<tr><td>Couche 2 : quel type d'adresse lit-on ?</td><td><input class="r" style="width:150px"></td></tr><tr><td>Note ces adresses (source → destination)</td><td><input class="r" style="width:260px"></td></tr><tr><td>Sont-elles identiques aux adresses MAC de PC0 et PC1 ?</td><td><select class="r" style="width:80px"><option>—</option><option>OK</option><option>NOK</option></select></td></tr></table></div></div>
+<p class="src">Source : TP « Les réseaux informatiques — Packet Tracer niveau 1 » (PDF d'origine dans les Archives).</p>

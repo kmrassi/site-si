@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD Télésurveillance du réseau de trolleybus</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · 4_a · TD</div><h1>TD Télésurveillance du réseau de trolleybus</h1><p>Localisation des bus en temps réel et plan d'adressage IP</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="card"><h2>1. Localisation des véhicules et information des voyageurs</h2>
+<ul><li>Chaque véhicule a un <b>ordinateur de bord</b> avec un récepteur <b>GPS</b>. Il se connecte au réseau de téléphonie mobile (<b>GSM/GPRS</b>).</li>
+<li>Toutes les <b>20 secondes</b>, il envoie au <b>centre de régulation</b> une trame : n° de véhicule, heure, position, vitesse…</li>
+<li>Le centre traite ces données et les envoie en temps réel (GSM/GPRS) vers les <b>bornes d'affichage</b> des arrêts. Les bornes affichent le temps d'attente ; si le réseau GSM est saturé, elles affichent l'heure théorique (grilles horaires téléchargées à chaque changement de période).</li>
+<li>Le centre envoie aussi les positions vers le <b>serveur</b> de l'application smartphone <b>« BusInfo Limoges »</b> : le client voit les bus les plus proches et le temps d'attente.</li></ul>
+<figure><svg viewBox="0 0 640 300" width="640" font-size="12" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g fill="#fff" stroke="#1d2733" stroke-width="1.5"><rect x="10" y="20" width="110" height="40" rx="6"/><rect x="10" y="130" width="110" height="40" rx="6"/><rect x="260" y="130" width="130" height="40" rx="6" fill="#e2ecfa"/><rect x="510" y="70" width="120" height="40" rx="6"/><rect x="510" y="190" width="120" height="40" rx="6"/><rect x="260" y="240" width="130" height="40" rx="6"/></g>
+<g font-weight="700"><text x="65" y="45">Satellites GPS</text><text x="65" y="155">Véhicule</text><text x="325" y="155">Centre de régulation</text><text x="570" y="95">Borne d'affichage</text><text x="570" y="215">Serveur BusInfo</text><text x="325" y="265">Smartphone client</text></g>
+<g stroke="#1d2733" stroke-width="1.5"><path d="M65 60V130" marker-end="url(#a)" stroke-dasharray="5 4"/><path d="M120 150H260" marker-end="url(#a)"/><path d="M390 145L510 95" marker-end="url(#a)"/><path d="M390 160L510 205" marker-end="url(#a)"/><path d="M510 220L390 255" marker-end="url(#a)"/><path d="M260 255H160V200" marker-end="url(#a)" stroke-dasharray="3 3"/></g>
+<g font-size="11" fill="#6b7785"><text x="100" y="95">signaux GPS</text><text x="190" y="142">GSM/GPRS</text><text x="455" y="110">GSM/GPRS</text><text x="455" y="195">Internet</text><text x="455" y="255">Internet / 3G</text></g></svg>
+<figcaption>Figure 1 (simplifiée) : échanges entre les acteurs.</figcaption></figure>
+<div class="q"><b class="n">Q1</b>Pour chaque message du diagramme de séquence, choisis son intitulé et coche son support :
+<p style="font-size:.9rem">Propositions : <b>a)</b> signaux GPS · <b>b)</b> trames de position des véhicules · <b>c)</b> information prochains bus à proximité du client · <b>d)</b> situation complète du réseau de bus en temps réel · <b>e)</b> situation de la ligne de bus en temps réel.</p>
+<table><tr><th>N°</th><th>Intitulé du message</th><th>Internet</th><th>GSM / téléphonie 3G</th><th>Radio GPRS (ou Wi-Fi)</th><th>Satellite GPS</th></tr>
+<tr><td>1</td><td>Grilles horaires locales</td><td></td><td></td><td>✔</td><td></td></tr><tr><td>2</td><td>Grilles horaires toutes lignes</td><td>✔</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>4</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>5</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>6</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>7</td><td>Informations locales actualisées</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+<tr><td>8</td><td>Localisation client</td><td>✔</td><td>✔</td><td></td><td></td></tr>
+<tr><td>9</td><td><select class="r" style="width:60px"><option>—</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option></select></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr></table>
+<p style="font-size:.9rem;color:var(--gris)">Le diagramme de séquence SysML complet est donné sur le sujet papier.</p></div></div>
+
+<div class="card"><h2>2. Le réseau de télésurveillance</h2>
+<p>Chaque véhicule a des équipements de sécurité (caméras…) dont l'état est collecté par un réseau <b>Wi-Fi</b> spécifique. Chaque véhicule a un <b>numéro à trois chiffres</b>.</p>
+<p>Adresse IP d'un véhicule : <b>10.0.y.z</b> · masque du réseau : <b>255.255.252.0</b></p>
+<div class="q"><b class="n">Q2</b>Écris en binaire l'adresse du véhicule <b>10.0.3.19</b> et le masque. Déduis-en les adresses possibles pour les hôtes (1 et 0 pour la partie réseau, x pour la partie hôte).
+<table style="font-family:monospace;font-size:.9rem"><tr><th></th><th>1er octet</th><th>2e octet</th><th>3e octet</th><th>4e octet</th></tr>
+<tr><th>@IP 10.0.3.19</th><td><input class="r b8" data-a="1010" style="width:90px"></td><td>0000 0000</td><td>0000 0011</td><td><input class="r b8" data-a="10011" style="width:90px"></td></tr>
+<tr><th>Masque</th><td><input class="r b8" data-a="11111111" style="width:90px"></td><td><input class="r b8" data-a="11111111" style="width:90px"></td><td><input class="r b8" data-a="11111100" style="width:90px"></td><td><input class="r b8" data-a="0" style="width:90px"></td></tr>
+<tr><th>@ hôtes</th><td>0000 1010</td><td>0000 0000</td><td>0000 00xx</td><td>xxxx xxxx</td></tr></table>
+<button class="b chk">Vérifier</button> <span style="font-size:.85rem;color:var(--gris)">(tu peux écrire avec ou sans espaces ; les 0 à gauche ne comptent pas)</span></div>
+<div class="q"><b class="n">Q3</b>Donne en décimal l'adresse de <b>diffusion</b> (broadcast) de ce réseau. Pourquoi ne doit-on pas la donner à un hôte ?
+<p>10.0.<input class="r" data-a="3" style="width:50px">.<input class="r" data-a="255" style="width:60px"> <button class="b chk">Vérifier</button></p><textarea></textarea></div>
+<div class="q"><b class="n">Q4</b>Plus petite et plus grande adresse d'hôte, en décimal :
+<p>de 10.0.<input class="r" data-a="0" style="width:50px">.<input class="r" data-a="1" style="width:50px"> à 10.0.<input class="r" data-a="3" style="width:50px">.<input class="r" data-a="254" style="width:60px"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">Q5</b>Combien d'hôtes (véhicules) peut-on adresser avec ce réseau ? <input class="r" data-a="1022"> <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Compte les bits « x » de la partie hôte, puis enlève l'adresse réseau et l'adresse de diffusion.</div></div>
+<p>En réalité, chaque véhicule a une adresse fixe <b>10.0.y.z</b> où <b>y</b> = chiffre des centaines du numéro et <b>z</b> = valeur de 0 à 99. Exemple : le véhicule n° 319 a l'adresse <b>10.0.3.19</b>.</p>
+<div class="q"><b class="n">Q6</b>Combien de véhicules peut-on adresser ainsi ? Combien d'adresses restent pour les caméras et équipements fixes ?
+<p>véhicules : <input class="r" data-a="400|399" data-t="0"> &nbsp; adresses restantes : <input class="r" data-a="622|623" data-t="0"> <button class="b chk">Vérifier</button></p><textarea placeholder="Mon raisonnement…"></textarea></div></div>
+<p class="src">Source : TD « Télésurveillance — réseau de trolleybus » (PDF d'origine dans les Archives).</p>
+
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq04" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

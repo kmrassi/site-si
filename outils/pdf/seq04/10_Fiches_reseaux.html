@@ -1,0 +1,53 @@
+<!-- Fiches à retenir — réseaux et IoT | Séquence 4 · 4_c · Synthèses | Classification, topologies, protocoles, TCP/IP, adresses IP, Internet des objets -->
+<div class="toc"><a href="#synth">Synthèse réseaux</a><a href="#r1">1. C'est quoi ?</a><a href="#r2">2. Comment ça marche ?</a><a href="#r3">3. TCP/IP</a><a href="#r4">4. Adresses IP</a><a href="#iot">IoT</a></div>
+<div class="info">💡 Méthode : lis une fiche, ferme-la, puis réécris l'essentiel de mémoire. Pour t'entraîner aux adresses : le <a href="02_Cours_Reseaux.html#calc">calculateur IP</a>.</div>
+
+<div class="card" id="synth"><h2>🌐 Synthèse : les réseaux informatiques</h2>
+<p>Un <b>réseau</b> est un ensemble d'appareils (ordinateurs, périphériques, capteurs…) reliés pour <b>échanger</b> et <b>partager</b> des informations, des ressources et des périphériques.</p>
+<table><tr><th>Type</th><th>Étendue</th><th>Exemples</th></tr>
+<tr><td><b>SAN</b> (Short Area Network)</td><td>très courte distance, très haut débit et très fiable</td><td>bus de terrain (CAN, Profibus) ; périphériques d'un ordinateur (USB, SCSI)</td></tr>
+<tr><td><b>LAN</b></td><td>local, quelques km</td><td>maison, lycée, hôpital, entreprise</td></tr><tr><td><b>MAN</b></td><td>une ville, un campus</td><td>université avec plusieurs sites</td></tr><tr><td><b>WAN</b></td><td>mondial</td><td>Internet</td></tr></table>
+<p><b>Topologies</b> : point à point (2 stations ; « ad hoc » en sans fil), anneau, <b>étoile</b> (la plus courante), bus, <b>maillé</b> (réseaux mondiaux).</p>
+<p><b>Composants</b> : carte réseau, concentrateur (hub), commutateur (switch). Les échanges suivent des <b>protocoles</b> (modèle <b>OSI</b>).</p>
+<p><b>Adressage</b> : chaque hôte a une adresse IP unique de <b>32 bits</b> (4 octets). Classes A, B, C pour les utilisateurs ; D pour le multicast ; E inutilisée. L'adresse a une partie <b>NetID</b> (réseau, à gauche) et une partie <b>HostID</b> (hôte, à droite), séparées grâce au <b>masque</b>.</p></div>
+
+<div class="card" id="r1"><h2>1️⃣ Le réseau : c'est quoi ?</h2>
+<p>Un ensemble de systèmes informatiques interconnectés qui <b>partagent</b> des données, des logiciels et des équipements.</p>
+<p>Organisation <b>logique</b> : <b>poste à poste</b> (peer to peer, d'égal à égal) ou <b>client ↔ serveur</b>. Organisation <b>physique</b> : la façon concrète dont il est câblé.</p>
+<table><tr><th>Topologie</th><th>Avantages / inconvénients</th></tr>
+<tr><td>Boucle simple</td><td>économique mais peu fiable : 2 lignes coupées et plus rien ne marche</td></tr><tr><td>Boucle multiple</td><td>pour la sécurité (réseaux FDDI en fibre)</td></tr>
+<tr><td>Étoile</td><td>efficace et économique (hub/switch central) ; le nœud central ne doit jamais tomber en panne</td></tr><tr><td>Complète</td><td>la plus fiable mais la plus chère (tout est relié à tout) ; jamais utilisée</td></tr>
+<tr><td>Hiérarchique</td><td>copie une organisation ; les nœuds intermédiaires peuvent bloquer</td></tr><tr><td>Bus</td><td>passive : si un hôte tombe en panne, le réseau continue (bouchons aux extrémités)</td></tr>
+<tr><td>Quelconque</td><td>la plus fréquente (interconnexion de sous-réseaux) ; on passe par des intermédiaires</td></tr></table></div>
+
+<div class="card" id="r2"><h2>2️⃣ Le réseau : comment ça marche ?</h2>
+<p>Un <b>protocole</b> = des règles de communication. Exemples : <b>FTP</b> (échange de fichiers), <b>ICMP</b> (état de la transmission et erreurs, utilisé par ping), <b>TCP/IP</b> (envoi fiable de données).</p>
+<h3>📮 L'analogie de la lettre</h3>
+<table><tr><th>La poste</th><th>Internet</th></tr><tr><td>la lettre dans une enveloppe</td><td>le paquet de données enveloppé par <b>IP</b></td></tr><tr><td>adresse du destinataire au recto</td><td>adresse IP du destinataire</td></tr><tr><td>adresse de l'expéditeur au dos</td><td>ton adresse IP</td></tr><tr><td>boîte aux lettres → centres de tri</td><td>ordinateur du fournisseur d'accès → <b>routeurs</b> successifs</td></tr></table>
+<p>Une adresse IP est unique sur Internet, ex. <b>204.35.129.3</b>.</p>
+<h3>Les ports</h3>
+<p>Plusieurs logiciels tournent sur le même ordinateur (navigateur, messagerie, radio…). Chaque logiciel a un <b>numéro de port</b>. <b>L'adresse IP</b> désigne l'ordinateur ; <b>le port</b> désigne le logiciel. Le protocole <b>UDP/IP</b> ajoute les ports à IP.</p></div>
+
+<div class="card" id="r3"><h2>3️⃣ Le protocole TCP/IP</h2>
+<p>Un paquet IP est limité à environ <b>1500 octets</b> (un « datagramme »). <b>TCP</b> :</p>
+<ul><li>gère les ports (comme UDP) ;</li><li>vérifie que le destinataire est prêt ;</li><li>découpe les gros messages en petits paquets et les <b>numérote</b> ;</li><li>vérifie qu'ils sont tous arrivés, redemande ceux qui manquent, les <b>réassemble</b> ; envoie des <b>accusés de réception</b>.</li></ul>
+<h3>Adresse physique et adresse logique</h3>
+<table><tr><th></th><th>Adresse MAC (physique)</th><th>Adresse IP (logique)</th></tr><tr><td>Taille</td><td>48 bits (6 octets)</td><td>32 bits (IPv4)</td></tr><tr><td>Contenu</td><td>24 bits fabricant + 24 bits numéro</td><td>partie réseau + partie hôte</td></tr><tr><td>Transportée dans</td><td>la <b>trame</b></td><td>le <b>paquet IP</b>, placé dans la trame</td></tr><tr><td>Sert à</td><td>joindre la carte voisine</td><td>trouver le réseau du destinataire (routage)</td></tr></table>
+<p><b>Encapsulation</b> : à l'émission, chaque couche place les informations de la couche du dessus dans son champ de données. À la réception : <b>décapsulation</b>.</p>
+<p><b>ARP</b> (Address Resolution Protocol) fait la correspondance entre adresse IP et adresse MAC.</p></div>
+
+<div class="card" id="r4"><h2>4️⃣ L'adresse IP</h2>
+<p>32 bits, en <b>notation décimale pointée</b> : 10010110 . 11001000 . 00001010 . 00000001 → <b>150.200.10.1</b>.</p>
+<table><tr><th>Classe</th><th>Début binaire</th><th>1er octet</th><th>Réseau . hôte</th><th>Réseaux possibles</th><th>Hôtes par réseau</th></tr>
+<tr><td>A</td><td>0…</td><td>1 à 126</td><td>a . b.c.d</td><td>126</td><td>16 777 214</td></tr><tr><td>B</td><td>10…</td><td>128 à 191</td><td>a.b . c.d</td><td>16 384</td><td>65 534</td></tr><tr><td>C</td><td>110…</td><td>192 à 223</td><td>a.b.c . d</td><td>2 097 152</td><td>254</td></tr></table>
+<p>Classe A : très grands réseaux ; B : réseaux moyens ; C : petits réseaux d'entreprise.</p>
+<p><b>Masque</b> : 1 sur la partie réseau, 0 sur la partie hôte. Une station compare l'adresse de destination avec son masque : si elle n'est pas dans son réseau, elle envoie le paquet au <b>routeur</b>. <b>Adresse réseau = IP ET masque</b>.</p></div>
+
+<div class="card" id="iot"><h2>📡 L'Internet des objets (IoT)</h2>
+<p>Un <b>objet connecté</b> envoie une information à un autre objet sans intervention humaine. On parle d'<b>Internet des objets</b> quand l'objet peut <b>recevoir et donner des instructions</b> via un réseau.</p>
+<p>L'objet a des <b>capteurs</b> et/ou des <b>actionneurs</b>. Une solution connectée = des objets + un réseau (une partie <b>radio</b> + une partie <b>Internet</b>).</p>
+<p>Caractéristiques d'une liaison radio : <b>fréquence</b> (sous licence ou bandes libres ISM), <b>portée</b>, <b>débit</b>, <b>autonomie</b>, intégration.</p>
+<table><tr><th>Objets passifs</th><th>Objets actifs</th></tr><tr><td>tirent leur énergie d'un autre élément du réseau : <b>RFID</b>, <b>NFC</b> (sans contact)</td><td>ont une pile ou une batterie</td></tr></table>
+<p>Le choix du réseau se fait selon l'<b>autonomie</b> (inverse de la consommation), le <b>débit</b> et la <b>portée</b>.</p>
+<table><tr><th>Architecture</th><th>Microcontrôleur</th><th>Système sur puce (SoC)</th></tr><tr><td>Consommation</td><td>basse</td><td>élevée</td></tr><tr><td>Réseaux</td><td>basse consommation : Bluetooth, Zigbee</td><td>tous : Wi-Fi, Bluetooth, 4G…</td></tr><tr><td>Puissance</td><td>quelques MHz, peu de mémoire</td><td>centaines de MHz, beaucoup de RAM</td></tr></table></div>
+<p class="src">Sources : « Synthèse réseaux », « Réseau 1 : c'est quoi ? », « Réseau 2 : comment ça marche ? », « Réseau 3 : TCP/IP », « Réseau 4 : adresses IP », « IoT » (PDF d'origine dans les Archives).</p>

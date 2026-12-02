@@ -1,0 +1,44 @@
+<!-- TP IoT : initiation à App Inventor | Séquence 4 · 4_b · TP | Réaliser une application smartphone simple (IHM) -->
+<style>.blk{display:inline-block;border-radius:8px;padding:6px 10px;margin:3px 0;color:#fff;font-size:.9rem;line-height:1.5}.ev{background:#c88330}.ctl{background:#c88330;opacity:.85}.set{background:#3a7a3a}.lg{background:#5b80a5}.txt{background:#b32d5e}.ind{margin-left:24px}</style>
+<div class="card"><h2>1. App Inventor, c'est quoi ?</h2>
+<p>Un logiciel <b>en ligne et gratuit</b> qui permet de créer des applications pour appareils <b>Android</b> (smartphone, tablette), en programmant avec des <b>blocs</b>. On peut aussi faire des objets connectés avec une carte Arduino.</p>
+<div class="info">Il faut un <b>compte Google</b>. Au lycée, une version portable existe, mais ici on utilise le site en ligne.</div></div>
+
+<div class="card"><h2>2. Démarrer App Inventor</h2>
+<ol><li>Va sur <a href="https://appinventor.mit.edu/" target="_blank" rel="noopener"><b>appinventor.mit.edu</b> ↗</a> (ou cherche « MIT App Inventor »).</li><li>Clique sur <b>« Create Apps! »</b>, puis connecte-toi avec ton adresse <b>Gmail</b>.</li><li>En haut, clique sur <b>« English »</b> et choisis <b>« Français »</b>.</li></ol></div>
+
+<div class="card"><h2>3. Ma première application</h2>
+<ol><li><b>Projets</b> → <b>Commencer nouveau projet…</b> → donne un nom. ⚠️ Pas d'espace, pas d'accent, pas trop long.</li></ol>
+<p>L'écran a deux parties : <b>« Designer »</b> (l'apparence de l'application) et <b>« Blocs »</b> (le programme). Les <b>composants</b> sont les éléments de l'application : certains sont visibles à l'écran, d'autres non.</p>
+<h3>Partie Designer</h3>
+<ol start="2"><li>Glisse un <b>Label</b> sur l'écran. Dans « Composants », clique sur <b>Renommer</b> : appelle-le <b>Titre_en_haut</b> (c'est plus clair que Label1, Label2…). Modifie ses propriétés (texte, couleur, taille).</li>
+<li>Ajoute un <b>Bouton</b> (Bouton1) et un deuxième <b>Label</b> appelé <b>Zone_a_afficher</b>. Modifie leurs propriétés et <b>décoche « Visible »</b> pour Zone_a_afficher.</li></ol>
+<h3>Partie Blocs</h3>
+<p>Clique sur <b>« Blocs »</b> et reproduis ce programme :</p>
+<div><span class="blk ev">quand <b>Bouton1</b>.Clic faire</span><br>
+<span class="ind blk ctl">si &nbsp;<span class="blk lg">Zone_a_afficher.Visible = faux</span></span><br>
+<span class="ind blk ctl" style="margin-left:48px">alors &nbsp;<span class="blk set">mettre Zone_a_afficher.Visible à <span class="blk lg">vrai</span></span></span><br>
+<span class="ind blk ctl" style="margin-left:48px">sinon &nbsp;<span class="blk set">mettre Zone_a_afficher.Visible à <span class="blk lg">faux</span></span></span></div>
+<p style="font-size:.9rem;color:var(--gris)">Les blocs « vrai » et « faux » sont dans <b>Logique</b> ; « si… alors » est dans <b>Contrôle</b> ; les blocs de Zone_a_afficher apparaissent quand tu cliques dessus à gauche. (Programme reconstitué : adapte-le si le sujet papier diffère.)</p>
+<h3>Tester</h3>
+<ul><li>Au lycée : <b>Connecte</b> → <b>Émulateur</b>, puis attends que l'émulateur démarre.</li><li>Chez toi : installe <b>« MIT AI2 Companion »</b> sur un smartphone Android, choisis <b>Connecte → Compagnon AI</b> et scanne le <b>QR code</b>. Tu peux aussi créer un fichier <b>.apk</b> pour l'installer.</li></ul>
+<div class="alerte">⚠️ Cela ne marche pas sur iPhone.</div></div>
+
+<div class="card"><h2>4. Piloter une lampe</h2>
+<p>Objectif : une application qui <b>allume</b> ou <b>éteint</b> une lampe (une image qui change).</p>
+<ol><li>Nouveau projet : <b>PILOT_DEL</b>.</li>
+<li>Ajoute un <b>Label</b> renommé <b>Titre_en_haut</b> : fond <b>orange</b>, police <b>gras</b> taille <b>16</b> sans sérif, hauteur <b>15 pixels</b>, largeur <b>100 %</b>, texte <b>« ALLUMER / ETEINDRE UNE LAMPE »</b>, centré.</li>
+<li>Cherche sur Internet 3 images : <b>lampe_on</b> (allumée), <b>lampe_off</b> (éteinte), <b>lampe_app</b> (logo). Ajoute-les dans <b>Média</b>.</li>
+<li>Propriétés de l'écran (Screen1) : <b>icône</b> = lampe_app, <b>titre</b> de l'application, affichage.</li>
+<li>Ajoute deux <b>Images</b> : <b>LAMPE_ON</b> (image lampe_on, <b>Visible décoché</b>) et <b>LAMPE_OFF</b> (image lampe_off).</li>
+<li>Ajoute un <b>Arrangement vertical</b> contenant deux boutons : <b>BP_ON</b> (« Allumer ») et <b>BP_OFF</b> (« Eteindre »), largeur <b>100 pixels</b> chacun.</li></ol>
+<p>Dans <b>Blocs</b>, reproduis ces deux blocs :</p>
+<div><span class="blk ev">quand <b>BP_ON</b>.Clic faire</span><br><span class="ind blk set">mettre LAMPE_OFF.Visible à <span class="blk lg">faux</span></span><br><span class="ind blk set">mettre LAMPE_ON.Visible à <span class="blk lg">vrai</span></span></div><br>
+<div><span class="blk ev">quand <b>BP_OFF</b>.Clic faire</span><br><span class="ind blk set">mettre LAMPE_OFF.Visible à <span class="blk lg">vrai</span></span><br><span class="ind blk set">mettre LAMPE_ON.Visible à <span class="blk lg">faux</span></span></div>
+<p>Teste avec l'émulateur. 🎉</p>
+<h3>🧪 Aperçu du résultat attendu</h3>
+<div style="width:220px;margin:auto;border:8px solid #1d2733;border-radius:22px;overflow:hidden;background:#fff;text-align:center">
+<div style="background:#e8913a;color:#fff;font-weight:700;font-size:.8rem;padding:4px">ALLUMER / ETEINDRE UNE LAMPE</div><div id="lp" style="font-size:80px;line-height:1.3">💡</div>
+<button class="b" id="on" style="width:100px;margin:3px">Allumer</button><br><button class="b alt" id="off" style="width:100px;margin:3px 3px 10px">Eteindre</button></div></div>
+<p class="src">Source : TP « Initiation App Inventor » (PDF d'origine dans les Archives).</p>
+<script>(function(){const l=document.getElementById('lp');function s(v){l.style.filter=v?'none':'grayscale(1) brightness(.6)'}document.getElementById('on').onclick=()=>s(1);document.getElementById('off').onclick=()=>s(0);s(0)})();</script>
