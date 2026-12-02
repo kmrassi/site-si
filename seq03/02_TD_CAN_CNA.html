@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD CAN – CNA</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_a · TD</div><h1>TD CAN – CNA</h1><p>Justifier le choix d'un convertisseur analogique ↔ numérique</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="info">🎯 <b>Objectif</b> : être capable de justifier le choix d'une solution pour convertir une information analogique en information numérique, ou l'inverse.<br>📘 Garde le <a href="01_Cours_CAN_CNA.html">cours CAN – CNA</a> ouvert. Tu peux utiliser ses calculateurs pour <b>vérifier</b>, mais écris d'abord ton calcul sur ta feuille.</div>
+
+<div class="card"><h2>Exercice 1 — Convertisseur analogique / numérique</h2>
+<p>Le CAN d'entrée d'une carte d'acquisition a une gamme de <b>0 à 5,12 V</b> et <b>10 bits</b>.</p>
+<div class="q"><b class="n">1</b>Calcule la valeur numérique maximale <b>N<sub>max</sub></b> de sortie de ce CAN.<br>N<sub>max</sub> = <input class="r" data-a="1023" data-t="0"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Donne sa tension <b>pleine échelle</b>.<br>V<sub>PE</sub> = <input class="r" data-a="5.12" data-t="0.001"> V <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Calcule sa <b>résolution</b> (le quantum q, en mV).<br>q = <input class="r" data-a="5" data-t="0.01"> mV <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 2 — Convertisseur numérique / analogique</h2>
+<p>Un CNA <b>8 bits</b> a une pleine échelle de <b>10 V</b>. On applique à son entrée l'octet <b>A = 10010110</b>.</p>
+<div class="q"><b class="n">1</b>Convertis A en décimal.<br>A = <input class="r" data-a="150" data-t="0"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Calcule la <b>tension de sortie</b> pour ce mot binaire (au centième).<br>Vs = <input class="r" data-a="5.88|5.86" data-t="0.003"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — Cartes d'acquisition du lycée</h2>
+<p>Pour les salles de chimie, il faut des cartes qui mesurent des tensions de <b>0 à 4,5 V à 10 mV près</b>. Le modèle le moins cher contient un CAN <b>8 bits</b> de calibre <b>5,0 V</b>.</p>
+<div class="q"><b class="n">1</b>Détermine sa <b>résolution</b> (quantum, en mV, au dixième).<br>q = <input class="r" data-a="19.5|19.6" data-t="0.005"> mV <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Ce modèle correspond-il aux spécifications ? Justifie.<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Avec la même gamme, combien de bits faut-il <b>au minimum</b> pour que la précision soit suffisante ?<br>n = <input class="r" data-a="9" data-t="0"> bits <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Problème — Régulation TOR de la pression d'une cuve</h2>
+<h3>Mise en situation</h3>
+<p>On veut réguler en <b>tout ou rien (TOR)</b> la pression d'une cuve. Il faut :</p>
+<ul><li>trouver la relation entre la <b>pression</b> de la cuve et le <b>nombre N</b> donné par le CAN de l'automate (API TSX37) ;</li>
+<li>utiliser cette relation pour régler les <b>seuils</b> de la régulation.</li></ul>
+<p>La pression est mesurée par un <b>capteur avec transmetteur de courant</b>. L'information suit cette chaîne de mesure :</p>
+<figure><svg viewBox="0 0 640 140" width="640"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g font-size="13" text-anchor="middle"><rect x="80" y="35" width="120" height="50" fill="#e2ecfa" stroke="#1d2733"/><text x="140" y="56">Capteur +</text><text x="140" y="73">transmetteur</text>
+<rect x="260" y="35" width="110" height="50" fill="#fdeedd" stroke="#1d2733"/><text x="315" y="65">Résistance R</text>
+<rect x="420" y="20" width="160" height="90" fill="#eef2f6" stroke="#1d2733" stroke-dasharray="4 3"/><rect x="440" y="35" width="70" height="50" fill="#fff" stroke="#1d2733"/><line x1="440" y1="85" x2="510" y2="35" stroke="#1d2733"/><text x="475" y="78" font-weight="700">#</text><text x="545" y="103" font-size="11">API TSX37</text>
+<text x="40" y="55" font-size="12">P (kPa)</text><text x="230" y="55" font-size="12">I (A)</text><text x="395" y="55" font-size="12">U (V)</text><text x="565" y="55" font-size="12">N</text></g>
+<g stroke="#1d2733" stroke-width="2"><line x1="20" y1="60" x2="80" y2="60" marker-end="url(#a)"/><line x1="200" y1="60" x2="260" y2="60" marker-end="url(#a)"/><line x1="370" y1="60" x2="440" y2="60" marker-end="url(#a)"/><line x1="510" y1="60" x2="600" y2="60" marker-end="url(#a)"/></g>
+<text x="320" y="132" font-size="12" text-anchor="middle" fill="#6b7785">Chaîne de mesure de la pression dans la cuve</text></svg></figure>
+
+<h3>Étude de la chaîne de mesure</h3>
+<figure><svg id="gI" viewBox="0 0 420 240" width="420"></svg><figcaption>Caractéristique du capteur-transmetteur : I = f(P), pour P entre 80 et 400 kPa.</figcaption></figure>
+<div class="q"><b class="n">1</b>Établis l'équation de <b>I(A) = f(P(Pa))</b> pour P entre 80 et 400 kPa.<br>I = <input class="r" data-a="5e-8|0.00000005" data-t="0.01" placeholder="coefficient"> × P &nbsp;(I en A, P en Pa) <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Lis deux points sur le graphe, calcule la pente, puis vérifie si la droite passe par l'origine. Attention aux unités (mA → A, kPa → Pa). Écris 5e-8 pour 5×10⁻⁸.</div></div>
+<div class="alerte">La résistance R placée à l'entrée du CAN vaut <b>R = 500 Ω</b>.</div>
+<div class="q"><b class="n">2</b>Exprime <b>U = f(I)</b>. À quoi sert cette résistance ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Établis l'équation de <b>U(V) = f(P(kPa))</b> pour P entre 80 et 400 kPa.<br>U = <input class="r" data-a="0.025" data-t="0.01" placeholder="coefficient"> × P &nbsp;(U en V, P en kPa) <button class="b chk">Vérifier</button></div>
+
+<h3>Étude du convertisseur analogique-numérique</h3>
+<table><tr><th>Caractéristique du CAN</th><th>Valeur</th></tr><tr><td>Résolution</td><td>n = 8 bits</td></tr><tr><td>Tension de pleine échelle</td><td>V<sub>PE</sub> = 10 V</td></tr><tr><td>Code</td><td>binaire naturel</td></tr></table>
+<div class="alerte">La pression maximale dans la cuve est fixée à <b>P<sub>max</sub> = 400 kPa</b>.</div>
+<div class="q"><b class="n">4</b>Le CAN peut-il convertir la tension <b>U<sub>max</sub></b> qui correspond à cette pression ? Pourquoi ?<br>U<sub>max</sub> = <input class="r" data-a="10" data-t="0.001"> V <button class="b chk">Vérifier</button><textarea placeholder="Ma justification…"></textarea></div>
+<div class="q"><b class="n">5</b>Calcule le <b>quantum</b> de ce convertisseur et la plus petite variation de pression <b>ΔP<sub>min</sub></b> mesurable, en Pa et en bar (1 bar = 10⁵ Pa).<br>
+q = <input class="r" data-a="39.06|39.2" data-t="0.005"> mV &nbsp; ΔP<sub>min</sub> = <input class="r" data-a="1562.5|1568.6" data-t="0.005"> Pa = <input class="r" data-a="0.015625|0.0157" data-t="0.02"> bar <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">6</b>Le système réagira-t-il à une variation de pression de <b>10 mbar</b> ? Pourquoi ?<textarea></textarea></div>
+
+<h3>Synthèse : relation entre P et N</h3>
+<div class="q"><b class="n">7</b>Complète le schéma-bloc (une case par transformation), puis détermine l'expression de <b>N en fonction de P</b>. Complète enfin la courbe N = f(P) pour P entre 100 et 380 kPa.
+<figure><svg viewBox="0 0 420 90" width="420"><defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g stroke="#1d2733" stroke-width="2" fill="#fff"><rect x="90" y="20" width="100" height="50"/><rect x="250" y="20" width="100" height="50"/><line x1="20" y1="45" x2="90" y2="45" marker-end="url(#b)"/><line x1="190" y1="45" x2="250" y2="45" marker-end="url(#b)"/><line x1="350" y1="45" x2="410" y2="45" marker-end="url(#b)"/></g>
+<g font-size="13" text-anchor="middle"><text x="40" y="38">P (kPa)</text><text x="220" y="38">U</text><text x="385" y="38">N</text><text x="140" y="50" fill="#6b7785">× … ?</text><text x="300" y="50" fill="#6b7785">× … ?</text></g></svg></figure>
+N = <input class="r" data-a="0.64|0.6375" data-t="0.01" placeholder="coefficient"> × P (P en kPa) &nbsp;·&nbsp; N(100 kPa) = <input class="r" data-a="64" data-t="0.02"> &nbsp;·&nbsp; N(380 kPa) = <input class="r" data-a="243|242|243.2" data-t="0.01"> <button class="b chk">Vérifier</button>
+<figure><svg id="gN" viewBox="0 0 420 240" width="420"></svg><figcaption>Ta courbe N = f(P) se trace quand tes 3 réponses ci-dessus sont justes.</figcaption></figure></div></div>
+<p class="src">Source : TD « Conversions analogique-numérique et numérique-analogique » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+function axes(g,xl,yl,xt,yt,X,Y){let s=`<line x1="50" y1="200" x2="400" y2="200" stroke="#1d2733"/><line x1="50" y1="200" x2="50" y2="15" stroke="#1d2733"/><text x="400" y="225" font-size="12" text-anchor="end">${xl}</text><text x="56" y="20" font-size="12">${yl}</text>`;
+ xt.forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="200" y2="15" stroke="#eef2f6"/><text x="${X(v)}" y="216" font-size="11" text-anchor="middle">${v}</text>`);
+ yt.forEach(v=>s+=`<line x1="50" x2="400" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="44" y="${Y(v)+4}" font-size="11" text-anchor="end">${v}</text>`);return s}
+const g=document.getElementById('gI'),X=p=>50+p*0.8,Y=i=>200-i*8.5;
+g.innerHTML=axes(g,'P (kPa)','I (mA)',[0,80,160,240,320,400],[0,4,8,12,16,20],X,Y)+`<line x1="${X(80)}" y1="${Y(4)}" x2="${X(400)}" y2="${Y(20)}" stroke="#2f5d8f" stroke-width="3"/><circle cx="${X(80)}" cy="${Y(4)}" r="4" fill="#2f5d8f"/><circle cx="${X(400)}" cy="${Y(20)}" r="4" fill="#2f5d8f"/><line x1="${X(80)}" y1="${Y(4)}" x2="${X(80)}" y2="200" stroke="#6b7785" stroke-dasharray="3 3"/><line x1="${X(400)}" y1="${Y(20)}" x2="50" y2="${Y(20)}" stroke="#6b7785" stroke-dasharray="3 3"/><line x1="${X(80)}" y1="${Y(4)}" x2="50" y2="${Y(4)}" stroke="#6b7785" stroke-dasharray="3 3"/>`;
+const h=document.getElementById('gN'),X2=p=>50+p*0.8,Y2=n=>200-n*0.68;const base=axes(h,'P (kPa)','N',[0,100,200,300,380],[0,64,128,192,255],X2,Y2);h.innerHTML=base;
+const q7=h.closest('.q');q7.querySelector('button.chk').addEventListener('click',()=>setTimeout(()=>{const ok=[...q7.querySelectorAll('input[data-a]')].every(i=>i.style.background==='rgb(229, 245, 234)');
+ h.innerHTML=base+(ok?`<line x1="${X2(100)}" y1="${Y2(64)}" x2="${X2(380)}" y2="${Y2(243)}" stroke="#e8913a" stroke-width="3"/><circle cx="${X2(100)}" cy="${Y2(64)}" r="4" fill="#e8913a"/><circle cx="${X2(380)}" cy="${Y2(243)}" r="4" fill="#e8913a"/>`:'')},50));
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

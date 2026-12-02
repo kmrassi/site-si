@@ -1,0 +1,42 @@
+<!-- TP5 Pilote automatique : les capteurs de la tige | Séquence 3 · 3_c · TP (2 h) | Le microcontrôleur du pilote doit-il connaître le sens de déplacement de la tige ? -->
+<div class="card"><h2>Activité 1 — Montage du pilote à bâbord ou à tribord</h2>
+<div class="q"><b class="n">1</b>Existe-t-il une procédure pour définir le montage du pilote à <b>bâbord</b> (gauche) ou à <b>tribord</b> (droite) ? Laquelle ?<textarea></textarea></div>
+<p>Teste la procédure dans les 2 modes en perturbant le cap du bateau :</p>
+<ol><li>Mets le pilote en fonctionnement.</li><li>Branche le boîtier <b>« bateau virtuel »</b> sur le pilote et sur le PC.</li><li>Lance l'application « bateau virtuel » et récupère la position de la tige (initialise-la quand la tige est rentrée).</li>
+<li>Observe le comportement du bateau et le cap suivi.</li><li>Vérifie la configuration (bâbord ou tribord) du <b>pilote</b> et du <b>bateau virtuel</b>.</li><li>Mets le pilote en mode <b>Auto</b> (suivi de cap) ; règle la consigne avec les boutons bâbord/tribord de l'application.</li><li>Observe l'évolution du cap et le comportement du pilote.</li></ol>
+<div class="q"><b class="n">2</b>Pour chaque cas, décris le comportement du pilote et l'évolution de l'erreur de cap :
+<table><tr><th></th><th>Pilote configuré bâbord</th><th>Pilote configuré tribord</th></tr>
+<tr><th>Bateau virtuel bâbord</th><td><textarea></textarea></td><td><textarea></textarea></td></tr><tr><th>Bateau virtuel tribord</th><td><textarea></textarea></td><td><textarea></textarea></td></tr></table></div>
+<div class="q"><b class="n">3</b>En mode automatique, change le montage bâbord/tribord du bateau virtuel. Que se passerait-il si les deux fils d'alimentation du moteur étaient <b>inversés</b> ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 2 — Pourquoi connaître le sens de déplacement de la tige ?</h2>
+<p>Le bateau doit suivre un cap <b>plein nord</b> (0°). Le compas est gradué de 0° à 359° dans le sens des aiguilles d'une montre.</p>
+<p class="f">erreur de cap = cap suivi par le bateau − cap à suivre</p>
+<div class="q"><b class="n">4</b>Pour chaque situation, donne le signe de l'erreur et dis s'il faut <b>rentrer</b> ou <b>sortir</b> la tige :
+<table><tr><th>Situation</th><th>Cap suivi</th><th>Montage</th><th>Signe de l'erreur</th><th>Tige</th></tr>
+<tr><td>1</td><td>20° (vers l'est)</td><td>bâbord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>2</td><td>340° (vers l'ouest)</td><td>bâbord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>3</td><td>20° (vers l'est)</td><td>tribord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>4</td><td>340° (vers l'ouest)</td><td>tribord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr></table>
+<p style="font-size:.9rem;color:var(--gris)">💡 340° correspond à une erreur de −20° (on tourne dans le sens le plus court).</p></div>
+<div class="q"><b class="n">5</b>Justifie l'intérêt de connaître le <b>sens de déplacement</b> de la tige, quel que soit le montage.<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 3 — Comment connaître le sens de déplacement ?</h2>
+<div class="q"><b class="n">6</b>Observe le système : avec quel(s) capteur(s) peut-on détecter le sens de rotation de la poulie réceptrice ?<textarea></textarea></div>
+<p>Débranche le boîtier virtuel et branche la <b>platine de mesure</b> des signaux HE1 et HE2. Branche un oscilloscope à mémoire entre les bornes verte et noire. Relève et imprime HE1 et HE2 pendant une <b>sortie de tige à vide</b>.</p>
+<div class="q"><b class="n">7</b>Un seul signal suffit-il pour mesurer la <b>vitesse</b> de la tige ? Pourquoi ?<textarea></textarea></div>
+<p>Refais un relevé pendant la <b>rentrée</b> de la tige.</p>
+<div class="q"><b class="n">8</b>La période de HE1 et HE2 est-elle la même qu'en sortie de tige ?<textarea></textarea></div>
+<h3>🧪 Observe les deux signaux</h3>
+<div class="player"><button class="b" id="bs">Sortie de tige</button><button class="b alt" id="br">Rentrée de tige</button></div>
+<figure><svg id="he"></svg><figcaption>HE1 (jaune) et HE2 (bleu) : deux capteurs à effet Hall décalés (signaux simulés).</figcaption></figure>
+<div class="q"><b class="n">9</b>Quel est l'état de <b>HE1</b> au moment du <b>front montant de HE2</b>, en sortie puis en rentrée de tige ? Et l'état de HE2 au front montant de HE1 ?<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Pourquoi y a-t-il <b>deux</b> capteurs HE1 et HE2 ? Comment le microcontrôleur exploite-t-il leurs signaux ? Écris les équations logiques pour la sortie et la rentrée.<textarea></textarea></div>
+<div class="q"><b class="n">11</b>Retrouve HE1 et HE2 dans le schéma du pilote TP32 et recopie-le. Avec le Mémotech électronique, cherche ce que signifient les dessins du symbole du capteur.<textarea></textarea></div>
+<div class="q"><b class="n">12</b>De quel type est la <b>sortie</b> du capteur ? Explique. Comment faut-il la brancher au microcontrôleur pour que le système fonctionne ?<textarea></textarea></div></div>
+<p class="src">Source : TP5 « Pilote automatique de voilier » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const sq=x=>((x%4)+4)%4<2?1:0;function d(sens){osc('he',{dx:10,dy:8,cy:0.5,tr:[{f:x=>2.8+3*sq(x),c:'#ffd43b',l:'HE1',lx:0.1,ly:6.3},{f:x=>-0.2+2.5*sq(x-sens),c:'#74c0fc',l:'HE2',lx:0.1,ly:2.6}]});
+ document.getElementById('bs').className='b'+(sens===1?'':' alt');document.getElementById('br').className='b'+(sens===-1?'':' alt')}
+document.getElementById('bs').onclick=()=>d(1);document.getElementById('br').onclick=()=>d(-1);d(1)})();
+</script>

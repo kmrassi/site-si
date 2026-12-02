@@ -1,0 +1,64 @@
+<!-- TD Signaux : valeur moyenne, efficace, amplitude, fréquence | Séquence 3 · 3_b · TD | Lire un oscillogramme et caractériser un signal -->
+<div class="info">📘 Garde le <a href="04_Cours_Signaux_periodiques.html">cours sur les signaux périodiques</a> ouvert. <b>Méthode</b> : compte les carreaux (divisions), puis multiplie par le calibre. Écris tes calculs sur ta feuille, puis vérifie.<br>⚠️ Les oscillogrammes ont été redessinés : les valeurs peuvent être un peu différentes de l'ancien sujet papier.</div>
+
+<div class="card"><h2>Exercice 1</h2>
+<figure><svg id="e1"></svg><figcaption>Voie 1 (jaune) : 2 V/div · Voie 2 (bleu) : 1 V/div · Base de temps : 0,5 ms/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Calcule les <b>fréquences</b> des 2 signaux.<br>f<sub>1</sub> = <input class="r" data-a="400"> Hz &nbsp; f<sub>2</sub> = <input class="r" data-a="250"> Hz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Donne la <b>valeur max</b> de ces 2 tensions, puis leur <b>valeur efficace</b>.<br>U<sub>1max</sub> = <input class="r" data-a="6"> V &nbsp; U<sub>1eff</sub> = <input class="r" data-a="4.24"> V &nbsp; U<sub>2max</sub> = <input class="r" data-a="2"> V &nbsp; U<sub>2eff</sub> = <input class="r" data-a="1.41"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 2</h2>
+<figure><svg id="e2"></svg><figcaption>Balayage : 5 ms/div · Sensibilité verticale : 10 V/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Détermine la <b>période</b> et la <b>valeur maximale</b>.<br>T = <input class="r" data-a="20"> ms &nbsp; U<sub>max</sub> = <input class="r" data-a="30"> V <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Quelle est la <b>fréquence</b> ? F = <input class="r" data-a="50"> Hz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Quelle est la <b>valeur efficace</b> ? V<sub>eff</sub> = <input class="r" data-a="21.2"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — valeurs moyennes</h2>
+<p>Calcule la <b>valeur moyenne</b> de chaque grandeur (méthode des aires sur une période).</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><svg id="u1"></svg><svg id="u2"></svg><svg id="u3"></svg></div>
+<div class="q">U<sub>1moy</sub> = <input class="r" data-a="1.6"> V &nbsp; U<sub>2moy</sub> = <input class="r" data-a="1.5"> V &nbsp; U<sub>3moy</sub> = <input class="r" data-a="-0.4"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Repère d'abord la <b>période</b>. Une aire sous l'axe compte en <b>négatif</b>. Un triangle a pour aire base × hauteur / 2.</div></div></div>
+
+<div class="card"><h2>Exercice 4</h2>
+<figure><svg id="e4"></svg><figcaption>Temps : 5 ms/div · Tension v (jaune) : sonde 1/20, calibre 2 V/div · Courant i (bleu) : sonde 100 mV/A, calibre 50 mV/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Détermine la <b>période</b>, la <b>fréquence</b> et la <b>pulsation</b>.<br>T = <input class="r" data-a="20"> ms &nbsp; f = <input class="r" data-a="50"> Hz &nbsp; ω = <input class="r" data-a="314"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>La charge est-elle <b>inductive</b> ou <b>capacitive</b> ? Justifie. Quel est le signe du déphasage ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Détermine la valeur du <b>déphasage</b>. φ = <input class="r" data-a="45"> ° <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Valeur maximale et efficace de <b>v</b> : V<sub>max</sub> = <input class="r" data-a="120"> V &nbsp; V<sub>eff</sub> = <input class="r" data-a="84.9"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Sonde 1/20 : la tension réelle est <b>20 fois</b> plus grande que celle affichée.</div></div>
+<div class="q"><b class="n">5</b>Valeur maximale et efficace de <b>i</b> : I<sub>max</sub> = <input class="r" data-a="1"> A &nbsp; I<sub>eff</sub> = <input class="r" data-a="0.707"> A <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Sonde 100 mV/A : 100 mV affichés = 1 A.</div></div></div>
+
+<div class="card"><h2>Exercice 5 — tension d'un moteur à courant continu</h2>
+<figure><svg id="e5"></svg><figcaption>Tension aux bornes du moteur (hacheur) : U<sub>b</sub> = 18 V.</figcaption></figure>
+<div class="q"><b class="n">1</b>Quelle est la valeur du <b>rapport cyclique α</b> ? α = <input class="r" data-a="0.333|33.3"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Calcule la <b>valeur moyenne</b> U<sub>c</sub> de la tension moteur (expression puis valeur).<br>U<sub>c</sub> = <input class="r" data-a="6"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 6</h2>
+<p>On visualise la tension u aux bornes d'un récepteur avec une <b>sonde différentielle 1/10</b> et le courant i avec une <b>sonde de courant 100 mV/A</b>.</p>
+<figure><svg id="e6"></svg><figcaption>Voie 1 : u (jaune), calibre 1 V/div · Voie 2 : i (bleu), calibre 50 mV/div · Base de temps : 2 ms/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Quel est le <b>rôle d'une sonde différentielle</b> ?<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Fréquence de la tension, valeurs efficaces de i et de u.<br>f = <input class="r" data-a="62.5"> Hz &nbsp; I<sub>eff</sub> = <input class="r" data-a="0.884"> A &nbsp; U<sub>eff</sub> = <input class="r" data-a="21.2"> V <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Quel est le <b>déphasage</b> entre la tension et le courant ? φ = <input class="r" data-a="45"> ° <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 7</h2>
+<figure><svg id="e7"></svg></figure>
+<div class="q"><b class="n">1</b>Calcule la <b>fréquence</b> f de ce signal. f = <input class="r" data-a="333.3|333"> kHz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Calcule la <b>valeur moyenne</b> ⟨U⟩ puis la <b>valeur efficace</b> U<sub>eff</sub>.<br>⟨U⟩ = <input class="r" data-a="2.67"> V &nbsp; U<sub>eff</sub> = <input class="r" data-a="3.27"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Pour U<sub>eff</sub> : trace u²(t), calcule sa valeur moyenne, puis prends la racine carrée.</div>
+<figure><svg id="e7b"></svg><figcaption>Le graphe de u²(t) : à toi de le tracer sur ta feuille (16 V² quand u = 4 V).</figcaption></figure></div></div>
+<p class="src">Source : TD « Valeur moyenne, efficace, amplitude, fréquence » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const S=Math.sin,P=Math.PI;
+osc('e1',{tr:[{f:x=>3*S(2*P*x/5),c:'#ffd43b',l:'voie 1',lx:6.2,ly:3.2},{f:x=>2*S(2*P*x/8),c:'#74c0fc',l:'voie 2',lx:1.2,ly:2.3}]});
+osc('e2',{tr:[{f:x=>3*S(2*P*x/4),c:'#f783ac'}]});
+courbe('u1',{pts:[[0,3],[15,3],[15,-2],[20,-2],[20,1],[25,1]],T:25,tmax:60,ymin:-3,ymax:4,yt:[-2,1,3],xt:[10,20,25,50],xl:'t (ms)',yl:'u1 (V)'});
+courbe('u2',{pts:[[0,0],[50,3],[50,0]],T:50,tmax:150,ymin:-1,ymax:4,yt:[1,3],xt:[50,100,150],xl:'t (ms)',yl:'u2 (V)'});
+courbe('u3',{pts:[[0,2],[10,2],[25,-4],[30,-4],[45,2],[50,2]],T:50,tmax:100,ymin:-5,ymax:3,yt:[-4,2],xt:[10,25,50],xl:'t (ms)',yl:'u3 (V)'});
+osc('e4',{tr:[{f:x=>3*S(2*P*x/4),c:'#ffd43b',l:'v',lx:0.7,ly:3.3},{f:x=>2*S(2*P*(x-0.5)/4),c:'#74c0fc',l:'i',lx:1.6,ly:2.3}]});
+courbe('e5',{pts:[[0,18],[2,18],[2,0],[6,0]],T:6,tmax:24,ymin:-2,ymax:20,yt:[0,18],xt:[2,6,12,18,24],xl:'t (div)',yl:'uc (V)',w:460});
+osc('e6',{tr:[{f:x=>3*S(2*P*x/8),c:'#ffd43b',l:'u',lx:1.2,ly:3.3},{f:x=>2.5*S(2*P*(x-1)/8),c:'#74c0fc',l:'i',lx:3.4,ly:2.8}]});
+courbe('e7',{pts:[[0,4],[2,4],[2,0],[3,0]],T:3,tmax:9,ymin:-0.5,ymax:5,yt:[1,2,3,4],xt:[1,2,3,4,5,6,7,8,9],xl:'t (µs)',w:420});
+courbe('e7b',{pts:[[0,0]],T:100,tmax:9,ymin:-1,ymax:17,yt:[4,8,12,16],xt:[1,2,3,4,5,6,7,8,9],xl:'t (µs)',yl:'u² (V²)',w:420});
+})();
+</script>

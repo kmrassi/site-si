@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les signaux périodiques</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_b · Cours</div><h1>Les signaux périodiques</h1><p>Période, fréquence, amplitude, valeur moyenne, valeur efficace, déphasage</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<script>/* Petit traceur d'oscillogrammes partagé (inséré dans les pages par pdf2html.py quand la page utilise osc(...)) */
+function osc(id,o){const el=document.getElementById(id);if(!el)return;const W=o.w||440,H=o.h||(o.dy||8)*(W/(o.dx||10)),dx=o.dx||10,dy=o.dy||8,px=W/dx,py=H/dy,cy=o.cy!==undefined?o.cy:dy/2;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="${o.bg||'#0f2a1d'}"/>`;
+ for(let i=0;i<=dx;i++)s+=`<line x1="${i*px}" y1="0" x2="${i*px}" y2="${H}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ for(let j=0;j<=dy;j++)s+=`<line x1="0" y1="${j*py}" x2="${W}" y2="${j*py}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ s+=`<line x1="0" y1="${(dy-cy)*py}" x2="${W}" y2="${(dy-cy)*py}" stroke="#7fb89a" stroke-width="1.5"/>`;
+ (o.tr||[]).forEach(t=>{let p='';for(let k=0;k<=800;k++){const x=k/800*dx,y=t.f(x);p+=(p?'L':'M')+(x*px).toFixed(1)+','+((dy-cy-y)*py).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5"/>`;if(t.l)s+=`<text x="${(t.lx||0.2)*px}" y="${(dy-cy-(t.ly||0))*py}" fill="${t.c}" font-size="13" font-weight="700">${t.l}</text>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+function courbe(id,o){/* repère classique : o.pts (période), o.T, o.tmax, o.ymin, o.ymax, o.xl, o.yl, o.xt (graduations) */
+ const el=document.getElementById(id);if(!el)return;const W=o.w||300,H=o.h||190,L=36,B=H-28,R=W-10,T=12,X=t=>L+(R-L)*t/o.tmax,Y=v=>B-(B-T)*(v-o.ymin)/(o.ymax-o.ymin);
+ let s=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#1d2733"/><text x="${R}" y="${Y(0)-5}" font-size="11" text-anchor="end">${o.xl||'t'}</text><text x="${L+4}" y="${T+8}" font-size="11">${o.yl||'u (V)'}</text>`;
+ (o.xt||[]).forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="#1d2733"/><text x="${X(t)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${t}</text>`);
+ (o.yt||[]).forEach(v=>s+=`<line x1="${L-3}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end">${v}</text>`);
+ let p='';for(let k=0;k*o.T<o.tmax;k++)o.pts.forEach(([t,v])=>{const tt=t+k*o.T;if(tt<=o.tmax+1e-9)p+=(p?'L':'M')+X(tt).toFixed(1)+','+Y(v).toFixed(1)});
+ s+=`<path d="${p}" fill="none" stroke="${o.c||'#2f5d8f'}" stroke-width="2.5"/>`;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+</script>
+<div class="toc"><a href="#nat">1. Analogique ou numérique</a><a href="#forme">2. Formes</a><a href="#carac">3. Caractéristiques</a><a href="#types">4. Formes courantes</a><a href="#gen">🧪 Générateur</a><a href="#deco">5. Décomposition</a><a href="#dep">6. Déphasage</a><a href="05_TD_Signaux.html">✏️ Le TD</a></div><br>
+
+<div class="card" id="nat"><h2>1. Selon l'information transportée</h2>
+<h3>Signal analogique</h3><p>Il varie de façon <b>continue</b> dans le temps : il peut prendre une infinité de valeurs. Exemple : la tension d'un capteur de température (à t<sub>1</sub>, u = 4,5 V, image d'une température précise).</p>
+<figure><svg id="fa"></svg></figure>
+<h3>Signal numérique</h3><p>Il varie de façon <b>discontinue</b> : il ne prend qu'un <b>nombre fini de valeurs</b>. Exemple : un signal 0 V / 5 V traité par un ordinateur. Avec 0 V = « 0 » et 5 V = « 1 », il représente le code <b>101001101</b>.</p>
+<figure><svg id="fn"></svg></figure>
+<div class="info">💡 Un signal numérique qui n'a que <b>deux états</b> s'appelle un signal <b>logique</b> ou <b>TOR</b> (tout ou rien).</div></div>
+
+<div class="card" id="forme"><h2>2. Selon la forme</h2>
+<table><tr><th>Signal</th><th>Définition</th></tr>
+<tr><td><b>Variable</b></td><td>son amplitude change avec le temps.</td></tr>
+<tr><td><b>Continu</b></td><td>sa valeur reste <b>constante</b> sur un intervalle de temps.</td></tr>
+<tr><td><b>Périodique</b></td><td>il se <b>répète à l'identique</b> à intervalles de temps égaux : les <b>périodes</b>.</td></tr></table></div>
+
+<div class="card" id="carac"><h2>3. Les caractéristiques d'un signal périodique</h2>
+<figure><svg id="f1"></svg><figcaption>fig. 1 — signal périodique : T = 4 s, U<sub>max</sub> = 3 V, U<sub>min</sub> = −2 V.</figcaption></figure>
+<table><tr><th>Grandeur</th><th>Définition</th><th>Formule / unité</th><th>fig. 1</th></tr>
+<tr><td><b>Période T</b></td><td>plus petite durée au bout de laquelle le signal se répète</td><td>seconde (s)</td><td>4 s</td></tr>
+<tr><td><b>Fréquence f</b></td><td>nombre de périodes par seconde</td><td>f = 1 / T — hertz (Hz)</td><td>0,25 Hz</td></tr>
+<tr><td><b>Valeur moyenne U<sub>moy</sub></b></td><td>aire algébrique sous la courbe sur une période, divisée par T</td><td>U<sub>moy</sub> = aire / T — V</td><td>(3×1 + 1×1 − 2×1) / 4 = <b>0,5 V</b></td></tr>
+<tr><td><b>Amplitude A</b></td><td>valeur max − valeur moyenne</td><td>A = V<sub>max</sub> − V<sub>moy</sub></td><td>3 − 0,5 = 2,5 V</td></tr>
+<tr><td><b>Amplitude crête à crête A<sub>cc</sub></b></td><td>valeur max − valeur min</td><td>A<sub>cc</sub> = V<sub>max</sub> − V<sub>min</sub></td><td>3 − (−2) = 5 V</td></tr>
+<tr><td><b>Valeur efficace U<sub>eff</sub></b></td><td>racine carrée de la moyenne de u²</td><td>U<sub>eff</sub> = √(moyenne de u²) — V</td><td>√((9+1+4)/4) ≈ 1,87 V</td></tr></table>
+<div class="info">💡 Un signal peut avoir une valeur moyenne <b>nulle</b> et transporter quand même de l'énergie : l'énergie dépend de <b>u²</b>. C'est pour cela qu'on utilise la valeur <b>efficace</b>.</div></div>
+
+<div class="card" id="types"><h2>4. Les formes courantes</h2>
+<table><tr><th>Forme</th><th>Exemple</th><th>À savoir</th></tr>
+<tr><td>〰️ <b>Sinusoïdal</b></td><td>±6 V, T = 4 ms, f = 250 Hz, V<sub>moy</sub> = 0</td><td>pulsation <b>ω = 2π f</b> (rad/s) ; U<sub>eff</sub> = U<sub>max</sub> / √2</td></tr>
+<tr><td>⊓ <b>Rectangulaire</b></td><td>0 / 5 V, t<sub>H</sub> = 4 ms, t<sub>L</sub> = 2 ms, T = 6 ms, f = 166,7 Hz, V<sub>moy</sub> = 3,33 V</td><td>rapport cyclique <b>α = t<sub>H</sub> / T</b> = 4/6 = 0,67 = 67 %</td></tr>
+<tr><td>△ <b>Triangulaire</b></td><td>±12 V, T = 200 µs, f = 5 kHz, V<sub>moy</sub> = 0</td><td></td></tr>
+<tr><td>⟋ <b>Dent de scie</b></td><td>±9 V, T = 8 s, f = 0,125 Hz, V<sub>moy</sub> = 0</td><td></td></tr></table></div>
+
+<div class="card" id="gen"><h2>🧪 Générateur de signaux</h2>
+<p>Choisis une forme et des réglages : la page calcule <b>T, f, U<sub>moy</sub> et U<sub>eff</sub></b>.</p>
+<p>Forme <select class="r" id="gf" style="width:150px"><option value="sin">sinusoïdal</option><option value="rect">rectangulaire</option><option value="tri">triangulaire</option><option value="scie">dent de scie</option></select>
+ &nbsp;Amplitude <input class="r" id="ga" value="4"> V &nbsp;Décalage <input class="r" id="go" value="0"> V<br>
+ Fréquence <input class="r" id="gfq" value="50"> Hz &nbsp;<span id="galpha">Rapport cyclique α <input class="r" id="gal" value="0,5"></span></p>
+<figure><svg id="gs"></svg><figcaption id="gcal"></figcaption></figure>
+<p style="text-align:center">T = <span class="res" id="rT"></span> · f = <span class="res" id="rf"></span> · U<sub>moy</sub> = <span class="res" id="rm"></span> · U<sub>eff</sub> = <span class="res" id="re"></span> · A<sub>cc</sub> = <span class="res" id="rc"></span></p></div>
+
+<div class="card" id="deco"><h2>5. Décomposition d'un signal périodique</h2>
+<p>Tout signal périodique est la somme d'une <b>composante continue U<sub>c</sub></b> et d'une <b>composante alternative u<sub>a</sub>(t)</b> :</p>
+<p class="f">u(t) = U<sub>c</sub> + u<sub>a</sub>(t)</p>
+<ul><li>U<sub>c</sub> = <b>valeur moyenne</b> de u(t). On voit u(t) entier avec l'oscilloscope en couplage <b>DC</b>.</li>
+<li>u<sub>a</sub>(t) a une valeur moyenne <b>nulle</b>. On la voit seule en couplage <b>AC</b>.</li></ul>
+<figure><svg id="fd"></svg><figcaption>Exemple : u(t) (bleu) = 3 V (orange) + u<sub>a</sub>(t) sinusoïdale de 3 V d'amplitude (vert).</figcaption></figure></div>
+
+<div class="card" id="dep"><h2>6. Le déphasage</h2>
+<p>Le <b>déphasage φ</b> entre deux grandeurs sinusoïdales <b>de même fréquence</b> est l'angle qui les sépare. Il s'exprime en <b>radians</b>.</p>
+<p class="f">φ = 2π × Δt / T &nbsp;&nbsp;(Δt : décalage dans le temps)</p>
+<p>On alimente un dipôle D avec une tension u(t) et on observe le courant i(t) avec une sonde de courant :</p>
+<div class="player"><button class="b alt" data-d="0">Résistif</button><button class="b alt" data-d="1">Inductif</button><button class="b alt" data-d="-1">Capacitif</button></div>
+<figure><svg id="fp"></svg></figure><div class="etxt" id="dtxt"></div></div>
+<div class="retenir">🧠 <b>À retenir</b> : f = 1/T · ω = 2πf · U<sub>moy</sub> = aire / T · U<sub>eff</sub> = U<sub>max</sub>/√2 (sinus) · α = t<sub>H</sub>/T · φ = 2π Δt / T.</div>
+<p class="src">Source : cours « Les signaux périodiques » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const n=x=>parseFloat(String(x).replace(',','.')),f=(x,d=3)=>String(+x.toFixed(d)).replace('.',',');
+courbe('fa',{pts:[[0,1],[1,2.5],[2,4.5],[3,4],[4,2],[5,3.2],[6,5]].flatMap(([t,v],i,a)=>{if(i===a.length-1)return[[t,v]];const r=[];for(let k=0;k<10;k++){const s=k/10,v2=a[i+1][1],vv=v+(v2-v)*(3*s*s-2*s*s*s);r.push([t+s,vv])}return r}),T:100,tmax:6,ymin:0,ymax:6,yt:[0,2,4,6],xl:'t (s)',w:420});
+courbe('fn',{pts:[1,0,1,0,0,1,1,0,1].flatMap((b,i)=>[[i,b*5],[i+1,b*5]]),T:100,tmax:9,ymin:0,ymax:6,yt:[0,5],xt:[1,2,3,4,5,6,7,8,9],xl:'t',w:420});
+courbe('f1',{pts:[[0,3],[1,3],[1,1],[2,1],[2,-2],[3,-2],[3,0],[4,0],[4,3]],T:4,tmax:8.5,ymin:-3,ymax:4,yt:[-2,0,1,3],xt:[1,2,3,4,5,6,7,8],xl:'t (s)',w:460});
+/* générateur */
+function gen(){const F=gf.value,A=n(ga.value),O=n(go.value),Fq=n(gfq.value),al=Math.min(1,Math.max(0,n(gal.value)||0));galpha.style.display=F==='rect'?'':'none';
+ const w=t=>{const x=t-Math.floor(t);return F==='sin'?Math.sin(2*Math.PI*x):F==='rect'?(x<al?1:-1):F==='tri'?(x<0.5?4*x-1:3-4*x):2*x-1};
+ const u=t=>O+A*w(t);let m=0,q=0,N=4000;for(let k=0;k<N;k++){const v=u(k/N);m+=v;q+=v*v}m/=N;q=Math.sqrt(q/N);
+ const T=1/Fq;rT.textContent=T>=1?f(T)+' s':T>=1e-3?f(T*1e3)+' ms':f(T*1e6)+' µs';rf.textContent=f(Fq)+' Hz';rm.textContent=f(m,2)+' V';re.textContent=f(q,2)+' V';rc.textContent=f(2*Math.abs(A),2)+' V';
+ const S=Math.max(1,Math.ceil((Math.abs(A)+Math.abs(O))/3.5));osc('gs',{dx:10,dy:8,w:460,tr:[{f:x=>u(x/2.5)/S,c:'#ffd43b'}]});gcal.textContent='Calibres : '+S+' V/div · '+(T/2.5>=1e-3?f(T/2.5*1e3)+' ms/div':f(T/2.5*1e6)+' µs/div');}
+['gf','ga','go','gfq','gal'].forEach(i=>document.getElementById(i).oninput=gen);gen();
+/* décomposition */
+osc('fd',{dx:10,dy:10,w:460,cy:3.5,bg:'#fff',grid:'#eef2f6',tr:[{f:x=>3+3*Math.sin(2*Math.PI*x/5),c:'#2f5d8f',l:'u(t)',lx:0.3,ly:5.2},{f:x=>3,c:'#e8913a',l:'Uc = 3 V',lx:8,ly:3.3},{f:x=>3*Math.sin(2*Math.PI*x/5),c:'#1f7a3d',l:'ua(t)',lx:3.4,ly:-1.4}]});
+/* déphasage */
+const T={0:'<b>En phase</b> : i(t) commence son alternance positive <b>en même temps</b> que u(t). Dipôle <b>résistif</b> (résistance, lampe, chauffage…). φ = 0.',
+ 1:'<b>En retard</b> : i(t) commence son alternance positive <b>après</b> u(t). Dipôle <b>inductif</b> (bobine, moteur, relais…).',
+ '-1':'<b>En avance</b> : i(t) commence son alternance positive <b>avant</b> u(t). Dipôle <b>capacitif</b> (condensateur…).'};
+function dep(d){osc('fp',{dx:10,dy:8,w:460,tr:[{f:x=>3*Math.sin(2*Math.PI*x/5),c:'#ffd43b',l:'u(t)',lx:0.9,ly:3.3},{f:x=>2*Math.sin(2*Math.PI*(x-d*0.8)/5),c:'#74c0fc',l:'i(t)',lx:1.6+d*0.8,ly:-0.2+2.3}]});dtxt.innerHTML=T[d]}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>dep(b.dataset.d));dep('0');
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

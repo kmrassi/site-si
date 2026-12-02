@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiches à retenir — séquence 3</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_d · Synthèses</div><h1>Fiches à retenir — séquence 3</h1><p>Signaux, capteurs, codeurs, CAN, analyse spectrale, modulation, antenne</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<script>/* Petit traceur d'oscillogrammes partagé (inséré dans les pages par pdf2html.py quand la page utilise osc(...)) */
+function osc(id,o){const el=document.getElementById(id);if(!el)return;const W=o.w||440,H=o.h||(o.dy||8)*(W/(o.dx||10)),dx=o.dx||10,dy=o.dy||8,px=W/dx,py=H/dy,cy=o.cy!==undefined?o.cy:dy/2;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="${o.bg||'#0f2a1d'}"/>`;
+ for(let i=0;i<=dx;i++)s+=`<line x1="${i*px}" y1="0" x2="${i*px}" y2="${H}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ for(let j=0;j<=dy;j++)s+=`<line x1="0" y1="${j*py}" x2="${W}" y2="${j*py}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ s+=`<line x1="0" y1="${(dy-cy)*py}" x2="${W}" y2="${(dy-cy)*py}" stroke="#7fb89a" stroke-width="1.5"/>`;
+ (o.tr||[]).forEach(t=>{let p='';for(let k=0;k<=800;k++){const x=k/800*dx,y=t.f(x);p+=(p?'L':'M')+(x*px).toFixed(1)+','+((dy-cy-y)*py).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5"/>`;if(t.l)s+=`<text x="${(t.lx||0.2)*px}" y="${(dy-cy-(t.ly||0))*py}" fill="${t.c}" font-size="13" font-weight="700">${t.l}</text>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+function courbe(id,o){/* repère classique : o.pts (période), o.T, o.tmax, o.ymin, o.ymax, o.xl, o.yl, o.xt (graduations) */
+ const el=document.getElementById(id);if(!el)return;const W=o.w||300,H=o.h||190,L=36,B=H-28,R=W-10,T=12,X=t=>L+(R-L)*t/o.tmax,Y=v=>B-(B-T)*(v-o.ymin)/(o.ymax-o.ymin);
+ let s=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#1d2733"/><text x="${R}" y="${Y(0)-5}" font-size="11" text-anchor="end">${o.xl||'t'}</text><text x="${L+4}" y="${T+8}" font-size="11">${o.yl||'u (V)'}</text>`;
+ (o.xt||[]).forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="#1d2733"/><text x="${X(t)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${t}</text>`);
+ (o.yt||[]).forEach(v=>s+=`<line x1="${L-3}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end">${v}</text>`);
+ let p='';for(let k=0;k*o.T<o.tmax;k++)o.pts.forEach(([t,v])=>{const tt=t+k*o.T;if(tt<=o.tmax+1e-9)p+=(p?'L':'M')+X(tt).toFixed(1)+','+Y(v).toFixed(1)});
+ s+=`<path d="${p}" fill="none" stroke="${o.c||'#2f5d8f'}" stroke-width="2.5"/>`;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+</script>
+<div class="toc"><a href="#signaux">Les signaux</a><a href="#capteurs">Les capteurs</a><a href="#classif">Classification</a><a href="#capteur">Le capteur</a><a href="#codeurs">Les codeurs</a><a href="#can">Le CAN</a><a href="#spectre">Analyse spectrale</a><a href="#modul">Modulation</a><a href="#antenne">Antenne</a></div>
+<div class="info">💡 Méthode : lis une fiche, ferme-la, puis essaie de réécrire l'essentiel de mémoire.</div>
+
+<div class="card" id="signaux"><h2>📈 Les signaux périodiques</h2>
+<p>Un <b>signal</b> est la variation d'une grandeur électrique : une tension ou un courant.</p>
+<table><tr><th>Type</th><th>Définition</th><th>Exemple</th></tr><tr><td>Analogique</td><td>varie de façon continue</td><td>tension image de la température</td></tr><tr><td>Logique</td><td>2 valeurs seulement, chacune a un sens</td><td>porte ouverte / fermée</td></tr><tr><td>Numérique</td><td>représente un nombre codé en binaire</td><td>thermomètre numérique</td></tr></table>
+<p>Un signal se caractérise par sa <b>forme</b> (carré, triangle, sinus…), son <b>amplitude</b> (crête à crête V<sub>max</sub> − V<sub>min</sub>), sa <b>période</b> T (s) ou sa <b>fréquence</b> f (Hz) avec <b>f = 1/T</b>, et sa <b>valeur moyenne</b>.</p>
+<p>Signal rectangulaire : <b>rapport cyclique α = durée à l'état haut / période</b> (α &lt; 1).</p>
+<p><b>Valeur moyenne</b> = somme des aires sur une période (positives au-dessus de l'axe, négatives en dessous) ÷ période.</p>
+<p>👉 <a href="04_Cours_Signaux_periodiques.html">Cours complet et générateur de signaux</a></p></div>
+
+<div class="card" id="capteurs"><h2>🌡️ Les capteurs — synthèse</h2>
+<p>Un <b>capteur</b> prélève une <b>grandeur physique</b> et la transforme en une autre grandeur (le plus souvent <b>électrique</b>) qui la représente : on peut alors la mesurer.</p>
+<p class="f">grandeur physique → [ CAPTEUR : saisir et convertir ] → image informationnelle (signal analogique, logique ou numérique)</p>
+<p>Il mesure : une <b>présence</b>, une <b>position</b> / un déplacement / un niveau, une <b>vitesse</b>, une accélération / des vibrations / des chocs, un débit / une force / un couple / une pression, une température / une humidité.</p>
+<table><tr><th>Famille</th><th>Sortie</th></tr><tr><td>Capteur <b>TOR</b></td><td>binaire : vrai ou faux</td></tr><tr><td>Capteur <b>analogique</b></td><td>varie de façon continue</td></tr><tr><td>Capteur <b>numérique</b></td><td>varie par échelons</td></tr></table>
+<p>👉 Pour choisir un détecteur : <a href="09_Cours_Detecteurs.html#choix">questionnaire de choix</a></p></div>
+
+<div class="card" id="classif"><h2>🗂️ Classification des signaux</h2>
+<p>Un signal <b>transmet une information</b> (son, image, vidéo, texte…) entre un émetteur et un récepteur.</p>
+<table><tr><th>Famille</th><th>Signal</th><th>L'information utile est…</th><th>Exemple</th></tr>
+<tr><td rowspan="3"><b>Analogique</b></td><td>Continu</td><td>l'évolution lente de la grandeur (son niveau)</td><td>température, débit, niveau</td></tr><tr><td>Temporel</td><td>la forme (souvent périodique)</td><td>pression cardiaque, courant alternatif</td></tr><tr><td>Fréquentiel</td><td>le spectre de fréquences</td><td>analyse vocale, sonar</td></tr>
+<tr><td rowspan="3"><b>Numérique</b></td><td>TOR / logique</td><td>l'état (2 états stables)</td><td>vanne ouverte/fermée, fin de course</td></tr><tr><td>Train d'impulsions</td><td>les changements d'état (fréquence)</td><td>codeur incrémental</td></tr><tr><td>Échantillonnage</td><td>la valeur des échantillons prélevés à période constante</td><td>son ou image numérisés</td></tr></table>
+<p><b>Signal analogique périodique</b> : période T (s), fréquence f = 1/T (Hz), amplitude (écart max par rapport à la valeur moyenne), valeur efficace (la tension continue qui produirait le même effet). Pour un sinus : <span class="f">U<sub>eff</sub> = U<sub>max</sub> / √2</span></p>
+<p><b>Signal numérique</b> : niveau haut H (1) et niveau bas L (0), représentés sur un <b>chronogramme</b>.</p>
+<p><b>MLI / PWM</b> (modulation de largeur d'impulsion) : l'information est le rapport cyclique <span class="f">α = T<sub>h</sub> / T</span> (entre 0 et 1, souvent en %). Utilisé pour piloter un servomoteur ou la vitesse d'un moteur à courant continu : <span class="f">U<sub>moy</sub> = α × U<sub>max</sub></span></p></div>
+
+<div class="card" id="capteur"><h2>🔬 Le capteur : caractéristiques</h2>
+<p>Le capteur est le <b>premier élément</b> de la chaîne d'acquisition. Il traduit la valeur m du <b>mesurande</b> (grandeur à mesurer) en une grandeur électrique g(m) : tension, courant, résistance, fréquence…</p>
+<table><tr><th>Caractéristique</th><th>Définition</th></tr>
+<tr><td>Étendue de mesure</td><td>valeurs extrêmes mesurables</td></tr><tr><td>Résolution</td><td>plus petite variation mesurable</td></tr><tr><td>Sensibilité</td><td>variation de la sortie / variation de l'entrée (LM35 : 10 mV/°C)</td></tr>
+<tr><td>Linéarité</td><td>la sensibilité est constante</td></tr><tr><td>Précision (exactitude)</td><td>donner une mesure proche de la valeur vraie</td></tr><tr><td>Justesse</td><td>des résultats sans erreur systématique</td></tr><tr><td>Fidélité</td><td>reproduire le même résultat</td></tr><tr><td>Rapidité</td><td>temps de réaction</td></tr></table>
+<h3>Capteurs passifs (il faut les alimenter)</h3>
+<ul><li><b>Résistif</b> : la résistance varie (thermistance, sonde platine, jauge de contrainte, photorésistance).</li><li><b>Inductif</b> : l'inductance L varie (présence d'objet métallique, déplacement).</li><li><b>Capacitif</b> : la capacité C varie (présence de tout objet, niveau de liquide, déplacement).</li></ul>
+<h3>Capteurs actifs (ils produisent directement le signal)</h3>
+<ul><li><b>Thermocouple</b> : deux métaux différents soudés → une tension ; grande plage de température mais peu précis.</li><li><b>Photodiode</b> : un courant proportionnel à la lumière reçue.</li><li><b>Capteur de température à semi-conducteur</b> : tension proportionnelle à la température ; facile à utiliser, plage limitée (−40 à +125 °C).</li><li><b>Piézoélectrique</b> : déformé, il produit des charges électriques → mesure de forces, de pressions.</li></ul></div>
+
+<div class="card" id="codeurs"><h2>🎯 Les codeurs optiques</h2>
+<p>Un disque avec des parties <b>opaques</b> et <b>transparentes</b> tourne avec l'arbre. Des <b>DEL</b> éclairent des <b>récepteurs</b> à travers le disque ; le signal est mis en forme en <b>créneaux</b>.</p>
+<p>Les créneaux donnent : ➊ la <b>position</b> (on compte les créneaux), ➋ la <b>vitesse</b> (fréquence des créneaux), ➌ le <b>sens</b> de déplacement.</p>
+<table><tr><th>Codeur incrémental</th><th>Codeur absolu</th></tr>
+<tr><td>3 pistes : A, B, Z. Le nombre de fenêtres de la piste A = la <b>résolution</b>. Le décalage de <b>90°</b> entre A et B donne le <b>sens</b>. La piste Z compte les <b>tours</b>.</td><td>Beaucoup de pistes, codées en binaire naturel ou en <b>code Gray</b>. Avec n pistes : <b>2ⁿ</b> positions (8 pistes → 256).</td></tr></table>
+<p>Un codeur incrémental de 256 points a la même résolution qu'un codeur absolu à 8 pistes (2⁸ = 256).</p>
+<p><b>Précision</b> : déplacement du mobile entre 2 impulsions (incrémental) ou 2 secteurs (absolu) — en <b>mm</b> pour une translation, en <b>degrés</b> pour une rotation. Il faut bien regarder la mécanique (réducteur, poulie…).</p>
+<p>👉 <a href="10_Cours_Codeurs.html">Exemples de choix et exercices</a></p></div>
+
+<div class="card" id="can"><h2>🔢 Le CAN et le CNA</h2>
+<table><tr><th></th><th>CAN</th><th>CNA</th></tr>
+<tr><td>Rôle</td><td>valeur analogique → code binaire N sur n bits</td><td>mot de n bits → tension ou courant</td></tr>
+<tr><td>Caractéristique de transfert</td><td>N = Ve / q (en marches d'escalier)</td><td>Vs = N × q</td></tr>
+<tr><td>Quantum</td><td>q = V<sub>ref</sub> / 2ⁿ</td><td>q = V<sub>ref</sub> / (2ⁿ − 1)</td></tr></table>
+<p><b>Résolution</b> : soit l'écart entre 2 valeurs successives (1/2ⁿ), soit le nombre de bits (« un CAN 10 bits »).</p>
+<p>👉 <a href="01_Cours_CAN_CNA.html">Cours avec calculateurs</a></p></div>
+
+<div class="card" id="spectre"><h2>🎼 L'analyse spectrale</h2>
+<p>Un signal <b>périodique déformé</b> (pas sinusoïdal) contient <b>plusieurs fréquences</b> :</p>
+<ul><li>le <b>fondamental</b> (rang 1) : même fréquence que le signal, ex. 50 Hz ;</li><li>les <b>harmoniques</b> : fréquences multiples (rang 3 → 150 Hz, rang 5 → 250 Hz…).</li></ul>
+<p>Le <b>spectre</b> donne l'amplitude de chaque harmonique en fonction de son rang (ou de sa fréquence).</p>
+<figure><svg id="sp"></svg><figcaption>Somme du fondamental et des harmoniques choisis. Coche / décoche les harmoniques :</figcaption></figure>
+<div class="player"><label><input type="checkbox" class="hm" value="3" checked> rang 3</label><label><input type="checkbox" class="hm" value="5" checked> rang 5</label><label><input type="checkbox" class="hm" value="7"> rang 7</label></div></div>
+
+<div class="card" id="modul"><h2>📻 Modulation – démodulation</h2>
+<p>Pour émettre à distance, il faut des <b>hautes fréquences</b>. On utilise un signal HF <b>porteur</b> qu'on <b>module</b> : on fait varier une de ses 3 grandeurs au rythme de l'information.</p>
+<table><tr><th>Grandeur modifiée</th><th>Nom</th><th>Avantages</th><th>Inconvénients</th></tr>
+<tr><td>Amplitude</td><td><b>AM</b></td><td>circuits simples, faible coût</td><td>faible rendement de puissance, bande large</td></tr>
+<tr><td>Fréquence</td><td><b>FM</b></td><td rowspan="2">performance</td><td rowspan="2">circuits complexes, coût élevé</td></tr><tr><td>Phase</td><td><b>PM</b></td></tr></table>
+<p>Il faut un <b>compromis</b> entre performances, encombrement spectral et coût.</p>
+<div class="player"><button class="b" data-m="AM">Voir la modulation AM</button><button class="b alt" data-m="FM">Voir la modulation FM</button></div>
+<figure><svg id="mo"></svg><figcaption id="moc"></figcaption></figure></div>
+
+<div class="card" id="antenne"><h2>📡 L'antenne</h2>
+<p>Les <b>ondes radio</b> sont des ondes électromagnétiques (comme la lumière). Elles se propagent même dans le vide, à près de <b>300 000 km/s</b> (le son : 340 m/s). Les obstacles les atténuent ou les dévient.</p>
+<p class="f">c = λ × f &nbsp;&nbsp; (c = 3×10⁸ m/s ; λ : longueur d'onde en m ; f : fréquence en Hz)</p>
+<p>La taille optimale d'une antenne est liée à la <b>longueur d'onde</b> : pour des antennes petites (objets connectés), on travaille à <b>haute fréquence</b>.</p>
+<p>🧮 f = <input class="r" id="af" value="2,4"> GHz → λ = <span class="res" id="al"></span></p>
+<p><b>Bruit de fond</b> : beaucoup d'autres sources radio (humaines ou naturelles) perturbent la réception ; il est très fort en basses fréquences.</p>
+<p><b>Bilan de puissance</b> : la puissance reçue diminue avec la distance d et la fréquence f : <span class="f">P<sub>r</sub> = k × P<sub>e</sub> / (f² × d²)</span> (k dépend des antennes et de l'atmosphère).</p></div>
+<p class="src">Sources : fiches « Synthèse signaux », « Synthèse capteurs », « Classification des signaux », « Le capteur », « Les codeurs », « CAN », « Analyse spectrale », « Modulation », « Antenne » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const S=Math.sin,P=Math.PI;
+function sp(){const h=[...document.querySelectorAll('.hm')].filter(c=>c.checked).map(c=>+c.value);osc('sp',{dx:10,dy:8,w:460,bg:'#fff',grid:'#eef2f6',tr:[{f:x=>2.6*(S(2*P*x/5)+h.reduce((a,k)=>a+S(2*P*k*x/5)/k,0)),c:'#2f5d8f'},{f:x=>2.6*S(2*P*x/5),c:'#e8913a'}]})}
+document.querySelectorAll('.hm').forEach(c=>c.onchange=sp);sp();
+function mo(m){osc('mo',{dx:10,dy:8,w:460,bg:'#fff',grid:'#eef2f6',tr:m==='AM'?[{f:x=>(2+1.2*S(2*P*x/10))*S(2*P*x*3),c:'#2f5d8f'},{f:x=>2+1.2*S(2*P*x/10),c:'#e8913a'}]:[{f:x=>3*S(2*P*(x*2.5+0.6*Math.cos(2*P*x/10)*-4)),c:'#2f5d8f'}]});
+ document.getElementById('moc').textContent=m==='AM'?'AM : l\'amplitude de la porteuse (bleu) suit le signal à transmettre (orange).':'FM : la fréquence de la porteuse augmente et diminue au rythme de l\'information.';
+ document.querySelectorAll('[data-m]').forEach(b=>b.className='b'+(b.dataset.m===m?'':' alt'))}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mo(b.dataset.m));mo('AM');
+const af=document.getElementById('af');function an(){const f=parseFloat(af.value.replace(',','.'))*1e9,l=3e8/f;document.getElementById('al').textContent=isFinite(l)?(l>=1?l.toFixed(2)+' m':(l*100).toFixed(1).replace('.',',')+' cm'):'—'}af.oninput=an;an()})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

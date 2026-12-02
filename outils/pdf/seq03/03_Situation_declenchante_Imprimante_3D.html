@@ -1,0 +1,26 @@
+<!-- Imprimante 3D : situation déclenchante | Séquence 3 · 3_a · Situation déclenchante | La chaîne d'information qui contrôle la température du plateau -->
+<div class="card"><h2>🖨️ Comment fonctionne une imprimante 3D ?</h2>
+<p>Une imprimante 3D fabrique rapidement un <b>prototype</b> pendant la mise au point d'un projet : on matérialise le produit et on valide les solutions techniques.</p>
+<p>La pièce est construite <b>couche par couche</b> avec du plastique fondu :</p>
+<ol><li>La <b>bobine</b> de filament (ABS, PLA, nylon…) passe dans un <b>guide-filament</b>.</li>
+<li>L'<b>extrudeur</b> (moteur pas à pas + roue crantée) fait avancer ou reculer le fil : il dose précisément la matière.</li>
+<li>L'<b>élément chauffant</b> fait fondre le filament, qui sort par une <b>buse</b> très fine (souvent 0,3 ou 0,5 mm).</li>
+<li>La tête et/ou le lit se déplacent selon <b>X, Y et Z</b> pour déposer la matière au bon endroit.</li>
+<li>La pièce est imprimée sur un <b>lit chauffant</b> : la chaleur l'aide à <b>bien coller</b> au départ.</li></ol>
+<p>Le tout est piloté par une <b>carte Arduino</b> reliée aux capteurs et aux cartes de puissance.</p></div>
+
+<div class="card"><h2>❓ Le problème</h2>
+<p>Chaque plastique fond à une température différente. Il faut donc <b>mesurer</b> et <b>contrôler</b> la température du lit chauffant.</p>
+<figure><svg viewBox="0 0 680 230" width="680" font-size="13" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<text x="20" y="20" text-anchor="start" font-weight="700" fill="#1f4f8f">Chaîne d'information (contrôler la température)</text>
+<g fill="#e2ecfa" stroke="#1f4f8f"><rect x="40" y="35" width="150" height="45" rx="6"/><rect x="260" y="35" width="150" height="45" rx="6"/><rect x="480" y="35" width="150" height="45" rx="6"/></g>
+<text x="115" y="62" font-weight="700">ACQUÉRIR</text><text x="335" y="62" font-weight="700">TRAITER</text><text x="555" y="62" font-weight="700">COMMUNIQUER</text>
+<text x="335" y="98" font-size="11">microcontrôleur ATmega328</text>
+<text x="20" y="140" text-anchor="start" font-weight="700" fill="#a65411">Chaîne d'énergie (agir sur la température)</text>
+<g fill="#fdeedd" stroke="#a65411"><rect x="20" y="155" width="120" height="45" rx="6"/><rect x="180" y="155" width="140" height="45" rx="6"/><rect x="360" y="155" width="120" height="45" rx="6"/><rect x="520" y="155" width="140" height="45" rx="6"/></g>
+<text x="80" y="182" font-weight="700">ALIMENTER</text><text x="250" y="176" font-weight="700">MODULER /</text><text x="250" y="192" font-weight="700">DISTRIBUER</text><text x="420" y="182" font-weight="700">CONVERTIR</text><text x="590" y="176" font-weight="700">TRANSMETTRE</text><text x="590" y="192" font-weight="700">→ AGIR</text>
+<g stroke="#1d2733" stroke-width="2" fill="none"><path d="M190 57H260M410 57H480" marker-end="url(#a)"/><path d="M555 80V120H250V155" marker-end="url(#a)"/><path d="M140 177H180M320 177H360M480 177H520" marker-end="url(#a)"/><path d="M590 200V220H115V80" marker-end="url(#a)" stroke-dasharray="5 4"/></g>
+<text x="350" y="216" font-size="11" fill="#6b7785">la température du lit est mesurée (retour d'information)</text></svg></figure>
+<div class="info">🧰 Pour l'activité, tu utiliseras : un <b>capteur de température</b>, une <b>carte Arduino UNO</b> avec son câble USB, et l'<b>IDE Arduino</b> sur l'ordinateur pour écrire le programme.</div>
+<p>👉 Ensuite : le <a href="03b_Mini_projet_Imprimante_3D.html"><b>mini-projet découverte</b></a>.</p></div>
+<p class="src">Source : diaporama « Situation déclenchante — imprimante 3D » (PDF d'origine dans les Archives).</p>

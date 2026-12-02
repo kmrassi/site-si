@@ -52,6 +52,16 @@ figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
 @media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
 </style>"""
 
+CHECK = """<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>"""
+
 def nav(sid):
     return ('<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap">'
             f'<a href="../index.html#{sid}" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>')
@@ -62,6 +72,10 @@ for frag in sorted(glob.glob(os.path.join(ROOT, "outils", "pdf", "seq*", "*.html
     m = re.match(r"<!--(.*?)-->\s*", txt, re.S)
     titre, kick, sous = [x.strip() for x in m.group(1).split("|")]
     corps = txt[m.end():]
+    if re.search(r"\b(osc|courbe)\(", corps):
+        corps = "<script>" + open(os.path.join(ROOT, "outils", "pdf", "lib", "osc.js"), encoding="utf-8").read() + "</script>\n" + corps
+    if "data-a=" in corps:
+        corps += CHECK
     out = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>

@@ -1,0 +1,67 @@
+<!-- TP4 Pilote automatique TP32 : détection de surcharge | Séquence 3 · 3_a · TP (2 h) | Quel est le comportement du pilote en cas de surcharge ou de blocage de la tige ? Comment la détection est-elle faite ? -->
+<div class="alerte">⚠️ <b>Sécurité</b> : vérifie que le banc du pilote est <b>bien fixé</b> sur la table (serre-joint dans l'ouïe prévue sur le côté). La table doit être assez lourde pour ne pas basculer quand tu charges le pilote.</div>
+
+<div class="card"><h2>Activité 1 — Découvrir le problème</h2>
+<p>Branche le pilote sur une alimentation <b>12 V</b> et <b>fais vérifier ton branchement</b> par le professeur avant la mise sous tension. Fais rentrer la tige jusqu'en bout de course, puis <b>maintiens l'ordre</b> de rentrer et observe.</p>
+<div class="q"><b class="n">1</b>Qu'observes-tu ?<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Ce comportement dure-t-il longtemps ?<textarea></textarea></div>
+<p>Nouvel essai : charge le pilote avec une masse de <b>55 à 60 kg</b> (augmente si besoin pour le surcharger). Note la masse qui déclenche le comportement « surcharge ».</p>
+<div class="q"><b class="n">3</b>Quel comportement observes-tu ? Masse de déclenchement : <input class="r"> kg<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 2 — Le capteur utilisé dans le pilote</h2>
+<p>Le pilote a deux capteurs, <b>HE1</b> et <b>HE2</b>. Leurs signaux sont accessibles entre les bornes HE1, HE2 et la masse du boîtier de mesure. <b>Décroche d'abord le câble de la tige.</b></p>
+<div class="q"><b class="n">4</b>Relève l'oscillogramme <b>V<sub>HE1</sub>(t)</b> avec l'oscilloscope à mémoire, en régime établi (un seul appui sur RUN/STOP, tige vers le milieu de sa course).</div>
+<div class="q"><b class="n">5</b>Relève V<sub>HE1</sub>(t) pendant une rentrée de tige : <b>sans charge</b>, puis <b>10 kg</b>, <b>20 kg</b> et <b>30 kg</b> sur le plateau. Imprime les relevés et note les périodes :
+<table><tr><th>Masse (kg)</th><th>0</th><th>10</th><th>20</th><th>30</th></tr><tr><td>Période T (ms)</td><td><input class="r tm" style="width:70px"></td><td><input class="r tm" style="width:70px"></td><td><input class="r tm" style="width:70px"></td><td><input class="r tm" style="width:70px"></td></tr></table>
+<figure><svg id="gm" viewBox="0 0 420 220" width="420"></svg><figcaption>Ta courbe T = f(masse) se trace avec tes mesures (question 7). Le pointillé est la droite qui passe au plus près de tes points.</figcaption></figure><p id="eq" style="text-align:center"></p></div>
+<div class="q"><b class="n">6</b>Commente : le signal est-il <b>logique, analogique ou numérique</b> ? Les tensions sont-elles les mêmes à chaque relevé ? La <b>période</b> change-t-elle avec la charge ? Le <b>rapport cyclique</b> est-il constant ?<textarea></textarea></div>
+<div class="q"><b class="n">7–9</b>Trace la courbe de la période en fonction de la masse (tableur ou ci-dessus). Peut-on l'assimiler à une fonction simple ? Donne son équation (Excel : « courbe de tendance »).<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Câble de la tige décroché, relève <b>V<sub>HE2</sub>(t)</b> et compare avec la question 4. Que constates-tu ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 3 — L'information obtenue</h2>
+<div class="q"><b class="n">11</b>Établis la relation entre la <b>période</b> du signal HE1 (ou HE2) et la <b>vitesse de la tige</b>. N'oublie pas les unités !<textarea></textarea></div>
+<div class="q"><b class="n">12</b>À partir de quelle vitesse de tige la protection se déclenche-t-elle si la période limite est <b>T<sub>L</sub> = 100 ms</b> ?<textarea></textarea></div>
+<div class="q"><b class="n">13</b>Hors blocage, une charge plus grande <b>augmente</b> ou <b>diminue</b> la période du signal ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 4 — L'algorithme de détection</h2>
+<p>L'algorigramme ci-dessous fait fonctionner le pilote en <b>mode manuel</b> avec détection de surcharge (version simplifiée). Le microcontrôleur utilise ces entrées/sorties :</p>
+<table><tr><th>Élément du pilote</th><th>Signal</th><th>E/S</th><th>Remarque</th></tr>
+<tr><td>Moteur M marche avant</td><td>Drive A</td><td>S</td><td></td></tr><tr><td>Moteur M marche arrière</td><td>Drive B</td><td>S</td><td></td></tr>
+<tr><td>Touche ► (tribord)</td><td>STBDKEY</td><td>E</td><td>lecture par scrutation</td></tr><tr><td>Touche ◄ (bâbord)</td><td>PORTKEY</td><td>E</td><td>lecture par scrutation</td></tr>
+<tr><td>Capteur HE1</td><td>FB1</td><td>E</td><td>interruption INT0 sur front montant ↑</td></tr><tr><td>Capteur HE2</td><td>FB2</td><td>E</td><td>interruption INT1 sur front montant ↑</td></tr></table>
+<ul><li>Le quartz du microcontrôleur est à <b>10 MHz</b> : l'<b>interruption Timer</b> s'exécute toutes les <b>0,8192 ms</b> (si elle est autorisée).</li>
+<li>L'<b>interruption INT0</b> s'exécute à chaque <b>front montant</b> du capteur HE1.</li>
+<li>Il y a surcharge / blocage si la <b>période de HE1 dépasse 100 ms</b>.</li>
+<li>Deux variables (un octet chacune) : <b>Ctr_Det</b> compte les interruptions Timer (il mesure la période) ; <b>Surcharge</b> passe à 1 quand une surcharge est détectée.</li></ul>
+<figure><svg viewBox="0 0 700 560" width="700" font-size="12" text-anchor="middle"><defs><marker id="f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g fill="#fff" stroke="#1d2733" stroke-width="1.5">
+<rect x="60" y="10" width="160" height="30" rx="15" fill="#e2ecfa"/><rect x="40" y="60" width="200" height="38"/><rect x="40" y="115" width="200" height="30"/><rect x="40" y="162" width="200" height="30"/>
+<polygon points="140,210 230,240 140,270 50,240" fill="#fdeedd"/><polygon points="140,290 230,320 140,350 50,320" fill="#fdeedd"/><polygon points="140,370 230,400 140,430 50,400" fill="#fdeedd"/>
+<rect x="250" y="225" width="120" height="30"/><rect x="250" y="305" width="120" height="30"/><rect x="250" y="385" width="120" height="30"/><rect x="40" y="455" width="200" height="30"/>
+<rect x="450" y="10" width="160" height="30" rx="15" fill="#e2ecfa"/><rect x="430" y="60" width="200" height="30"/><rect x="450" y="105" width="160" height="30" rx="15" fill="#e2ecfa"/>
+<rect x="450" y="200" width="160" height="30" rx="15" fill="#e2ecfa"/><rect x="430" y="250" width="200" height="30"/><polygon points="530,300 620,330 530,360 440,330" fill="#fdeedd"/><rect x="430" y="385" width="200" height="56"/><rect x="450" y="465" width="160" height="30" rx="15" fill="#e2ecfa"/></g>
+<g><text x="140" y="30" font-weight="700">Mode manuel</text><text x="140" y="76">Initialiser : Ctr_Det = 0</text><text x="140" y="92">Surcharge = 0</text><text x="140" y="134">Autoriser INT0 et INT1</text><text x="140" y="181">Lire l'état des touches ◄ et ►</text>
+<text x="140" y="244">Surcharge = 1 ?</text><text x="140" y="324">Touche ◄ actionnée ?</text><text x="140" y="404">Touche ► actionnée ?</text>
+<text x="310" y="244">Drive A=0 Drive B=0</text><text x="310" y="324">Drive A=1 Drive B=0</text><text x="140" y="474">Drive A=0 Drive B=0</text>
+<text x="530" y="30" font-weight="700">Interruption INT0</text><text x="530" y="79">Ctr_Det = 0</text><text x="530" y="124">Retour d'interruption</text>
+<text x="530" y="220" font-weight="700">Interruption Timer</text><text x="530" y="269">Ctr_Det = Ctr_Det + 1</text><text x="530" y="334">Ctr_Det ≥ 122 ?</text>
+<text x="530" y="404">Surcharge = 1 · Ctr_Det = 0</text><text x="530" y="420">Interdire l'interruption Timer</text><text x="530" y="436">Drive A = 0 · Drive B = 0</text><text x="530" y="484">Retour d'interruption</text>
+<text x="242" y="236" font-size="11">Oui</text><text x="242" y="316" font-size="11">Oui</text><text x="150" y="285" font-size="11">Non</text><text x="150" y="365" font-size="11">Non</text><text x="242" y="396" font-size="11">Oui</text><text x="310" y="404">Drive A=0 Drive B=1</text><text x="150" y="447" font-size="11">Non</text><text x="545" y="378" font-size="11">Oui</text><text x="640" y="325" font-size="11">Non</text></g>
+<g stroke="#1d2733" stroke-width="1.5" fill="none"><path d="M140 40V60M140 98V115M140 145V162M140 192V210M140 270V290M140 350V370M140 430V455" marker-end="url(#f)"/><path d="M230 240H250M230 320H250M230 400H250" marker-end="url(#f)"/>
+<path d="M140 485V520H20V177H40" marker-end="url(#f)"/><path d="M370 240H390V520H140M370 320H390M370 400H390" /><path d="M530 40V60M530 90V105M530 230V250M530 280V300M530 360V385M530 441V465" marker-end="url(#f)"/><path d="M620 330H650V480H610" marker-end="url(#f)"/></g>
+</svg><figcaption>Annexe 1 — Algorigramme du pilotage manuel avec détection de surcharge (redessiné).</figcaption></figure>
+<div class="q"><b class="n">14</b>Montre que le test « <b>Ctr_Det &gt; 122 ?</b> » permet de savoir si la période du signal est plus petite ou plus grande que <b>0,1 s</b>.
+<p>🧮 Vérifie : 122 × 0,8192 ms = <input class="r" data-a="99.94|100" data-t="0.01"> ms <button class="b chk">Vérifier</button></p><textarea></textarea></div>
+<div class="q"><b class="n">15</b>Rédige une <b>notice</b> qui explique la détection de surcharge aux clients (langage simple, 5 à 8 lignes).<textarea style="min-height:120px"></textarea></div></div>
+<p class="src">Source : TP4 « Pilote automatique de voilier » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const g=document.getElementById('gm'),M=[0,10,20,30],n=x=>parseFloat(String(x).replace(',','.'));
+function dr(){const T=[...document.querySelectorAll('input.tm')].map(e=>n(e.value)),P=M.map((m,i)=>[m,T[i]]).filter(p=>!isNaN(p[1]));
+ const ym=Math.max(10,...P.map(p=>p[1]))*1.15,X=m=>50+m*11,Y=t=>190-170*t/ym;let s=`<line x1="50" y1="190" x2="400" y2="190" stroke="#1d2733"/><line x1="50" y1="190" x2="50" y2="15" stroke="#1d2733"/><text x="400" y="210" font-size="12" text-anchor="end">masse (kg)</text><text x="55" y="20" font-size="12">T (ms)</text>`;
+ M.forEach(m=>s+=`<text x="${X(m)}" y="205" font-size="11" text-anchor="middle">${m}</text>`);
+ P.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#e8913a"/>`);
+ if(P.length>=2){const k=P.length,sx=P.reduce((a,p)=>a+p[0],0),sy=P.reduce((a,p)=>a+p[1],0),sxx=P.reduce((a,p)=>a+p[0]*p[0],0),sxy=P.reduce((a,p)=>a+p[0]*p[1],0),a=(k*sxy-sx*sy)/(k*sxx-sx*sx),b=(sy-a*sx)/k;
+  s+=`<line x1="${X(0)}" y1="${Y(b)}" x2="${X(30)}" y2="${Y(b+30*a)}" stroke="#2f5d8f" stroke-dasharray="6 4" stroke-width="2"/>`;document.getElementById('eq').innerHTML='Droite de tendance : T ≈ <b>'+a.toFixed(3).replace('.',',')+' × m + '+b.toFixed(2).replace('.',',')+'</b> (ms)'}else document.getElementById('eq').textContent='';
+ g.innerHTML=s}
+document.querySelectorAll('input.tm').forEach(e=>e.oninput=dr);dr()})();
+</script>

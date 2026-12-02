@@ -21,6 +21,28 @@ REMPLACE = {
  "1DSVxqGleOXbtK9fqshESOf6wGhCIrUmD": ("seq02/18_Methodes_graphiques_animees.html#verin", "Tracé animé étape par étape"),
  "1_6IubVrB5tU4Td20HH1Sxzq2A5FLA0S9": ("seq02/18_Methodes_graphiques_animees.html#glissement", "Tracé animé étape par étape"),
  "1BFnGYRZhqXEycup0iihEixJ7uBhy2pk3": ("seq02/18_Methodes_graphiques_animees.html#triangle", "Tracé animé étape par étape"),
+ # Séquence 3
+ "13-aX8ro75lqsXyOVIUC17XXAZEXBp3Im": ("seq03/01_Cours_CAN_CNA.html", "Numérisation, quantum, résolution, CNA — simulateur de bits et calculateurs CAN / CNA"),
+ "1NNK6ec64sFxjOivjuSY-iFVD1RUmeKZZ": ("seq03/02_TD_CAN_CNA.html", "3 exercices + problème de la cuve sous pression — réponses vérifiées dans la page"),
+ "1hBf8Y5AqLVaMpppPEQi9YOABwGtoChTw": ("seq03/03_Situation_declenchante_Imprimante_3D.html", "Fonctionnement d'une imprimante 3D et chaîne d'information du plateau chauffant"),
+ "1jQ7J3bKTFVLnHxiS08C6aHv4gxDFZ8t_": ("seq03/03b_Mini_projet_Imprimante_3D.html", "Capteur LM35, CAN 10 bits de l'Arduino, simulation Tinkercad avec TMP36 — simulateur"),
+ "1dGm3OL82EwgZ7lqF8oSJ9rXbD1vvJqz5": ("seq03/06_TP4_Pilote_surcharge.html", "Détection de surcharge : signal HE1, période et charge, algorigramme — courbe de tendance automatique"),
+ "1u5WxncBOLhpLKWu4X4P_fCLmxaTkJH1g": ("seq03/07_Activite_Chaine_information.html", "27 questions en binôme, avec liens vers la synthèse"),
+ "1sshXDWeN4hI5sgw7a5RpJ_GmnRO03f1K": ("seq03/08_Synthese_Ingenierie_systeme.html", "Chaîne d'information (acquérir, coder, traiter, restituer, communiquer) et chaîne de puissance — hacheur interactif"),
+ "1McbyVD3hUlVcDm8JnyCAx9yB64_mfaiz": ("seq03/04_Cours_Signaux_periodiques.html", "Période, fréquence, valeurs moyenne et efficace, déphasage — générateur de signaux"),
+ "1C8Ld4YKrnDspuBGA5iGXssgsh8EA4NAc": ("seq03/05_TD_Signaux.html", "7 exercices sur oscillogrammes — réponses vérifiées dans la page"),
+ "17OpBuxPQA7qYu_xiPxAlFOGuLhbD5sCV": ("seq03/09_Cours_Detecteurs.html", "Position, inductif, capacitif, photoélectrique, ILS — questionnaire de choix"),
+ "1dFk8LciYANrW0-bqhHiZw4V-EkJI-edc": ("seq03/10_Cours_Codeurs.html", "Choisir un codeur incrémental ou absolu : exemples résolus, calculateur, exercices"),
+ "1iHd-z5rhwZfP05R7c7xcz8N1g2AZa9Hk": ("seq03/11_TP5_Pilote_capteurs.html", "Montage bâbord/tribord, sens de déplacement, capteurs HE1/HE2 — signaux animés"),
+ "1UOIX50E1u6Ov76EQFO5qiX2GWdHz6jWp": ("seq03/12_Fiches_a_retenir.html#signaux", "Fiche interactive"),
+ "1SwIA4ZF4EstRjs4n2CkBqeQ-oKDP7N39": ("seq03/12_Fiches_a_retenir.html#capteurs", "Fiche interactive"),
+ "1rmo52ZdNS6ql3jGOKk0x9zdhKbUJaS1Y": ("seq03/12_Fiches_a_retenir.html#classif", "Fiche interactive"),
+ "19T0j9FX_ZQfk1rP0H_oGwXqFQJof46FG": ("seq03/12_Fiches_a_retenir.html#capteur", "Fiche interactive"),
+ "1LMTn7jDvchxg87_Dyie9_zx-DdC_POe5": ("seq03/12_Fiches_a_retenir.html#codeurs", "Fiche interactive"),
+ "10PqAqqbN7uqAt3kB7MaMt7HDOtbp_k_s": ("seq03/12_Fiches_a_retenir.html#can", "Fiche interactive"),
+ "1torGQgsRO6R1rxo4Ij75q_cOgDEUC9oS": ("seq03/12_Fiches_a_retenir.html#spectre", "Fiche interactive : fondamental et harmoniques"),
+ "1AofuGDhIAQZAFGX-30GqIxs--BnGDD3h": ("seq03/12_Fiches_a_retenir.html#modul", "Fiche interactive : AM et FM animées"),
+ "1uHVQ0FBFK36t1fzr9zD7xV3eqZ7aT_ww": ("seq03/12_Fiches_a_retenir.html#antenne", "Fiche interactive : calcul de la longueur d'onde"),
 }
 
 src = open(IDX, encoding="utf-8").read()

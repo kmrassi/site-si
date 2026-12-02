@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD Signaux : valeur moyenne, efficace, amplitude, fréquence</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_b · TD</div><h1>TD Signaux : valeur moyenne, efficace, amplitude, fréquence</h1><p>Lire un oscillogramme et caractériser un signal</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<script>/* Petit traceur d'oscillogrammes partagé (inséré dans les pages par pdf2html.py quand la page utilise osc(...)) */
+function osc(id,o){const el=document.getElementById(id);if(!el)return;const W=o.w||440,H=o.h||(o.dy||8)*(W/(o.dx||10)),dx=o.dx||10,dy=o.dy||8,px=W/dx,py=H/dy,cy=o.cy!==undefined?o.cy:dy/2;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="${o.bg||'#0f2a1d'}"/>`;
+ for(let i=0;i<=dx;i++)s+=`<line x1="${i*px}" y1="0" x2="${i*px}" y2="${H}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ for(let j=0;j<=dy;j++)s+=`<line x1="0" y1="${j*py}" x2="${W}" y2="${j*py}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ s+=`<line x1="0" y1="${(dy-cy)*py}" x2="${W}" y2="${(dy-cy)*py}" stroke="#7fb89a" stroke-width="1.5"/>`;
+ (o.tr||[]).forEach(t=>{let p='';for(let k=0;k<=800;k++){const x=k/800*dx,y=t.f(x);p+=(p?'L':'M')+(x*px).toFixed(1)+','+((dy-cy-y)*py).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5"/>`;if(t.l)s+=`<text x="${(t.lx||0.2)*px}" y="${(dy-cy-(t.ly||0))*py}" fill="${t.c}" font-size="13" font-weight="700">${t.l}</text>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+function courbe(id,o){/* repère classique : o.pts (période), o.T, o.tmax, o.ymin, o.ymax, o.xl, o.yl, o.xt (graduations) */
+ const el=document.getElementById(id);if(!el)return;const W=o.w||300,H=o.h||190,L=36,B=H-28,R=W-10,T=12,X=t=>L+(R-L)*t/o.tmax,Y=v=>B-(B-T)*(v-o.ymin)/(o.ymax-o.ymin);
+ let s=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#1d2733"/><text x="${R}" y="${Y(0)-5}" font-size="11" text-anchor="end">${o.xl||'t'}</text><text x="${L+4}" y="${T+8}" font-size="11">${o.yl||'u (V)'}</text>`;
+ (o.xt||[]).forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="#1d2733"/><text x="${X(t)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${t}</text>`);
+ (o.yt||[]).forEach(v=>s+=`<line x1="${L-3}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end">${v}</text>`);
+ let p='';for(let k=0;k*o.T<o.tmax;k++)o.pts.forEach(([t,v])=>{const tt=t+k*o.T;if(tt<=o.tmax+1e-9)p+=(p?'L':'M')+X(tt).toFixed(1)+','+Y(v).toFixed(1)});
+ s+=`<path d="${p}" fill="none" stroke="${o.c||'#2f5d8f'}" stroke-width="2.5"/>`;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+</script>
+<div class="info">📘 Garde le <a href="04_Cours_Signaux_periodiques.html">cours sur les signaux périodiques</a> ouvert. <b>Méthode</b> : compte les carreaux (divisions), puis multiplie par le calibre. Écris tes calculs sur ta feuille, puis vérifie.<br>⚠️ Les oscillogrammes ont été redessinés : les valeurs peuvent être un peu différentes de l'ancien sujet papier.</div>
+
+<div class="card"><h2>Exercice 1</h2>
+<figure><svg id="e1"></svg><figcaption>Voie 1 (jaune) : 2 V/div · Voie 2 (bleu) : 1 V/div · Base de temps : 0,5 ms/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Calcule les <b>fréquences</b> des 2 signaux.<br>f<sub>1</sub> = <input class="r" data-a="400"> Hz &nbsp; f<sub>2</sub> = <input class="r" data-a="250"> Hz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Donne la <b>valeur max</b> de ces 2 tensions, puis leur <b>valeur efficace</b>.<br>U<sub>1max</sub> = <input class="r" data-a="6"> V &nbsp; U<sub>1eff</sub> = <input class="r" data-a="4.24"> V &nbsp; U<sub>2max</sub> = <input class="r" data-a="2"> V &nbsp; U<sub>2eff</sub> = <input class="r" data-a="1.41"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 2</h2>
+<figure><svg id="e2"></svg><figcaption>Balayage : 5 ms/div · Sensibilité verticale : 10 V/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Détermine la <b>période</b> et la <b>valeur maximale</b>.<br>T = <input class="r" data-a="20"> ms &nbsp; U<sub>max</sub> = <input class="r" data-a="30"> V <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Quelle est la <b>fréquence</b> ? F = <input class="r" data-a="50"> Hz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Quelle est la <b>valeur efficace</b> ? V<sub>eff</sub> = <input class="r" data-a="21.2"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — valeurs moyennes</h2>
+<p>Calcule la <b>valeur moyenne</b> de chaque grandeur (méthode des aires sur une période).</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><svg id="u1"></svg><svg id="u2"></svg><svg id="u3"></svg></div>
+<div class="q">U<sub>1moy</sub> = <input class="r" data-a="1.6"> V &nbsp; U<sub>2moy</sub> = <input class="r" data-a="1.5"> V &nbsp; U<sub>3moy</sub> = <input class="r" data-a="-0.4"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Repère d'abord la <b>période</b>. Une aire sous l'axe compte en <b>négatif</b>. Un triangle a pour aire base × hauteur / 2.</div></div></div>
+
+<div class="card"><h2>Exercice 4</h2>
+<figure><svg id="e4"></svg><figcaption>Temps : 5 ms/div · Tension v (jaune) : sonde 1/20, calibre 2 V/div · Courant i (bleu) : sonde 100 mV/A, calibre 50 mV/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Détermine la <b>période</b>, la <b>fréquence</b> et la <b>pulsation</b>.<br>T = <input class="r" data-a="20"> ms &nbsp; f = <input class="r" data-a="50"> Hz &nbsp; ω = <input class="r" data-a="314"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>La charge est-elle <b>inductive</b> ou <b>capacitive</b> ? Justifie. Quel est le signe du déphasage ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Détermine la valeur du <b>déphasage</b>. φ = <input class="r" data-a="45"> ° <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Valeur maximale et efficace de <b>v</b> : V<sub>max</sub> = <input class="r" data-a="120"> V &nbsp; V<sub>eff</sub> = <input class="r" data-a="84.9"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Sonde 1/20 : la tension réelle est <b>20 fois</b> plus grande que celle affichée.</div></div>
+<div class="q"><b class="n">5</b>Valeur maximale et efficace de <b>i</b> : I<sub>max</sub> = <input class="r" data-a="1"> A &nbsp; I<sub>eff</sub> = <input class="r" data-a="0.707"> A <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Sonde 100 mV/A : 100 mV affichés = 1 A.</div></div></div>
+
+<div class="card"><h2>Exercice 5 — tension d'un moteur à courant continu</h2>
+<figure><svg id="e5"></svg><figcaption>Tension aux bornes du moteur (hacheur) : U<sub>b</sub> = 18 V.</figcaption></figure>
+<div class="q"><b class="n">1</b>Quelle est la valeur du <b>rapport cyclique α</b> ? α = <input class="r" data-a="0.333|33.3"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Calcule la <b>valeur moyenne</b> U<sub>c</sub> de la tension moteur (expression puis valeur).<br>U<sub>c</sub> = <input class="r" data-a="6"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 6</h2>
+<p>On visualise la tension u aux bornes d'un récepteur avec une <b>sonde différentielle 1/10</b> et le courant i avec une <b>sonde de courant 100 mV/A</b>.</p>
+<figure><svg id="e6"></svg><figcaption>Voie 1 : u (jaune), calibre 1 V/div · Voie 2 : i (bleu), calibre 50 mV/div · Base de temps : 2 ms/div</figcaption></figure>
+<div class="q"><b class="n">1</b>Quel est le <b>rôle d'une sonde différentielle</b> ?<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Fréquence de la tension, valeurs efficaces de i et de u.<br>f = <input class="r" data-a="62.5"> Hz &nbsp; I<sub>eff</sub> = <input class="r" data-a="0.884"> A &nbsp; U<sub>eff</sub> = <input class="r" data-a="21.2"> V <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Quel est le <b>déphasage</b> entre la tension et le courant ? φ = <input class="r" data-a="45"> ° <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 7</h2>
+<figure><svg id="e7"></svg></figure>
+<div class="q"><b class="n">1</b>Calcule la <b>fréquence</b> f de ce signal. f = <input class="r" data-a="333.3|333"> kHz <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Calcule la <b>valeur moyenne</b> ⟨U⟩ puis la <b>valeur efficace</b> U<sub>eff</sub>.<br>⟨U⟩ = <input class="r" data-a="2.67"> V &nbsp; U<sub>eff</sub> = <input class="r" data-a="3.27"> V <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Pour U<sub>eff</sub> : trace u²(t), calcule sa valeur moyenne, puis prends la racine carrée.</div>
+<figure><svg id="e7b"></svg><figcaption>Le graphe de u²(t) : à toi de le tracer sur ta feuille (16 V² quand u = 4 V).</figcaption></figure></div></div>
+<p class="src">Source : TD « Valeur moyenne, efficace, amplitude, fréquence » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const S=Math.sin,P=Math.PI;
+osc('e1',{tr:[{f:x=>3*S(2*P*x/5),c:'#ffd43b',l:'voie 1',lx:6.2,ly:3.2},{f:x=>2*S(2*P*x/8),c:'#74c0fc',l:'voie 2',lx:1.2,ly:2.3}]});
+osc('e2',{tr:[{f:x=>3*S(2*P*x/4),c:'#f783ac'}]});
+courbe('u1',{pts:[[0,3],[15,3],[15,-2],[20,-2],[20,1],[25,1]],T:25,tmax:60,ymin:-3,ymax:4,yt:[-2,1,3],xt:[10,20,25,50],xl:'t (ms)',yl:'u1 (V)'});
+courbe('u2',{pts:[[0,0],[50,3],[50,0]],T:50,tmax:150,ymin:-1,ymax:4,yt:[1,3],xt:[50,100,150],xl:'t (ms)',yl:'u2 (V)'});
+courbe('u3',{pts:[[0,2],[10,2],[25,-4],[30,-4],[45,2],[50,2]],T:50,tmax:100,ymin:-5,ymax:3,yt:[-4,2],xt:[10,25,50],xl:'t (ms)',yl:'u3 (V)'});
+osc('e4',{tr:[{f:x=>3*S(2*P*x/4),c:'#ffd43b',l:'v',lx:0.7,ly:3.3},{f:x=>2*S(2*P*(x-0.5)/4),c:'#74c0fc',l:'i',lx:1.6,ly:2.3}]});
+courbe('e5',{pts:[[0,18],[2,18],[2,0],[6,0]],T:6,tmax:24,ymin:-2,ymax:20,yt:[0,18],xt:[2,6,12,18,24],xl:'t (div)',yl:'uc (V)',w:460});
+osc('e6',{tr:[{f:x=>3*S(2*P*x/8),c:'#ffd43b',l:'u',lx:1.2,ly:3.3},{f:x=>2.5*S(2*P*(x-1)/8),c:'#74c0fc',l:'i',lx:3.4,ly:2.8}]});
+courbe('e7',{pts:[[0,4],[2,4],[2,0],[3,0]],T:3,tmax:9,ymin:-0.5,ymax:5,yt:[1,2,3,4],xt:[1,2,3,4,5,6,7,8,9],xl:'t (µs)',w:420});
+courbe('e7b',{pts:[[0,0]],T:100,tmax:9,ymin:-1,ymax:17,yt:[4,8,12,16],xt:[1,2,3,4,5,6,7,8,9],xl:'t (µs)',yl:'u² (V²)',w:420});
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les détecteurs</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_c · Cours</div><h1>Les détecteurs</h1><p>Position, inductif, capacitif, photoélectrique, ILS : comment choisir ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#pos">Position</a><a href="#ind">Inductif</a><a href="#cap">Capacitif</a><a href="#pho">Photoélectrique</a><a href="#ils">ILS</a><a href="#choix">🧭 Choisir</a></div><br>
+<div class="card" id="pos"><h2>🔘 Le détecteur de position (interrupteur de position)</h2>
+<p>Un <b>microcontact</b> dans un boîtier, avec une <b>tête de commande</b> (poussoir, levier, tige). Quand l'objet appuie dessus, il <b>ouvre ou ferme un contact</b> électrique.</p>
+<table><tr><th>Détecte</th><td>tout objet <b>solide</b> (avec contact)</td></tr><tr><th>Technologie</th><td>2 fils</td></tr>
+<tr><th>Avantages</th><td>très fiable, bonne fidélité (jusqu'à 0,01 mm), supporte les ambiances industrielles, simple à installer, fonctionnement visible</td></tr>
+<tr><th>Utilisations</th><td>machines-outils, manutention, levage, emballage : détecter des cames, butées, chariots, wagons, objets…</td></tr></table></div>
+<div class="card" id="ind"><h2>🧲 Le détecteur de proximité inductif</h2>
+<p>Il détecte <b>sans contact</b> les objets <b>métalliques</b> : l'objet modifie un <b>champ magnétique</b>.</p>
+<table><tr><th>Détecte</th><td>tout objet <b>métallique</b></td></tr><tr><th>Portée</th><td>jusqu'à 50 mm environ (dépend de l'épaisseur)</td></tr><tr><th>Technologie</th><td>2 ou 3 fils</td></tr>
+<tr><th>Avantages</th><td>pas de contact (objets fragiles, peinture fraîche), pas d'usure, étanche (enrobé de résine), résiste aux atmosphères polluées</td></tr>
+<tr><th>Utilisations</th><td>machine-outil, robotique, agroalimentaire, convoyage, assemblage</td></tr></table></div>
+<div class="card" id="cap"><h2>💧 Le détecteur de proximité capacitif</h2>
+<p>Il détecte à courte distance <b>toute matière</b> : l'objet modifie un <b>champ électrique</b>.</p>
+<table><tr><th>Détecte</th><td><b>toute matière</b> (même liquides, poudres)</td></tr><tr><th>Portée</th><td>jusqu'à 50 mm environ</td></tr><tr><th>Technologie</th><td>3 fils</td></tr>
+<tr><th>Utilisations</th><td>niveau de liquide dans un flacon ou une cuve, présence de matériaux dans une trémie (agroalimentaire, chimie, plasturgie, bois, BTP)</td></tr></table></div>
+<div class="card" id="pho"><h2>💡 Le détecteur photoélectrique</h2>
+<p>Un <b>émetteur de lumière</b> (souvent infrarouge invisible) et un <b>récepteur</b>. L'objet <b>coupe</b> le faisceau ou le <b>renvoie</b> vers le récepteur.</p>
+<table><tr><th>Système</th><th>Boîtiers</th><th>Portée</th><th>Ne détecte pas</th></tr>
+<tr><td><b>Barrage</b> (émetteur en face du récepteur)</td><td>2</td><td>30 m</td><td>objets transparents</td></tr>
+<tr><td><b>Reflex</b> (renvoi par un réflecteur)</td><td>1</td><td>15 m</td><td>objets transparents et réfléchissants</td></tr>
+<tr><td><b>Proximité</b> (renvoi par l'objet)</td><td>1</td><td>dépend de la couleur (le clair est mieux détecté)</td><td>objets transparents</td></tr></table>
+<p><b>Utilisations</b> : convoyage, robotique, détection de personnes ou de véhicules (ascenseurs, portes, bâtiment). 3 fils.</p></div>
+<div class="card" id="ils"><h2>🔗 L'interrupteur à lame souple (ILS)</h2>
+<p>Une petite ampoule de verre (environ 10 mm × 2 mm) contient deux <b>lames souples magnétisables</b>. Près d'un <b>aimant</b>, elles s'aimantent, s'attirent et se touchent : le courant passe. Sans aimant, elles s'écartent.</p>
+<p><b>Détecte</b> : tout objet magnétique. <b>Utilisations</b> : ouverture de portes et fenêtres (alarme), position d'un <b>vérin</b> (aimant dans le piston).</p></div>
+<div class="card" id="choix"><h2>🧭 Quel détecteur choisir ? (méthode simplifiée)</h2>
+<p>Réponds aux questions : la page te propose un détecteur.</p>
+<div id="qz" class="etxt"></div><div class="player" id="qb"></div></div>
+<p class="src">Source : cours « Détecteurs » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const A={q0:['L\'objet est-il un <b>gaz</b> (pression d\'air, vide) ?',{Oui:'r_press',Non:'q1'}],q1:['Le <b>contact</b> entre le détecteur et l\'objet est-il possible ?',{Oui:'r_pos',Non:'q2'}],
+ q2:['L\'objet est-il <b>métallique</b> ?',{Oui:'q3',Non:'q4'}],q3:['La distance détecteur / objet est-elle <b>inférieure à 15 mm</b> ?',{Oui:'r_ind',Non:'q4'}],
+ q4:['La distance est-elle <b>supérieure à 60 mm</b> ou l\'objet est-il loin ?',{Oui:'r_pho',Non:'q5'}],q5:['L\'objet est-il un <b>liquide</b> ou une matière non métallique proche ?',{Oui:'r_cap',Non:'r_pho'}],
+ r_press:'👉 <b>Pressostat / vacuostat</b>',r_pos:'👉 <b>Interrupteur de position électromécanique</b>',r_ind:'👉 <b>Détecteur de proximité inductif</b>',r_pho:'👉 <b>Détecteur photoélectrique</b>',r_cap:'👉 <b>Détecteur de proximité capacitif</b>'};
+ const z=document.getElementById('qz'),b=document.getElementById('qb');function go(k){const v=A[k];if(typeof v==='string'){z.innerHTML=v+' — relis sa fiche ci-dessus.';b.innerHTML='<button class="b alt">↺ Recommencer</button>';b.firstChild.onclick=()=>go('q0');return}
+ z.innerHTML=v[0];b.innerHTML='';Object.entries(v[1]).forEach(([l,n])=>{const x=document.createElement('button');x.className='b';x.textContent=l;x.onclick=()=>go(n);b.appendChild(x)})}go('q0')})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

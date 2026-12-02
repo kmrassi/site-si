@@ -1,0 +1,48 @@
+<!-- Imprimante 3D : mini-projet découverte | Séquence 3 · 3_a · Étude de cas | Comment prélever un signal et caractériser l'information qu'il transporte ? -->
+<div class="card"><h2>I. Problématique</h2>
+<p>Comment <b>prélever un signal</b> et caractériser l'information qu'il transporte ? Comment fonctionne la <b>régulation du chauffage</b> du plateau d'une imprimante 3D ?</p></div>
+
+<div class="card"><h2>II. Présentation</h2>
+<p>Les industriels doivent concevoir vite. Le <b>prototypage rapide</b> permet de matérialiser un produit en cours de développement pour repérer tôt les erreurs et faire valider les solutions.</p>
+<ol><li>La pièce est modélisée avec un <b>modeleur 3D</b>.</li><li>On lance l'<b>impression 3D</b> (la durée dépend du nombre de pièces, de la matière et de la complexité).</li><li>On retire la pièce ; parfois, il faut la <b>nettoyer</b>.</li></ol>
+<p>▶️ Regarde la vidéo : <a href="https://www.youtube.com/watch?v=FTrjA0Eti0E" target="_blank" rel="noopener">une imprimante 3D en fabrication additive ↗</a></p></div>
+
+<div class="card"><h2>III. Chaîne fonctionnelle du plateau chauffant</h2>
+<p>Complète la chaîne qui contrôle la température du plateau : pour chaque fonction, indique le composant.</p>
+<table><tr><th>Fonction</th><th>Composant</th></tr>
+<tr><td>ACQUÉRIR (température du plateau)</td><td><input class="r" style="width:220px"></td></tr><tr><td>TRAITER (compare la température mesurée à la consigne)</td><td><input class="r" style="width:220px"></td></tr>
+<tr><td>COMMUNIQUER (vers l'utilisateur : IHM)</td><td><input class="r" style="width:220px"></td></tr><tr><td>ALIMENTER</td><td><input class="r" style="width:220px"></td></tr>
+<tr><td>DISTRIBUER</td><td><input class="r" style="width:220px"></td></tr><tr><td>CONVERTIR</td><td><input class="r" style="width:220px"></td></tr><tr><td>TRANSMETTRE</td><td><input class="r" style="width:220px"></td></tr></table></div>
+
+<div class="card"><h2>IV. Étude de la chaîne d'information</h2>
+<h3>Le capteur du plateau</h3>
+<div class="q"><b class="n">1</b>D'après la documentation des capteurs (fournie par le professeur), quel capteur est le plus adapté pour mesurer la température du lit chauffant ?<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Quelle est la <b>nature</b> de l'information qu'il fournit ? <select class="r" style="width:160px"><option>—</option><option>binaire</option><option>analogique</option><option>numérique</option></select></div>
+<div class="q"><b class="n">3</b>Le capteur <b>LM35</b> a un facteur d'échelle linéaire de <b>10 mV/°C</b> (les mV en sortie donnent les degrés). Complète le tableau :
+<table><tr><th>T (°C)</th><th>1</th><th>5</th><th>20</th><th>50</th><th>100</th></tr><tr><td>U<sub>capteur</sub> (mV)</td><td><input class="r" data-a="10" style="width:60px"></td><td><input class="r" data-a="50" style="width:60px"></td><td><input class="r" data-a="200" style="width:60px"></td><td><input class="r" data-a="500" style="width:60px"></td><td><input class="r" data-a="1000" style="width:60px"></td></tr></table><button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Donne l'équation de U<sub>capteur</sub> (en V) en fonction de la température (en °C) : U = <input class="r" data-a="0.01"> × Temp <button class="b chk">Vérifier</button></div>
+<h3>Le CAN de la carte Arduino</h3>
+<p>Le CAN du microcontrôleur <b>ATmega328P</b> travaille sur <b>10 bits</b> : de 0000000000 à 1111111111, pour une tension d'entrée de <b>0 à 5 V</b>.</p>
+<div class="q"><b class="n">5</b>Convertis en décimal : 1×2⁹ + 1×2⁸ + … + 1×2⁰ = <input class="r" data-a="1023"> → il y a <input class="r" data-a="1024"> possibilités. <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">6</b>Calcule le <b>quantum</b> q = (V<sub>max</sub> − V<sub>min</sub>) / 2ⁿ, en mV/bit puis en °C/bit (avec le LM35).<br>q = <input class="r" data-a="4.88" data-t="0.01"> mV/bit = <input class="r" data-a="0.488" data-t="0.01"> °C/bit <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>V. Simulation avec Tinkercad</h2>
+<p><b>Fonctionnement voulu</b> : un capteur <b>TMP36</b> (qui remplace le LM35) est câblé sur l'entrée analogique <b>A0</b>. Une <b>LED</b> sur la sortie <b>8</b> s'allume quand la température du plateau dépasse <b>50 °C</b>.</p>
+<div class="info">🌡️ <b>Le TMP36</b> mesure de −40 °C à +125 °C (précision ±1 °C à 25 °C). Il a un <b>décalage de 500 mV</b> pour pouvoir mesurer des températures négatives :<br><span class="f">Temp (°C) = (tension en mV − 500) / 10</span> &nbsp; Exemple : 1 V → (1000 − 500)/10 = 50 °C.</div>
+<h3>🧪 Simulateur</h3>
+<p>Température du plateau : <input type="range" id="tt" min="-40" max="125" value="25"> <b id="tv"></b></p>
+<p style="text-align:center">Tension sur A0 = <span class="res" id="tu"></span> → valeur lue <code>analogRead(A0)</code> = <span class="res" id="tn"></span> → LED <span id="led" style="display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:2px solid #1d2733"></span></p>
+<h3>À faire</h3>
+<ol><li>Va sur <a href="https://www.tinkercad.com/dashboard" target="_blank" rel="noopener">Tinkercad ↗</a> (connexion avec ton adresse Gmail la première fois).</li>
+<li>Regarde les vidéos de prise en main : <a href="https://www.youtube.com/watch?v=EOGBrKtGJ-c" target="_blank" rel="noopener">vidéo 1 ↗</a> · <a href="https://www.youtube.com/watch?v=WHky183WMY0" target="_blank" rel="noopener">vidéo 2 ↗</a></li>
+<li>Câble : une carte <b>Arduino UNO</b>, une <b>breadboard</b>, une <b>LED</b> (sortie 8), un <b>TMP36</b> (entrée A0). Couleurs : <b>noir</b> = masse, <b>rouge</b> = +5 V, <b>vert</b> = les autres fils.</li>
+<li>Écris le programme. Aide :
+<pre style="background:#0f2a1d;color:#d3f9d8;border-radius:10px;padding:10px 14px;overflow:auto;font-size:.9rem">int N = analogRead(A0);            // 0 à 1023
+float U = N * 5000.0 / 1024;       // tension en mV
+float temp = ( … ) / 10;           // à compléter avec la formule du TMP36
+if (temp &gt; … ) { digitalWrite(8, HIGH); } else { digitalWrite(8, LOW); }</pre></li>
+<li>Fais une <b>capture d'écran</b> qui montre le circuit et le code, et rends-la au professeur.</li></ol></div>
+<p class="src">Source : étude de cas « Imprimante 3D — mini-projet découverte » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const t=document.getElementById('tt');function f(){const T=+t.value,U=500+10*T,N=Math.round(U/5000*1024);document.getElementById('tv').textContent=T+' °C';document.getElementById('tu').textContent=(U/1000).toFixed(2).replace('.',',')+' V';document.getElementById('tn').textContent=Math.min(1023,N);document.getElementById('led').style.background=T>50?'#ff4d4f':'#e9ecef'}t.oninput=f;f()})();
+</script>

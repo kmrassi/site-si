@@ -1,0 +1,74 @@
+<!-- Ingénierie système : chaîne d'information et chaîne de puissance | Séquence 3 · 3_b · Synthèse | Les fonctions d'un système pluritechnique et les composants qui les réalisent -->
+<div class="toc"><a href="#gen">1. Généralités</a><a href="#acq">2.1 Acquérir</a><a href="#cod">2.2 Coder</a><a href="#tra">2.3 Traiter</a><a href="#res">2.4 Restituer</a><a href="#com">2.5 Communiquer</a><a href="#pui">3. Chaîne de puissance</a><a href="07_Activite_Chaine_information.html">✏️ L'activité</a></div><br>
+
+<div class="card" id="gen"><h2>1. Généralités</h2>
+<p>Un système pluritechnique a deux chaînes. La <b>chaîne de puissance</b> achemine l'énergie pour réaliser une action, sur <b>ordre</b> de la <b>chaîne d'information</b>. Exemple : le Segway.</p>
+<figure><svg viewBox="0 0 700 250" width="700" font-size="12" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<text x="10" y="18" text-anchor="start" font-weight="700" fill="#1f4f8f">CHAÎNE D'INFORMATION</text>
+<g fill="#e2ecfa" stroke="#1f4f8f"><rect x="80" y="30" width="110" height="40" rx="6"/><rect x="230" y="30" width="110" height="40" rx="6"/><rect x="380" y="30" width="130" height="40" rx="6"/></g>
+<text x="135" y="55" font-weight="700">ACQUÉRIR</text><text x="285" y="55" font-weight="700">TRAITER</text><text x="445" y="55" font-weight="700">COMMUNIQUER</text>
+<text x="10" y="138" text-anchor="start" font-weight="700" fill="#a65411">CHAÎNE DE PUISSANCE</text>
+<g fill="#fdeedd" stroke="#a65411"><rect x="30" y="150" width="110" height="40" rx="6"/><rect x="170" y="150" width="110" height="40" rx="6"/><rect x="310" y="150" width="110" height="40" rx="6"/><rect x="450" y="150" width="120" height="40" rx="6"/><rect x="600" y="150" width="80" height="40" rx="6" fill="#e5f5ea" stroke="#1f7a3d"/></g>
+<text x="85" y="175" font-weight="700">ALIMENTER</text><text x="225" y="175" font-weight="700">DISTRIBUER</text><text x="365" y="175" font-weight="700">CONVERTIR</text><text x="510" y="175" font-weight="700">TRANSMETTRE</text><text x="640" y="175" font-weight="700">AGIR</text>
+<g stroke="#1d2733" stroke-width="1.8" fill="none"><path d="M190 50H230M340 50H380M140 170H170M280 170H310M420 170H450M570 170H600" marker-end="url(#a)"/><path d="M445 70V110H225V150" marker-end="url(#a)"/><path d="M510 150V125H135V70" marker-end="url(#a)" stroke-dasharray="5 4"/></g>
+<text x="340" y="105" font-size="11">ordres</text><text x="330" y="140" font-size="11" fill="#6b7785">informations d'état</text><text x="20" y="225" text-anchor="start" fill="#6b7785">Énergie d'entrée →</text><text x="680" y="225" text-anchor="end" fill="#6b7785">matière d'œuvre transformée</text></svg></figure>
+<div class="retenir"><b>Chaîne d'information</b> : <b>acquérir</b> des informations (capteurs, IHM, réseau), les <b>traiter</b> (microcontrôleur, automate), <b>communiquer</b> les ordres à la chaîne de puissance.<br>
+<b>Chaîne de puissance</b> : <b>alimenter</b> en énergie, <b>distribuer</b> cette énergie à l'actionneur, la <b>convertir</b> en énergie utile, la <b>transmettre</b> pour agir.</div></div>
+
+<div class="card" id="acq"><h2>2.1 La fonction « acquérir »</h2>
+<p>Elle est réalisée par des <b>capteurs</b> (informations d'état sur la chaîne de puissance) et par des <b>IHM</b> — interfaces homme/machine — (consignes de l'utilisateur : bouton poussoir, écran tactile…).</p>
+<table><tr><th>Nature de l'information</th><th>Nombre de valeurs</th></tr><tr><td><b>Logique</b> ou <b>TOR</b> (tout ou rien)</td><td>2 seulement</td></tr><tr><td><b>Numérique</b></td><td>un nombre déterminé (fini)</td></tr><tr><td><b>Analogique</b></td><td>une infinité</td></tr></table>
+<h3>Les capteurs TOR</h3>
+<p>Ils donnent un signal binaire (1 ou 0). Peu coûteux, ce sont surtout des capteurs de <b>position</b> (présence d'une pièce, tige de vérin sortie ou non). Ils ne mesurent pas une plage de valeurs.</p>
+<table><tr><th>Détecteur</th><th>Principe</th><th>On l'utilise quand…</th></tr>
+<tr><td><b>Interrupteur de position électromécanique</b></td><td>contact mécanique avec l'objet</td><td>l'objet est solide et le contact est possible</td></tr>
+<tr><td><b>Détecteur inductif</b></td><td>l'objet métallique modifie un champ magnétique</td><td>l'objet est <b>métallique</b>, sans contact, à courte distance</td></tr>
+<tr><td><b>Détecteur capacitif</b></td><td>l'objet modifie la capacité d'un condensateur</td><td>surtout pour les <b>liquides</b> (coût élevé)</td></tr>
+<tr><td><b>Détecteur photoélectrique</b></td><td>un faisceau lumineux est coupé ou renvoyé</td><td>objets <b>opaques</b>, sans contact, à grande distance</td></tr>
+<tr><td><b>Pressostat / vacuostat</b></td><td>réagit à une pression</td><td>l'objet à détecter est un <b>gaz</b></td></tr>
+<tr><td><b>Détecteur magnétique (ILS)</b></td><td>un aimant dans le piston ferme une lame souple</td><td>repérer la position d'un <b>vérin</b> (« clic ! »)</td></tr></table>
+<h3>Les capteurs analogiques</h3>
+<p>La sortie varie en <b>continu</b> avec la grandeur mesurée. Exemples : <b>jauge de déformation</b> (un effort déforme un corps d'épreuve, la résistance de la jauge change) ; <b>potentiomètre résistif</b> (position linéaire ou angulaire → tension proportionnelle).</p>
+<h3>Les capteurs numériques</h3>
+<p>Ils donnent un nombre limité de valeurs. Exemples : le <b>codeur incrémental</b> (on compte des impulsions ; il faut une <b>prise d'origine</b> grâce au « top zéro ») et le <b>codeur absolu</b> (chaque position a un <b>code différent</b> : pas besoin de remise à zéro). → <a href="10_Cours_Codeurs.html">voir les codeurs</a></p></div>
+
+<div class="card" id="cod"><h2>2.2 La fonction « coder »</h2>
+<p>Le signal d'un capteur analogique est souvent faible et <b>bruité</b> : on le <b>conditionne</b> (amplification, filtrage), puis on le <b>numérise</b> avec un <b>CAN</b> (convertisseur analogique-numérique). Il peut être en boîtier externe, en module multi-entrées, ou intégré sur la carte. → <a href="01_Cours_CAN_CNA.html">cours CAN – CNA</a></p></div>
+
+<div class="card" id="tra"><h2>2.3 La fonction « traiter / mémoriser »</h2>
+<p>Elle est réalisée par une <b>unité de commande</b> qui traite les informations, mémorise les données et gère le système.</p>
+<ul><li><b>Logique câblée pneumatique</b> : très dépassée ; chaque opérateur logique (ET, OU, NON) est un composant physique.</li>
+<li><b>Logique programmée</b> :
+<ul><li><b>Automate programmable industriel (API)</b> : commande des processus industriels.</li>
+<li><b>Microcontrôleur</b> : un circuit intégré qui contient un processeur, des mémoires (programme et données), des périphériques et des entrées-sorties. Par rapport à un microprocesseur d'ordinateur : <b>plus intégré</b>, consomme <b>moins</b>, plus <b>lent</b>, <b>moins cher</b>. On en trouve partout : voitures, télécommandes, électroménager, jouets, téléphones… (ex. : carte Arduino)</li></ul></li></ul></div>
+
+<div class="card" id="res"><h2>2.4 La fonction « restituer »</h2>
+<p>Des <b>IHM</b> informent l'utilisateur sur l'état du système : écran, alarme lumineuse ou sonore, indicateur à aiguille, afficheur numérique.</p>
+<ul><li>Si l'IHM a besoin d'une grandeur <b>analogique</b> (son d'une alarme, voyant…), il faut une <b>conversion numérique-analogique</b> (CNA), parfois suivie d'une adaptation.</li>
+<li>Si l'IHM est <b>numérique</b> (écran LCD…), elle reçoit directement les données : elle a sa propre « intelligence ».</li></ul></div>
+
+<div class="card" id="com"><h2>2.5 La fonction « communiquer »</h2>
+<p>Les systèmes actuels sont <b>communicants</b> : échange de données, commande à distance, mises à jour automatiques, diagnostic et maintenance à distance… grâce aux <b>bus</b>.</p>
+<p>Un <b>bus</b> est un ensemble de liaisons physiques partagées par plusieurs éléments pour communiquer. Il <b>réduit le nombre de fils</b> en mettant toutes les communications sur une seule voie.</p>
+<table><tr><th>Type</th><th>Rôle</th><th>Exemple</th></tr>
+<tr><td><b>Bus informatique</b></td><td>bus système (processeur ↔ mémoire) et bus d'extension (ajout de périphériques)</td><td>bus <b>I2C</b> (Philips) : domotique, télévision…</td></tr>
+<tr><td><b>Bus de terrain</b></td><td>relie capteurs, actionneurs, appareils de mesure ; plus simple et plus robuste aux perturbations</td><td>bus <b>CAN</b> (automobile) : multiplexage, beaucoup de calculateurs sur un même câble</td></tr></table></div>
+
+<div class="card" id="pui"><h2>3. La chaîne de puissance</h2>
+<table><tr><th>Fonction</th><th>Rôle</th><th>Exemples de composants</th></tr>
+<tr><td><b>Produire localement</b></td><td>produire sa propre énergie (site isolé, système autonome)</td><td>panneau photovoltaïque : lampadaire, portail, balise météo solaires</td></tr>
+<tr><td><b>Stocker</b></td><td>garder de l'énergie pour un temps limité</td><td>batterie, supercondensateur, ballon d'eau chaude, réservoir hydraulique (drone, smartphone, voiture électrique)</td></tr>
+<tr><td><b>Alimenter</b></td><td>fournir l'énergie source (souvent d'un réseau)</td><td>électrique : réseau 230 V / 50 Hz, transformateur, redresseur, piles ; pneumatique : compresseur + unité <b>FRL</b> (filtre, régulateur/manostat, lubrificateur)</td></tr>
+<tr><td><b>Moduler / distribuer</b></td><td>doser l'énergie sur ordre de la chaîne d'information (<b>pré-actionneur</b>)</td><td>TOR : relais, contacteur, distributeur ; variation : hacheur, variateur, carte de puissance</td></tr>
+<tr><td><b>Convertir</b></td><td>transformer l'énergie en énergie mécanique (<b>actionneur</b>)</td><td>moteurs (courant continu, brushless, asynchrone, pas à pas, servomoteur), vérins</td></tr>
+<tr><td><b>Transmettre / adapter</b></td><td>adapter vitesse et effort pour l'effecteur</td><td>réducteurs (engrenages, roue et vis sans fin, courroie), bielle-manivelle, vis-écrou, pignon-crémaillère, accouplements</td></tr></table>
+<h3>Le hacheur et la commande PWM (MLI)</h3>
+<p>La vitesse d'un moteur à courant continu est proportionnelle à sa tension. Le <b>hacheur</b> découpe une tension continue Ue à haute fréquence. La chaîne d'information règle le <b>rapport cyclique α</b> (entre 0 et 1) :</p>
+<p class="f">Us = α × Ue &nbsp;&nbsp; avec α = t<sub>1</sub> / T</p>
+<p>🧮 Ue = <input class="r" id="ue" value="24"> V, α = <input type="range" id="al" min="0" max="100" value="50"> <b id="alv"></b> → Us = <span class="res" id="us"></span></p>
+<figure><svg id="pwm"></svg></figure></div>
+<p class="src">Source : « Synthèse ingénierie système — chaîne d'information » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const n=x=>parseFloat(String(x).replace(',','.'));function f(){const a=+al.value/100,U=n(ue.value);alv.textContent=Math.round(a*100)+' %';us.textContent=isNaN(U)?'—':(a*U).toFixed(1).replace('.',',')+' V';
+ courbe('pwm',{pts:[[0,U],[a*4,U],[a*4,0],[4,0]],T:4,tmax:16,ymin:-2,ymax:U*1.15||1,yt:[0,U],xt:[4,8,12,16],xl:'t',yl:'u (V)',w:460})}ue.oninput=f;al.oninput=f;f()})();
+</script>

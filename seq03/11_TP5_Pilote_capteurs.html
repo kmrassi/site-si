@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP5 Pilote automatique : les capteurs de la tige</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_c · TP (2 h)</div><h1>TP5 Pilote automatique : les capteurs de la tige</h1><p>Le microcontrôleur du pilote doit-il connaître le sens de déplacement de la tige ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<script>/* Petit traceur d'oscillogrammes partagé (inséré dans les pages par pdf2html.py quand la page utilise osc(...)) */
+function osc(id,o){const el=document.getElementById(id);if(!el)return;const W=o.w||440,H=o.h||(o.dy||8)*(W/(o.dx||10)),dx=o.dx||10,dy=o.dy||8,px=W/dx,py=H/dy,cy=o.cy!==undefined?o.cy:dy/2;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="${o.bg||'#0f2a1d'}"/>`;
+ for(let i=0;i<=dx;i++)s+=`<line x1="${i*px}" y1="0" x2="${i*px}" y2="${H}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ for(let j=0;j<=dy;j++)s+=`<line x1="0" y1="${j*py}" x2="${W}" y2="${j*py}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ s+=`<line x1="0" y1="${(dy-cy)*py}" x2="${W}" y2="${(dy-cy)*py}" stroke="#7fb89a" stroke-width="1.5"/>`;
+ (o.tr||[]).forEach(t=>{let p='';for(let k=0;k<=800;k++){const x=k/800*dx,y=t.f(x);p+=(p?'L':'M')+(x*px).toFixed(1)+','+((dy-cy-y)*py).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5"/>`;if(t.l)s+=`<text x="${(t.lx||0.2)*px}" y="${(dy-cy-(t.ly||0))*py}" fill="${t.c}" font-size="13" font-weight="700">${t.l}</text>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+function courbe(id,o){/* repère classique : o.pts (période), o.T, o.tmax, o.ymin, o.ymax, o.xl, o.yl, o.xt (graduations) */
+ const el=document.getElementById(id);if(!el)return;const W=o.w||300,H=o.h||190,L=36,B=H-28,R=W-10,T=12,X=t=>L+(R-L)*t/o.tmax,Y=v=>B-(B-T)*(v-o.ymin)/(o.ymax-o.ymin);
+ let s=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#1d2733"/><text x="${R}" y="${Y(0)-5}" font-size="11" text-anchor="end">${o.xl||'t'}</text><text x="${L+4}" y="${T+8}" font-size="11">${o.yl||'u (V)'}</text>`;
+ (o.xt||[]).forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="#1d2733"/><text x="${X(t)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${t}</text>`);
+ (o.yt||[]).forEach(v=>s+=`<line x1="${L-3}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end">${v}</text>`);
+ let p='';for(let k=0;k*o.T<o.tmax;k++)o.pts.forEach(([t,v])=>{const tt=t+k*o.T;if(tt<=o.tmax+1e-9)p+=(p?'L':'M')+X(tt).toFixed(1)+','+Y(v).toFixed(1)});
+ s+=`<path d="${p}" fill="none" stroke="${o.c||'#2f5d8f'}" stroke-width="2.5"/>`;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+</script>
+<div class="card"><h2>Activité 1 — Montage du pilote à bâbord ou à tribord</h2>
+<div class="q"><b class="n">1</b>Existe-t-il une procédure pour définir le montage du pilote à <b>bâbord</b> (gauche) ou à <b>tribord</b> (droite) ? Laquelle ?<textarea></textarea></div>
+<p>Teste la procédure dans les 2 modes en perturbant le cap du bateau :</p>
+<ol><li>Mets le pilote en fonctionnement.</li><li>Branche le boîtier <b>« bateau virtuel »</b> sur le pilote et sur le PC.</li><li>Lance l'application « bateau virtuel » et récupère la position de la tige (initialise-la quand la tige est rentrée).</li>
+<li>Observe le comportement du bateau et le cap suivi.</li><li>Vérifie la configuration (bâbord ou tribord) du <b>pilote</b> et du <b>bateau virtuel</b>.</li><li>Mets le pilote en mode <b>Auto</b> (suivi de cap) ; règle la consigne avec les boutons bâbord/tribord de l'application.</li><li>Observe l'évolution du cap et le comportement du pilote.</li></ol>
+<div class="q"><b class="n">2</b>Pour chaque cas, décris le comportement du pilote et l'évolution de l'erreur de cap :
+<table><tr><th></th><th>Pilote configuré bâbord</th><th>Pilote configuré tribord</th></tr>
+<tr><th>Bateau virtuel bâbord</th><td><textarea></textarea></td><td><textarea></textarea></td></tr><tr><th>Bateau virtuel tribord</th><td><textarea></textarea></td><td><textarea></textarea></td></tr></table></div>
+<div class="q"><b class="n">3</b>En mode automatique, change le montage bâbord/tribord du bateau virtuel. Que se passerait-il si les deux fils d'alimentation du moteur étaient <b>inversés</b> ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 2 — Pourquoi connaître le sens de déplacement de la tige ?</h2>
+<p>Le bateau doit suivre un cap <b>plein nord</b> (0°). Le compas est gradué de 0° à 359° dans le sens des aiguilles d'une montre.</p>
+<p class="f">erreur de cap = cap suivi par le bateau − cap à suivre</p>
+<div class="q"><b class="n">4</b>Pour chaque situation, donne le signe de l'erreur et dis s'il faut <b>rentrer</b> ou <b>sortir</b> la tige :
+<table><tr><th>Situation</th><th>Cap suivi</th><th>Montage</th><th>Signe de l'erreur</th><th>Tige</th></tr>
+<tr><td>1</td><td>20° (vers l'est)</td><td>bâbord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>2</td><td>340° (vers l'ouest)</td><td>bâbord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>3</td><td>20° (vers l'est)</td><td>tribord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr>
+<tr><td>4</td><td>340° (vers l'ouest)</td><td>tribord</td><td><select class="r" style="width:70px"><option>—</option><option>+</option><option>−</option></select></td><td><select class="r" style="width:100px"><option>—</option><option>rentrer</option><option>sortir</option></select></td></tr></table>
+<p style="font-size:.9rem;color:var(--gris)">💡 340° correspond à une erreur de −20° (on tourne dans le sens le plus court).</p></div>
+<div class="q"><b class="n">5</b>Justifie l'intérêt de connaître le <b>sens de déplacement</b> de la tige, quel que soit le montage.<textarea></textarea></div></div>
+
+<div class="card"><h2>Activité 3 — Comment connaître le sens de déplacement ?</h2>
+<div class="q"><b class="n">6</b>Observe le système : avec quel(s) capteur(s) peut-on détecter le sens de rotation de la poulie réceptrice ?<textarea></textarea></div>
+<p>Débranche le boîtier virtuel et branche la <b>platine de mesure</b> des signaux HE1 et HE2. Branche un oscilloscope à mémoire entre les bornes verte et noire. Relève et imprime HE1 et HE2 pendant une <b>sortie de tige à vide</b>.</p>
+<div class="q"><b class="n">7</b>Un seul signal suffit-il pour mesurer la <b>vitesse</b> de la tige ? Pourquoi ?<textarea></textarea></div>
+<p>Refais un relevé pendant la <b>rentrée</b> de la tige.</p>
+<div class="q"><b class="n">8</b>La période de HE1 et HE2 est-elle la même qu'en sortie de tige ?<textarea></textarea></div>
+<h3>🧪 Observe les deux signaux</h3>
+<div class="player"><button class="b" id="bs">Sortie de tige</button><button class="b alt" id="br">Rentrée de tige</button></div>
+<figure><svg id="he"></svg><figcaption>HE1 (jaune) et HE2 (bleu) : deux capteurs à effet Hall décalés (signaux simulés).</figcaption></figure>
+<div class="q"><b class="n">9</b>Quel est l'état de <b>HE1</b> au moment du <b>front montant de HE2</b>, en sortie puis en rentrée de tige ? Et l'état de HE2 au front montant de HE1 ?<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Pourquoi y a-t-il <b>deux</b> capteurs HE1 et HE2 ? Comment le microcontrôleur exploite-t-il leurs signaux ? Écris les équations logiques pour la sortie et la rentrée.<textarea></textarea></div>
+<div class="q"><b class="n">11</b>Retrouve HE1 et HE2 dans le schéma du pilote TP32 et recopie-le. Avec le Mémotech électronique, cherche ce que signifient les dessins du symbole du capteur.<textarea></textarea></div>
+<div class="q"><b class="n">12</b>De quel type est la <b>sortie</b> du capteur ? Explique. Comment faut-il la brancher au microcontrôleur pour que le système fonctionne ?<textarea></textarea></div></div>
+<p class="src">Source : TP5 « Pilote automatique de voilier » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const sq=x=>((x%4)+4)%4<2?1:0;function d(sens){osc('he',{dx:10,dy:8,cy:0.5,tr:[{f:x=>2.8+3*sq(x),c:'#ffd43b',l:'HE1',lx:0.1,ly:6.3},{f:x=>-0.2+2.5*sq(x-sens),c:'#74c0fc',l:'HE2',lx:0.1,ly:2.6}]});
+ document.getElementById('bs').className='b'+(sens===1?'':' alt');document.getElementById('br').className='b'+(sens===-1?'':' alt')}
+document.getElementById('bs').onclick=()=>d(1);document.getElementById('br').onclick=()=>d(-1);d(1)})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN – CNA : la conversion analogique ↔ numérique</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 3 · 3_a · Cours</div><h1>CAN – CNA : la conversion analogique ↔ numérique</h1><p>Comment un signal réel devient une suite de nombres, et l'inverse</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#num">1. Numériser</a><a href="#can">2. Le CAN</a><a href="#q">3. Quantum et résolution</a><a href="#cna">4. Le CNA</a><a href="#bip">5. Unipolaire / bipolaire</a><a href="02_TD_CAN_CNA.html">✏️ Le TD</a></div><br>
+
+<div class="card" id="num"><h2>1. Numériser un signal</h2>
+<p>Numériser, c'est transformer un signal <b>analogique</b> (qui varie de façon continue) en un signal <b>numérique</b> qui ne contient qu'un <b>nombre fini de valeurs</b>.</p>
+<p>Il y a <b>deux étapes</b> :</p>
+<ol><li><b>L'échantillonnage</b> : on prélève la valeur du signal à intervalles de temps <b>réguliers</b>.</li>
+<li><b>La conversion analogique-numérique (CAN)</b> : chaque valeur prélevée est remplacée par un <b>nombre binaire</b>.</li></ol>
+<div class="info">⚖️ Il faut assez d'échantillons pour bien représenter le signal de départ… mais pas trop, sinon le fichier numérique devient trop lourd.</div>
+<h3>🧪 Essaie : change le nombre de bits</h3>
+<figure><svg id="sim" viewBox="0 0 620 260" width="620"></svg>
+<figcaption>En bleu : le signal analogique. En orange : le signal numérisé.</figcaption></figure>
+<div class="player">Nombre de bits n : <input type="range" id="nb" min="1" max="6" value="3"> <b id="nbv"></b> &nbsp;|&nbsp; Échantillons : <input type="range" id="ne" min="6" max="60" value="16"> <b id="nev"></b></div>
+<p style="text-align:center" id="simtxt"></p></div>
+
+<div class="card" id="can"><h2>2. Le convertisseur analogique-numérique (CAN)</h2>
+<p>Un <b>CAN</b> est un composant électronique qui transforme une <b>tension analogique</b> en un <b>nombre binaire</b>.</p>
+<figure><svg viewBox="0 0 420 150" width="420"><g stroke="#1d2733" stroke-width="2" fill="none"><rect x="150" y="25" width="100" height="100"/><line x1="150" y1="125" x2="250" y2="25"/><line x1="60" y1="75" x2="150" y2="75" marker-end="url(#a)"/>
+<line x1="250" y1="50" x2="320" y2="50" marker-end="url(#a)"/><line x1="250" y1="75" x2="320" y2="75" marker-end="url(#a)"/><line x1="250" y1="100" x2="320" y2="100" marker-end="url(#a)"/><path d="M168 62v-12a10 10 0 0 1 20 0v12"/></g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g font-size="14"><text x="40" y="80">Ve</text><text x="205" y="112" font-size="20" font-weight="700">#</text><text x="326" y="55">b0</text><text x="326" y="80">b1</text><text x="326" y="105">b2</text><text x="370" y="80" font-weight="700">} N</text></g></svg>
+<figcaption>Symbole d'un CAN : ∩ = analogique (entrée), # = numérique (sortie). Ici, sortie sur 3 bits.</figcaption></figure>
+<ul><li>À gauche : la tension d'entrée <b>Ve</b>, grandeur <b>analogique</b> (elle varie de façon continue entre un minimum et un maximum).</li>
+<li>À droite : le mot <b>numérique N</b>, ici codé sur 3 bits (b0, b1, b2).</li></ul>
+<p>Avec <b>n bits</b>, le CAN peut donner <b>2<sup>n</sup></b> valeurs différentes, de 0 à <b>N<sub>max</sub> = 2<sup>n</sup> − 1</b>.</p>
+<table><tr><th>n (bits)</th><th>Nombre de valeurs 2<sup>n</sup></th><th>N<sub>max</sub></th></tr><tr><td>3</td><td>8</td><td>7 (111)</td></tr><tr><td>8</td><td>256</td><td>255</td></tr><tr><td>10</td><td>1024</td><td>1023</td></tr><tr><td>12</td><td>4096</td><td>4095</td></tr></table></div>
+
+<div class="card" id="q"><h2>3. Quantum et résolution</h2>
+<p>Le <b>quantum q</b> est la <b>plus petite variation de la tension d'entrée</b> qui fait changer la sortie numérique d'<b>une unité</b>. Il s'exprime dans l'unité de l'entrée (en V).</p>
+<p class="f">q = (V<sub>max</sub> − V<sub>min</sub>) / 2<sup>n</sup></p>
+<p>La <b>résolution</b> est liée au quantum : c'est la plus petite variation de l'entrée détectable. On l'exprime souvent en <b>%</b> de l'amplitude maximale : <span class="f">résolution = 1 / 2<sup>n</sup> × 100 %</span></p>
+<figure><svg id="carac" viewBox="0 0 520 345" width="520"></svg><figcaption>Caractéristique d'un CAN 3 bits (0 à 8 V) : en orange la caractéristique <b>réelle</b> en escalier, en rose pointillé la caractéristique <b>idéale</b>. Chaque marche a une largeur d'un quantum.</figcaption></figure>
+<h3>🧮 Calculateur CAN</h3>
+<p>V<sub>min</sub> = <input class="r" id="c1" value="0"> V &nbsp; V<sub>max</sub> = <input class="r" id="c2" value="5"> V &nbsp; n = <input class="r" id="c3" value="8"> bits &nbsp; Ve = <input class="r" id="c4" value="3,2"> V</p>
+<p>q = <span class="res" id="cq"></span> &nbsp;·&nbsp; résolution = <span class="res" id="cr"></span> &nbsp;·&nbsp; N = <span class="res" id="cn"></span></p>
+<div class="info">💡 N = partie entière de (Ve − V<sub>min</sub>) / q. Plus il y a de bits, plus le quantum est petit, plus la mesure est <b>fine</b>.</div></div>
+
+<div class="card" id="cna"><h2>4. La conversion numérique-analogique (CNA)</h2>
+<p>Un <b>CNA</b> fait l'inverse : il transforme un <b>nombre binaire</b> en une <b>tension</b> proportionnelle à ce nombre.</p>
+<p>Sa <b>résolution</b> est la plus petite variation de la sortie quand l'entrée numérique change d'une unité. On l'exprime en % de la pleine échelle.</p>
+<p class="f">q = V<sub>ref</sub> / (2<sup>n</sup> − 1) &nbsp;&nbsp;&nbsp; Vs = N × q</p>
+<p style="font-size:.92rem">q : quantum du CNA (en V) · V<sub>ref</sub> : tension pleine échelle (en V) · n : nombre de bits.</p>
+<h3>🧮 Calculateur CNA</h3>
+<p>Mot binaire N = <input class="r" id="d1" value="10010110" style="width:150px"> &nbsp; V<sub>ref</sub> = <input class="r" id="d2" value="5"> V</p>
+<p>n = <span class="res" id="dn"></span> bits · N en décimal = <span class="res" id="dd"></span> · q = <span class="res" id="dq"></span> · <b>Vs = <span class="res" id="dv"></span></b></p></div>
+
+<div class="card" id="bip"><h2>5. Conversion unipolaire ou bipolaire</h2>
+<p>Un convertisseur sur n bits a <b>2<sup>n</sup> niveaux</b>.</p>
+<table><tr><th>Type</th><th>Signe de la grandeur analogique</th><th>Valeurs numériques possibles</th></tr>
+<tr><td><b>Unipolaire</b></td><td>toujours du même signe</td><td>de 0 à 2<sup>n</sup> − 1</td></tr>
+<tr><td><b>Bipolaire</b></td><td>positive ou négative</td><td>de −2<sup>n−1</sup> à 2<sup>n−1</sup> − 1</td></tr></table>
+<p>En bipolaire, le nombre est le plus souvent codé en <b>complément à deux</b>.</p>
+<div class="retenir">🧠 <b>À retenir</b><br>• CAN : analogique → numérique ; CNA : numérique → analogique.<br>• n bits → 2<sup>n</sup> valeurs, N<sub>max</sub> = 2<sup>n</sup> − 1.<br>• Quantum CAN : q = (V<sub>max</sub> − V<sub>min</sub>) / 2<sup>n</sup>. Plus de bits = mesure plus fine.</div></div>
+<p class="src">Source : cours « CAN – CNA » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const n=x=>parseFloat(String(x).replace(',','.')),f=(x,d=4)=>String(+x.toFixed(d)).replace('.',',');
+const fv=v=>Math.abs(v)<1?f(v*1000,2)+' mV':f(v,4)+' V';
+/* simulateur */
+const S=document.getElementById('sim'),nb=document.getElementById('nb'),ne=document.getElementById('ne');
+const sig=t=>0.5+0.32*Math.sin(2*Math.PI*t*1.2)+0.12*Math.sin(2*Math.PI*t*3.1+1);
+function sim(){const b=+nb.value,e=+ne.value,L=2**b,X=t=>40+560*t,Y=v=>230-210*v;document.getElementById('nbv').textContent=b+' bits → '+L+' niveaux';document.getElementById('nev').textContent=e;
+ let s='';for(let k=0;k<=L;k++){s+=`<line x1="40" x2="600" y1="${Y(k/L)}" y2="${Y(k/L)}" stroke="#eef2f6"/>`}
+ s+=`<line x1="40" y1="230" x2="600" y2="230" stroke="#1d2733"/><line x1="40" y1="15" x2="40" y2="230" stroke="#1d2733"/><text x="600" y="250" font-size="12" text-anchor="end">temps</text>`;
+ let p='';for(let i=0;i<=200;i++){const t=i/200;p+=(p?'L':'M')+X(t)+','+Y(sig(t))}s+=`<path d="${p}" fill="none" stroke="#2f5d8f" stroke-width="2.5"/>`;
+ let q='';for(let i=0;i<e;i++){const t0=i/e,t1=(i+1)/e,v=Math.min(L-1,Math.floor(sig(t0)*L))/L;q+=(q?'L':'M')+X(t0)+','+Y(v)+'L'+X(t1)+','+Y(v);s+=`<circle cx="${X(t0)}" cy="${Y(sig(t0))}" r="2.5" fill="#2f5d8f"/>`}
+ s+=`<path d="${q}" fill="none" stroke="#e8913a" stroke-width="2.5"/>`;S.innerHTML=s;
+ document.getElementById('simtxt').innerHTML=b<=2?'😕 Trop peu de bits : le signal numérisé ne ressemble presque plus au signal de départ.':b>=5&&e>=40?'😀 Beaucoup de bits et d\'échantillons : le signal est fidèle… mais le fichier est plus lourd.':'Augmente les bits (précision verticale) et les échantillons (précision dans le temps).'}
+nb.oninput=sim;ne.oninput=sim;sim();
+/* caractéristique */
+(function(){const g=document.getElementById('carac'),X=v=>50+v*55,Y=k=>290-k*34;let s='';
+ for(let v=0;v<=8;v++)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${Y(0)}" y2="${Y(7.6)}" stroke="#eef2f6"/><text x="${X(v)}" y="${Y(0)+18}" font-size="12" text-anchor="middle">${v}</text>`;
+ for(let k=0;k<8;k++)s+=`<line x1="${X(0)}" x2="${X(8)}" y1="${Y(k)}" y2="${Y(k)}" stroke="#eef2f6"/><text x="${X(0)-6}" y="${Y(k)+4}" font-size="11" text-anchor="end">${k.toString(2).padStart(3,'0')}</text>`;
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(8.4)}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(7.8)}" stroke="#1d2733"/><text x="${X(8.4)}" y="${Y(0)-6}" font-size="12" text-anchor="end">Ve (V)</text><text x="${X(0)+6}" y="${Y(7.7)}" font-size="12">N</text>`;
+ let p=`M${X(0)},${Y(0)}`;for(let k=0;k<8;k++){p+=`L${X(k+1>7?8:k+1)},${Y(k)}`;if(k<7)p+=`L${X(k+1)},${Y(k+1)}`}
+ s+=`<path d="${p}" fill="none" stroke="#e8913a" stroke-width="3"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(7)}" y2="${Y(7)}" stroke="#d6336c" stroke-width="2" stroke-dasharray="6 4"/>`;
+ s+=`<line x1="${X(1)}" x2="${X(2)}" y1="${Y(0)+30}" y2="${Y(0)+30}" stroke="#1f7a3d" stroke-width="2"/><text x="${X(1.5)}" y="${Y(0)+46}" font-size="12" fill="#1f7a3d" text-anchor="middle">1 quantum</text>`;g.innerHTML=s})();
+/* calculateurs */
+function can(){const a=n(c1.value),b=n(c2.value),k=n(c3.value),v=n(c4.value),q=(b-a)/2**k;cq.textContent=isFinite(q)?fv(q):'—';cr.textContent=isFinite(k)?f(100/2**k,3)+' %':'—';
+ let N=Math.floor((v-a)/q);if(!isFinite(N)){cn.textContent='—';return}N=Math.max(0,Math.min(2**k-1,N));cn.textContent=N+' = '+N.toString(2).padStart(k,'0')+' en binaire'}
+['c1','c2','c3','c4'].forEach(i=>document.getElementById(i).oninput=can);can();
+function cna(){const s=d1.value.trim(),V=n(d2.value);if(!/^[01]+$/.test(s)){dn.textContent=dd.textContent=dq.textContent=dv.textContent='—';return}
+ const k=s.length,N=parseInt(s,2),q=V/(2**k-1);dn.textContent=k;dd.textContent=N;dq.textContent=fv(q);dv.textContent=f(N*q,3)+' V'}
+d1.oninput=cna;d2.oninput=cna;cna();
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq03" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>
