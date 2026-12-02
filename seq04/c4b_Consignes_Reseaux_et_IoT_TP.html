@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignes — Réseaux et IoT : TP</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--bleu)}
+.card ul{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.aide{background:var(--clair);border-left:5px solid var(--bleu2);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.rendu{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px;color:var(--bleu)}
+.steps .d{color:var(--gris);font-size:.92rem}
+.go{display:inline-block;margin:6px 4px 0 0;background:var(--bleu);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--rouge)}
+.go.doc{background:#fff;color:var(--bleu)!important;border:1px solid var(--bleu2)}
+.go:hover{filter:brightness(1.1)}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,.nav-btns{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · Partie 4_b · Consignes</div><h1>📋 Ce que je dois faire — Réseaux et IoT : TP</h1><p>Je construis et j'observe un réseau.</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><div class="card"><h2>🎯 À la fin, je sais…</h2><ul><li>simuler un réseau avec <b>Packet Tracer</b> ;</li><li>observer des trames avec <b>Wireshark</b> ;</li><li>créer une application connectée avec <b>App Inventor</b>.</li></ul></div><div class="info">💡 Je fais <b>le TP donné par le professeur</b>. J'installe Wireshark seulement si le TP le demande.</div><div class="card"><h2>✏️ Je suis les étapes dans l'ordre</h2><ol class="steps"><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP Packet Tracer — niveau 1</b>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="https://drive.google.com/file/d/1h8K2r0jWI1-WruiGFr7lgg4D83Zkejpk/view" target="_blank" rel="noopener">🔧 Ouvrir le TP ↗</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP Packet Tracer — niveau 2</b>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="https://drive.google.com/file/d/1PtGiFlJRXS7LyMFpFMXT2ymWv0_Iq_Ek/view" target="_blank" rel="noopener">🔧 Ouvrir le TP ↗</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP5 Volant G27 — réseau et représentation des informations</b>. Je réponds aux questions au fur et à mesure. Ensuite seulement, j'ouvre la correction.<br><a class="go" href="https://drive.google.com/file/d/1UipIt8XhlccIDbf6zdNmAuVUEYGLmPtx/view" target="_blank" rel="noopener">🔧 Ouvrir le TP ↗</a> <a class="go alt" href="https://drive.google.com/file/d/1-QhyNAuP12ZmyKLaK2mGHrgpMSLcwrF_/view" target="_blank" rel="noopener">✅ TP5 Volant G27 — correction <small>(après avoir répondu)</small> ↗</a> <a class="go doc" href="https://drive.google.com/drive/folders/1Ml7_QepBhFhcNhZYkNfZpWKeMIT2jfH7" target="_blank" rel="noopener">📁 Fichiers Wireshark du TP Volant ↗</a> <a class="go doc" href="https://drive.google.com/file/d/1BhMzsrKdvW_T-iq4qbgg3qHcLymEK4Rn/view" target="_blank" rel="noopener">💾 Wireshark (installateur Windows .exe) ↗</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP IoT — initiation App Inventor</b>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="https://drive.google.com/file/d/1hlgXuUJBcYpbyq4-1I0xMRY7-F3gB20p/view" target="_blank" rel="noopener">🔧 Ouvrir le TP ↗</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP IoT — App Inventor et Bluetooth</b>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="https://drive.google.com/file/d/1mwxiJhgoqesTvx51zhwGZH_bf9IyKiAo/view" target="_blank" rel="noopener">🔧 Ouvrir le TP ↗</a></li></ol></div><div class="aide">🆘 <b>Si je bloque :</b> je relis la question, j'utilise les <b>indices</b> de la page, je demande à mon binôme, puis au professeur. Je n'ouvre une <b>correction</b> qu'après avoir vraiment essayé.</div></div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq04" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

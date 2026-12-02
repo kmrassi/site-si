@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignes — Dynamique</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--bleu)}
+.card ul{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.aide{background:var(--clair);border-left:5px solid var(--bleu2);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.rendu{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px;color:var(--bleu)}
+.steps .d{color:var(--gris);font-size:.92rem}
+.go{display:inline-block;margin:6px 4px 0 0;background:var(--bleu);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--rouge)}
+.go.doc{background:#fff;color:var(--bleu)!important;border:1px solid var(--bleu2)}
+.go:hover{filter:brightness(1.1)}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,.nav-btns{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 8 · Consignes</div><h1>📋 Ce que je dois faire — Dynamique</h1><p>Je relie les efforts au mouvement.</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><div class="card"><h2>🎯 À la fin, je sais…</h2><ul><li>appliquer le <b>PFD</b> en translation (F = m·a) et en rotation (C = J·α) ;</li><li>vérifier qu'une pièce <b>résiste</b> : contrainte, flèche, coefficient de sécurité.</li></ul></div><div class="info">💡 Il y a plusieurs TP : je fais <b>celui donné par le professeur</b> (pas tous à la suite).</div><div class="card"><h2>✏️ Je suis les étapes dans l'ordre</h2><ol class="steps"><li><b class="t">Je m'entraîne</b>Je fais <b>TD Funiculaire de Montmartre</b> <span class='d'>(PFS puis PFD en translation sur plan incliné, tension du câble, puissance — simulateur)</span> sur ma feuille, <b>d'abord seul</b>. Je vérifie mes réponses dans la page.<br><a class="go" href="../seq08/02_TD_Funiculaire_Montmartre_PFS_PFD.html">✏️ Ouvrir le TD</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP Équilibreuse de roue</b> <span class='d'>(PFD en rotation : C = I·α, Méca3D, balourd — simulateur)</span>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="../seq08/03_TP_Equilibreuse_de_roue_PFD_rotation.html">🔧 Ouvrir le TP</a></li><li><b class="t">Je réalise le TP</b>Avec mon binôme, je fais <b>TP10 Pilote de barre franche</b> <span class='d'>(RDM : flexion, concentration de contrainte, simulateur)</span>. Je réponds aux questions au fur et à mesure.<br><a class="go" href="../seq08/01_TP_RDM_TP10_Pilote_de_barre_flexion.html">🔧 Ouvrir le TP</a></li></ol></div><div class="aide">🆘 <b>Si je bloque :</b> je relis la question, j'utilise les <b>indices</b> de la page, je demande à mon binôme, puis au professeur. Je n'ouvre une <b>correction</b> qu'après avoir vraiment essayé.</div></div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq08" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

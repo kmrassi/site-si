@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignes — Révision et synthèse</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--bleu)}
+.card ul{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.aide{background:var(--clair);border-left:5px solid var(--bleu2);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.rendu{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px;color:var(--bleu)}
+.steps .d{color:var(--gris);font-size:.92rem}
+.go{display:inline-block;margin:6px 4px 0 0;background:var(--bleu);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--rouge)}
+.go.doc{background:#fff;color:var(--bleu)!important;border:1px solid var(--bleu2)}
+.go:hover{filter:brightness(1.1)}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,.nav-btns{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 1 · Partie 1_d · Consignes</div><h1>📋 Ce que je dois faire — Révision et synthèse</h1><p>Je révise toute la séquence 1 et je corrige mes évaluations.</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><div class="card"><h2>🎯 À la fin, je sais…</h2><ul><li>refaire seul des exercices sur l'<b>énergie</b>, la <b>puissance</b> et le <b>rendement</b> ;</li><li>connaître les <b>batteries</b>, les <b>moteurs</b> et les <b>vérins</b> ;</li><li><b>corriger</b> mes évaluations et comprendre mes erreurs.</li></ul></div><div class="info">💡 Je refais d'abord les exercices <b>sans regarder la correction</b>. Ensuite seulement je compare.</div><div class="card"><h2>✏️ Je suis les étapes dans l'ordre</h2><ol class="steps"><li><b class="t">Je m'entraîne</b>Je fais <b>Révision — Énergies, puissance, rendement</b> <span class='d'>(6 exercices (PV, volet, bowling, tondeuse, table élévatrice, Zoé) + fiche « À retenir » ; corrections débloquées à 90 % de réponses)</span> sur ma feuille, <b>d'abord seul</b>. Je vérifie mes réponses dans la page.<br><a class="go" href="../seq01/14_Revision_Energetique_correction_interactive.html">✏️ Ouvrir le TD</a></li><li><b class="t">Je retiens l'essentiel</b>Je lis <b>Stocker, convertir, mesurer</b> <span class='d'>(Batteries, moteur CC, moteur asynchrone, vérins, écarts — simulateurs + quiz)</span> et je la garde pour réviser.<br><a class="go" href="../seq01/15_Synthese_Stocker_convertir_mesurer.html">🧠 Ouvrir la fiche</a></li><li><b class="t">Je corrige mon évaluation</b>Avec <b>Corrigé interactif — Évaluation : la trottinette électrique</b> <span class='d'>(Millman, diviseurs de courant et de tension, réducteur, vis sans fin, effort/flux, autonomie — corrigé pas à pas + 7 schémas animés)</span>, je corrige ma copie et je repère mes erreurs.<br><a class="go alt" href="../seq01/16_Evaluation_Corrige_interactif_Trottinette.html">✅ Ouvrir le corrigé</a> <a class="go alt" href="../seq01/17_Evaluation_Corrige_Rattrapage_Skateboard.html">✅ Corrigé interactif — Devoir de rattrapage : le skateboard électrique <small>(après avoir répondu)</small></a></li></ol></div><div class="aide">🆘 <b>Si je bloque :</b> je relis la question, j'utilise les <b>indices</b> de la page, je demande à mon binôme, puis au professeur. Je n'ouvre une <b>correction</b> qu'après avoir vraiment essayé.</div></div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq01" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

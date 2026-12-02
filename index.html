@@ -6,7 +6,7 @@
 <title>Sciences de l&#39;ingénieur — Ressources interactives</title>
 <style>
 :root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;
- --COURS:#1f4f8f;--COURSb:#e2ecfa;--TD:#1f7a3d;--TDb:#e5f5ea;--TP:#a65411;--TPb:#fdeedd;--SYNTHESE:#5f2f9a;--SYNTHESEb:#efe6fa;--CORRIGE:#a32a39;--CORRIGEb:#fbe4e6;--PROJET:#16727c;--PROJETb:#e0f4f6;--ETUDE:#7a5a00;--ETUDEb:#fdf3cf;--LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--EVAL:#9d174d;--EVALb:#fce7f3;--EVALC:#a32a39;--EVALCb:#fbe4e6;--DOC:#475569;--DOCb:#eef2f6}
+ --COURS:#1f4f8f;--COURSb:#e2ecfa;--TD:#1f7a3d;--TDb:#e5f5ea;--TP:#a65411;--TPb:#fdeedd;--SYNTHESE:#5f2f9a;--SYNTHESEb:#efe6fa;--CORRIGE:#a32a39;--CORRIGEb:#fbe4e6;--PROJET:#16727c;--PROJETb:#e0f4f6;--ETUDE:#7a5a00;--ETUDEb:#fdf3cf;--LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--EVAL:#9d174d;--EVALb:#fce7f3;--EVALC:#a32a39;--EVALCb:#fbe4e6;--DOC:#475569;--DOCb:#eef2f6;--CONSIGNES:#b45309;--CONSIGNESb:#fef3c7}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.5}
 a{color:inherit}
@@ -40,7 +40,7 @@ h2{font-size:1.15rem;color:var(--bleu);margin:26px 0 10px;display:flex;align-ite
 .obj ul{margin:6px 0 0;padding-left:20px}.obj li{margin:3px 0}
 
 /* parcours */
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.how{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .how div{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:14px;position:relative}
 .how div b{display:block;margin:6px 0 2px}.how div p{margin:0;font-size:.88rem;color:var(--gris)}
 .how .ico{font-size:1.5rem}
@@ -70,6 +70,8 @@ details.sgrp>.path{padding:14px 18px 4px}
 .card .bd{flex:1;min-width:0}
 .card b{display:block;font-size:1.02rem}
 .card .s{color:var(--gris);font-size:.87rem}
+.card.cons{background:var(--CONSIGNESb);border:2px solid var(--CONSIGNES);border-left:8px solid var(--CONSIGNES)}
+.card.cons b{color:var(--CONSIGNES)}
 .card .go{flex:none;font-weight:700;color:var(--bleu2);font-size:.88rem;white-space:nowrap}
 .tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:2px 8px;border-radius:10px;margin-right:6px;color:var(--c);background:var(--cb)}
 .new{display:inline-block;font-size:.68rem;font-weight:800;background:var(--accent);color:#fff;border-radius:10px;padding:1px 7px;vertical-align:middle}
@@ -118,6 +120,7 @@ footer{text-align:center;color:var(--gris);font-size:.8rem;padding:24px}
 <script>
 /* ===== Types de ressources ===== */
 const T={
+ CONSIGNES:{l:"CONSIGNES",i:"📋",d:"Je commence ici : ce que je dois faire, dans l'ordre"},
  COURS:{l:"COURS",i:"📘",d:"Je découvre les notions"},
  TD:{l:"TD",i:"✏️",d:"Je m'entraîne sur des exercices"},
  EVAL:{l:"ÉVALUATION",i:"📝",d:"Je fais le point sur mes acquis"},
@@ -504,15 +507,16 @@ const S=[
   ["TP", "TP Volant G27 — sujet (ancienne version PDF)", "Remplacé par la page interactive « TP Volant G27 — équations horaires » (séquence 2)", "archives/TP_volant_G27_equations_horaires.pdf", 0, "Séquence 2 — Cinématique"]]}
 ];
 
+/*CONS-DEBUT*/const CONS={"0_Diagramme SysML": "seq00/c0_Consignes_Diagramme_SysML.html", "1_a_Lois de Kirchhoff": "seq01/c1a_Consignes_Lois_de_Kirchhoff.html", "1_b_Transmission": "seq01/c1b_Consignes_Transmission.html", "1_c_Énergie": "seq01/c1c_Consignes_Energie.html", "1_d_Révision et synthèse": "seq01/c1d_Consignes_Revision_et_synthese.html", "2_a_Mouvements et trajectoires": "seq02/c2a_Consignes_Mouvements_et_trajectoires.html", "2_b_Équations horaires": "seq02/c2b_Consignes_Equations_horaires.html", "2_c_TD et exercices": "seq02/c2c_Consignes_TD_et_exercices.html", "2_d_TP": "seq02/c2d_Consignes_TP.html", "2_e_Synthèse cinématique": "seq02/c2e_Consignes_Synthese_cinematique.html", "3_a_CAN – CNA": "seq03/c3a_Consignes_CAN_CNA.html", "3_b_Chaîne d'information et signaux": "seq03/c3b_Consignes_Chaine_d_information_et_signaux.html", "3_c_Capteurs et détecteurs": "seq03/c3c_Consignes_Capteurs_et_detecteurs.html", "3_d_Synthèses": "seq03/c3d_Consignes_Syntheses.html", "4_a_Réseaux : cours et TD": "seq04/c4a_Consignes_Reseaux_cours_et_TD.html", "4_b_Réseaux et IoT : TP": "seq04/c4b_Consignes_Reseaux_et_IoT_TP.html", "4_c_Synthèses": "seq04/c4c_Consignes_Syntheses.html", "5_a_Bus de communication": "seq05/c5a_Consignes_Bus_de_communication.html", "5_b_Algorithmie": "seq05/c5b_Consignes_Algorithmie.html", "5_c_Numération": "seq05/c5c_Consignes_Numeration.html", "6_a_Liaisons : cours": "seq06/c6a_Consignes_Liaisons_cours.html", "6_b_Liaisons : TD": "seq06/c6b_Consignes_Liaisons_TD.html", "6_c_Liaisons : TP": "seq06/c6c_Consignes_Liaisons_TP.html", "7_a_Moment d'une force : cours et test": "seq07/c7a_Consignes_Moment_d_une_force_cours_et_test.html", "7_b_Torseurs, statique, frottements": "seq07/c7b_Consignes_Torseurs_statique_frottements.html", "7_c_TP de statique": "seq07/c7c_Consignes_TP_de_statique.html", "7_d_Rappels maths, synthèse, analyse des écarts": "seq07/c7d_Consignes_Rappels_maths_synthese_analyse_des_ecarts.html", "7_e_Évaluations corrigées": "seq07/c7e_Consignes_Evaluations_corrigees.html", "8_Dynamique": "seq08/c8_Consignes_Dynamique.html", "9_a_Systèmes asservis : cours": "seq09/c9a_Consignes_Systemes_asservis_cours.html", "9_b_Systèmes asservis : TD": "seq09/c9b_Consignes_Systemes_asservis_TD.html", "9_c_TP1 Régulation thermique": "seq09/c9c_Consignes_TP1_Regulation_thermique.html", "9_d_TP2 Volant G27": "seq09/c9d_Consignes_TP2_Volant_G27.html", "9_e_TP4 Pilote : codeur et hystérésis": "seq09/c9e_Consignes_TP4_Pilote_codeur_et_hysteresis.html", "9_f_TP5 Pilote + voilier": "seq09/c9f_Consignes_TP5_Pilote_voilier.html", "9_g_TP6 Balancier": "seq09/c9g_Consignes_TP6_Balancier.html", "9_h_Révision bac": "seq09/c9h_Consignes_Revision_bac.html", "9_i_Synthèse": "seq09/c9i_Consignes_Synthese.html", "10_Diagramme d'état (SED)": "seq10/c10_Consignes_Diagramme_d_etat_SED.html", "11_a_Lancement : le sécateur électrique": "seq11/c11a_Consignes_Lancement_le_secateur_electrique.html", "11_b_Interrupteurs parfaits : cours, TD et TP": "seq11/c11b_Consignes_Interrupteurs_parfaits_cours_TD_et_TP.html", "12_a_Alimenter": "seq12/c12a_Consignes_Alimenter.html", "12_b_Distribuer": "seq12/c12b_Consignes_Distribuer.html", "12_c_Convertir et transmettre": "seq12/c12c_Consignes_Convertir_et_transmettre.html", "12_d_TP": "seq12/c12d_Consignes_TP.html", "12_e_Projet : ressources IoT": "seq12/c12e_Consignes_Projet_ressources_IoT.html", "13_a_Présentation": "seq13/c13a_Consignes_Presentation.html", "13_b_IA : cours et synthèse": "seq13/c13b_Consignes_IA_cours_et_synthese.html", "13_c_TP Tri IA — Dobot et HuskyLens": "seq13/c13c_Consignes_TP_Tri_IA_Dobot_et_HuskyLens.html", "13_d_Ressources IA": "seq13/c13d_Consignes_Ressources_IA.html"};/*CONS-FIN*/
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const badge=s=>s.g?s.n:"S"+s.n;
 const label=s=>s.g?s.t:"Séquence "+s.n+" — "+s.t;
-const rk=k=>['LOGICIEL','EVAL','EVALC','VIDEO'].includes(k)?0:['DOC','DOSSIER','LIEN'].includes(k)?ORDRE.length:ORDRE.indexOf(k);
+const rk=k=>k==='CONSIGNES'?-1:['LOGICIEL','EVAL','EVALC','VIDEO'].includes(k)?0:['DOC','DOSSIER','LIEN'].includes(k)?ORDRE.length:ORDRE.indexOf(k);
 const sorted=p=>p.map((r,i)=>[r,i]).sort((a,b)=>rk(a[0][0])-rk(b[0][0])||a[1]-b[1]).map(x=>x[0]);
 
 function card(r){const[k,a,b,h,nw]=r,ty=T[k];
- return `<a class="card" href="${h}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':''} style="--c:var(--${k});--cb:var(--${k}b)"><span class="ic">${ty.i}</span><span class="bd"><span class="tag">${ty.l}</span>${nw?'<span class="new">NOUVEAU</span>':''}<b>${esc(a)}</b><span class="s">${esc(b)}</span></span><span class="go">${/^https?:/.test(h)?(k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'):'Ouvrir →'}</span></a>`}
+ return `<a class="card${k==='CONSIGNES'?' cons':''}" href="${h}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':''} style="--c:var(--${k});--cb:var(--${k}b)"><span class="ic">${ty.i}</span><span class="bd"><span class="tag">${ty.l}</span>${nw?'<span class="new">NOUVEAU</span>':''}<b>${esc(a)}</b><span class="s">${esc(b)}</span></span><span class="go">${/^https?:/.test(h)?(k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'):'Ouvrir →'}</span></a>`}
 
 /* ===== menu ===== */
 function buildNav(filter){
@@ -531,18 +535,19 @@ function home(){
  const tot=S.reduce((n,s)=>n+s.p.length,0),nouv=[];S.forEach(s=>s.p.forEach(r=>{if(r[4])nouv.push(r)}));
  return `<div class="hero"><div class="k">Cours · TD · TP · Synthèses</div><h1>Sciences de l'ingénieur</h1><p>${tot} ressources interactives classées par séquence. Choisis une séquence dans le menu de gauche, puis suis le parcours dans l'ordre.</p></div>
  <h2>🧭 Comment travailler une séquence ?</h2>
- <div class="how">${["COURS","TD","TP","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
- <p style="color:var(--gris);font-size:.9rem;margin:10px 2px 0">Dans les pages : essaie d'abord seul, utilise les <b>indices</b> si tu bloques, et n'ouvre la <b>correction</b> qu'après avoir répondu.</p>
+ <div class="how">${["CONSIGNES","COURS","TD","TP","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
+ <p style="color:var(--gris);font-size:.9rem;margin:10px 2px 0">👉 Dans chaque partie de séquence, commence toujours par la carte <b>📋 CONSIGNES</b> : elle te dit quoi faire, dans l'ordre. Dans les pages : essaie d'abord seul, utilise les <b>indices</b> si tu bloques, et n'ouvre la <b>correction</b> qu'après avoir répondu.</p>
  ${nouv.length?`<h2>✨ Nouveautés</h2><div style="display:grid;gap:10px">${nouv.map(card).join('')}</div>`:''}
  <h2>📚 Toutes les séquences</h2>
  <div class="seqgrid">${S.map(s=>`<a href="#${s.id}" class="${s.p.length?'':'vide'}"><i>${badge(s)}</i><span><b>${esc(s.t)}</b><small>${s.p.length?s.p.length+' ressource'+(s.p.length>1?'s':''):'bientôt'}</small></span></a>`).join('')}</div>
  <h2>🏷️ Légende</h2>
  <div class="legend">${ORDRE.map(k=>`<span>${T[k].i} <b style="color:var(--${k})">${T[k].l}</b> ${T[k].d.toLowerCase()}</span>`).join('')}</div>`}
 
+const consCard=t=>CONS[t]?card(["CONSIGNES","Consignes — "+t.replace(/^\d+_([a-z]_)?/,''),"Je commence ici : les étapes dans l'ordre",CONS[t],0,t]):'';
 function groups(p){const th=[...new Set(p.map(r=>r[5]||''))];
- if(th.length<2)return `<ol class="path">${sorted(p).map(r=>`<li>${card(r)}</li>`).join('')}</ol>`;
+ if(th.length<2)return `<ol class="path">${CONS[th[0]]?`<li>${consCard(th[0])}</li>`:''}${sorted(p).map(r=>`<li>${card(r)}</li>`).join('')}</ol>`;
  return `<div class="togall"><button type="button" onclick="document.querySelectorAll('details.sgrp').forEach(d=>d.open=true)">➕ Tout ouvrir</button><button type="button" onclick="document.querySelectorAll('details.sgrp').forEach(d=>d.open=false)">➖ Tout fermer</button></div>`+
- th.map(t=>{const it=p.filter(r=>(r[5]||'')===t);return `<details class="sgrp"><summary><b>${esc(t||'Autres ressources')}</b><span class="cnt">${it.length} ressource${it.length>1?'s':''}</span><span class="chev">▼</span></summary><ol class="path">${it.map(r=>`<li>${card(r)}</li>`).join('')}</ol></details>`}).join('')}
+ th.map(t=>{const it=p.filter(r=>(r[5]||'')===t);return `<details class="sgrp"><summary><b>${esc(t||'Autres ressources')}</b><span class="cnt">${it.length} ressource${it.length>1?'s':''}</span><span class="chev">▼</span></summary><ol class="path">${CONS[t]?`<li>${consCard(t)}</li>`:''}${it.map(r=>`<li>${card(r)}</li>`).join('')}</ol></details>`}).join('')}
 function seqView(s){
  const i=S.indexOf(s),prev=S[i-1],next=S[i+1];
  return `<div class="hero"><div class="num">${badge(s)}</div><div class="k">${s.g?s.k:"Séquence "+s.n}</div><h1>${esc(s.t)}</h1></div>
