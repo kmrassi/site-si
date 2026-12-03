@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Ouvre-porte basculante de garage</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 11 · TP (Matlab Simulink)</div><h1>TP Ouvre-porte basculante de garage</h1><p>Simuler l'interface de puissance : transistors, relais, moteur et lampe</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/tp_photo.png" alt="porte de garage" style="width:240px;border-radius:10px"><div style="flex:1;min-width:260px">
+<p><i>Inspiré du bac S SI 2003 (Polynésie).</i> Une porte basculante manuelle oblige l'utilisateur à descendre de sa voiture et à ouvrir une porte lourde. On l'<b>automatise</b> avec un <b>ouvre-porte de garage</b>.</p>
+<div class="info">🎯 <b>Problématique</b> : comment valider, par une <b>simulation Matlab</b> du bloc « interface de puissance », le pilotage du moteur M1 (ouverture / fermeture) et de la lampe L1 ?</div></div></div>
+<div class="toc"><a href="#sysml">1. SysML</a><a href="#circuit">2. Le circuit</a><a href="#t1">3.1 Combinaisons</a><a href="#t2">3.2 Mesures</a><a href="#t3">3.3 Simulation</a><a href="#t4">3.4 Analyse</a></div><br>
+
+<div class="card" id="sysml"><h2>1. Les diagrammes SysML</h2>
+<details open><summary style="cursor:pointer;font-weight:700">Diagramme des cas d'utilisation</summary><img src="media/tp_uc.png" alt="cas d'utilisation" style="max-width:100%"></details>
+<details><summary style="cursor:pointer;font-weight:700">Diagramme des exigences</summary><img src="media/tp_exig.png" alt="exigences" style="max-width:100%"></details>
+<details><summary style="cursor:pointer;font-weight:700">Diagramme de blocs internes (partiel)</summary><img src="media/tp_ibd.png" alt="blocs internes" style="max-width:100%"></details>
+<p style="font-size:.9rem">Pour lire les détails, ouvre l'image dans un nouvel onglet (clic droit) ou consulte le document original.</p></div>
+
+<div class="card" id="circuit"><h2>2. Le circuit de pilotage du moteur et de la lampe</h2>
+<p>À chaque « commande porte » (télécommande, serrure extérieure ou bouton intérieur) :</p>
+<ul><li>un <b>moteur à courant continu</b> M1 ouvre ou ferme la porte (il doit tourner dans les <b>deux sens</b>) ;</li><li>une <b>lampe</b> L1 éclaire le garage pendant le mouvement, puis reste allumée <b>2 minutes</b> après l'arrêt.</li></ul>
+<p>Un <b>microcontrôleur</b> pilote le tout avec ses sorties <b>PB4</b> et <b>PB5</b>.</p>
+<figure><img src="media/tp_circuit.png" alt="schéma structurel" style="max-width:100%"><figcaption>Transistors T3 et T4 : BC546B ; relais X1 et X2 : RAS-24-10 ; diodes 1N4002 ; lampe 21 W.</figcaption></figure>
+<div class="q"><b class="n">✔</b>Avant de simuler, observe le schéma :
+<br>• Quel est le type des transistors T3 et T4 ? <select data-s="NPN"><option>—</option><option>NPN</option><option>PNP</option></select>
+<br>• À quoi servent D1 et D2 ? <select data-s="roue libre"><option>—</option><option value="redresser">redresser la tension</option><option value="roue libre">diodes de roue libre (protéger les transistors)</option><option value="eclairer">signaler le fonctionnement</option></select>
+<br><button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+
+<div class="card" id="t1"><h2>3.1 Les combinaisons de PB4 et PB5</h2>
+<div class="q"><b class="n">a</b>Combien de combinaisons logiques possibles avec 2 sorties ? <input class="r" data-a="4" style="width:50px"> <button class="b chk">Vérifier</button>
+<br>Écris-les (PB5, PB4) : <input class="r" style="width:220px" placeholder="ex. 0 0 ; …"></div></div>
+
+<div class="card" id="t2"><h2>3.2 Ajouter des instruments de mesure</h2>
+<ol><li>Ouvre <b>OuvrePorteGarage_elv.slx</b> (dossier « annexes » sur la page de la séquence).</li><li>Place des instruments pour mesurer : la tension <b>V<sub>CE</sub> de T3</b>, la tension <b>V<sub>CE</sub> de T4</b> et la tension <b>U<sub>L1</sub></b> aux bornes de la lampe.</li></ol>
+<div class="info">La charge du moteur n'est pas prise en compte dans ce modèle (elle sera vue dans un prochain cours).</div></div>
+
+<div class="card" id="t3"><h2>3.3 Simulation</h2>
+<p>Simule les 4 combinaisons et relève :</p>
+<table style="text-align:center;font-size:.9rem"><tr><th>PB5</th><th>PB4</th><th>U<sub>PB5</sub> (V)</th><th>U<sub>PB4</sub> (V)</th><th>V<sub>CE</sub> T3 (V)</th><th>V<sub>CE</sub> T4 (V)</th><th>U<sub>M1</sub> (V)</th><th>Vitesse M1 (rad/s)</th><th>U<sub>L1</sub> (V)</th></tr>
+<tr><td>0</td><td>0</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>0</td><td>1</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>1</td><td>0</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>1</td><td>1</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr></table></div>
+
+<div class="card" id="t4"><h2>3.4 Analyse des résultats</h2>
+<div class="q"><b class="n">a</b>À partir de la simulation, complète :
+<table style="text-align:center;font-size:.9rem"><tr><th>PB5</th><th>PB4</th><th>T3</th><th>T4</th><th>Relais X1</th><th>Relais X2</th><th>Moteur M1</th><th>Lampe L1</th></tr>
+<tr><td>0</td><td>0</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>0</td><td>1</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>1</td><td>0</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>1</td><td>1</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr></table></div>
+<div class="retenir">🧠 Indications : transistors en commutation (<b>bloqué</b> ou <b>saturé</b>) ; relais <b>enclenché</b> ou non ; le moteur tourne en <b>sens horaire</b> pour U<sub>M1</sub> = 24 V et <b>antihoraire</b> pour U<sub>M1</sub> = −24 V.</div>
+<div class="q"><b class="n">b</b>Les résultats sont-ils conformes au pilotage attendu du moteur et de la lampe ? Explique.<textarea></textarea></div></div>
+<p class="src">Source : TP « Ouvre-porte basculante de garage » (PDF d'origine dans les Archives). Figures reprises du document.</p>
+<script>
+document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const q=this.closest('.q');const s=[...q.querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Regarde bien le schéma.';r.style.color=ok?'#1f7a3d':'#a32a39'});
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq11" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

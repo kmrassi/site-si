@@ -1,0 +1,51 @@
+<!-- TP Ouvre-porte basculante de garage | Séquence 11 · TP (Matlab Simulink) | Simuler l'interface de puissance : transistors, relais, moteur et lampe -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/tp_photo.png" alt="porte de garage" style="width:240px;border-radius:10px"><div style="flex:1;min-width:260px">
+<p><i>Inspiré du bac S SI 2003 (Polynésie).</i> Une porte basculante manuelle oblige l'utilisateur à descendre de sa voiture et à ouvrir une porte lourde. On l'<b>automatise</b> avec un <b>ouvre-porte de garage</b>.</p>
+<div class="info">🎯 <b>Problématique</b> : comment valider, par une <b>simulation Matlab</b> du bloc « interface de puissance », le pilotage du moteur M1 (ouverture / fermeture) et de la lampe L1 ?</div></div></div>
+<div class="toc"><a href="#sysml">1. SysML</a><a href="#circuit">2. Le circuit</a><a href="#t1">3.1 Combinaisons</a><a href="#t2">3.2 Mesures</a><a href="#t3">3.3 Simulation</a><a href="#t4">3.4 Analyse</a></div><br>
+
+<div class="card" id="sysml"><h2>1. Les diagrammes SysML</h2>
+<details open><summary style="cursor:pointer;font-weight:700">Diagramme des cas d'utilisation</summary><img src="media/tp_uc.png" alt="cas d'utilisation" style="max-width:100%"></details>
+<details><summary style="cursor:pointer;font-weight:700">Diagramme des exigences</summary><img src="media/tp_exig.png" alt="exigences" style="max-width:100%"></details>
+<details><summary style="cursor:pointer;font-weight:700">Diagramme de blocs internes (partiel)</summary><img src="media/tp_ibd.png" alt="blocs internes" style="max-width:100%"></details>
+<p style="font-size:.9rem">Pour lire les détails, ouvre l'image dans un nouvel onglet (clic droit) ou consulte le document original.</p></div>
+
+<div class="card" id="circuit"><h2>2. Le circuit de pilotage du moteur et de la lampe</h2>
+<p>À chaque « commande porte » (télécommande, serrure extérieure ou bouton intérieur) :</p>
+<ul><li>un <b>moteur à courant continu</b> M1 ouvre ou ferme la porte (il doit tourner dans les <b>deux sens</b>) ;</li><li>une <b>lampe</b> L1 éclaire le garage pendant le mouvement, puis reste allumée <b>2 minutes</b> après l'arrêt.</li></ul>
+<p>Un <b>microcontrôleur</b> pilote le tout avec ses sorties <b>PB4</b> et <b>PB5</b>.</p>
+<figure><img src="media/tp_circuit.png" alt="schéma structurel" style="max-width:100%"><figcaption>Transistors T3 et T4 : BC546B ; relais X1 et X2 : RAS-24-10 ; diodes 1N4002 ; lampe 21 W.</figcaption></figure>
+<div class="q"><b class="n">✔</b>Avant de simuler, observe le schéma :
+<br>• Quel est le type des transistors T3 et T4 ? <select data-s="NPN"><option>—</option><option>NPN</option><option>PNP</option></select>
+<br>• À quoi servent D1 et D2 ? <select data-s="roue libre"><option>—</option><option value="redresser">redresser la tension</option><option value="roue libre">diodes de roue libre (protéger les transistors)</option><option value="eclairer">signaler le fonctionnement</option></select>
+<br><button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+
+<div class="card" id="t1"><h2>3.1 Les combinaisons de PB4 et PB5</h2>
+<div class="q"><b class="n">a</b>Combien de combinaisons logiques possibles avec 2 sorties ? <input class="r" data-a="4" style="width:50px"> <button class="b chk">Vérifier</button>
+<br>Écris-les (PB5, PB4) : <input class="r" style="width:220px" placeholder="ex. 0 0 ; …"></div></div>
+
+<div class="card" id="t2"><h2>3.2 Ajouter des instruments de mesure</h2>
+<ol><li>Ouvre <b>OuvrePorteGarage_elv.slx</b> (dossier « annexes » sur la page de la séquence).</li><li>Place des instruments pour mesurer : la tension <b>V<sub>CE</sub> de T3</b>, la tension <b>V<sub>CE</sub> de T4</b> et la tension <b>U<sub>L1</sub></b> aux bornes de la lampe.</li></ol>
+<div class="info">La charge du moteur n'est pas prise en compte dans ce modèle (elle sera vue dans un prochain cours).</div></div>
+
+<div class="card" id="t3"><h2>3.3 Simulation</h2>
+<p>Simule les 4 combinaisons et relève :</p>
+<table style="text-align:center;font-size:.9rem"><tr><th>PB5</th><th>PB4</th><th>U<sub>PB5</sub> (V)</th><th>U<sub>PB4</sub> (V)</th><th>V<sub>CE</sub> T3 (V)</th><th>V<sub>CE</sub> T4 (V)</th><th>U<sub>M1</sub> (V)</th><th>Vitesse M1 (rad/s)</th><th>U<sub>L1</sub> (V)</th></tr>
+<tr><td>0</td><td>0</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>0</td><td>1</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>1</td><td>0</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr>
+<tr><td>1</td><td>1</td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:55px"></td><td><input class="r" style="width:65px"></td><td><input class="r" style="width:55px"></td></tr></table></div>
+
+<div class="card" id="t4"><h2>3.4 Analyse des résultats</h2>
+<div class="q"><b class="n">a</b>À partir de la simulation, complète :
+<table style="text-align:center;font-size:.9rem"><tr><th>PB5</th><th>PB4</th><th>T3</th><th>T4</th><th>Relais X1</th><th>Relais X2</th><th>Moteur M1</th><th>Lampe L1</th></tr>
+<tr><td>0</td><td>0</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>0</td><td>1</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>1</td><td>0</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr>
+<tr><td>1</td><td>1</td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>bloqué</option><option>saturé</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>non enclenché</option><option>enclenché</option></select></td><td><select><option>—</option><option>arrêt</option><option>horaire</option><option>antihoraire</option></select></td><td><select><option>—</option><option>éteinte</option><option>allumée</option></select></td></tr></table></div>
+<div class="retenir">🧠 Indications : transistors en commutation (<b>bloqué</b> ou <b>saturé</b>) ; relais <b>enclenché</b> ou non ; le moteur tourne en <b>sens horaire</b> pour U<sub>M1</sub> = 24 V et <b>antihoraire</b> pour U<sub>M1</sub> = −24 V.</div>
+<div class="q"><b class="n">b</b>Les résultats sont-ils conformes au pilotage attendu du moteur et de la lampe ? Explique.<textarea></textarea></div></div>
+<p class="src">Source : TP « Ouvre-porte basculante de garage » (PDF d'origine dans les Archives). Figures reprises du document.</p>
+<script>
+document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const q=this.closest('.q');const s=[...q.querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Regarde bien le schéma.';r.style.color=ok?'#1f7a3d':'#a32a39'});
+</script>

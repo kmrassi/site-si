@@ -110,6 +110,15 @@ REMPLACE = {
  "1OrcY-O8DOXhCvRE-NRoVXRGQIJk-gOOR": ("seq10/01_Cours_Diagramme_d_etat.html", "États, transitions, entry/do/exit, composites, orthogonaux — simulateur de lampe"),
  "1OHXj6K57F2pxkoD3FQkfFemayNIHNu40": ("seq10/02_TD_SED.html", "Métro-câble, éolienne, machine Emuage — réponses vérifiées"),
  "1cB5IBmnrQQbSXjMxzX1lZI3gtc_kL8RC": ("seq10/03_TP_Volant_prise_d_origine.html", "Codeur incrémental animé, précision, diagramme de prise d'origine"),
+# Séquence 11
+ "1SJW0FnuJGOsBXp5G07_YE-Rg7MeYepto": ("seq11/01_Cours_Interrupteurs_parfaits.html#secateur", "Schéma du sécateur et rôle des transistors"),
+ "1awSo4zzcZAS5XHPPBwZb8RQUgbmL5P8x": ("seq11/01_Cours_Interrupteurs_parfaits.html", "Diode, relais, bipolaire, MOSFET — simulateur bloqué / passant"),
+ "1bsx0L1xvIuf5wVBv3sMFTk3QYf7L3qfr": ("seq11/02_TD_Interrupteurs.html#diode", "4 exercices dont le redresseur — réponses vérifiées, chronogrammes tracés"),
+ "11w3buzs0e6GrBwVchkshKvc7ztkIsQ2C": ("seq11/02_TD_Interrupteurs.html#bipolaire", "NPN et PNP en commutation — réponses vérifiées"),
+ "1OlxIUQqEzl6cBuSLZoCxUZ3YIzsAwj3Q": ("seq11/02_TD_Interrupteurs.html#mosfet", "Canal N et canal P en commutation — réponses vérifiées"),
+ "1Yj-BSJft_1KuohPlosZNua9OL-GixhmU": ("seq11/03_TP_Ouvre_porte_garage.html", "Simulation Matlab de l'interface de puissance — tableaux à remplir"),
+ "1agw8FZNaAmhn4tGPeiL1TpSMvMWZgiNw": ("seq11/01_Cours_Interrupteurs_parfaits.html#synthese", "Tableau à retenir : diode, relais, bipolaire, MOSFET"),
+ "1qBB80crHY7nUHD6jvxjYFutsB7yz_AGo": ("seq11/01_Cours_Interrupteurs_parfaits.html#distribuer", "Pourquoi un préactionneur : chaîne d'information → puissance"),
 }
 
 src = open(IDX, encoding="utf-8").read()

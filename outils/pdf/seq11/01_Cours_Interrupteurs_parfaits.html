@@ -1,0 +1,99 @@
+<!-- Les composants en commutation : interrupteurs parfaits | Séquence 11 · Cours et synthèse | Fonction Distribuer, diode, relais, transistors bipolaires et MOSFET — simulateur bloqué / passant -->
+<div class="toc"><a href="#secateur">0. Le sécateur</a><a href="#distribuer">1. Distribuer</a><a href="#diode">2. La diode</a><a href="#relais">3. Le relais</a><a href="#bipolaire">4. Transistor bipolaire</a><a href="#mosfet">5. MOSFET</a><a href="#sim">🎮 Simulateur</a><a href="#synthese">📌 À retenir</a></div><br>
+
+<div class="card" id="secateur"><h2>0. Mise en situation : le schéma du sécateur électrique</h2>
+<p>Dans le sécateur, des <b>transistors</b> jouent le rôle d'<b>interrupteurs commandés électriquement</b> : ils relient ou coupent l'alimentation du <b>moteur à courant continu</b>.</p>
+<figure><img src="media/secateur_schema.png" alt="schéma du sécateur" style="max-width:100%"><figcaption>Schéma électronique du sécateur (clique droit → ouvrir l'image pour zoomer).</figcaption></figure></div>
+
+<div class="card" id="distribuer"><h2>1. Pourquoi une fonction « Distribuer » ?</h2>
+<p>La <b>chaîne d'information</b> (microcontrôleur, circuits logiques) travaille avec <b>peu de puissance</b> : elle ne peut pas fournir assez de tension et de courant pour alimenter directement un moteur ou une lampe.</p>
+<p>On utilise donc un <b>préactionneur</b> (fonction <b>Distribuer</b>) : il est commandé par un <b>faible</b> courant ou une <b>faible</b> tension, et il commute en sortie la <b>puissance</b> dont l'actionneur a besoin.</p>
+<figure><img src="media/c_chaine.png" alt="chaîne d'information et chaîne de puissance" style="max-width:480px;width:100%"></figure>
+<p style="text-align:center"><b>TRAITER</b> (microcontrôleur) → <b>DISTRIBUER</b> (transistors, relais, contacteurs) → <b>CONVERTIR</b> (moteurs…)</p>
+<p>On assimile souvent ces composants à des <b>interrupteurs parfaits</b> :</p>
+<ul><li>les <b>transistors</b> commutent des tensions et courants <b>continus</b> ;</li><li>les <b>relais</b> commutent du <b>continu ou de l'alternatif</b>, avec une <b>isolation électrique</b>.</li></ul>
+<figure><img src="media/c_composants.png" alt="transistors et relais" style="max-width:460px;width:100%"></figure></div>
+
+<div class="card" id="diode"><h2>2. La diode à jonction</h2>
+<p>Elle ne laisse passer le courant que dans <b>un seul sens</b> (de l'anode A vers la cathode K) : c'est un conducteur <b>unidirectionnel</b>.</p>
+<figure><img src="media/c_diode_symb.png" alt="diode" style="max-width:460px;width:100%"></figure>
+<table><tr><th>Polarisation</th><th>État</th><th>Modèle</th></tr>
+<tr><td><b>Directe</b> (courant de A vers K)</td><td><b>passante</b></td><td>interrupteur <b>fermé</b></td></tr>
+<tr><td><b>Inverse</b></td><td><b>bloquée</b> (I = 0)</td><td>interrupteur <b>ouvert</b></td></tr></table>
+<figure><img src="media/c_diode_direct.png" alt="diode passante" style="max-width:440px;width:100%"><img src="media/c_diode_inverse.png" alt="diode bloquée" style="max-width:440px;width:100%"></figure>
+<div class="info"><b>Diode réelle</b> : une diode passante se comporte comme une source de tension <b>E<sub>0</sub></b> (tension de seuil ≈ <b>0,6 V</b> pour le silicium) en série avec une petite résistance <b>r<sub>D</sub></b> (résistance dynamique). La diode « idéale » néglige E<sub>0</sub> et r<sub>D</sub>.</div>
+<figure><img src="media/c_diode_reelle.png" alt="diode réelle" style="max-width:440px;width:100%"></figure></div>
+
+<div class="card" id="relais"><h2>3. Le relais électromagnétique</h2>
+<p>À partir d'un <b>faible courant</b> (partie commande), il actionne un ou plusieurs <b>contacts</b> de la partie puissance.</p>
+<figure><img src="media/c_relais.png" alt="relais" style="max-width:100%"></figure>
+<p>Quand la <b>bobine</b> est alimentée, elle crée un champ magnétique qui fait passer le contact mobile de la position <b>repos (R)</b> à la position <b>travail (T)</b>. Sans courant, le contact revient au <b>repos</b>. Sur un schéma, les contacts sont toujours dessinés <b>au repos</b>.</p>
+<figure><img src="media/c_relais_etats.png" alt="repos et travail" style="max-width:420px;width:100%"></figure>
+<h3>Caractéristiques</h3>
+<ul><li><b>Tension nominale</b> U<sub>n</sub> de la bobine (continue ou alternative) ; <b>résistance</b> R<sub>bob</sub> ; <b>courant nominal</b> I<sub>n</sub> = U<sub>n</sub> / R<sub>bob</sub> ;</li><li><b>tension d'enclenchement</b> (minimum pour passer en travail) ;</li><li><b>nature des contacts</b> : à fermeture (ouverts au repos), à ouverture (fermés au repos), inverseurs, temporisés ;</li><li><b>pouvoir de coupure</b> (courant maximum qu'il peut couper) ; temps d'enclenchement / de déclenchement.</li></ul>
+<h3>Ses deux intérêts</h3>
+<ul><li><b>Gain en puissance</b> : quelques volts et une dizaine de mA dans la bobine peuvent commuter de quelques dizaines de watts à quelques kilowatts.</li><li><b>Isolation galvanique</b> : aucune liaison électrique entre commande et puissance (seulement une liaison magnétique). Cela protège la partie commande et l'utilisateur.</li></ul>
+<figure><img src="media/c_relais_voyant.png" alt="commande d'un voyant" style="max-width:440px;width:100%"><figcaption>Commande d'un voyant 48 V par un relais commandé en 5 V.</figcaption></figure>
+<div class="alerte">⚠️ La diode <b>D</b> est une <b>diode de roue libre</b> : quand on coupe le courant de la bobine, elle évacue l'énergie stockée. Sans elle, un transistor de commande pourrait être <b>détruit</b>.</div></div>
+
+<div class="card" id="bipolaire"><h2>4. Le transistor bipolaire (commandé en courant)</h2>
+<p>Trois bornes : <b>base B</b>, <b>collecteur C</b>, <b>émetteur E</b>. Un <b>petit courant de base</b> i<sub>B</sub> contrôle un <b>courant plus grand</b> i<sub>C</sub> (comme une vanne). Deux types : <b>NPN</b> et <b>PNP</b> (la flèche est sur l'émetteur et indique le sens du courant).</p>
+<figure><img src="media/c_bip_symb.png" alt="symboles NPN PNP" style="max-width:100%"></figure>
+<figure><img src="media/c_bip_grandeurs.png" alt="grandeurs" style="max-width:380px;width:100%"></figure>
+<p>Loi des nœuds : <span class="f">i<sub>E</sub> = i<sub>B</sub> + i<sub>C</sub></span></p>
+<figure><img src="media/c_bip_principe.png" alt="principe" style="max-width:440px;width:100%"><figcaption>NPN : le courant entre par la base et circule de C vers E. PNP : il sort par la base et circule de E vers C.</figcaption></figure>
+<h3>Deux régimes</h3>
+<table><tr><th>Régime</th><th>Comportement</th></tr>
+<tr><td><b>Linéaire</b></td><td>amplification : <span class="f">i<sub>C</sub> = β · i<sub>B</sub></span> (β = gain en courant, noté aussi h<sub>FE</sub>, entre β<sub>min</sub> et β<sub>max</sub>)</td></tr>
+<tr><td><b>Commutation</b></td><td>i<sub>B</sub> = 0 → i<sub>C</sub> = 0 → <b>bloqué</b> = interrupteur <b>ouvert</b><br>i<sub>B</sub> &gt; 0 → i<sub>C</sub> = i<sub>Csat</sub> → <b>saturé</b> = interrupteur <b>fermé</b> (V<sub>CE</sub> ≈ 0)</td></tr></table>
+<div class="retenir">🧠 La jonction BE (NPN) ou EB (PNP) se comporte comme une <b>diode</b> : si elle conduit, le transistor conduit ; si elle est bloquée, il est bloqué.</div>
+<h3>Exemples de montages en commutation</h3>
+<figure><img src="media/c_npn_montage.png" alt="NPN" style="max-width:440px;width:100%"><figcaption>NPN : Ve = 5 V → saturé ; Ve = 0 V → bloqué.</figcaption></figure>
+<figure><img src="media/c_pnp_montage.png" alt="PNP" style="max-width:440px;width:100%"><figcaption>PNP (émetteur au +5 V) : Ve = 5 V → bloqué ; Ve = 0 V → saturé.</figcaption></figure>
+<figure><img src="media/c_npn_moteur.png" alt="moteur" style="max-width:420px;width:100%"></figure>
+<ul><li>K <b>ouvert</b> → i<sub>B</sub> = 0 → transistor <b>bloqué</b> → moteur à l'<b>arrêt</b>.</li><li>K <b>fermé</b> → i<sub>B</sub> &gt; 0 → transistor <b>saturé</b> → moteur en <b>marche</b>.</li></ul></div>
+
+<div class="card" id="mosfet"><h2>5. Le transistor MOSFET à enrichissement (commandé en tension)</h2>
+<p>Trois broches : <b>grille G</b>, <b>drain D</b>, <b>source S</b>. Deux types : <b>canal N</b> (flèche entrante) et <b>canal P</b> (flèche sortante).</p>
+<figure><img src="media/c_mos_symb.png" alt="symboles MOSFET" style="max-width:440px;width:100%"><img src="media/c_mos_grandeurs.png" alt="grandeurs MOSFET" style="max-width:440px;width:100%"></figure>
+<p>Pas de courant de grille : <span class="f">i<sub>G</sub> = 0 ⇒ i<sub>D</sub> = i<sub>S</sub></span>. Pour un canal P, V<sub>GS</sub> est <b>négative</b>.</p>
+<p>La <b>tension de seuil</b> V<sub>T</sub> (ou V<sub>GS(th)</sub>, dans la documentation) décide de l'état : positive pour un canal N, négative pour un canal P.</p>
+<table><tr><th>Condition</th><th>État</th><th>Modèle entre D et S</th></tr>
+<tr><td>|V<sub>GS</sub>| &lt; |V<sub>T</sub>|</td><td><b>bloqué</b></td><td>interrupteur <b>ouvert</b></td></tr>
+<tr><td>|V<sub>GS</sub>| &gt; |V<sub>T</sub>|</td><td><b>conducteur</b></td><td>interrupteur <b>fermé</b></td></tr></table>
+<h3>Exemples (|V<sub>T</sub>| = 2,5 V)</h3>
+<figure><img src="media/c_mosN_conduit.png" alt="canal N conduit" style="max-width:440px;width:100%"><figcaption>Canal N, Ve = 5 V : V<sub>GS</sub> = 5 V &gt; 2,5 V → conduit.</figcaption></figure>
+<figure><img src="media/c_mosN_bloque.png" alt="canal N bloqué" style="max-width:440px;width:100%"><figcaption>Canal N, Ve = 0 V : V<sub>GS</sub> = 0 V &lt; 2,5 V → bloqué.</figcaption></figure>
+<figure><img src="media/c_mosP_bloque.png" alt="canal P bloqué" style="max-width:440px;width:100%"><figcaption>Canal P (source au +5 V), Ve = 5 V : V<sub>GS</sub> = Ve − 5 = 0 V → bloqué.</figcaption></figure>
+<figure><img src="media/c_mosP_conduit.png" alt="canal P conduit" style="max-width:440px;width:100%"><figcaption>Canal P, Ve = 0 V : V<sub>GS</sub> = −5 V, |−5| &gt; 2,5 → conduit.</figcaption></figure></div>
+
+<div class="card" id="sim"><h2>🎮 Simulateur : bloqué ou passant ?</h2>
+<p>Choisis un composant et la tension de commande Ve. Le composant commande une lampe alimentée en 12 V.</p>
+<p style="text-align:center"><select id="comp"><option value="npn">Transistor NPN (émetteur à 0 V)</option><option value="pnp">Transistor PNP (émetteur à +5 V)</option><option value="mosn">MOSFET canal N (VT = 2,5 V)</option><option value="mosp">MOSFET canal P (source à +5 V, VT = −2,5 V)</option></select>
+Ve = <input type="range" id="ve" min="0" max="5" step="0.5" value="0" style="vertical-align:middle"> <b id="vev">0 V</b></p>
+<svg id="ssim" viewBox="0 0 560 170" width="100%" style="max-width:560px"></svg>
+<p id="sres" style="text-align:center;font-weight:700"></p></div>
+
+<div class="card" id="synthese"><h2>📌 À retenir (synthèse)</h2>
+<table><tr><th>Composant</th><th>Commandé par</th><th>Fermé (passant) si…</th><th>Ouvert (bloqué) si…</th></tr>
+<tr><td>Diode</td><td>le sens de la tension</td><td>polarisée en direct</td><td>polarisée en inverse</td></tr>
+<tr><td>Relais</td><td>le courant dans la bobine</td><td>bobine alimentée (travail)</td><td>bobine non alimentée (repos)</td></tr>
+<tr><td>Bipolaire NPN / PNP</td><td>le <b>courant</b> de base i<sub>B</sub></td><td>i<sub>B</sub> &gt; 0 (saturé)</td><td>i<sub>B</sub> = 0</td></tr>
+<tr><td>MOSFET canal N / P</td><td>la <b>tension</b> V<sub>GS</sub></td><td>|V<sub>GS</sub>| &gt; |V<sub>T</sub>|</td><td>|V<sub>GS</sub>| &lt; |V<sub>T</sub>|</td></tr></table>
+<div class="retenir">🧠 En commutation : interrupteur <b>fermé</b> → tension à ses bornes ≈ 0 ; interrupteur <b>ouvert</b> → courant nul. On utilise ensuite la <b>loi des mailles</b> et la <b>loi d'Ohm</b>.</div></div>
+<p class="src">Sources : cours « Les composants en commutation — interrupteurs parfaits », synthèse, fiche « Commuter la puissance » et schéma du sécateur (PDF d'origine dans les Archives). Figures reprises du document.</p>
+<script>
+(function(){const c=document.getElementById('comp'),v=document.getElementById('ve'),s=document.getElementById('ssim'),r=document.getElementById('sres');
+function draw(){const ve=+v.value;document.getElementById('vev').textContent=ve+' V';const t=c.value;let on,why;
+ if(t==='npn'){on=ve>=0.7;why=on?`la jonction BE conduit (Ve > 0,6 V) → i<sub>B</sub> > 0 → saturé`:`la jonction BE est bloquée → i<sub>B</sub> = 0 → bloqué`}
+ else if(t==='pnp'){on=(5-ve)>=0.7;why=on?`V<sub>EB</sub> = 5 − ${ve} = ${5-ve} V : la jonction EB conduit → saturé`:`V<sub>EB</sub> = ${5-ve} V : la jonction EB est bloquée → bloqué`}
+ else if(t==='mosn'){on=ve>2.5;why=`V<sub>GS</sub> = ${ve} V ; |V<sub>GS</sub>| ${on?'>':'≤'} 2,5 V → ${on?'conducteur':'bloqué'}`}
+ else {const g=ve-5;on=Math.abs(g)>2.5;why=`V<sub>GS</sub> = Ve − 5 = ${g} V ; |V<sub>GS</sub>| ${on?'>':'≤'} 2,5 V → ${on?'conducteur':'bloqué'}`}
+ s.innerHTML=`<rect x="20" y="60" width="90" height="44" rx="8" fill="#e7f0fb" stroke="#1d4e89" stroke-width="2"/><text x="65" y="80" text-anchor="middle" font-size="12">Commande</text><text x="65" y="96" text-anchor="middle" font-size="13" font-weight="700">Ve = ${ve} V</text><path d="M110 82H220" stroke="#1d4e89" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M300 20H460V150H300" fill="none" stroke="#1d2733" stroke-width="3"/><path d="M300 20V60M300 110V150" stroke="#1d2733" stroke-width="3"/>
+ <path d="M300 60 L${on?300:326} 110" stroke="${on?'#2f9e44':'#a32a39'}" stroke-width="5"/><circle cx="300" cy="60" r="4"/><circle cx="300" cy="110" r="4"/><text x="240" y="90" text-anchor="middle" font-size="12">${{npn:'C-E',pnp:'E-C',mosn:'D-S',mosp:'S-D'}[t]}</text>
+ <circle cx="460" cy="85" r="20" fill="${on?'#ffe066':'#f1f3f5'}" stroke="#1d2733" stroke-width="2"/><path d="M446 71L474 99M474 71L446 99" stroke="#1d2733" stroke-width="2"/>${on?'<g stroke="#f59f00" stroke-width="3"><path d="M490 85H510M486 62L500 50M486 108L500 120"/></g>':''}
+ <text x="380" y="14" text-anchor="middle" font-size="12">+12 V</text><text x="380" y="166" text-anchor="middle" font-size="12">0 V</text>`;
+ r.innerHTML=(on?'✅ Interrupteur FERMÉ : la lampe s\'allume. ':'⛔ Interrupteur OUVERT : la lampe est éteinte. ')+'<br><span style="font-weight:400">'+why+'</span>'}
+c.onchange=draw;v.oninput=draw;draw()})();
+</script>

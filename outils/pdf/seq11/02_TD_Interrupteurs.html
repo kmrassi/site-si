@@ -1,0 +1,87 @@
+<!-- TD Interrupteurs parfaits : diode, transistor bipolaire, MOSFET | Séquence 11 · TD | Modéliser un composant en commutation, loi des mailles, loi d'Ohm — réponses vérifiées -->
+<div class="info">🧭 <b>Méthode</b> : 1) trouve l'<b>état</b> du composant (passant/saturé/conducteur ou bloqué) ; 2) remplace-le par un <b>interrupteur fermé ou ouvert</b> ; 3) applique la <b>loi des mailles</b> et la <b>loi d'Ohm</b>. Interrupteur fermé → tension nulle à ses bornes ; ouvert → courant nul.</div>
+<div class="toc"><a href="#diode">TD 1 La diode</a><a href="#bipolaire">TD 2 Le transistor bipolaire</a><a href="#mosfet">TD 3 Le MOSFET</a></div><br>
+
+<h2 style="color:var(--bleu)" id="diode">TD 1 — La diode à jonction PN</h2>
+<div class="card"><h2>Exercice 1</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td1_ex1.png" alt="exercice 1" style="width:240px"><div style="flex:1;min-width:260px"><p>Diode <b>idéale</b>. E = 12 V et R = 470 Ω.</p>
+<div class="q"><b class="n">1</b>État de la diode : <select data-s="passante"><option>—</option><option>passante</option><option>bloquée</option></select> <button class="b sel">Vérifier</button> <span class="res"></span><textarea placeholder="Justifie"></textarea></div></div></div>
+<div class="q"><b class="n">2</b>I = <input class="r" data-a="25.5" data-t="0.3" style="width:70px"> mA ; U<sub>R</sub> = <input class="r" data-a="12" data-t="0.05" style="width:60px"> V ; U<sub>D</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 2</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td1_ex2.png" alt="exercice 2" style="width:240px"><div style="flex:1;min-width:260px"><p>Diode idéale, la source E est <b>retournée</b>. E = 12 V, R = 470 Ω.</p>
+<div class="q"><b class="n">1</b>État de la diode : <select data-s="bloquée"><option>—</option><option>passante</option><option>bloquée</option></select> <button class="b sel">Vérifier</button> <span class="res"></span><textarea placeholder="Justifie"></textarea></div></div></div>
+<div class="q"><b class="n">2</b>I = <input class="r" data-a="0" data-t="0.01" style="width:60px"> mA ; U<sub>R</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; U<sub>D</sub> (fléchée comme sur le schéma) = <input class="r" data-a="-12" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 3 — diode réelle</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td1_ex3.png" alt="exercice 3" style="width:240px"><div style="flex:1;min-width:260px"><p>On tient compte de la tension de seuil <b>E<sub>0</sub> = 0,6 V</b> et de la résistance dynamique <b>r<sub>D</sub> = 5 Ω</b>. E = 12 V, R = 470 Ω.</p>
+<div class="q"><b class="n">1</b>État de la diode et justification.<textarea></textarea></div></div></div>
+<div class="q"><b class="n">2</b>Loi des mailles : E = E<sub>0</sub> + (r<sub>D</sub> + R)·I.<br>I = <input class="r" data-a="24" data-t="0.1" style="width:70px"> mA ; U<sub>R</sub> = <input class="r" data-a="11.28" data-t="0.05" style="width:70px"> V ; U<sub>D</sub> = <input class="r" data-a="0.72" data-t="0.01" style="width:70px"> V <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>Exercice 4 — le montage redresseur</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td1_ex4.png" alt="redresseur" style="width:260px"><div style="flex:1;min-width:260px"><p>Diode idéale. u(t) est sinusoïdale : <b>f = 50 Hz</b>, valeur efficace <b>U = 230 V</b>, valeur moyenne nulle.</p></div></div>
+<div class="q"><b class="n">1</b>U<sub>max</sub> = <input class="r" data-a="325" data-t="2" style="width:70px"> V ; U<sub>min</sub> = <input class="r" data-a="-325" data-t="2" style="width:70px"> V ; T = <input class="r" data-a="20" data-t="0.1" style="width:60px"> ms <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Complète le tableau :
+<table style="text-align:center"><tr><th>Intervalle</th><th>t ∈ [0 ; T/2]</th><th>t ∈ [T/2 ; T]</th></tr>
+<tr><td>Signe de u(t)</td><td><select data-s="positif"><option>—</option><option>positif</option><option>négatif</option></select></td><td><select data-s="négatif"><option>—</option><option>positif</option><option>négatif</option></select></td></tr>
+<tr><td>État de la diode</td><td><select data-s="passante"><option>—</option><option>passante</option><option>bloquée</option></select></td><td><select data-s="bloquée"><option>—</option><option>passante</option><option>bloquée</option></select></td></tr>
+<tr><td>u<sub>R</sub>(t)</td><td><select data-s="u(t)"><option>—</option><option>u(t)</option><option>0</option></select></td><td><select data-s="0"><option>—</option><option>u(t)</option><option>0</option></select></td></tr>
+<tr><td>u<sub>D</sub>(t)</td><td><select data-s="0"><option>—</option><option>u(t)</option><option>0</option></select></td><td><select data-s="u(t)"><option>—</option><option>u(t)</option><option>0</option></select></td></tr></table>
+<button class="b sel">Vérifier le tableau</button> <span class="res"></span></div>
+<div class="q"><b class="n">3</b>Les chronogrammes se tracent ci-dessous à partir de tes réponses (clique « Tracer »). <button class="b alt" id="trace">Tracer</button>
+<svg id="chrono" viewBox="0 0 600 300" width="100%" style="max-width:600px"></svg></div>
+<div class="q"><b class="n">4</b>Type de redressement : <select data-s="simple alternance"><option>—</option><option>simple alternance</option><option>double alternance</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+
+<h2 style="color:var(--bleu)" id="bipolaire">TD 2 — Le transistor bipolaire</h2>
+<div class="card"><h2>Exercice 1</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td2_ex1.png" alt="exercice 1" style="width:250px"><div style="flex:1;min-width:260px"><p>Le transistor T fonctionne en <b>commutation</b>. A = 24 V, R2 = 100 Ω.</p>
+<div class="q"><b class="n">1</b>Type du transistor : <select data-s="NPN"><option>—</option><option>NPN</option><option>PNP</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">2</b>Repère B, C, E et flèche i<sub>B</sub>, i<sub>C</sub> sur ta feuille.</div></div></div>
+<div class="q"><b class="n">3</b><b>Ve = +5 V</b> : état <select data-s="saturé"><option>—</option><option>saturé</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>V<sub>CE</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; i<sub>C</sub> = <input class="r" data-a="0.24" data-t="0.005" style="width:70px"> A ; U2 = <input class="r" data-a="24" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Dessine / décris le modèle équivalent entre C et E"></textarea></div>
+<div class="q"><b class="n">4</b><b>Ve = 0 V</b> : état <select data-s="bloqué"><option>—</option><option>saturé</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>i<sub>C</sub> = <input class="r" data-a="0" data-t="0.001" style="width:60px"> A ; U2 = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; V<sub>CE</sub> = <input class="r" data-a="24" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent et justification"></textarea></div></div>
+
+<div class="card"><h2>Exercice 2</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td2_ex2.png" alt="exercice 2" style="width:250px"><div style="flex:1;min-width:260px"><p>Commutation. A = 10 V, R2 = 470 Ω.</p>
+<div class="q"><b class="n">1</b>Type du transistor : <select data-s="PNP"><option>—</option><option>NPN</option><option>PNP</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">2</b>Repère B, C, E et flèche i<sub>B</sub>, i<sub>C</sub>.</div></div></div>
+<div class="q"><b class="n">3</b><b>Ve = +10 V</b> : état <select data-s="bloqué"><option>—</option><option>saturé</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>i<sub>C</sub> = <input class="r" data-a="0" data-t="0.001" style="width:60px"> A ; U2 = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; V<sub>EC</sub> = <input class="r" data-a="10" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent entre E et C, justification"></textarea></div>
+<div class="q"><b class="n">4</b><b>Ve = 0 V</b> : état <select data-s="saturé"><option>—</option><option>saturé</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>V<sub>EC</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; i<sub>C</sub> = <input class="r" data-a="21.3" data-t="0.2" style="width:70px"> mA ; U2 = <input class="r" data-a="10" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent et justification"></textarea></div></div>
+<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📐 Représentation maillée ou avec des potentiels</summary><p>Pour alléger les schémas, on remplace souvent la source A par des <b>potentiels</b> (flèche vers A et symbole de masse) :</p><img src="media/td2_rq.png" alt="représentation avec potentiels" style="max-width:100%"></details>
+
+<h2 style="color:var(--bleu)" id="mosfet">TD 3 — Le transistor MOSFET</h2>
+<div class="card"><h2>Exercice 1 (V<sub>T</sub> = 2,5 V)</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td3_ex1.png" alt="exercice 1" style="width:250px"><div style="flex:1;min-width:260px"><p>Commutation. A = 24 V, R1 = 100 Ω.</p>
+<div class="q"><b class="n">1</b>Type : <select data-s="canal N"><option>—</option><option>canal N</option><option>canal P</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">2</b>Repère G, D, S et flèche i<sub>D</sub>.</div></div></div>
+<div class="q"><b class="n">3</b><b>Ve = +5 V</b> : état <select data-s="conducteur"><option>—</option><option>conducteur</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>V<sub>DS</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; i<sub>D</sub> = <input class="r" data-a="0.24" data-t="0.005" style="width:70px"> A ; U1 = <input class="r" data-a="24" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent entre D et S, justification"></textarea></div>
+<div class="q"><b class="n">4</b><b>Ve = 0 V</b> : état <select data-s="bloqué"><option>—</option><option>conducteur</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>i<sub>D</sub> = <input class="r" data-a="0" data-t="0.001" style="width:60px"> A ; U1 = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; V<sub>DS</sub> = <input class="r" data-a="24" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent et justification"></textarea></div></div>
+
+<div class="card"><h2>Exercice 2 (V<sub>T</sub> = −2,5 V)</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/td3_ex2.png" alt="exercice 2" style="width:250px"><div style="flex:1;min-width:260px"><p>Commutation. A = 10 V, R1 = 470 Ω.</p>
+<div class="q"><b class="n">1</b>Type : <select data-s="canal P"><option>—</option><option>canal N</option><option>canal P</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">2</b>Repère G, D, S et flèche i<sub>D</sub>.</div></div></div>
+<div class="q"><b class="n">3</b><b>Ve = +10 V</b> : V<sub>GS</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V → état <select data-s="bloqué"><option>—</option><option>conducteur</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>i<sub>D</sub> = <input class="r" data-a="0" data-t="0.001" style="width:60px"> A ; U1 = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; V<sub>SD</sub> = <input class="r" data-a="10" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent entre S et D, justification"></textarea></div>
+<div class="q"><b class="n">4</b><b>Ve = 0 V</b> : V<sub>GS</sub> = <input class="r" data-a="-10" data-t="0.05" style="width:60px"> V → état <select data-s="conducteur"><option>—</option><option>conducteur</option><option>bloqué</option></select> <button class="b sel">Vérifier</button> <span class="res"></span>
+<br>V<sub>SD</sub> = <input class="r" data-a="0" data-t="0.01" style="width:60px"> V ; i<sub>D</sub> = <input class="r" data-a="21.3" data-t="0.2" style="width:70px"> mA ; U1 = <input class="r" data-a="10" data-t="0.05" style="width:60px"> V <button class="b chk">Vérifier</button><textarea placeholder="Modèle équivalent et justification"></textarea></div></div>
+<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📐 Représentation maillée ou avec des potentiels</summary><img src="media/td3_rq.png" alt="représentation avec potentiels" style="max-width:100%"></details>
+<p class="src">Sources : TD « La diode à jonction », « Le transistor bipolaire », « Le transistor MOSFET » (PDF d'origine dans les Archives). Schémas repris des documents.</p>
+<script>
+document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const q=this.closest('.q');const s=[...q.querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;if(r){r.textContent=ok?'✅ Bravo !':'❌ Pas encore…';r.style.color=ok?'#1f7a3d':'#a32a39'}});
+document.getElementById('trace').onclick=function(){const sel=[...document.querySelectorAll('#diode ~ .card select')];
+ const tbl=this.closest('.card').querySelectorAll('table select');const v=[...tbl].map(x=>x.value);
+ const uR1=v[4],uR2=v[5],uD1=v[6],uD2=v[7];const X=t=>60+t*520,Y=(o,u)=>o-u*35;
+ function path(o,f){let p='';for(let i=0;i<=200;i++){const t=i/200;p+=(i?'L':'M')+X(t)+' '+Y(o,f(t))}return p}
+ const u=t=>Math.sin(2*Math.PI*t*2);const half=t=>((t*2)%1)<0.5;
+ const pick=(a,b)=>t=>{const w=half(t)?a:b;return w==='u(t)'?u(t):0};
+ let g='';[['u(t)',50,u],['uR(t)',150,pick(uR1,uR2)],['uD(t)',250,pick(uD1,uD2)]].forEach(([n,o,f])=>{g+=`<path d="M60 ${o}H590" stroke="#ccd5df"/><text x="10" y="${o+4}" font-size="13">${n}</text><path d="${path(o,f)}" fill="none" stroke="${n==='u(t)'?'#1d4e89':'#d9480f'}" stroke-width="2.5"/>`});
+ for(let k=1;k<4;k++)g+=`<path d="M${X(k/4)} 10V290" stroke="#e9ecef" stroke-dasharray="4 4"/>`;
+ g+=`<text x="${X(0.25)}" y="296" font-size="11" text-anchor="middle">T/2</text><text x="${X(0.5)}" y="296" font-size="11" text-anchor="middle">T</text><text x="${X(0.75)}" y="296" font-size="11" text-anchor="middle">3T/2</text>`;
+ document.getElementById('chrono').innerHTML=g};
+</script>
