@@ -105,6 +105,7 @@ REMPLACE = {
  "1nyxDnbRDFHBFoWFOJzJuzZaYwafYyk7X": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html#a1", "Le modèle du voilier — dans le TP interactif"),
  "1KFfeu2iNcSPPN62c5pC89Ue2Y8hV7S37": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html#a1", "Diagramme de Bode commenté — dans le TP interactif"),
  "1St639iXjsDAA-5JZ_gOaglU0VoFGV5v7": ("seq09/13_TP6_Balancier_PID.html", "Programmes Arduino / Python, réglage P, I, D + simulateur"),
+ "1YQtreAlk-ZGtFb5guJFT6rBP55kUQqt3": ("seq09/14_TD02_Revision_systemes_asservis.html", "15 exercices de révision — réponses numériques vérifiées"),
 }
 
 src = open(IDX, encoding="utf-8").read()

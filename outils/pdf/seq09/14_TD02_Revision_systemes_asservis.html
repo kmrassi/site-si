@@ -1,0 +1,183 @@
+<!-- TD02 Révision : systèmes asservis | Séquence 9 · 9_h · TD de révision | 15 exercices : fonctions de transfert, schémas-blocs, modèles MCC et vérin, 1er et 2e ordre -->
+<div class="info">📚 Ce TD de révision a <b>3 parties</b>. Fais les exercices dans l'ordre ou choisis ceux qui te posent problème. Certaines réponses numériques sont vérifiées dans la page ; les autres sont à rédiger sur ta copie.</div>
+<div class="toc"><a href="#e1">1 Fonctions de transfert</a><a href="#e2">2 Copie d'élève</a><a href="#e3">3 Axe de machine-outil</a><a href="#e4">4 Enceinte chauffante</a><a href="#e5">5 Schémas-blocs</a><a href="#e6">6 Valeur finale</a><a href="#e7">7 Copie d'élève</a><a href="#e8">8 Portes rétractables</a><a href="#e9">9 Schémas-blocs</a><a href="#e10">10 Moteur CC</a><a href="#e11">11 Vérin</a><a href="#e12">12 Bionic Bar</a><a href="#e13">13 Caméra</a><a href="#e14">14 Copie d'élève</a><a href="#e15">15 Chariot Amazon</a></div><br>
+
+<h2 style="color:var(--bleu)">Partie 1 — Modéliser un SLCI et évaluer ses performances</h2>
+<div class="card" id="e1"><h2>Exercice 1 — Fonctions de transfert</h2>
+<p>On suppose les conditions de Heaviside vérifiées (conditions initiales nulles).</p>
+<div class="q"><b class="n">1</b>Mets sous <b>forme canonique</b> les fonctions de transfert suivantes, puis donne le <b>gain statique</b>, la <b>classe</b> et l'<b>ordre</b>.
+<ol><li><span class="f">H(p) = (3/p + 4 + 6p) / (4p + 5p² + p⁴)</span></li><li><span class="f">7·ds/dt + 3·s(t) = 5·e(t)</span></li><li><span class="f">5·d²s/dt² + 3·ds/dt = 2·e(t)</span></li><li><span class="f">5·d²s/dt² + 4·ds/dt + 7·s(t) = 3·de/dt + 2·e(t)</span></li><li><span class="f">s(t) = 8·e(t)</span></li></ol>
+Pour t'entraîner, vérifie le cas 2 : gain statique K = <input class="r" data-a="1.667" data-t="0.01" style="width:70px"> ; constante de temps τ = <input class="r" data-a="2.333" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button><textarea placeholder="Tes réponses pour les 5 cas"></textarea></div>
+<div class="q"><b class="n">2</b>Même travail, puis dessine les 3 fonctions dans 3 blocs en série :
+<br>6) <span class="f">ω<sub>s</sub>(t) = r·ω<sub>e</sub>(t)</span> &nbsp; 7) <span class="f">ω(t) = dθ/dt</span> &nbsp; 8) <span class="f">τ·dω<sub>m</sub>/dt + ω<sub>m</sub>(t) = K·u<sub>m</sub>(t)</span><textarea></textarea></div></div>
+
+<div class="card" id="e2"><h2>Exercice 2 — Copie d'élève</h2>
+<div class="q"><b class="n">1</b>Trouve et corrige les <b>6 erreurs</b> de cette copie :
+<figure><img src="media/td02_copie2.png" alt="copie d'élève" style="max-width:100%"></figure><textarea></textarea></div></div>
+
+<h2 style="color:var(--bleu)">Partie 2 — Déterminer le modèle de connaissance d'un système asservi</h2>
+<div class="card" id="e3"><h2>Exercice 3 — Axe asservi de machine-outil</h2>
+<p>Un axe linéaire asservi de machine-outil à commande numérique déplace un <b>chariot</b> suivant x.</p>
+<figure><img src="media/td02_machine.png" alt="axe asservi" style="max-width:520px;width:100%"></figure>
+<table><tr><th>Chaîne de puissance</th><th>Chaîne d'information</th></tr><tr><td>
+• <b>variateur</b> : donne la tension moteur u<sub>m</sub>(t) à partir de la commande u<sub>v</sub>(t)<br>• <b>moteur</b> : vitesse ω<sub>m</sub>(t) en rad/s<br>• <b>réducteur poulie-courroie</b> : vitesse de sortie ω<sub>v</sub>(t)<br>• <b>vis-écrou</b> : transforme la rotation θ<sub>v</sub>(t) de la vis en translation x(t) du chariot (mm)</td><td>
+• <b>IHM</b> : traduit la consigne x<sub>c</sub>(t) en tension u<sub>c</sub>(t)<br>• <b>codeur incrémental</b> : mesure θ<sub>v</sub>(t) (en tours) → tension u<sub>mes</sub>(t)<br>• <b>calculateur</b> : calcule ε(t) = u<sub>c</sub>(t) − u<sub>mes</sub>(t) et élabore u<sub>v</sub>(t)</td></tr></table>
+<div class="q"><b class="n">1</b>Le système est-il asservi ? Si oui, quelle grandeur est asservie ? Un système bouclé est-il forcément asservi ?<textarea></textarea></div>
+<h3>Modèles de connaissance</h3>
+<ul><li>Correcteur : gain K<sub>c</sub> ; variateur : gain K<sub>v</sub>.</li><li>Moteur : <span class="f">τ<sub>m</sub>·dω<sub>m</sub>/dt + ω<sub>m</sub>(t) = K<sub>m</sub>·u<sub>m</sub>(t)</span></li><li>Réducteur : rapport r &lt; 1 ; vis-écrou : pas <i>pas</i> (mm) ; codeur : n<sub>codeur</sub> impulsions par tour, gain K<sub>cap</sub>.</li></ul>
+<div class="q"><b class="n">2</b>Donne la fonction de transfert d'une <b>intégration</b>. <textarea></textarea></div>
+<div class="q"><b class="n">3</b>Donne la fonction de transfert du système <b>vis-écrou</b>.<textarea></textarea></div>
+<div class="q"><b class="n">4</b>Trouve la fonction de transfert de chaque constituant (sauf l'IHM) et complète le 2<sup>e</sup> schéma-blocs :
+<figure><img src="media/td02_bloc_axe.png" alt="schémas-blocs de l'axe" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">5</b>Détermine la fonction de transfert de l'asservissement (sans remplacer K<sub>IHM</sub>) sous forme canonique. Utilise 3 couleurs pour K<sub>IHM</sub>, K<sub>cap</sub>/2π et pas/2π.<textarea></textarea></div>
+<div class="q"><b class="n">6</b>Conclus sur la <b>précision</b>. Que vaut le gain statique d'un système précis ?<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Retrouve K<sub>IHM</sub> par un raisonnement sur la proportionnalité des flux.<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Sur quel constituant agir pour améliorer la <b>rapidité</b> ?<textarea></textarea></div></div>
+
+<div class="card" id="e4"><h2>Exercice 4 — Enceinte chauffante</h2>
+<figure><img src="media/td02_enceinte.png" alt="enceinte" style="max-width:340px;width:100%"></figure>
+<p>Un fluide chaud traverse un échangeur avec un débit q(t) réglé par une vanne d'angle α(t). Une pompe envoie l'air chauffé (θ<sub>ech</sub>) dans l'enceinte (θ).</p>
+<ul><li>Vanne : <span class="f">q(t) = K<sub>van</sub>·α(t)</span> (α en rad, q en m³/s)</li><li>Échangeur : <span class="f">θ<sub>ech</sub>(t) + τ<sub>ech</sub>·dθ<sub>ech</sub>/dt = K<sub>ech</sub>·q(t)</span></li><li>Enceinte : <span class="f">θ(t) + τ<sub>enc</sub>·dθ/dt = K<sub>enc</sub>·θ<sub>ech</sub>(t)</span></li></ul>
+<div class="q"><b class="n">1</b>Trouve les fonctions de transfert de la vanne, de l'échangeur et de l'enceinte, puis dessine le schéma-blocs (entrée α, sortie θ).<textarea></textarea></div>
+<p>On asservit la température en motorisant la vanne :</p>
+<figure><img src="media/td02_enceinte_bf.png" alt="enceinte asservie" style="max-width:460px;width:100%"></figure>
+<ul><li>Capteur de gain K<sub>cap</sub> : θ → u<sub>mes</sub>(t) ; ε(t) = u<sub>c</sub>(t) − u<sub>mes</sub>(t).</li><li>Correcteur : <span class="f">U<sub>v</sub>(p)/ε(p) = 1 + τ<sub>c</sub>p</span> avec τ<sub>c</sub> = τ<sub>enc</sub>.</li><li>Hacheur : gain K<sub>v</sub> ; moteur : <span class="f">α(p)/U<sub>m</sub>(p) = K<sub>m</sub>/(1 + τ<sub>m</sub>p) · 1/p</span></li></ul>
+<div class="q"><b class="n">2</b>Construis le schéma-blocs complet (noms sous les blocs, fonctions de transfert dedans, grandeurs et unités sur les flèches).<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Déduis-en la fonction de transfert globale sous forme canonique.<textarea></textarea></div>
+<div class="q"><b class="n">4</b>Conclus sur la <b>précision</b>.<textarea></textarea></div></div>
+
+<div class="card" id="e5"><h2>Exercice 5 — Schémas-blocs</h2>
+<div class="q"><b class="n">1</b>Complète les schémas-blocs à partir des équations :
+<figure><img src="media/td02_ex5a.png" alt="schémas-blocs à compléter" style="max-width:100%"><img src="media/td02_ex5b.png" alt="suite" style="max-width:100%"></figure><textarea></textarea></div></div>
+
+<div class="card" id="e6"><h2>Exercice 6 — Théorème de la valeur finale</h2>
+<div class="retenir">🧠 <span class="f">lim<sub>t→∞</sub> s(t) = lim<sub>p→0</sub> p·S(p)</span> (si le système est stable). Échelon E<sub>0</sub> : E(p) = E<sub>0</sub>/p ; rampe V<sub>0</sub> : E(p) = V<sub>0</sub>/p² ; impulsion : E(p) = 1.</div>
+<div class="q"><b class="n">1</b>Donne la valeur finale de la réponse à une <b>impulsion</b>, un <b>échelon E<sub>0</sub></b> et une <b>rampe V<sub>0</sub></b> pour :
+<span class="f">H<sub>1</sub>(p) = K</span> ; <span class="f">H<sub>2</sub>(p) = K/(1+τp)</span> ; <span class="f">H<sub>3</sub>(p) = (1/p)·K/(1+τp)</span>
+<table style="text-align:center"><tr><th></th><th>Impulsion</th><th>Échelon E<sub>0</sub></th><th>Rampe V<sub>0</sub></th></tr>
+<tr><th>H<sub>1</sub></th><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td></tr>
+<tr><th>H<sub>2</sub></th><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td></tr>
+<tr><th>H<sub>3</sub></th><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td></tr></table></div></div>
+
+<div class="card" id="e7"><h2>Exercice 7 — Copie d'élève</h2>
+<div class="q"><b class="n">1</b>Corrige les <b>3 erreurs</b> :<figure><img src="media/td02_copie7.png" alt="copie" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">2</b>Corrige les <b>4 erreurs</b>. « On considère un MCC soumis à un échelon de tension. Le système est stable, on peut donc appliquer le théorème de la valeur finale : »<figure><img src="media/td02_copie7b.png" alt="copie" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">3</b>Corrige les <b>5 erreurs</b> : « On lit graphiquement que t<sub>r5%</sub> = 2 donc le système est rapide. e<sub>r∞</sub> = 0, donc le système est très précis. Ainsi que D<sub>1</sub> = 0, donc le système est stable. »<textarea></textarea></div></div>
+
+<div class="card" id="e8"><h2>Exercice 8 — Portes rétractables</h2>
+<p>Des portes en verre filtrent l'accès à des bureaux avec un badge. On teste 3 réglages. La consigne de déplacement est un échelon de <b>x<sub>c0</sub> = 1 m</b> (départ x = 0).</p>
+<div class="q"><b class="n">1</b>Pour chaque réglage, donne le 1<sup>er</sup> dépassement (absolu et relatif), t<sub>r5%</sub>, l'erreur statique (absolue et relative).
+<table><tr><th>Réglage</th><th>Courbe</th><th>Tes relevés</th></tr>
+<tr><td><b>N°1</b></td><td><img src="media/td02_reg1.png" alt="réglage 1" style="width:260px"></td><td><textarea></textarea></td></tr>
+<tr><td><b>N°2</b></td><td><img src="media/td02_reg2.png" alt="réglage 2" style="width:260px"></td><td><textarea></textarea></td></tr>
+<tr><td><b>N°3</b></td><td><img src="media/td02_reg3.png" alt="réglage 3" style="width:260px"></td><td><textarea></textarea></td></tr></table></div>
+<div class="q"><b class="n">2</b>Quel réglage est le plus <b>précis</b> ? <select data-s="N°3"><option>—</option><option>N°1</option><option>N°2</option><option>N°3</option></select> Le plus <b>rapide</b> ? <select data-s="N°2"><option>—</option><option>N°1</option><option>N°2</option><option>N°3</option></select> <button class="b" id="c8">Vérifier</button> <span class="res" id="r8"></span></div>
+<div class="q"><b class="n">3</b>Quels risques si le 1<sup>er</sup> dépassement est trop grand sur ces portes ?<textarea></textarea></div></div>
+
+<div class="card" id="e9"><h2>Exercice 9 — Schémas-blocs</h2>
+<div class="q"><b class="n">1</b>Détermine les fonctions de transfert S/E (note H au lieu de H(p)) :<figure><img src="media/td02_ex9q1.png" alt="schémas 1 et 2" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">2</b>Détermine les fonctions de transfert, mets-les sous forme canonique, donne le gain, l'ordre et la classe :<figure><img src="media/td02_ex9q2.png" alt="schémas" style="max-width:100%"></figure>
+Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="0.2" data-t="0.005" style="width:70px"> <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">3</b>Motorisation en <b>parallèle</b> (2 petits moteurs) : détermine les fonctions de transfert.<figure><img src="media/td02_ex9q3.png" alt="motorisation en parallèle" style="max-width:560px;width:100%"></figure><textarea></textarea></div></div>
+
+<div class="card" id="e10"><h2>Exercice 10 — Modèle d'un moteur à courant continu</h2>
+<figure><img src="media/td02_mcc.png" alt="motoréducteur" style="max-width:560px;width:100%"></figure>
+<table><tr><th>Grandeur</th><th>Signification</th></tr>
+<tr><td>u(t), i(t), e(t)</td><td>tension de commande [V], courant d'induit [A], force contre-électromotrice [V]</td></tr>
+<tr><td>R, L</td><td>résistance [Ω] et inductance [H] d'induit</td></tr>
+<tr><td>K<sub>t</sub>, K<sub>e</sub></td><td>constante de couple [N·m/A], constante de fcém [V/(rad/s)]</td></tr>
+<tr><td>ω<sub>m</sub>, C<sub>m</sub></td><td>vitesse du moteur [rad/s], couple moteur [N·m]</td></tr>
+<tr><td>J<sub>eq</sub>, f<sub>eq</sub>, C<sub>re</sub></td><td>inertie, frottement visqueux et couple résistant ramenés à l'arbre moteur</td></tr></table>
+<h3>Les 4 équations du MCC</h3>
+<ul><li>Électrique : <span class="f">u(t) = R·i(t) + L·di/dt + e(t)</span></li><li>Couplage : <span class="f">e(t) = K<sub>e</sub>·ω<sub>m</sub>(t)</span> et <span class="f">C<sub>m</sub>(t) = K<sub>t</sub>·i(t)</span></li><li>Mécanique : <span class="f">C<sub>m</sub>(t) − C<sub>re</sub>(t) = J<sub>eq</sub>·dω<sub>m</sub>/dt + f<sub>eq</sub>·ω<sub>m</sub>(t)</span></li></ul>
+<p>À l'instant initial : i(0⁻) = 0 A et ω<sub>m</sub>(0⁻) = 0 rad/s.</p>
+<div class="q"><b class="n">1</b>Donne le nom de chaque équation et ce qu'elle représente.<textarea></textarea></div>
+<div class="q"><b class="n">2</b>En précisant l'hypothèse, applique la transformée de Laplace aux 4 équations (Ω est la majuscule de ω).<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Construis le schéma-blocs : entrée U(p), perturbation C<sub>re</sub>(p), sortie Ω<sub>m</sub>(p), avec un retour par K<sub>e</sub>.<textarea></textarea></div>
+<div class="q"><b class="n">4</b>Ce système est-il asservi ? <b class="n" style="margin-left:10px">5</b> Combien a-t-il d'entrées ?<textarea></textarea></div>
+<p>On pose <span class="f">Ω<sub>m</sub>(p) = H<sub>1</sub>(p)·U(p) + H<sub>2</sub>(p)·C<sub>re</sub>(p)</span>.</p>
+<div class="q"><b class="n">6</b>Détermine H<sub>1</sub>(p) = Ω<sub>m</sub>/U (avec C<sub>re</sub> = 0) sous forme canonique ; gain, ordre, classe.<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Détermine H<sub>2</sub>(p) = Ω<sub>m</sub>/C<sub>re</sub> (avec U = 0) ; gain, ordre, classe.<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Écris Ω<sub>m</sub>(p) avec les deux entrées. Quel théorème utilises-tu ?<textarea></textarea></div>
+<div class="info">H<sub>1</sub> correspond au fonctionnement <b>suiveur</b> (consigne variable) ; H<sub>2</sub> au fonctionnement <b>régulateur</b> (consigne constante). Les deux ont le même dénominateur : c'est lui qui fixe la <b>stabilité</b>.</div>
+<div class="q"><b class="n">9</b>Écris l'équation sous la forme <span class="f">Ω<sub>m</sub>(p) = F<sub>2</sub>(p)·(F<sub>1</sub>(p)·U(p) − C<sub>re</sub>(p))</span> et complète le schéma :<figure><img src="media/td02_f1f2.png" alt="F1 F2" style="max-width:420px;width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">10</b>Par identification de H<sub>1</sub>(p) à un 2<sup>e</sup> ordre de classe 0 <span class="f">K / (1 + 2z·p/ω<sub>0</sub> + p²/ω<sub>0</sub>²)</span>, exprime K, z et ω<sub>0</sub>.<textarea></textarea></div>
+<div class="info"><b>Hypothèses</b> : T<sub>e</sub> = L/R (constante électrique) ≪ T<sub>m</sub> = R·J<sub>eq</sub>/(K<sub>e</sub>K<sub>t</sub> + R·f<sub>eq</sub>) (constante mécanique) → on néglige L. On néglige f<sub>eq</sub>. Aimant permanent : K<sub>e</sub> = K<sub>t</sub> = K. Le moteur devient alors un <b>1<sup>er</sup> ordre</b>.</div>
+<div class="q"><b class="n">11</b>Avec ces hypothèses, montre que <span class="f">Ω<sub>m</sub>(p) = (1/K)/(1 + T<sub>m</sub>p) · U(p) − (R/K²)/(1 + T<sub>m</sub>p) · C<sub>re</sub>(p)</span>.<textarea></textarea></div>
+<div class="q"><b class="n">12</b>Donne les unités de K<sub>e</sub> et K<sub>t</sub> et montre qu'elles sont égales (pense aux puissances électrique et mécanique).<textarea></textarea></div>
+<h3>Application : moteur PARVEX RX 630 E sous U<sub>0</sub> = 24 V (C<sub>re</sub> = 0)</h3>
+<p>K<sub>e</sub> = 0,5 V/(rad/s) ; K<sub>t</sub> = 0,5 N·m/A ; L = 2,6 mH ; R = 2,5 Ω ; J<sub>eq</sub> = 9,4·10⁻² kg·m² ; f<sub>eq</sub> = 0,01 N·m/(rad/s).<br>On garde le modèle <span class="f">Ω<sub>m</sub>(p) ≈ K<sub>m</sub>/(1 + T<sub>m</sub>p) · U(p)</span> avec K<sub>m</sub> = K<sub>t</sub>/(K<sub>e</sub>K<sub>t</sub> + R·f<sub>eq</sub>) et t<sub>r5%</sub> = 3T<sub>m</sub>.</p>
+<div class="q"><b class="n">13</b>T<sub>e</sub> = <input class="r" data-a="1.04" data-t="0.02" style="width:70px"> ms ; T<sub>m</sub> = <input class="r" data-a="0.855" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button> A-t-on T<sub>e</sub> ≪ T<sub>m</sub> ?</div>
+<div class="q"><b class="n">14</b>K<sub>m</sub> = <input class="r" data-a="1.82" data-t="0.02" style="width:70px"> (rad/s)/V ; t<sub>r5%</sub> = <input class="r" data-a="2.56" data-t="0.03" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">15</b>Valeur finale ω<sub>m∞</sub> = <input class="r" data-a="43.6" data-t="0.3" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">16</b>Trace ω<sub>m</sub>(t) avec ses points particuliers (valeur finale, 63 % à T<sub>m</sub>, 95 % à t<sub>r5%</sub>, tangente à l'origine).<textarea></textarea></div>
+<div class="q"><b class="n">17</b>Évalue la précision du MCC.<textarea></textarea></div></div>
+
+<div class="card" id="e11"><h2>Exercice 11 — Modèle d'un vérin hydraulique</h2>
+<figure><img src="media/td02_verin.png" alt="vérin" style="max-width:420px;width:100%"></figure>
+<p>S : section du piston [m²] ; x(t) : position [m] ; F<sub>m</sub>, F<sub>r</sub> : forces motrice et résistante [N] ; f : frottement visqueux [N/(m/s)] ; m : masse de la tige [kg] ; q(t) : débit [m³/s] ; V : volume de fluide [m³] ; B : compressibilité [Pa] ; Δp(t) : différence de pression [Pa].</p>
+<ul><li>Conservation de la masse (fluide compressible) : <span class="f">q(t) = S·dx/dt + (V/2B)·dΔp/dt</span></li><li>Force et pression : <span class="f">F<sub>m</sub>(t) = S·Δp(t)</span></li><li>PFD sur la tige : <span class="f">F<sub>m</sub>(t) − F<sub>r</sub>(t) − f·dx/dt = m·d²x/dt²</span></li></ul>
+<p>À l'instant initial : x(0⁻) = 0 m et Δp(0⁻) = 0 Pa.</p>
+<div class="q"><b class="n">1</b>Donne le nom et le rôle de chaque équation. <b class="n" style="margin-left:8px">2</b> Différence entre vérin simple effet et double effet ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Applique la transformée de Laplace (précise l'hypothèse).<textarea></textarea></div>
+<div class="q"><b class="n">4</b>Complète le schéma-blocs :<figure><img src="media/td02_verin_bloc.png" alt="schéma-blocs du vérin" style="max-width:560px;width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">5</b>Ce système est-il asservi ? <b class="n" style="margin-left:8px">6</b> Combien d'entrées ?<textarea></textarea></div>
+<p>On pose <span class="f">X(p) = H<sub>3</sub>(p)·Q(p) + H<sub>4</sub>(p)·F<sub>r</sub>(p)</span>.</p>
+<div class="q"><b class="n">7</b>Détermine H<sub>3</sub> = X/Q (F<sub>r</sub> = 0) : forme canonique, gain, ordre, classe.<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Détermine H<sub>4</sub> = X/F<sub>r</sub> (Q = 0) : forme canonique, gain, ordre, classe.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Écris X(p) avec les deux entrées ; quel théorème utilises-tu ?<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Si le fluide est <b>incompressible</b> (B → ∞), montre que <span class="f">X(p) = Q(p)/(S·p)</span>.<textarea></textarea></div></div>
+
+<h2 style="color:var(--bleu)">Partie 3 — Prévoir la réponse à un échelon (1<sup>er</sup> et 2<sup>e</sup> ordre)</h2>
+<div class="retenir">🧠 <b>1<sup>er</sup> ordre</b> K/(1+τp) : t<sub>r5%</sub> = 3τ, pas de dépassement. <b>2<sup>e</sup> ordre</b> K/(1 + 2z·p/ω<sub>0</sub> + p²/ω<sub>0</sub>²) : oscillant si z &lt; 1, D<sub>1</sub> = e<sup>−πz/√(1−z²)</sup>, pseudo-période T<sub>p</sub> = 2π/(ω<sub>0</sub>√(1−z²)), t<sub>r5%</sub> lu sur l'abaque (t<sub>r5%</sub>·ω<sub>0</sub> en fonction de z).</div>
+<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📈 Abaques : dépassements et temps de réponse réduit</summary><img src="media/td02_abaques.png" alt="abaques" style="max-width:100%"></details>
+
+<div class="card" id="e12"><h2>Exercice 12 — Le Bionic Bar du paquebot Harmony</h2>
+<p>Deux bras robots préparent des cocktails à bord d'un paquebot. Le positionnement linéaire d'un robot est modélisé par :</p>
+<p class="f" style="text-align:center">H(p) = X(p)/X<sub>c</sub>(p) = 95 / (100 + p)</p>
+<table><tr><th>Critère</th><th>Écart statique relatif</th><th>Écart de poursuite</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> ≤ 10 %</td><td>e<sub>v∞</sub> ≤ 20 mm</td><td>t<sub>r5%</sub> ≤ 15 ms</td></tr></table>
+<p>À t = 0,01 s, on envoie un échelon de consigne de <b>+100 mm</b>.</p>
+<div class="q"><b class="n">1</b>Paramètres : K = <input class="r" data-a="0.95" data-t="0.005" style="width:70px"> ; τ = <input class="r" data-a="0.01" data-t="0.0005" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Rapidité : t<sub>r5%</sub> = <input class="r" data-a="30" data-t="0.5" style="width:70px"> ms <button class="b chk">Vérifier</button> Le critère est-il respecté ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Précision : écart statique relatif = <input class="r" data-a="5" data-t="0.1" style="width:70px"> % <button class="b chk">Vérifier</button> Conclus.</div>
+<div class="q"><b class="n">4</b>Trace la réponse indicielle (n'oublie pas le départ à t = 0,01 s).<textarea></textarea></div>
+<p>Entrée en <b>rampe</b> de pente V<sub>0</sub> = 30 mm/s :</p>
+<div class="q"><b class="n">5</b>Avec le théorème de la valeur finale, calcule l'erreur de traînage e<sub>v∞</sub> et conclus.<textarea></textarea></div>
+<div class="q"><b class="n">6</b>Trace la réponse à cette rampe.<textarea></textarea></div>
+<p>Un client tape sur l'extrémité du robot.</p>
+<div class="q"><b class="n">7</b>Comment modéliser cette sollicitation ? <b class="n" style="margin-left:8px">8</b> Sans calcul, trace l'allure de la réponse.<textarea></textarea></div></div>
+
+<div class="card" id="e13"><h2>Exercice 13 — Caméra PTZ</h2>
+<figure><img src="media/td02_camera.png" alt="caméra" style="max-width:240px;width:100%"></figure>
+<p>Caméra orientable commandée par deux moteurs à courant continu. Orientation suivant l'axe vertical :</p>
+<p class="f" style="text-align:center">θ(p)/θ<sub>c</sub>(p) = 9800 / (10000 + 600p + 35p²)</p>
+<table><tr><th>Critère</th><th>Écart statique relatif</th><th>Stabilité</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> ≤ 2 %</td><td>D<sub>1%</sub> ≤ 15 %</td><td>t<sub>r5%</sub> ≤ 0,4 s</td></tr></table>
+<div class="q"><b class="n">1</b>Paramètres (2 décimales) : K = <input class="r" data-a="0.98" data-t="0.005" style="width:70px"> ; ω<sub>0</sub> = <input class="r" data-a="16.9" data-t="0.1" style="width:70px"> rad/s ; z = <input class="r" data-a="0.51" data-t="0.01" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>La réponse est-elle oscillatoire ? Si oui, T<sub>p</sub> = <input class="r" data-a="0.43" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Évalue la rapidité avec l'abaque.<textarea></textarea></div>
+<p>Échelon θ<sub>c</sub> = 20° à t = 0.</p>
+<div class="q"><b class="n">4</b>Nombre de dépassements supérieurs à 1 % ; valeurs relatives et absolues. D<sub>1</sub> = <input class="r" data-a="15.8" data-t="0.5" style="width:70px"> % <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">5</b>Erreur statique : <input class="r" data-a="0.4" data-t="0.02" style="width:70px"> ° <button class="b chk">Vérifier</button> Conclus sur la précision.</div>
+<div class="q"><b class="n">6</b>Trace l'allure de θ(t) avec ses points caractéristiques.<textarea></textarea></div></div>
+
+<div class="card" id="e14"><h2>Exercice 14 — Copie d'élève</h2>
+<div class="q"><b class="n">1</b>Corrige les <b>9 erreurs</b> :<figure><img src="media/td02_copie14.png" alt="copie" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">2</b>Corrige les <b>8 erreurs</b> de ces tracés :<figure><img src="media/td02_copie14b.png" alt="tracés" style="max-width:100%"></figure><textarea></textarea></div></div>
+
+<div class="card" id="e15"><h2>Exercice 15 — Chariot autonome d'Amazon</h2>
+<p>Pour ne pas abîmer les colis, on contrôle l'<b>accélération</b> γ(t) d'un colis à partir d'une consigne γ<sub>c</sub>(t). À t = 0, consigne en échelon de <b>200 m·s⁻²</b>.</p>
+<table><tr><th>Critère</th><th>Écart statique relatif</th><th>Stabilité</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> = 0 %</td><td>D<sub>1%</sub> ≤ 5 %</td><td>t<sub>r5%</sub> ≤ 1,5 s</td></tr></table>
+<h3>Premier réglage : Γ/Γ<sub>c</sub> = a<sub>1</sub>/(1 + b<sub>1</sub>p), a<sub>1</sub> = 0,95 ; b<sub>1</sub> = 0,7 s</h3>
+<div class="q"><b class="n">1–3</b>K = <input class="r" data-a="0.95" data-t="0.005" style="width:60px"> ; τ = <input class="r" data-a="0.7" data-t="0.01" style="width:60px"> s ; t<sub>r5%</sub> = <input class="r" data-a="2.1" data-t="0.05" style="width:60px"> s ; écart relatif = <input class="r" data-a="5" data-t="0.1" style="width:60px"> % <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Trace l'allure de γ(t).<textarea></textarea></div>
+<h3>Deuxième réglage : a<sub>2</sub>/(1 + b<sub>2</sub>p + c<sub>2</sub>p²), a<sub>2</sub> = 0,98 ; b<sub>2</sub> = 1 s ; c<sub>2</sub> = 0,2 s²</h3>
+<div class="q"><b class="n">5–7</b>K = <input class="r" data-a="0.98" data-t="0.005" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.02" style="width:60px"> rad/s ; z = <input class="r" data-a="1.12" data-t="0.01" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité et précision.<textarea></textarea></div>
+<div class="q"><b class="n">8–9</b>Trace γ(t) sur le même graphe que le 1<sup>er</sup> réglage et compare.<textarea></textarea></div>
+<h3>Troisième réglage : a<sub>3</sub> = 1 ; b<sub>3</sub> = 0,62 s ; c<sub>3</sub> = 0,2 s²</h3>
+<div class="q"><b class="n">10–12</b>K = <input class="r" data-a="1" data-t="0.005" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.02" style="width:60px"> rad/s ; z = <input class="r" data-a="0.69" data-t="0.01" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité, précision et dépassement.<textarea></textarea></div>
+<div class="q"><b class="n">13–14</b>Trace γ(t) avec les deux autres réglages et conclus.<textarea></textarea></div>
+<div class="retenir">🧠 Les réglages améliorent les performances, mais on ne peut pas tout optimiser en même temps : on cherche le <b>meilleur compromis</b> entre précision, rapidité et stabilité, selon le cahier des charges.</div></div>
+<p class="src">Source : TD02 « Systèmes asservis » (PDF d'origine dans les Archives). Les figures et copies d'élèves sont reprises du document.</p>
+<script>
+document.getElementById('c8').onclick=function(){const s=[...this.parentNode.querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=document.getElementById('r8');r.textContent=ok?'✅ Bravo !':'❌ Relis l\'erreur statique et t5% de chaque courbe.';r.style.color=ok?'#1f7a3d':'#a32a39'};
+</script>
