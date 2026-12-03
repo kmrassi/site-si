@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP2 : le tri des déchets avec le Dobot</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 13 · 13_c · TP (2 h)</div><h1>TP2 : le tri des déchets avec le Dobot</h1><p>Programmer le bras Dobot Magician, relier la caméra IA à la micro:bit et au robot, chaîne de tri automatique</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="info">🎯 <b>Problématique</b> : comment robotiser une chaîne de tri de déchets recyclables ? Par groupes de 2, 2 h. Copie le dossier « AE_dobot_tri ».</div>
+<div class="card"><h2>1. Mise en situation</h2><figure><img src="media/d_robots.png" alt="d_robots" style="max-width:400px;width:100%"></figure>
+<p>Des bras robotisés avec IA arrivent dans les centres de tri (AMP Robotics, BHS, Machinex ; en France chez Veolia et Paprec). Ils sont <b>compacts</b> et <b>rapides à installer</b>. Le plus délicat est la <b>préhension</b> (ventouse) à cause de la variété des déchets ; ce sont les progrès de l'<b>IA</b> qui ont rendu cela possible.</p>
+<p><b>Cahier des charges</b> : les produits arrivent un par un dans l'axe du robot ; la caméra identifie le produit (canette ou bouteille) ; le robot le saisit et l'évacue vers le bon conteneur. Diagramme des exigences : dossier « TP2 : diagrammes SysML ».</p>
+<figure><img src="media/d_repere.png" alt="d_repere" style="max-width:460px;width:100%"></figure><figure><img src="media/d_positions.png" alt="d_positions" style="max-width:460px;width:100%"></figure>
+<table><tr><th>Position</th><th>X</th><th>Y</th><th>Z</th></tr><tr><td>Avant préhension (départ)</td><td>270</td><td>0</td><td>20</td></tr><tr><td>Préhension</td><td>270</td><td>0</td><td>−25</td></tr><tr><td>Bac plastique</td><td>270</td><td>125</td><td>50</td></tr><tr><td>Bac métal</td><td>270</td><td>−115</td><td>50</td></tr><tr><td>Niveau de la table</td><td colspan="3">Z<sub>0</sub> = −36</td></tr></table>
+<p>L'orientation de la pince (axe J4) se règle avec <code>SetR</code>.</p></div>
+<div class="card"><h2>2. Prise en main du robot</h2><figure><img src="media/d_photos.png" alt="d_photos" style="max-width:360px;width:100%"></figure>
+<ol><li>Allume le robot.</li><li>Lance <b>DobotStudio</b>, clique sur <b>Connect</b>.</li><li>Fais la prise d'origine avec <b>Home</b>.</li></ol><figure><img src="media/d_studio.png" alt="d_studio" style="max-width:360px;width:100%"></figure>
+<div class="alerte">⚠️ Dégage l'espace autour du robot avant « Home » (voir les débattements).</div><figure><img src="media/d_debattements.png" alt="d_debattements" style="max-width:400px;width:100%"></figure></div>
+<div class="card"><h2>3. Programmer le tri d'une bouteille</h2><figure><img src="media/d_blocs1.png" alt="d_blocs1" style="max-width:460px;width:100%"></figure>
+<div class="q"><b class="n">3.2</b>Réalise le programme par blocs : SetR = 0 → départ (270, 0, 20) → ouvrir la pince → (270, 0, −25) → fermer → (270, 125, 50) → ouvrir → retour au départ.<textarea placeholder="Notes"></textarea></div>
+<div class="alerte">✋ Fais vérifier ton programme par le professeur.</div></div>
+<div class="card"><h2>4. Ajouter la caméra IA</h2><figure><img src="media/d_synoptique.png" alt="d_synoptique" style="max-width:460px;width:100%"></figure>
+<p>La caméra identifie l'objet et l'envoie à la micro:bit. La micro:bit met <b>Pin0</b> ou <b>Pin1</b> à 1 (3,3 V). Ces sorties sont câblées sur deux <b>entrées du Dobot</b> (EI015 et EI019) : le robot sait ainsi dans quel bac déposer l'objet.</p><figure><img src="media/d_cablage.png" alt="d_cablage" style="max-width:420px;width:100%"></figure>
+<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>huskylens.init_i2c()
+huskylens.init_mode(protocolAlgorithm.OBJECTCLASSIFICATION)
+def on_forever():
+    huskylens.request()
+    if huskylens.is_appear(ID1, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        pins.digital_write_pin(DigitalPin.P0, 1)
+        basic.show_string(&quot;B&quot;)
+        basic.pause(200)
+    elif huskylens.is_appear(ID2, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        pins.digital_write_pin(DigitalPin.P1, 1)
+        basic.show_string(&quot;C&quot;)
+        basic.pause(200)
+    elif huskylens.is_appear(ID3, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        pins.digital_write_pin(DigitalPin.P0, 0)
+        pins.digital_write_pin(DigitalPin.P1, 0)
+        basic.show_icon(IconNames.NO)
+        basic.pause(200)
+    basic.pause(200)
+basic.forever(on_forever)</code></pre>
+<div class="q"><b class="n">4.1.1</b>Complète (ID1 = bouteille, ID2 = canette ; Pin0 → EI015, Pin1 → EI019) :<table style="text-align:center"><tr><th></th><th>Bouteille plastique</th><th>Canette métallique</th><th>Aucun objet</th></tr><tr><td>Sortie Pin0</td><td><select data-s="1"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td></tr><tr><td>Sortie Pin1</td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="1"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td></tr><tr><td>Entrée EI015</td><td><select data-s="1"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td></tr><tr><td>Entrée EI019</td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="1"><option>—</option><option>0</option><option>1</option></select></td><td><select data-s="0"><option>—</option><option>0</option><option>1</option></select></td></tr></table><button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+<div class="card"><h2>5. Programmer la chaîne de tri</h2>
+<div class="q"><b class="n">5.1</b>Ouvre le fichier « tri_dechets_eleve » dans DobotStudio et complète le début du programme Python :
+<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;font-size:.8rem;line-height:2;overflow:auto">while <input class="r tx" data-x="True" style="width:60px;font-family:monospace">:
+    current_pose = dType.GetPose(api)
+    dType.SetPTPCmdEx(api, 1, current_pose[0], current_pose[1], current_pose[2], 0, 1)
+    dType.dSleep(1000)
+    current_pose = dType.GetPose(api)
+    dType.SetPTPCmdEx(api, 2, 270, 0, 20, current_pose[3], 1)
+    dType.SetEndEffectorGripperEx(api, 1, 0)
+    if (dType.GetIODI(api, 15)[0]) <input class="r tx" data-x="==" style="width:40px;font-family:monospace"> 1:
+        current_pose = dType.GetPose(api)
+        dType.SetPTPCmdEx(api, 2, <input class="r tx" data-x="270" style="width:50px;font-family:monospace">, 0, (-<input class="r tx" data-x="25" style="width:40px;font-family:monospace">), current_pose[3], 1)
+        dType.dSleep(1000)
+        dType.SetEndEffectorGripperEx(api, 1, 1)
+        dType.dSleep(<input class="r tx" data-x="1000" style="width:60px;font-family:monospace">)   # pause en ms
+        current_pose = dType.GetPose(api)
+        dType.SetPTPCmdEx(api, 2, <input class="r tx" data-x="270" style="width:50px;font-family:monospace">, 0, <input class="r tx" data-x="50" style="width:40px;font-family:monospace">, current_pose[3], 1)
+        dType.dSleep(500)
+        current_pose = dType.GetPose(api)
+        dType.SetPTPCmdEx(api, 2, <input class="r tx" data-x="270" style="width:50px;font-family:monospace">, <input class="r tx" data-x="125" style="width:50px;font-family:monospace">, <input class="r tx" data-x="50" style="width:40px;font-family:monospace">, current_pose[3], 1)
+        ...</pre><button class="b txc">Vérifier</button> <span class="res"></span></div>
+<figure><img src="media/d_blocs2.png" alt="d_blocs2" style="max-width:260px;width:100%"></figure>
+<div class="q"><b class="n">5.2</b>Lance la chaîne de tri. Conclus sur la possibilité de trier les déchets de façon robotisée.<textarea></textarea></div></div>
+<p class="src">Source : activité expérimentale « Intelligence artificielle au service du recyclage » (PDF d'origine dans les Archives). Programmes et vidéos dans les dossiers du TP2.</p><script>document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});</script><script>document.querySelectorAll('button.txc').forEach(b=>b.onclick=function(){const n=s=>s.toLowerCase().replace(/[\s"'’]/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');let ok=0,all=0;this.closest('.q').querySelectorAll('input.tx').forEach(i=>{all++;const g=i.dataset.x.split('|').some(a=>n(a)===n(i.value));i.style.background=g?'#e5f5ea':'#fbe4e6';if(g)ok++});const r=this.nextElementSibling;r.textContent=ok+' / '+all+(ok===all?' ✅':'');r.style.color=ok===all?'#1f7a3d':'#a32a39'});</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq13" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

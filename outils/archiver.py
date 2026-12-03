@@ -152,6 +152,13 @@ REMPLACE = {
  "1UhbbbWIo9IWuQ7iuqraKZRtJMmL5US-C": ("seq12/11_Projet_IoT_Ressources.html#act6", "Webcam ESP32-CAM sur Internet avec e-mail"),
  "1p8RBFrhDaWeWysgmAwaGl1qvmt0K45_W": ("seq12/11_Projet_IoT_Ressources.html#reseaux", "Supports, adresses IP, TCP/UDP, encapsulation"),
  "1NwYF3upsUutLS7HwFyUBnbnG14jt5530": ("seq12/11_Projet_IoT_Ressources.html#go", "Web 1.0 à 4.0, enjeux et sobriété numérique"),
+# Séquence 13
+ "1ucXkfhaQ1skw2oRUg_lblZLSZDpnus9e": ("seq13/01_Cours_Systemes_microprogrammes.html", "Microcontrôleur, micro:bit, langages, Python — simulateur et exercices"),
+ "1Rza3OOQZK1HYpYjmlA4E6HlZijWm5ToJ": ("seq13/02_Synthese_IA.html", "IA, machine learning, deep learning — simulateur d'apprentissage"),
+ "10xIjhdGSXvODX_gWhvJx6gV-NNV-ubhs": ("seq13/03_TP1_HuskyLens.html", "Apprentissage d'objets et programme micro:bit à compléter"),
+ "1gDtsTDCRXSCaDGZ2Zw88n4EnJgGVeVnf": ("seq13/04_TP2_Dobot_tri.html", "Bras Dobot + caméra IA : chaîne de tri"),
+ "1-KlHqcPrpQ1e9DiH-h9REQ5Y73-TVzU7": ("seq13/02_Synthese_IA.html#ia", "Types d'IA et repères historiques"),
+ "1Ch5Kh7yaURhwWxQhr1zB3hW5E06wuKw7": ("seq13/02_Synthese_IA.html#mlfiche", "Machine learning, réseaux de neurones, deep learning"),
 }
 
 src = open(IDX, encoding="utf-8").read()

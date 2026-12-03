@@ -1,0 +1,66 @@
+<!-- Les systèmes microprogrammés | Séquence 13 · 13_b · Cours | Microprocesseur, microcontrôleur, micro:bit, langages, algorithmique et bases de Python — simulateur du niveau numérique -->
+<div class="toc"><a href="#intro">1. Introduction</a><a href="#microbit">2. La micro:bit</a><a href="#langages">3. Les langages</a><a href="#bases">4. Points communs</a><a href="#algo">5. Algorithmique</a><a href="#python">6. Python 3</a></div><br>
+<div class="card" id="intro"><h2>1. Microprocesseur et microcontrôleur</h2>
+<p>Les systèmes à microprocesseur et à microcontrôleur sont partout : ordinateurs, mais aussi machines à laver, pompes à essence… Ils réalisent des fonctions en <b>logique programmée</b> : un circuit généraliste qu'on adapte par programmation. À l'opposé, un circuit en <b>logique câblée</b> ne fait qu'une seule fonction.</p>
+<table><tr><th>Composant</th><th>Ce que c'est</th></tr>
+<tr><td><b>Microprocesseur</b> (CPU)</td><td>circuit intégré de plusieurs millions de transistors sur quelques mm² : le <b>cerveau</b> qui synchronise les transferts et les traitements (loi de Moore : le nombre de transistors double environ tous les 2 ans)</td></tr>
+<tr><td><b>Microcontrôleur</b></td><td>un même boîtier qui rassemble un <b>microprocesseur</b>, des <b>mémoires</b> et des <b>périphériques d'entrées-sorties</b></td></tr></table>
+<p>Toutes les informations (nombres, texte, images, sons, programmes…) sont traitées en <b>binaire</b> (bit = 0 ou 1).</p>
+<p style="text-align:center"><b>« Le parlé »</b> → langages de <b>haut niveau</b> (Python, PHP, JavaScript, Java, C/C++) → langage de <b>bas niveau</b> (assembleur) → <b>binaire</b> (langage machine)</p></div>
+<div class="card" id="microbit"><h2>2. La carte micro:bit</h2>
+<p>Carte conçue par la BBC en 2015 pour l'enseignement. Format 52 × 42 mm. Elle contient : accéléromètre et boussole, 25 LED, deux boutons A et B, un bouton reset, capteurs de lumière et de température, des broches de connexion, et la radio / Bluetooth. On la programme depuis un PC, Android ou iOS (USB ou Bluetooth).</p>
+<table><tr><th>Processeur (V2)</th><th>Valeur</th></tr><tr><td>Modèle</td><td>Nordic nRF52833</td></tr><tr><td>Cœur</td><td>Arm Cortex-M4 32 bits avec FPU</td></tr><tr><td>Mémoire Flash</td><td>512 Ko</td></tr><tr><td>RAM</td><td>128 Ko</td></tr><tr><td>Fréquence</td><td>64 MHz</td></tr></table></div>
+<div class="card" id="langages"><h2>3. Les langages de programmation</h2>
+<p>Un langage de programmation permet d'écrire des algorithmes sous forme de programmes. Comme une langue, il a un alphabet, un vocabulaire et une grammaire.</p>
+<table><tr><th></th><th>Langage interprété</th><th>Langage compilé</th></tr>
+<tr><td>Fonctionnement</td><td>un interpréteur lit et exécute le code source ligne par ligne</td><td>un compilateur transforme tout le code en langage machine (fichier .exe)</td></tr>
+<tr><td>Avantage</td><td>on modifie et on relance tout de suite</td><td>exécution rapide, le code source n'est plus nécessaire</td></tr>
+<tr><td>Inconvénient</td><td>plus lent</td><td>il faut recompiler à chaque modification</td></tr>
+<tr><td>Exemples</td><td>Python, PHP, Matlab</td><td>C, C++ (systèmes d'exploitation)</td></tr></table>
+<div class="q"><b class="n">✔</b>Python est un langage <select data-s="interprété"><option>—</option><option>interprété</option><option>compilé</option></select> ; le C++ est un langage <select data-s="compilé"><option>—</option><option>interprété</option><option>compilé</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+<div class="card" id="bases"><h2>4. Les points communs des langages</h2>
+<ul><li><b>Variable</b> : emplacement mémoire qui stocke une information. 4 grands types : entiers, flottants (à virgule), chaînes de caractères, booléens.</li><li><b>Constante</b> : nom qui désigne une valeur permanente.</li><li><b>Conditions et boucles</b> : si / sinon si / sinon, tant que, pour.</li></ul>
+<h3>Exemple : un niveau numérique avec la micro:bit</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>from microbit import *
+
+while True:
+    sleep(500)
+    niveau = accelerometer.get_x()
+    if niveau &gt; 20:
+        display.scroll(&quot;gauche&quot;)
+        sleep(100)
+    elif niveau &lt; -20:
+        display.scroll(&quot;droite&quot;)
+        sleep(100)
+    else:
+        display.scroll(&quot;-&quot;)</code></pre>
+<p>Incline la carte avec le curseur : la valeur de l'accéléromètre sur x change, et le programme affiche…</p>
+<p style="text-align:center">accelerometer.get_x() = <input type="range" id="acc" min="-100" max="100" value="0" style="vertical-align:middle"> <b id="accv">0</b></p>
+<div id="mb" style="margin:auto;width:220px;background:#1d2733;color:#ff6b6b;font:700 28px monospace;text-align:center;padding:18px;border-radius:14px">-</div></div>
+<div class="card" id="algo"><h2>5. Algorithmique</h2>
+<table style="text-align:center"><tr><th>Symbole</th><th>Rôle</th></tr><tr><td>⬭ (ovale)</td><td>Début / Fin</td></tr><tr><td>▱ (parallélogramme)</td><td>Entrée / Sortie</td></tr><tr><td>◇ (losange)</td><td>Décision (test)</td></tr><tr><td>▭ (rectangle)</td><td>Traitement</td></tr><tr><td>▭ à double barre</td><td>Sous-programme</td></tr></table>
+<p>Les structures : <b>séquence linéaire</b>, <b>alternative</b> (si… alors… sinon), <b>répétitive</b> (faire… jusqu'à, tant que… faire, boucle infinie).</p>
+<p>➡️ Revois le <a href="../seq05/10_Cours_Algorithmie.html">cours d'algorithmie de la séquence 5</a>.</p></div>
+<div class="card" id="python"><h2>6. Les bases de Python 3</h2>
+<h3>Types</h3><p><code>int</code> entier, <code>float</code> nombre à virgule, <code>complex</code>, <code>str</code> chaîne, <code>bool</code> (True / False), et <code>None</code> (pas de valeur). Le type est <b>dynamique</b> : <code>v = 12</code> (int) puis <code>v = 12.</code> (float). <code>type(v)</code> donne le type.</p>
+<h3>Opérateurs</h3><p><code>+ - * /</code>, <code>**</code> puissance, <code>%</code> modulo, <code>//</code> division entière. <code>x += 2</code> équivaut à <code>x = x + 2</code>. Priorité : parenthèses, puissance, × et ÷, + et −, puis de gauche à droite.</p>
+<div class="q"><b class="n">✔</b>Que vaut <code>2 + 3 ** 2 * 2</code> ? <input class="r" data-a="20" data-t="0" style="width:60px"> ; <code>17 // 5</code> ? <input class="r" data-a="3" data-t="0" style="width:50px"> ; <code>17 % 5</code> ? <input class="r" data-a="2" data-t="0" style="width:50px"> <button class="b chk">Vérifier</button></div>
+<h3>Conditions</h3><p>La condition finit par <b>:</b> et le bloc est <b>indenté</b> (obligatoire en Python). <code>elif</code> = « sinon si ». Pour tester l'égalité on écrit <b>==</b> (le = sert à affecter).</p><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>x = -1
+if x &gt; 0:
+    print(&quot;X est positif&quot;)
+elif x &gt; -2:
+    print(&quot;X est compris entre -2 et 0&quot;)
+elif x &gt; -4:
+    print(&quot;X est compris entre -4 et -2&quot;)
+else:
+    print(&quot;X est inférieur à -4&quot;)</code></pre>
+<div class="q"><b class="n">✔</b>Ce programme affiche : <select data-s="b"><option>—</option><option value="a">X est positif</option><option value="b">X est compris entre -2 et 0</option><option value="c">X est compris entre -4 et -2</option><option value="d">X est inférieur à -4</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<table><tr><th>Opérateur</th><th>Signification</th></tr><tr><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>comparaisons</td></tr><tr><td><code>==</code> / <code>!=</code></td><td>égal / différent</td></tr><tr><td><code>is None</code></td><td>teste la valeur None</td></tr><tr><td><code>in</code></td><td>présence dans une liste</td></tr></table>
+<h3>Boucles</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>x = 0
+while x &lt;= 10:
+    print(x)
+    x = 2*x + 2</code></pre>
+<div class="q"><b class="n">✔</b>Quelles valeurs affiche cette boucle (séparées par des espaces) ? <input class="r tx" data-x="0 2 6|0,2,6" style="width:140px;font-family:monospace"> <button class="b txc">Vérifier</button> <span class="res"></span></div>
+<p>La boucle <code>for</code> répète un bloc pour chaque valeur : <code>for i in range(5):</code> donne i = 0, 1, 2, 3, 4.</p></div>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document original (15 pages)</summary><img src="media/p_micro-01.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-02.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-03.jpg" alt="page 3" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-04.jpg" alt="page 4" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-05.jpg" alt="page 5" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-06.jpg" alt="page 6" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-07.jpg" alt="page 7" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-08.jpg" alt="page 8" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-09.jpg" alt="page 9" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-10.jpg" alt="page 10" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-11.jpg" alt="page 11" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-12.jpg" alt="page 12" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-13.jpg" alt="page 13" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-14.jpg" alt="page 14" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/p_micro-15.jpg" alt="page 15" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details>
+<p class="src">Source : cours « Les systèmes microprogrammés » (PDF d'origine dans les Archives).</p>
+<script>(function(){const a=document.getElementById('acc'),m=document.getElementById('mb'),v=document.getElementById('accv');function u(){const n=+a.value;v.textContent=n;m.textContent=n>20?'gauche':n<-20?'droite':'-'}a.oninput=u;u()})();</script><script>document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});</script><script>document.querySelectorAll('button.txc').forEach(b=>b.onclick=function(){const n=s=>s.toLowerCase().replace(/[\s"'’]/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');let ok=0,all=0;this.closest('.q').querySelectorAll('input.tx').forEach(i=>{all++;const g=i.dataset.x.split('|').some(a=>n(a)===n(i.value));i.style.background=g?'#e5f5ea':'#fbe4e6';if(g)ok++});const r=this.nextElementSibling;r.textContent=ok+' / '+all+(ok===all?' ✅':'');r.style.color=ok===all?'#1f7a3d':'#a32a39'});</script>

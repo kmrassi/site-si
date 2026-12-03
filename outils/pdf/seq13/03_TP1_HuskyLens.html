@@ -1,0 +1,57 @@
+<!-- TP1 : la caméra IA HuskyLens | Séquence 13 · 13_c · TP (2 h) | Apprentissage d'objets, programmation de la micro:bit, reconnaissance de déchets pour une chaîne de tri -->
+<div class="info">🎯 <b>Problématique</b> : comment reconnaître des déchets recyclables pour robotiser une chaîne de tri ? Thème : <i>l'homme assisté</i>. Par groupes de 2, 2 h. Copie le dossier « AE_1_huskylens » (dossier « TP1 : programmes » sur la page de la séquence).</div>
+<div class="card"><h2>1. La caméra HuskyLens</h2><figure><img src="media/h_husky.png" alt="h_husky" style="max-width:460px;width:100%"></figure>
+<p>Capteur visuel intelligent : caméra <b>OV2640</b>, écran 2" IPS et processeur <b>Kendryte K210</b> (calculs d'IA). Applications préchargées : suivi d'objets, reconnaissance faciale, reconnaissance d'objets, suivi de ligne, reconnaissance de couleurs, QR codes. Compatible Arduino, micro:bit, Raspberry Pi. Un sélecteur à 3 positions règle le module (protocole I2C ou UART, luminosité, LED…).</p>
+<p>🎬 Regarde la vidéo de présentation de la caméra (dossier « TP1 : vidéos »).</p>
+<p>Rappel : l'IA a besoin d'un système informatique, de données et d'algorithmes ; le <b>machine learning</b> lui permet d'apprendre à partir de données (<a href="02_Synthese_IA.html">voir la synthèse</a>).</p></div>
+<div class="card"><h2>2. Premier apprentissage : frites ou épinards ?</h2>
+<h3>2.1 Câblage et 2.2 configuration</h3><figure><img src="media/h_cablage.png" alt="h_cablage" style="max-width:460px;width:100%"></figure>
+<ol><li>Relie la caméra et la micro:bit au PC avec les câbles USB.</li><li>Avec la molette : <b>General Settings → Factory reset → yes</b>.</li><li>Menu <b>Object Classification</b> (appui long pour entrer) → active <b>Learn multiple</b> → <b>Save &amp; return → yes</b>.</li></ol>
+<h3>2.3 Reconnaissance d'images</h3>
+<p>Ouvre le fichier « frites_epinards ». Dans <b>Object Classification</b>, vise les frites et appuie une fois sur le bouton de droite, puis encore pour valider : <b>ID1</b> apparaît. Même chose avec les épinards (<b>ID2</b>) et le fond blanc (<b>ID3</b>).</p>
+<h3>2.4 Programmer la micro:bit</h3>
+<p>Frites → smiley content ; épinards → smiley pas content ; fond blanc → croix.</p><figure><img src="media/h_algo.png" alt="h_algo" style="max-width:300px;width:100%"></figure>
+<div class="q"><b class="n">✔</b>Complète le programme Python :
+<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;font-size:.85rem;line-height:2">huskylens.init_i2c()   # initialisation en I2C
+huskylens.init_mode(protocolAlgorithm.OBJECTCLASSIFICATION)
+while True:   # boucle infinie
+    huskylens.request()
+    huskylens.write_name(ID1, "<input class="r tx" data-x="frites" style="width:90px;font-family:monospace">")
+    huskylens.write_name(ID2, "<input class="r tx" data-x="epinards|épinards" style="width:100px;font-family:monospace">")
+    if huskylens.is_appear(ID1, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        basic.show_icon(<input class="r tx" data-x="IconNames.HAPPY|HAPPY" style="width:150px;font-family:monospace">)</pre><button class="b txc">Vérifier</button> <span class="res"></span></div>
+<h3>3. Téléverser</h3><figure><img src="media/h_makecode.png" alt="h_makecode" style="max-width:460px;width:100%"></figure>
+<div class="alerte">✋ Appelle le professeur pour vérification.</div></div>
+<div class="card"><h2>4. Trier le plastique et le métal (apprentissage de forme)</h2>
+<p>Vise la <b>bouteille</b> et <b>maintiens</b> le bouton de droite en tournant autour pour enregistrer toutes ses formes (ID1), puis la <b>canette</b> (ID2) et le fond (ID3). 🎬 Vidéos « detec_bouteille_canette » et « learning_bouteille ».</p>
+<h3>5. Le programme</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>huskylens.init_i2c()
+huskylens.init_mode(protocolAlgorithm.OBJECTCLASSIFICATION)   # sélection du mode
+
+def on_forever():
+    huskylens.request()                       # demande à la caméra d&#x27;identifier l&#x27;objet
+    huskylens.write_name(1, &quot;bouteille&quot;)
+    huskylens.write_name(2, &quot;canette&quot;)
+    huskylens.write_name(3, &quot;fond&quot;)
+    if huskylens.is_appear(1, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        basic.show_leds(&quot;&quot;&quot;
+            . # . . .
+            . # . . .
+            . # # # .
+            . # . # .
+            . # # # .
+            &quot;&quot;&quot;)                              # lettre b
+    elif huskylens.is_appear(2, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        basic.show_leds(&quot;&quot;&quot;
+            . . . . .
+            . # # # .
+            . # . . .
+            . # . . .
+            . # # # .
+            &quot;&quot;&quot;)                              # lettre c
+    elif huskylens.is_appear(3, HUSKYLENSResultType_t.HUSKYLENS_RESULT_BLOCK):
+        basic.show_icon(IconNames.NO)
+basic.forever(on_forever)</code></pre>
+<div class="q"><b class="n">5.1</b>Complète les commentaires et explique le fonctionnement du programme.<textarea></textarea></div>
+<div class="q"><b class="n">5.2</b>Réalise le programme en blocs sur <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">MakeCode</a>, télécharge le .hex, teste.<figure><img src="media/h_blocs.png" alt="h_blocs" style="max-width:300px;width:100%"></figure></div>
+<div class="q"><b class="n">5.3</b>Conclus : peut-on identifier différents types de déchets et les trier ?<textarea></textarea></div></div>
+<p class="src">Source : activité expérimentale « La caméra IA HuskyLens » (PDF d'origine dans les Archives).</p><script>document.querySelectorAll('button.txc').forEach(b=>b.onclick=function(){const n=s=>s.toLowerCase().replace(/[\s"'’]/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');let ok=0,all=0;this.closest('.q').querySelectorAll('input.tx').forEach(i=>{all++;const g=i.dataset.x.split('|').some(a=>n(a)===n(i.value));i.style.background=g?'#e5f5ea':'#fbe4e6';if(g)ok++});const r=this.nextElementSibling;r.textContent=ok+' / '+all+(ok===all?' ✅':'');r.style.color=ok===all?'#1f7a3d':'#a32a39'});</script>
