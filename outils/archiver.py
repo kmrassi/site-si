@@ -106,6 +106,10 @@ REMPLACE = {
  "1KFfeu2iNcSPPN62c5pC89Ue2Y8hV7S37": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html#a1", "Diagramme de Bode commenté — dans le TP interactif"),
  "1St639iXjsDAA-5JZ_gOaglU0VoFGV5v7": ("seq09/13_TP6_Balancier_PID.html", "Programmes Arduino / Python, réglage P, I, D + simulateur"),
  "1YQtreAlk-ZGtFb5guJFT6rBP55kUQqt3": ("seq09/14_TD02_Revision_systemes_asservis.html", "15 exercices de révision — réponses numériques vérifiées"),
+# Séquence 10
+ "1OrcY-O8DOXhCvRE-NRoVXRGQIJk-gOOR": ("seq10/01_Cours_Diagramme_d_etat.html", "États, transitions, entry/do/exit, composites, orthogonaux — simulateur de lampe"),
+ "1OHXj6K57F2pxkoD3FQkfFemayNIHNu40": ("seq10/02_TD_SED.html", "Métro-câble, éolienne, machine Emuage — réponses vérifiées"),
+ "1cB5IBmnrQQbSXjMxzX1lZI3gtc_kL8RC": ("seq10/03_TP_Volant_prise_d_origine.html", "Codeur incrémental animé, précision, diagramme de prise d'origine"),
 }
 
 src = open(IDX, encoding="utf-8").read()

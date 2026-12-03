@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le diagramme d'états-transitions</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 10 · Cours</div><h1>Le diagramme d'états-transitions</h1><p>Programmation, comportement séquentiel, états, transitions, événements, actions, états composites et orthogonaux — simulateur</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#prog">1. Programmer</a><a href="#var">2. Variables</a><a href="#seq">3. Combinatoire / séquentiel</a><a href="#diag">4. Le diagramme d'états</a><a href="#trans">5. Les transitions</a><a href="#sim">🎮 Simulateur</a><a href="#actions">6. Les actions</a><a href="#compo">7. États composites et orthogonaux</a></div><br>
+
+<div class="card" id="prog"><h2>1. Pourquoi programmer ?</h2>
+<p>Avec la révolution numérique, programmer est utile dans beaucoup de métiers : <b>apprendre à programmer, c'est apprendre à communiquer avec l'environnement technique et informatique qui nous entoure.</b></p>
+<p>Les langages peuvent être de <b>haut niveau</b> (PHP, Java…), de <b>bas niveau</b> (assembleur), <b>interprétés</b> (Matlab, PHP…), <b>compilés</b> (C++) ou <b>mixtes</b> (Java).</p>
+<table><tr><th>Mot</th><th>Définition</th></tr>
+<tr><td><b>Algorithme</b></td><td>suite d'opérations ou d'instructions qui résout un problème, indépendamment du langage</td></tr>
+<tr><td><b>Pseudo-code</b> (LDA)</td><td>façon de décrire un algorithme avec des mots simples. Ex. : <code>C ← C + 1</code> (C est « incrémenté »)</td></tr>
+<tr><td><b>Instruction</b></td><td>ordre donné à l'ordinateur. 4 familles : affectation, lecture/écriture, tests, boucles</td></tr>
+<tr><td><b>Constante</b></td><td>donnée qui ne change pas (ex. PI = 3.14)</td></tr>
+<tr><td><b>Variable</b></td><td>donnée qui change pendant le programme ; il faut définir son <b>type</b></td></tr></table></div>
+
+<div class="card" id="var"><h2>2. Les types de variables</h2>
+<table><tr><th>Type</th><th>Contenu</th><th>Plage (sur 2 octets pour les entiers)</th></tr>
+<tr><td><code>int</code></td><td>entier relatif</td><td>−32 768 à 32 767</td></tr>
+<tr><td><code>unsigned int</code></td><td>entier naturel</td><td>0 à 65 535</td></tr>
+<tr><td><code>boolean</code></td><td>vrai / faux (1 bit)</td><td>true = 1, false = 0</td></tr>
+<tr><td><code>float</code></td><td>nombre à virgule</td><td>⚠️ on écrit un <b>point</b> : 3.14</td></tr>
+<tr><td><code>byte</code></td><td>octet (8 bits)</td><td>0 à 255</td></tr></table>
+<div class="q"><b class="n">✔</b>Quel type pour : un nombre de pièces (jamais négatif, &lt; 200) <select data-s="byte"><option>—</option><option>int</option><option>byte</option><option>float</option><option>boolean</option></select> ; une température en °C avec décimales <select data-s="float"><option>—</option><option>int</option><option>byte</option><option>float</option><option>boolean</option></select> ; l'état d'un bouton <select data-s="boolean"><option>—</option><option>int</option><option>byte</option><option>float</option><option>boolean</option></select> <button class="b" id="cv">Vérifier</button> <span class="res" id="rv"></span></div>
+<p>Trois façons de décrire un programme : le <b>pseudo-code</b> (algorithme en mots), l'<b>algorigramme</b> (dessin de la structure logique) et le <b>diagramme d'états-transitions</b> (suite des états d'un produit en réponse aux événements).</p></div>
+
+<div class="card" id="seq"><h2>3. Combinatoire ou séquentiel ?</h2>
+<figure><img src="media/cours_combseq.png" alt="combinatoire et séquentiel" style="max-width:360px;width:100%"></figure>
+<ul><li><b>Combinatoire</b> : les sorties ne dépendent <b>que des entrées</b>. Une combinaison d'entrées → une seule combinaison de sorties.</li>
+<li><b>Séquentiel</b> : les sorties dépendent des entrées <b>et de l'histoire</b> du système (état précédent). Il faut <b>mémoriser</b>.</li></ul>
+<div class="info">Exemple : un bouton-poussoir qui allume <b>et</b> éteint une lampe (« télérupteur ») est <b>séquentiel</b> : le même appui donne un résultat différent selon que la lampe était allumée ou éteinte.</div></div>
+
+<div class="card" id="diag"><h2>4. Le diagramme d'états-transitions (UML / SysML)</h2>
+<p>Il décrit l'évolution de l'<b>état</b> d'une machine en fonction des <b>événements</b>. C'est un <b>automate à états finis</b> : des <b>états</b> (rectangles aux coins arrondis) reliés par des <b>transitions</b> (flèches).</p>
+<figure><img src="media/cours_etats.png" alt="éléments du diagramme" style="max-width:520px;width:100%"></figure>
+<table><tr><th>Élément</th><th>Rôle</th></tr>
+<tr><td>● <b>État initial</b></td><td>pseudo-état de départ (initialisation)</td></tr>
+<tr><td>▭ <b>État</b></td><td>situation stable : le produit attend un événement ou fait une activité. Son nom est unique.</td></tr>
+<tr><td>→ <b>Transition</b></td><td>passage d'un état à un autre quand un événement se produit</td></tr>
+<tr><td>◉ <b>État final</b></td><td>fin de la séquence</td></tr></table>
+<div class="retenir">🧠 À chaque instant, <b>un seul état est actif</b>.</div>
+<p>Exemple d'un distributeur automatique de billets :</p>
+<figure><img src="media/cours_dab.png" alt="distributeur de billets" style="max-width:100%"></figure></div>
+
+<div class="card" id="trans"><h2>5. Les transitions</h2>
+<p class="f" style="text-align:center">Événement [condition de garde] / effet</p>
+<p>Chaque partie est <b>facultative</b> : on peut trouver « Événement », « [condition] », « [condition] / effet »…</p>
+<h3>Les événements</h3>
+<p>Un événement vient de l'<b>extérieur</b> et arrive à un instant donné :</p>
+<ul><li>un <b>signal</b> (message asynchrone) ;</li><li>une <b>condition booléenne</b> qui devient vraie : <code>when(condition)</code> ;</li><li>un <b>temps</b> : <code>after(durée)</code> (temps relatif) ou <code>when(date = …)</code> (date absolue).</li></ul>
+<div class="alerte">⚠️ <code>when</code>, <code>after</code>, <code>entry</code>, <code>exit</code>, <code>do</code>… sont des <b>mots réservés</b> : on ne peut pas les utiliser comme noms de variables.</div>
+<h3>Les conditions de garde</h3>
+<p>Une expression booléenne entre <b>crochets</b>. Si elle est associée à un événement, il faut d'abord l'événement, puis on teste la condition.</p>
+<figure><img src="media/cours_emprunte.png" alt="exemple emprunté" style="max-width:420px;width:100%"><figcaption>Depuis « Emprunté », l'événement « Retour » mène à « Disponible » seulement si [bon état].</figcaption></figure>
+<h3>Les transitions internes : entry, do, exit</h3>
+<table><tr><th>Mot-clé</th><th>Quand ?</th><th>Exemple « Salut »</th></tr>
+<tr><td><code>entry /</code></td><td>action brève à l'<b>entrée</b> dans l'état</td><td>dire « bonjour »</td></tr>
+<tr><td><code>do /</code></td><td><b>activité</b> qui dure tant que l'état est actif</td><td>serrer la main</td></tr>
+<tr><td><code>exit /</code></td><td>action brève juste avant la <b>sortie</b></td><td>dire « au revoir »</td></tr></table>
+<h3>La transition réflexive</h3>
+<p>Elle sort de l'état pour y revenir : les actions entry et exit sont refaites. Exemple d'un afficheur de secondes :</p>
+<figure><img src="media/cours_compteur.png" alt="compteur" style="max-width:340px;width:100%"></figure></div>
+
+<div class="card" id="sim"><h2>🎮 Simulateur : la lampe à 3 positions</h2>
+<p>Une lampe a un seul bouton. Chaque <b>appui</b> passe à l'état suivant. Si personne n'appuie pendant <b>10 s</b>, elle s'éteint toute seule (<code>after(10s)</code>). Déclenche les événements et observe l'état actif et les actions.</p>
+<svg id="sm" viewBox="0 0 640 210" width="100%" style="max-width:640px" font-size="13"></svg>
+<p style="text-align:center"><button class="b" id="bApp">👆 appui</button> <button class="b alt" id="bAft">⏱ after(10s)</button></p>
+<div id="log" style="font-family:monospace;background:#0f1b2b;color:#e6edf3;padding:10px;border-radius:10px;min-height:90px;max-height:160px;overflow:auto;font-size:.85rem"></div>
+<div class="q"><b class="n">?</b>La lampe est sur « Forte ». Quel est l'état actif après : appui, puis after(10s) ? <select data-s="Éteinte"><option>—</option><option>Éteinte</option><option>Faible</option><option>Forte</option></select> <button class="b" id="cq">Vérifier</button> <span class="res" id="rq"></span></div></div>
+
+<div class="card" id="actions"><h2>6. Les actions</h2>
+<p>Une action est une étape <b>discrète</b> (instantanée) déclenchée par un événement : une affectation, l'envoi d'un signal, l'appel d'une opération, la création ou destruction d'un objet.</p>
+<p class="f" style="text-align:center">événement [condition] / action</p>
+<p>Elle peut se faire <b>avec changement d'état</b> (sur une flèche entre deux états) ou <b>sans changement d'état</b> (écrite dans l'état : événement interne).</p>
+<h3>Exemple commenté : inscription à un concours</h3>
+<p>On se connecte avec son numéro de sécurité sociale (NSS) puis un code PIN.</p>
+<figure><img src="media/cours_inscription.png" alt="inscription" style="max-width:100%"></figure>
+<ul><li>Dans « Obtention NSS », chaque touche (sauf TAB) s'affiche à l'écran ;</li><li>la touche <b>TAB</b> fait passer à « Obtention PIN » ;</li><li>le bouton <b>Soumettre</b> fait passer à « Validation ».</li></ul></div>
+
+<div class="card" id="compo"><h2>7. États composites et orthogonaux</h2>
+<h3>L'état composite</h3>
+<p>Il <b>regroupe</b> plusieurs états. Cela hiérarchise, structure et évite de répéter les mêmes transitions (ici « raccrocher » une seule fois pour tout l'appel).</p>
+<figure><img src="media/cours_composite.png" alt="état composite" style="max-width:100%"><figcaption>À gauche le diagramme « brut », à droite avec l'état composite « Décroché ».</figcaption></figure>
+<h3>L'état orthogonal</h3>
+<p>C'est un état composite avec <b>plusieurs régions actives en même temps</b> (une par région). Exemple des feux vélos et voitures :</p>
+<figure><img src="media/cours_feux.png" alt="feux" style="max-width:100%"></figure>
+<figure><img src="media/cours_ortho.png" alt="état orthogonal" style="max-width:300px;width:100%"></figure>
+<p>« marche » active les <b>2 régions</b> en même temps ; « arrêt » ou « after 2 s » les désactive toutes les deux.</p></div>
+<p class="src">Source : cours « Comportement des produits à événements discrets » (PDF d'origine dans les Archives). Les figures viennent du document ; le simulateur est ajouté.</p>
+<script>
+(function(){
+function chk(btn,res){document.getElementById(btn).onclick=function(){const s=[...this.parentNode.querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=document.getElementById(res);r.textContent=ok?'✅ Bravo !':'❌ Pas tout à fait, réessaie.';r.style.color=ok?'#1f7a3d':'#a32a39'}}
+chk('cv','rv');chk('cq','rq');
+const S=['Éteinte','Faible','Forte'],X=[90,320,550],E={'Éteinte':'entry / lampe = 0 %','Faible':'entry / lampe = 30 %','Forte':'entry / lampe = 100 %'};let cur=0;const log=document.getElementById('log');
+function draw(){let g;
+ g=`<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d2733"/></marker></defs><circle cx="12" cy="70" r="7" fill="#1d2733"/><line x1="19" y1="70" x2="28" y2="70" stroke="#1d2733" stroke-width="2" marker-end="url(#m)"/>`;
+ S.forEach((n,i)=>{const a=i===cur;g+=`<rect x="${X[i]-60}" y="45" width="120" height="50" rx="14" fill="${a?'#ffe8cc':'#fff'}" stroke="${a?'#d9480f':'#1d4e89'}" stroke-width="${a?4:2}"/><text x="${X[i]}" y="66" text-anchor="middle" font-weight="700">${n}</text><text x="${X[i]}" y="84" text-anchor="middle" font-size="10">${E[n]}</text>`});
+ g+=`<g stroke="#1d2733" stroke-width="2" fill="none" marker-end="url(#m)"><path d="M150 70H258"/><path d="M380 70H488"/><path d="M550 95V140H90V97"/></g><text x="205" y="62" text-anchor="middle">appui</text><text x="435" y="62" text-anchor="middle">appui</text><text x="320" y="135" text-anchor="middle">appui</text><text x="320" y="195" text-anchor="middle" fill="#a32a39">after(10s) depuis Faible ou Forte → Éteinte</text>`;
+ document.getElementById('sm').innerHTML=g}
+function go(n,ev){if(n===cur&&ev!=='appui'){add(`${ev} : ignoré (déjà dans « ${S[cur]} »)`);return}add(`${ev} → exit « ${S[cur]} » → entry « ${S[n]} » : ${E[S[n]].replace('entry / ','')}`);cur=n;draw()}
+function add(t){log.innerHTML+=t+'<br>';log.scrollTop=1e6}
+document.getElementById('bApp').onclick=()=>go((cur+1)%3,'appui');
+document.getElementById('bAft').onclick=()=>{if(cur===0){add('after(10s) : aucune transition depuis « Éteinte »');return}go(0,'after(10s)')};
+draw();add('État initial → entry « Éteinte » : lampe = 0 %');
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq10" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

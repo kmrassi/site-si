@@ -1,0 +1,50 @@
+<!-- TD Systèmes à événements discrets | Séquence 10 · TD | Métro-câble de Rio, éolienne, machine Emuage : lire et compléter des diagrammes d'états (extraits de bac) -->
+<div class="toc"><a href="#e1">Ex. 1 Métro-câble</a><a href="#e2">Ex. 2 Éolienne</a><a href="#e3">Ex. 3 Machine Emuage</a></div><br>
+
+<div class="card" id="e1"><h2>Exercice 1 — Le métro-câble de Rio (bac STI2D 2016)</h2>
+<p>Un tramway aérien (téléphérique) est à l'étude pour desservir plusieurs quartiers de Rio de Janeiro.</p>
+<figure><img src="media/td_metro.png" alt="diagramme d'états du métro-câble" style="max-width:520px;width:100%"></figure>
+<div class="q"><b class="n">1</b>Le téléphérique fonctionne, le vent souffle à 25 m/s. Dans quel état de marche est-il ? <select data-s="V2"><option>—</option><option value="V1">Vitesse V1 = 1,5 m/s</option><option value="V2">Vitesse V2 = 3 m/s</option><option value="V3">Vitesse V3 = 5 m/s</option></select> <button class="b" id="c1">Vérifier</button> <span class="res" id="r1"></span></div>
+<div class="q"><b class="n">2</b>Que se passe-t-il à 23 h ? Et si le vent dépasse 32 m/s ? <textarea></textarea></div>
+<div class="q"><b class="n">3</b>Explique en quelques phrases le traitement d'information décrit par ce diagramme (états, conditions, horaires, sécurité).<textarea></textarea></div></div>
+
+<div class="card" id="e2"><h2>Exercice 2 — L'éolienne (bac STI2D 2018)</h2>
+<p>La société WindPicardie exploite des parcs éoliens. Le modèle multiphysique d'une éolienne décrit ses états de fonctionnement avec un diagramme d'états.</p>
+<table><tr><th>Phase</th><th>Ce qui se passe</th></tr>
+<tr><td><b>0 — Éolienne parquée</b></td><td>Pas assez de vent (V<sub>vent</sub> &lt; V<sub>vent mini</sub>) pendant <b>10 min</b> : l'éolienne est arrêtée et immobilisée. Freins de nacelle et de pitch activés, générateur arrêté.</td></tr>
+<tr><td><b>1 — Production puissance variable</b></td><td>Vent suffisant (V<sub>vent</sub> &gt; V<sub>vent mini</sub>) : freins désactivés, la nacelle s'oriente face au vent (Yaw), les pales s'inclinent (Pitch). Production à puissance variable.</td></tr>
+<tr><td><b>2 — Production puissance nominale</b></td><td>Vent supérieur à la vitesse nominale : production à puissance nominale. Freins toujours désactivés.</td></tr>
+<tr><td><b>3 — Freinage</b></td><td>Vent insuffisant ou trop fort : la nacelle reste face au vent, les pales passent en position extrême (en drapeau si vent fort, à plat si pas de vent), puis le frein de pitch est activé. Générateur arrêté.</td></tr></table>
+<figure><img src="media/td_eolienne.png" alt="diagramme d'états de l'éolienne à compléter" style="max-width:100%"><figcaption>Diagramme à compléter (agrandis-le dans le document original ci-dessous si besoin).</figcaption></figure>
+<div class="q"><b class="n">1</b>Complète les transitions manquantes entre les états. Pour chaque transition, écris l'événement avec <code>when(…)</code> ou <code>after(…)</code> :
+<table><tr><th>De</th><th>Vers</th><th>Transition</th></tr>
+<tr><td>Parquée</td><td>Production variable</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>Production variable</td><td>Production nominale</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>Production nominale</td><td>Production variable</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>Production variable</td><td>Freinage</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>Production nominale</td><td>Freinage</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>Freinage</td><td>Parquée</td><td><input class="r" style="width:100%"></td></tr></table></div>
+<div class="retenir">🧠 <code>when(condition)</code> : la transition est franchie dès que la condition devient vraie. <code>after(durée)</code> : elle est franchie après un temps passé dans l'état.</div></div>
+
+<div class="card" id="e3"><h2>Exercice 3 — La machine Emuage (bac SSI 2019)</h2>
+<p>Première machine qui fabrique chez soi des cosmétiques frais en quelques minutes. Une <b>capsule « texture »</b> est déplacée par un <b>plateau rotatif</b>.</p>
+<figure><img src="media/td_plateau.png" alt="plateau rotatif" style="max-width:380px;width:100%"></figure>
+<p>Le plateau est entraîné par un <b>moteur pas à pas de 400 pas</b> par tour.</p>
+<figure><img src="media/td_modele.png" alt="modèle multiphysique" style="max-width:100%"><figcaption>Modèle multiphysique du « dispositif plateau rotatif ».</figcaption></figure>
+<div class="q"><b class="n">1</b>Combien de degrés pour un pas ? <input class="r" data-a="0.9" data-t="0.01" style="width:70px"> ° <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Nombre de pas du poste d'insertion (position 0) au poste d'identification (position 1) : <input class="r" data-a="50" style="width:70px"> pas <button class="b chk">Vérifier</button>
+<br>Du poste d'identification (position 1) au poste de vidage (position 2) : <input class="r" data-a="250" style="width:70px"> pas <button class="b chk">Vérifier</button></div>
+<h3>Graphe d'états « positionner capsule texture »</h3>
+<figure><img src="media/td_dt.png" alt="bloc graphe d'états" style="max-width:520px;width:100%"></figure>
+<figure><img src="media/td_grandeurs.png" alt="grandeurs d'entrée et de sortie" style="max-width:520px;width:100%"></figure>
+<div class="q"><b class="n">3</b>Complète le document réponse : pour E1 et E2, le nombre de pas <b>Npas</b> et le sens (<b>sens</b> = 5 horaire, 0 trigonométrique) ; puis les conditions de transition C1 à C4.
+<figure><img src="media/td_dr.png" alt="document réponse" style="max-width:100%"></figure>
+<table><tr><th>Repère</th><th>Ta réponse</th></tr>
+<tr><td>E1 : Npas / Sens</td><td><input class="r" style="width:100%"></td></tr><tr><td>E2 : Npas / Sens</td><td><input class="r" style="width:100%"></td></tr>
+<tr><td>C1</td><td><input class="r" style="width:100%"></td></tr><tr><td>C2</td><td><input class="r" style="width:100%"></td></tr><tr><td>C3</td><td><input class="r" style="width:100%"></td></tr><tr><td>C4</td><td><input class="r" style="width:100%"></td></tr></table>
+<div class="info">💡 Aide : regarde les grandeurs <b>dcy</b> (départ cycle) et <b>fin_mvt</b> (fin du mouvement) : ce sont elles qui font avancer le graphe.</div></div>
+<!--FIG:1OHXj6K57F2pxkoD3FQkfFemayNIHNu40|Voir le document original (figures en grand)-->
+<p class="src">Source : TD « Comportement des produits à événements discrets » (PDF d'origine dans les Archives).</p>
+<script>
+document.getElementById('c1').onclick=function(){const s=this.parentNode.querySelector('select');const ok=s.value===s.dataset.s;const r=document.getElementById('r1');r.textContent=ok?'✅ Bravo : 20 < 25 ≤ 27 m/s.':'❌ Compare 25 m/s aux seuils 20 et 27 m/s.';r.style.color=ok?'#1f7a3d':'#a32a39'};
+</script>

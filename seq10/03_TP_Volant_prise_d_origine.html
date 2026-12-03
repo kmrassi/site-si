@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Volant à retour de force : la prise d'origine</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 10 · TP</div><h1>TP Volant à retour de force : la prise d'origine</h1><p>Codeur incrémental, sens de rotation, précision, diagramme d'états du cycle de prise d'origine</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="media/tp_volant.png" alt="volant" style="width:180px"><div style="flex:1;min-width:260px">
+<p>Au démarrage du PC, le volant fait une <b>prise d'origine</b> à cause du capteur qui équipe un des moteurs. Elle n'utilise <b>aucun capteur supplémentaire</b>.</p>
+<div class="info">🎯 <b>Problématique</b> : pourquoi faut-il une prise d'origine ? Justifie le choix du capteur de position angulaire et représente ce cycle par un diagramme d'états.</div></div></div>
+<div class="alerte">⚠️ Le volant fonctionne en <b>multiposte</b>, mais un seul groupe à la fois peut lancer une mesure ou un pilotage. Toutes les infos sont dans l'énoncé ou dans la documentation du logiciel <b>ClientVolant</b> (icône « documentation »).</div>
+<p>📝 Fais un <b>compte rendu numérique</b> (texte ou diaporama), synthétique mais complet.</p>
+<div class="toc"><a href="#a1">Act. 1 Observer</a><a href="#a2">Act. 2 Le codeur</a><a href="#codeur">🎮 Codeur</a><a href="#a3">Act. 3 Modéliser</a><a href="#a4">Prise d'origine réelle</a></div><br>
+
+<div class="card" id="a1"><h2>Activité 1 — Lancer une prise d'origine et la mesurer</h2>
+<ol><li>Lance <b>ClientVolant</b> et choisis le menu <b>Pilotage</b>.</li><li>Coche <b>Activation</b>, puis choisis <b>Prise d'origine</b> dans le menu déroulant.</li><li>Va dans le menu <b>Acquisition</b> et lance la mesure.</li></ol>
+<div class="q"><b class="n">1</b>Observe la courbe de l'angle du volant et analyse sa forme par rapport au mouvement obtenu.<textarea></textarea></div></div>
+
+<div class="card" id="a2"><h2>Activité 2 — Analyser la structure du volant</h2>
+<p>Branche un oscilloscope sur le boîtier : <b>voie 1 = voie A</b> du codeur, <b>voie 2 = voie B</b>.</p>
+<div class="q"><b class="n">2</b>Tourne le volant et observe les signaux. Sont-ils en phase ? Sinon, quel est le déphasage ? Comment trouver le déplacement à partir de ces signaux ?<textarea></textarea></div>
+<p>Dans la documentation (Description technique des constituants), étudie la <b>motorisation</b>, le <b>transmetteur</b> et le <b>codeur incrémental</b>.</p>
+<div class="q"><b class="n">3</b>Justifie la forme des signaux. Le disque a <b>30 fentes</b> : montre qu'on obtient <b>120 informations par tour</b>.
+<br>30 fentes × <input class="r" data-a="2" style="width:50px"> voies × <input class="r" data-a="2" style="width:50px"> fronts par voie = 120 <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="info">💡 Aide : <b>sens+</b> et <b>sens−</b> donnent le sens de rotation. ↑A, ↑B = fronts montants (0 → 5 V) ; ↓A, ↓B = fronts descendants (5 V → 0).</div>
+<div class="q"><b class="n">4</b>Comment trouver le sens de rotation avec les deux signaux décalés ? Donne les équations logiques de sens+ et sens− en fonction de A, B, ↑A, ↑B, ↓A, ↓B (fais un schéma de toutes les situations).<textarea></textarea></div>
+<div class="q"><b class="n">5</b>Le codeur incrémental donne-t-il la position <b>absolue</b> du volant après une coupure d'alimentation ? <select data-s="non"><option>—</option><option value="oui">Oui</option><option value="non">Non</option></select> <button class="b" id="c5">Vérifier</button> <span class="res" id="r5"></span></div>
+<div class="q"><b class="n">6</b>Conclus sur la nécessité d'une prise d'origine.<textarea></textarea></div>
+<p>Le rapport de réduction entre le moteur et le volant est <b>11/180</b>. Le codeur est sur l'axe du moteur.</p>
+<div class="q"><b class="n">7</b>Plus petit angle mesurable sur le volant : <input class="r" data-a="0.183" data-t="0.003" style="width:80px"> ° <button class="b chk">Vérifier</button> Conclus sur la précision de ce volant.<textarea></textarea></div></div>
+
+<div class="card" id="codeur"><h2>🎮 Le codeur incrémental en action</h2>
+<p>Fais tourner le disque avec le curseur. Les voies A et B sont <b>décalées d'un quart de période</b> : l'ordre des fronts donne le <b>sens</b>, le nombre de fronts donne le <b>déplacement</b>.</p>
+<input type="range" id="ang" min="0" max="72" value="0" step="1" style="width:100%">
+<svg id="cd" viewBox="0 0 640 200" width="100%" style="max-width:640px"></svg>
+<p id="cinfo" style="font-weight:700;text-align:center"></p></div>
+
+<div class="card" id="a3"><h2>Activité 3 — Modéliser le cycle de prise d'origine</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><img src="media/tp_ebauche.png" alt="ébauche" style="width:230px"><div style="flex:1;min-width:260px">
+<div class="q"><b class="n">8</b>Refais un cycle de prise d'origine et justifie le diagramme ci-contre.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Propose des solutions pour détecter les <b>butées</b> du volant avec les informations disponibles, ou avec de nouveaux capteurs.<textarea></textarea></div></div></div>
+<p>Ces algorigrammes décrivent la détection de butée avec l'information du codeur :</p>
+<figure><img src="media/tp_algos.png" alt="algorigrammes" style="max-width:100%"></figure>
+<p>Le diagramme d'états complet du cycle de prise d'origine les utilise :</p>
+<figure><img src="media/tp_diag.png" alt="diagramme d'états prise d'origine" style="max-width:100%"></figure>
+<div class="q"><b class="n">10</b>À l'aide des mesures, détermine : la durée de la temporisation entre « Rotation horaire » et « Rotation trigo » <input class="r" style="width:80px"> ; la valeur du PWM envoyée au hacheur <input class="r" style="width:80px"></div>
+<p>L'asservissement de position (exécuté en boucle tant que la position mesurée varie) :</p>
+<figure><img src="media/tp_bloc.png" alt="schéma-bloc" style="max-width:420px;width:100%"></figure>
+<div class="q"><b class="n">11</b>Propose un <b>algorigramme</b> de cet asservissement. Note « envoyer pwm » l'action qui fait tourner le moteur.<textarea></textarea></div>
+<div class="alerte">⚠️ La valeur du pwm ne peut pas dépasser <b>1024</b> en valeur absolue : pense à la limiter (saturation).</div></div>
+
+<div class="card" id="a4"><h2>La prise d'origine réelle</h2>
+<p>La prise d'origine décrite ici n'est pas exactement celle du constructeur. Pour voir la vraie : prépare une acquisition seule de <b>15 s</b>, lance-la, puis débranche et rebranche le câble USB.</p>
+<div class="q"><b class="n">12</b>Compare le niveau de tension et l'allure des courbes de position et de vitesse entre la prise d'origine réelle et celle du logiciel de pilotage.<textarea></textarea></div>
+<p>Débranche et rebranche l'USB ; quand le volant bouge, <b>bloque-le à la main</b>. Fais pareil avec la prise d'origine du logiciel.</p>
+<div class="q"><b class="n">13</b>Commente le comportement de la prise d'origine du logiciel. Quelle autre information le programme du constructeur utilise-t-il pour détecter un obstacle ? Conclus sur la problématique du TP.<textarea></textarea></div></div>
+<p class="src">Source : activité pratique « Volant DMS à retour de force — prise d'origine » (PDF d'origine dans les Archives). Le simulateur de codeur est ajouté.</p>
+<script>
+(function(){
+document.getElementById('c5').onclick=function(){const s=this.parentNode.querySelector('select');const ok=s.value==='non';const r=document.getElementById('r5');r.textContent=ok?'✅ Exact : il ne compte que des variations depuis la mise sous tension.':'❌ Un codeur incrémental compte des fronts : que se passe-t-il quand on coupe le courant ?';r.style.color=ok?'#1f7a3d':'#a32a39'};
+const sl=document.getElementById('ang'),svg=document.getElementById('cd'),inf=document.getElementById('cinfo');let prev=0,count=0,hist=[];
+function lvl(p,ph){return Math.floor((p+ph)/2)%2}
+function draw(){const p=+sl.value;const d=p-prev;if(d!==0){const st=Math.sign(d);for(let k=prev;k!==p;k+=st){count+=st;}prev=p}
+ hist.push(p);if(hist.length>60)hist.shift();
+ const a=p/120*2*Math.PI;let g=`<circle cx="90" cy="100" r="70" fill="#e9eef5" stroke="#1d4e89" stroke-width="2"/>`;
+ for(let i=0;i<30;i++){const t=a+i*2*Math.PI/30;g+=`<rect x="-4" y="-66" width="8" height="14" fill="#fff" transform="translate(90 100) rotate(${t*180/Math.PI})"/>`}
+ g+=`<circle cx="90" cy="100" r="8" fill="#1d4e89"/><rect x="84" y="20" width="12" height="14" fill="#d9480f"/><text x="110" y="28" font-size="11">A</text>`;
+ const X=i=>200+i*7,YA=v=>v?40:70,YB=v=>v?120:150;let pa='',pb='';
+ hist.forEach((q,i)=>{pa+=(i?'L':'M')+X(i)+' '+YA(lvl(q,0));pb+=(i?'L':'M')+X(i)+' '+YB(lvl(q,1))});
+ g+=`<text x="190" y="58" text-anchor="end" font-weight="700">A</text><text x="190" y="138" text-anchor="end" font-weight="700">B</text><path d="${pa}" fill="none" stroke="#d9480f" stroke-width="3"/><path d="${pb}" fill="none" stroke="#1971c2" stroke-width="3"/><text x="420" y="190" text-anchor="middle" font-size="11">← historique des signaux (les plus récents à droite)</text>`;
+ svg.innerHTML=g;const deg=(count*3).toFixed(0);inf.textContent=`Compteur = ${count} informations → ${deg}° côté moteur (360° / 120 = 3° par information) ${d>0?'— sens horaire':d<0?'— sens trigonométrique':''}`}
+sl.oninput=draw;draw();
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq10" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>
