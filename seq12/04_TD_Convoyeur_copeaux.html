@@ -62,22 +62,22 @@ figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
 <div class="retenir">🧠 Formules utiles : <span class="f">Ω = 2πN/60</span> ; <span class="f">V = Ω · R</span> ; <span class="f">P = F · V = C · Ω</span> ; <span class="f">η = P<sub>sortie</sub> / P<sub>entrée</sub></span> ; roue et vis : <span class="f">k = Z<sub>vis</sub> / Z<sub>roue</sub></span>.</div></div>
 
 <div class="card"><h2>1. Dimensionnement du réducteur</h2>
-<div class="q"><b class="n">1</b>V = <input class="r" data-a="0.25" data-t="0.002" style="width:70px"> m/s <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">2</b>Vitesse angulaire du pignon : Ω<sub>p</sub> = <input class="r" data-a="6.25" data-t="0.05" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">3</b>Vitesse angulaire du moteur : Ω<sub>m</sub> = <input class="r" data-a="151.3" data-t="0.5" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">4</b>Rapport de transmission k = Ω<sub>p</sub> / Ω<sub>m</sub> = <input class="r" data-a="0.0413" data-t="0.0005" style="width:80px"> <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">5</b>Nombre de dents de la roue : Z<sub>r</sub> ≈ <input class="r" data-a="48" data-t="1" style="width:60px"> dents <button class="b chk">Vérifier</button></div></div>
+<div class="q"><b class="n">1</b>V = <input class="r" data-a="0.25" data-t="0.008" style="width:70px"> m/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Vitesse angulaire du pignon : Ω<sub>p</sub> = <input class="r" data-a="6.25" data-t="0.008" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Vitesse angulaire du moteur : Ω<sub>m</sub> = <input class="r" data-a="151.3" data-t="0.003305" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Rapport de transmission k = Ω<sub>p</sub> / Ω<sub>m</sub> = <input class="r" data-a="0.0413" data-t="0.01211" style="width:80px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Nombre de dents de la roue : Z<sub>r</sub> ≈ <input class="r" data-a="48" data-t="0.02083" style="width:60px"> dents <button class="b chk">Vérifier</button></div></div>
 
 <div class="card"><h2>2. Dimensionnement du moteur</h2>
-<div class="q"><b class="n">6</b>Puissance utile pour entraîner les raclettes : P<sub>ut</sub> = <input class="r" data-a="125" data-t="1" style="width:70px"> W <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">7</b>Couple sur l'arbre du pignon (2 méthodes : F × d/2 et P<sub>ut</sub>/Ω<sub>p</sub>) : C<sub>p</sub> = <input class="r" data-a="20" data-t="0.2" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">8</b>Puissance fournie par le moteur au réducteur : P<sub>méca</sub> = <input class="r" data-a="208.3" data-t="1" style="width:70px"> W <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">9</b>Couple sur l'arbre moteur : C<sub>m</sub> = <input class="r" data-a="1.38" data-t="0.02" style="width:70px"> N·m <button class="b chk">Vérifier</button></div></div>
+<div class="q"><b class="n">6</b>Puissance utile pour entraîner les raclettes : P<sub>ut</sub> = <input class="r" data-a="125" data-t="0.008" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">7</b>Couple sur l'arbre du pignon (2 méthodes : F × d/2 et P<sub>ut</sub>/Ω<sub>p</sub>) : C<sub>p</sub> = <input class="r" data-a="20" data-t="0.01" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">8</b>Puissance fournie par le moteur au réducteur : P<sub>méca</sub> = <input class="r" data-a="208.3" data-t="0.004801" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">9</b>Couple sur l'arbre moteur : C<sub>m</sub> = <input class="r" data-a="1.38" data-t="0.01449" style="width:70px"> N·m <button class="b chk">Vérifier</button></div></div>
 
 <div class="card"><h2>3. Réglage du système de sécurité</h2>
-<div class="q"><b class="n">10</b>Puissance électrique absorbée : P<sub>abs</sub> = <input class="r" data-a="270.6" data-t="1.5" style="width:70px"> W <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">11</b>Rendement du moto-réducteur : η = <input class="r" data-a="0.462" data-t="0.003" style="width:70px"> <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">12</b>Puissance absorbée quand l'effort maximal de sécurité est atteint : P<sub>abs</sub>' = <input class="r" data-a="541" data-t="3" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">10</b>Puissance électrique absorbée : P<sub>abs</sub> = <input class="r" data-a="270.6" data-t="0.005543" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">11</b>Rendement du moto-réducteur : η = <input class="r" data-a="0.462" data-t="0.006494" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">12</b>Puissance absorbée quand l'effort maximal de sécurité est atteint : P<sub>abs</sub>' = <input class="r" data-a="541" data-t="0.005545" style="width:70px"> W <button class="b chk">Vérifier</button></div>
 <div class="q"><b class="n">13</b>Choisis le moteur dans la documentation DT1 et justifie ton choix.<figure><img src="media/c_dt1.png" alt="DT1" style="max-width:100%"></figure><textarea></textarea></div>
 <div class="q"><b class="n">14</b>Le moteur est piloté par un variateur de vitesse. Complète l'étage de puissance (DR1) : nom de chaque bloc et allure des tensions U1, U2, U3.<figure><img src="media/c_dr1.png" alt="DR1" style="max-width:460px;width:100%"></figure><textarea></textarea>
 <p>➡️ Aide : revois le <a href="03_Cours_Distribuer.html#variateur">variateur de fréquence</a> dans le cours.</p></div></div>

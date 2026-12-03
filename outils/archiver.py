@@ -127,6 +127,16 @@ REMPLACE = {
  "159p6ird84_30aYjVcUOZfHdFLLc7GIfl": ("seq12/03_Cours_Distribuer.html#variable", "Hacheur, pont en H, variateur MLI — simulateurs"),
  "1GLhDizaw_rXxCJp4wWztRSvq_fR95-2k": ("seq12/04_TD_Convoyeur_copeaux.html", "Réducteur, moteur, sécurité — réponses vérifiées"),
  "1mjL8pAyZFfrXc5xD5Usfg4vQVQqMP_T6": ("seq12/03_Cours_Distribuer.html#convertisseurs", "Les 4 convertisseurs et la MLI"),
+ "1NcUPfcS0h95KJvWDtht502dTykDJonlr": ("seq12/05_Cours_Convertir.html#lancement", "Vidéos MCC et MAS + questionnaire"),
+ "1Edj0HTKJDhruEZzGvNdJ04Cs_sNtK3bo": ("seq12/05_Cours_Convertir.html#energetique", "Travail, puissance, énergies, rendement"),
+ "1LVs-uW_7UU9vzXXOT8cri_mUWcADFpEy": ("seq12/05_Cours_Convertir.html#mcc", "MCC et MAS — calculateurs"),
+ "168kaTMFAkn14r7FAVvQSmpN1WJX49-DA": ("seq12/06_TD_Machines.html#mcc", "Broche à graver, grue, treuil — réponses vérifiées"),
+ "1bC48oP0pLN_ToHXr9M39SBSVuQVo3X04": ("seq12/06_TD_Machines.html#treuil", "Bilan de puissance et choix du moteur — réponses vérifiées"),
+ "1z-ssm4lFH65tD8WdQiNmF-9E1J84sLq_": ("seq12/06_TD_Machines.html#levage", "Moteur et variateur — réponses vérifiées"),
+ "1rkZC6ww4nfKmc80iSK5NS1NDfrYWjFes": ("seq12/06_TD_Machines.html#ascenseur", "Puissances avec contrepoids — réponses vérifiées"),
+ "1DeXWxD9ud_o7UxWaJZahP25Q3-mKQhtT": ("seq12/06_TD_Machines.html#radio", "Moteur, variateur et codeur — réponses vérifiées"),
+ "1r7QZZFmg9-MG-XchEKjkCZoOFOBlgBCB": ("seq12/05_Cours_Convertir.html#machines", "MCC, MAS, pas à pas, synchrone, universel"),
+ "1ok9QrZNnPApE1IFwXFLu4M7GVkQoFaPX": ("seq12/05_Cours_Convertir.html#transmissions", "Fiche transmissions de puissance"),
 }
 
 src = open(IDX, encoding="utf-8").read()

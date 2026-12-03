@@ -1,0 +1,106 @@
+<!-- TD Convertir : MCC, treuil, levage, ascenseur, radiographie | Séquence 12 · 12_c · TD | Bilans de puissance, couples, vitesses, rendements, choix de moteur — réponses numériques vérifiées -->
+<div class="info">🧭 Méthode : 1) repère la chaîne (moteur → réducteur → treuil → charge) ; 2) calcule la puissance <b>utile</b> côté charge (P = F·V ou C·ω) ; 3) remonte la chaîne en <b>divisant par les rendements</b>. Rappels : <span class="f">ω = 2πN/60</span>, <span class="f">V = ω·R</span>, <span class="f">P = m·g·V</span>.</div>
+<div class="alerte">Pour g, les réponses acceptent <b>9,81</b> ou <b>10 m/s²</b>.</div>
+<div class="toc"><a href="#mcc">TD MCC</a><a href="#treuil">Treuil (MAS)</a><a href="#levage">Système de levage</a><a href="#ascenseur">Ascenseur</a><a href="#radio">Station de radiographie</a></div><br>
+
+<h2 style="color:var(--bleu)" id="mcc">TD Moteur à courant continu</h2>
+<div class="card"><h2>Exercice 1 — Broche à graver</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/m_chrono.png" alt="chronogramme du courant" style="width:240px"><div style="flex:1;min-width:250px"><p>Le chronogramme donne le courant dans le moteur en fonction du temps. La tension d'alimentation est de <b>24 V</b>. Le moteur se modélise par une résistance R en série avec une fem E.</p></div></div>
+<div class="q"><b class="n">1.1</b>Repère les phases : démarrage (D), fonctionnement à vide (V), usinage (U), freinage (F).<textarea></textarea></div>
+<div class="q"><b class="n">1.2</b>Relève le courant de démarrage I<sub>d</sub>, le courant à vide I<sub>0</sub>, le courant en usinage I<sub>u</sub>.<textarea></textarea></div>
+<div class="q"><b class="n">1.3</b>Valeur de la fem E au démarrage ? <select data-s="0"><option>—</option><option value="0">0 V (le moteur ne tourne pas encore)</option><option value="24">24 V</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">1.4</b>Déduis-en la résistance R de l'induit.<textarea></textarea></div>
+<p><b>Vitesse en usinage</b> : la constante de couple K<sub>m</sub> = 0,0527 N·m/A (= V/(rad/s)).</p>
+<div class="q"><b class="n">2.1–2.2</b>Calcule la fem E en usinage, puis la vitesse de rotation en tr/min.<textarea></textarea></div>
+<p><b>Rendement</b> : pertes constantes P<sub>c</sub> = 8 W.</p>
+<div class="q"><b class="n">3.1–3.3</b>Calcule la puissance utile, le couple en sortie et le rendement η.<textarea></textarea></div></div>
+
+<div class="card"><h2>Exercice 2 — Grue de chantier</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/m_grue.png" alt="grue" style="width:240px"><div style="flex:1;min-width:250px"><p>La charge est soulevée, déplacée à hauteur constante, puis redescendue. Les courbes donnent la vitesse V<sub>m</sub> du moteur de l'enrouleur (positive à la montée) et son courant I<sub>m</sub>.</p></div></div>
+<figure><img src="media/m_courbes.png" alt="courbes" style="max-width:440px;width:100%"></figure>
+<div class="q"><b class="n">1</b>Matérialise les phases du déplacement de la charge. <b class="n" style="margin-left:6px">2</b> Indique les quadrants de fonctionnement. <b class="n" style="margin-left:6px">3</b> Complète les commentaires.<textarea></textarea></div>
+<div class="retenir">🧠 Quadrant 1 : V &gt; 0, I &gt; 0 → <b>moteur</b>. Quadrant 2 ou 4 : V et I de signes opposés → <b>générateur</b> (freinage, la charge entraîne le moteur).</div></div>
+
+<div class="card"><h2>Exercice 3 — Treuil de levage (MCC)</h2>
+<p>Régler la tension d'alimentation à imposer au moteur pour déplacer une masse de <b>40 kg</b> à <b>1 m/s</b>. Poulie Ø 50 cm ; réducteur 1/100, η = 80 % ; frottement sec ramené sur l'axe moteur C<sub>0</sub> = 0,2 N·m.</p>
+<figure><img src="media/m_treuil.png" alt="treuil" style="max-width:440px;width:100%"><img src="media/m_moteur.png" alt="caractéristiques moteur" style="max-width:400px;width:100%"></figure>
+<div class="q"><b class="n">Q1</b>Couple exercé par la masse sur la poulie : <input class="r" data-a="98.1|100" data-t="0.01" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q2</b>Vitesse de rotation de la poulie : <input class="r" data-a="4" data-t="0.005" style="width:60px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q3</b>Puissance sur la poulie : <input class="r" data-a="392.4|400" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q4</b>Puissance sur l'arbre moteur : <input class="r" data-a="490.5|500" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q5–Q8</b>Vitesse et couple sur l'arbre moteur (n'oublie pas C<sub>0</sub>), courant absorbé, fem E, rendement du moteur.<textarea></textarea></div></div>
+
+<h2 style="color:var(--bleu)" id="treuil">TD Treuil de levage (moteur asynchrone)</h2>
+<div class="card"><figure><img src="media/tr_synop.png" alt="synoptique" style="max-width:320px;width:100%"></figure>
+<p>On élève une charge de <b>100 kg</b> à <b>10 m</b>. Treuil : Ø 20 cm, η<sub>T</sub> = 90 %, N<sub>t</sub> = 23,2 tr/min. Réducteur : rapport 60, η<sub>R</sub> = 85 %. Moteur : η<sub>M</sub> = 85 %, axe Ø 20 mm, J<sub>mot</sub> = 0,008 kg·m² ; couple moyen au démarrage 6,35 N·m.</p>
+<div class="q"><b class="n">1</b>Travail utile W<sub>ch</sub> = <input class="r" data-a="9810|10000" data-t="0.01" style="width:80px"> J <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Puissance utile P<sub>ch</sub> (vitesse de la charge = vitesse périphérique du tambour) = <input class="r" data-a="238.4|243" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Travail fourni par l'axe moteur W<sub>umot</sub> = <input class="r" data-a="12824|13072" data-t="0.01" style="width:80px"> J <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Puissance mécanique du moteur P<sub>u</sub> = <input class="r" data-a="311.6|317.7" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Puissance électrique absorbée P<sub>abs</sub> = <input class="r" data-a="366.6|373.7" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">6–8</b>Couple sur l'axe du tambour C<sub>tr</sub>, sur l'axe du réducteur C<sub>red</sub>, couple ramené sur l'axe moteur C<sub>mot</sub> et force F sur l'axe du réducteur.<textarea></textarea></div>
+<div class="q"><b class="n">9–11</b>Choisis le moteur, donne I<sub>n</sub> et I<sub>dém</sub>, calcule C<sub>n</sub> et C<sub>dém</sub>.<figure><img src="media/tr_table.png" alt="caractéristiques moteurs" style="max-width:100%"></figure><textarea></textarea></div></div>
+
+<h2 style="color:var(--bleu)" id="levage">TD Système de levage (MAS + variateur)</h2>
+<div class="card"><figure><img src="media/lv_fig.png" alt="système de levage" style="max-width:420px;width:100%"></figure>
+<ul><li>Masse : <b>m = 220 kg</b> ; diamètre du treuil : <b>30 cm</b> ; hauteur : <b>h = 4 m</b></li><li>Temps de montée à vitesse constante : <b>t = 5 s</b> (accélération 1 s, décélération 0,5 s)</li><li>Réducteur : <b>K = 28</b>, η<sub>réd</sub> = 85 % ; treuil : η<sub>T</sub> = 72 %</li></ul>
+<div class="q"><b class="n">1.1</b>Vitesse de la charge v<sub>ch</sub> = <input class="r" data-a="0.8" data-t="0.00625" style="width:60px"> m/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.2</b>Puissance mécanique de levage P<sub>méca</sub> = <input class="r" data-a="1726.6|1760" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.3</b>Puissance utile du moteur P<sub>U</sub> = <input class="r" data-a="2821|2876" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.4</b>Couple au niveau de la charge (sur le treuil) C<sub>ch</sub> = <input class="r" data-a="323.7|330" data-t="0.01" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.5</b>Couple utile du moteur C<sub>u</sub> = <input class="r" data-a="18.89|19.26" data-t="0.015" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.6</b>Vitesse du moteur N<sub>mot</sub> = <input class="r" data-a="1426" data-t="0.01" style="width:70px"> tr/min <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1.7</b>Choisis le moteur adapté.<figure><img src="media/lv_table.png" alt="moteurs" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">2.1</b>Donne le rôle des éléments encadrés du variateur (pont de diodes, condensateur, onduleur MLI, module de freinage).<figure><img src="media/lv_dr.png" alt="document réponse" style="max-width:300px;width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">2.2</b>Choisis le variateur dans la documentation.<figure><img src="media/lv_variateurs.png" alt="variateurs Altivar" style="max-width:100%"></figure><textarea></textarea></div></div>
+
+<h2 style="color:var(--bleu)" id="ascenseur">TD Ascenseur</h2>
+<div class="card"><figure><img src="media/as_fig.png" alt="ascenseur" style="max-width:440px;width:100%"></figure>
+<p>Cabine m<sub>1</sub> = 400 kg ; contrepoids 900 kg ; personne 100 kg, <b>6 personnes</b> maxi ; V = 2 m/s ; g = 10 m/s². Rendements : moteur 0,90 ; réducteur roue/vis 0,87 ; poulie/câble 0,95. Frottements de guidage : cabine 240 N, contrepoids 180 N. On étudie la <b>montée en charge</b>.</p>
+<div class="q"><b class="n">Q1</b>Complète le schéma-bloc de l'installation (énergie électrique → moteur → réducteur → poulie/câble → cabine) avec les pertes.<figure><img src="media/as_bloc.png" alt="schéma bloc" style="max-width:440px;width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">Q2</b>Masse maximale M = {cabine + personnes} = <input class="r" data-a="1000" data-t="0.01" style="width:70px"> kg <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q3</b>P<sub>utile</sub> = <input class="r" data-a="20000" data-t="0.01" style="width:80px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q4</b>Pertes dans les guidages = <input class="r" data-a="840" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q5</b>Puissance apportée par la chute du contrepoids = <input class="r" data-a="18000" data-t="0.01" style="width:80px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q6</b>Puissance développée par les câbles P<sub>3</sub> = <input class="r" data-a="2840" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q7</b>P<sub>2</sub> (entrée poulie/câble) = <input class="r" data-a="2989" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q8</b>P<sub>1</sub> (entrée réducteur) = <input class="r" data-a="3436" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q9</b>P<sub>élec</sub> (entrée moteur) = <input class="r" data-a="3818" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="retenir">🧠 Le contrepoids « aide » le moteur : il ne reste à fournir que la différence de poids, plus les frottements.</div></div>
+
+<h2 style="color:var(--bleu)" id="radio">TD Station de radiographie</h2>
+<div class="card"><figure><img src="media/r_photos.png" alt="station" style="max-width:380px;width:100%"></figure>
+<p>Le système AFM réalise des radiographies à l'hôpital. Un arceau déplace l'émetteur de rayons X et le récepteur d'images autour du patient. Le médecin commande les mouvements R<sub>y</sub> (360°), R<sub>z</sub> (150°), T<sub>y</sub> (table, 2 500 mm) et <b>T<sub>x</sub></b> (récepteur, 450 mm).</p>
+<details><summary style="cursor:pointer;font-weight:700">Voir le schéma de la station et le mécanisme de mise au point</summary><img src="media/r_schema.png" alt="schéma" style="max-width:100%"><img src="media/r_meca.png" alt="mécanisme" style="max-width:100%"></details>
+<p><b>Transmettre la puissance</b> : MCC avec variateur, frein à manque de courant, génératrice tachymétrique et codeur ; réducteur poulies-courroie crantée ; vis-écrou à billes. <b>Contrôler la position</b> : codeur incrémental sur l'arbre moteur, capteur de recalage, capteurs de fin de course.</p>
+<h3>Partie 1 — Choisir le moteur</h3>
+<figure><img src="media/r_loi.png" alt="loi de commande" style="max-width:440px;width:100%"></figure>
+<p>M = 210 kg ; g = 9,81 m/s² ; V<sub>max</sub> = 75 mm/s ; poulie 1 : 17 dents, poulie 2 : 45 dents, η<sub>PC</sub> = 98 % ; vis à billes pas 5 mm, η<sub>VE</sub> = 89 % ; moteur T730-012 (annexe 1).</p>
+<details><summary style="cursor:pointer;font-weight:700">Annexe 1 : caractéristiques des moteurs</summary><img src="media/r_annexe1_rot.png" alt="annexe 1" style="max-width:100%"></details>
+<div class="q"><b class="n">1</b>N<sub>moteur max</sub> = <input class="r" data-a="2382" data-t="0.005" style="width:70px"> tr/min <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>P<sub>utile récepteur</sub> = <input class="r" data-a="154.5" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>P<sub>utile moteur</sub> = <input class="r" data-a="177.2" data-t="0.01" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>T<sub>utile moteur</sub> = <input class="r" data-a="0.71" data-t="0.01408" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Coefficient de sécurité en puissance (300 W / P<sub>utile moteur</sub>) = <input class="r" data-a="1.69" data-t="0.01775" style="width:60px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">6</b>Constante de couple du T730-012 : K<sub>T</sub> = <input class="r" data-a="0.273" data-t="0.007326" style="width:70px"> N·m/A <button class="b chk">Vérifier</button> Relation entre T<sub>utile</sub> et I ?<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Calcule l'accélération a et montre que T<sub>démarrage</sub> = 1,2 N·m (J<sub>éq</sub> = 1·10⁻³ kg·m²). a = <input class="r" data-a="0.15" data-t="0.03333" style="width:60px"> m/s² <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">8</b>Intensité de démarrage I = <input class="r" data-a="4.40" data-t="0.01136" style="width:60px"> A <button class="b chk">Vérifier</button> Compare à l'intensité nominale.<textarea></textarea></div>
+<p><b>Nouveau récepteur de 400 kg</b> : profil du couple moteur :</p>
+<figure><img src="media/r_couple.png" alt="profil de couple" style="max-width:440px;width:100%"></figure>
+<div class="q"><b class="n">9</b>Compare couple de démarrage et couple permanent à ceux du moteur.<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Couple thermique équivalent <span class="f">T<sub>th</sub> = √[(t<sub>1</sub>T<sub>1</sub>² + t<sub>2</sub>T<sub>2</sub>² + …)/(t<sub>1</sub> + t<sub>2</sub> + …)]</span> (sur tout le cycle, repos compris) : T<sub>th</sub> = <input class="r" data-a="0.965" data-t="0.01036" style="width:70px"> N·m <button class="b chk">Vérifier</button> Peut-on garder ce moteur ?<textarea></textarea></div>
+<h3>Partie 2 — La commande du variateur</h3>
+<figure><img src="media/r_synop.png" alt="synoptique" style="max-width:440px;width:100%"></figure>
+<p>On admet E = U = K·n ; vitesse du moteur n = 2 000 tr/min.</p>
+<div class="q"><b class="n">11</b>Dessine le redresseur double alternance (pont de Graetz) avec U<sub>1</sub> et U<sub>2</sub>.<textarea></textarea></div>
+<div class="q"><b class="n">12</b>Complète U<sub>2</sub> sur le document réponse 1. U<sub>2max</sub> = <input class="r" data-a="325" data-t="0.01" style="width:60px"> V ; T<sub>U2</sub> = <input class="r" data-a="10" data-t="0.01" style="width:50px"> ms <button class="b chk">Vérifier</button><figure><img src="media/r_dr1.png" alt="document réponse 1" style="max-width:320px;width:100%"></figure></div>
+<div class="q"><b class="n">13</b>Composant de filtrage : <select data-s="condensateur"><option>—</option><option>bobine</option><option>condensateur</option><option>diode</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">14</b>Complète U<sub>3</sub> (filtre parfait).<textarea></textarea></div>
+<div class="q"><b class="n">15–17</b>Sur le document réponse 2, indique les transistors passants et bloqués ; calcule la valeur moyenne de U<sub>4</sub> et le rapport cyclique α.<figure><img src="media/r_hacheur.png" alt="hacheur 4 quadrants" style="max-width:340px;width:100%"><img src="media/r_dr2.png" alt="document réponse 2" style="max-width:320px;width:100%"></figure><textarea></textarea></div>
+<h3>Partie 3 — Choisir le codeur</h3>
+<p>Codeur incrémental sur l'arbre moteur ; précision voulue : <b>20 µm</b> (le codeur doit être 10 fois plus précis) ; vitesse maxi 2 380 tr/min.</p>
+<div class="q"><b class="n">18</b>Rôle des pistes A, B et Z.<textarea></textarea></div>
+<div class="q"><b class="n">19</b>Complète la piste B pour les deux sens de rotation.<figure><img src="media/r_dr3.png" alt="document réponse 3" style="max-width:320px;width:100%"></figure></div>
+<div class="q"><b class="n">20–23</b>Nombre minimal de points du codeur, fréquence de fonctionnement, choix du codeur, précision obtenue.<textarea></textarea></div></div>
+<p class="src">Sources : TD MCC, TD Treuil, TD Système de levage, TD Ascenseur, TD Station de radiographie (PDF d'origine dans les Archives). Figures reprises des documents.</p>
+<script>document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});</script>

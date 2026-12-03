@@ -55,7 +55,7 @@ figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
 <p>On suppose les conditions de Heaviside vérifiées (conditions initiales nulles).</p>
 <div class="q"><b class="n">1</b>Mets sous <b>forme canonique</b> les fonctions de transfert suivantes, puis donne le <b>gain statique</b>, la <b>classe</b> et l'<b>ordre</b>.
 <ol><li><span class="f">H(p) = (3/p + 4 + 6p) / (4p + 5p² + p⁴)</span></li><li><span class="f">7·ds/dt + 3·s(t) = 5·e(t)</span></li><li><span class="f">5·d²s/dt² + 3·ds/dt = 2·e(t)</span></li><li><span class="f">5·d²s/dt² + 4·ds/dt + 7·s(t) = 3·de/dt + 2·e(t)</span></li><li><span class="f">s(t) = 8·e(t)</span></li></ol>
-Pour t'entraîner, vérifie le cas 2 : gain statique K = <input class="r" data-a="1.667" data-t="0.01" style="width:70px"> ; constante de temps τ = <input class="r" data-a="2.333" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button><textarea placeholder="Tes réponses pour les 5 cas"></textarea></div>
+Pour t'entraîner, vérifie le cas 2 : gain statique K = <input class="r" data-a="1.667" data-t="0.005999" style="width:70px"> ; constante de temps τ = <input class="r" data-a="2.333" data-t="0.004286" style="width:70px"> s <button class="b chk">Vérifier</button><textarea placeholder="Tes réponses pour les 5 cas"></textarea></div>
 <div class="q"><b class="n">2</b>Même travail, puis dessine les 3 fonctions dans 3 blocs en série :
 <br>6) <span class="f">ω<sub>s</sub>(t) = r·ω<sub>e</sub>(t)</span> &nbsp; 7) <span class="f">ω(t) = dθ/dt</span> &nbsp; 8) <span class="f">τ·dω<sub>m</sub>/dt + ω<sub>m</sub>(t) = K·u<sub>m</sub>(t)</span><textarea></textarea></div></div>
 
@@ -125,7 +125,7 @@ Pour t'entraîner, vérifie le cas 2 : gain statique K = <input class="r" data-a
 <div class="card" id="e9"><h2>Exercice 9 — Schémas-blocs</h2>
 <div class="q"><b class="n">1</b>Détermine les fonctions de transfert S/E (note H au lieu de H(p)) :<figure><img src="media/td02_ex9q1.png" alt="schémas 1 et 2" style="max-width:100%"></figure><textarea></textarea></div>
 <div class="q"><b class="n">2</b>Détermine les fonctions de transfert, mets-les sous forme canonique, donne le gain, l'ordre et la classe :<figure><img src="media/td02_ex9q2.png" alt="schémas" style="max-width:100%"></figure>
-Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="0.2" data-t="0.005" style="width:70px"> <button class="b chk">Vérifier</button><textarea></textarea></div>
+Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="0.2" data-t="0.025" style="width:70px"> <button class="b chk">Vérifier</button><textarea></textarea></div>
 <div class="q"><b class="n">3</b>Motorisation en <b>parallèle</b> (2 petits moteurs) : détermine les fonctions de transfert.<figure><img src="media/td02_ex9q3.png" alt="motorisation en parallèle" style="max-width:560px;width:100%"></figure><textarea></textarea></div></div>
 
 <div class="card" id="e10"><h2>Exercice 10 — Modèle d'un moteur à courant continu</h2>
@@ -155,9 +155,9 @@ Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="
 <div class="q"><b class="n">12</b>Donne les unités de K<sub>e</sub> et K<sub>t</sub> et montre qu'elles sont égales (pense aux puissances électrique et mécanique).<textarea></textarea></div>
 <h3>Application : moteur PARVEX RX 630 E sous U<sub>0</sub> = 24 V (C<sub>re</sub> = 0)</h3>
 <p>K<sub>e</sub> = 0,5 V/(rad/s) ; K<sub>t</sub> = 0,5 N·m/A ; L = 2,6 mH ; R = 2,5 Ω ; J<sub>eq</sub> = 9,4·10⁻² kg·m² ; f<sub>eq</sub> = 0,01 N·m/(rad/s).<br>On garde le modèle <span class="f">Ω<sub>m</sub>(p) ≈ K<sub>m</sub>/(1 + T<sub>m</sub>p) · U(p)</span> avec K<sub>m</sub> = K<sub>t</sub>/(K<sub>e</sub>K<sub>t</sub> + R·f<sub>eq</sub>) et t<sub>r5%</sub> = 3T<sub>m</sub>.</p>
-<div class="q"><b class="n">13</b>T<sub>e</sub> = <input class="r" data-a="1.04" data-t="0.02" style="width:70px"> ms ; T<sub>m</sub> = <input class="r" data-a="0.855" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button> A-t-on T<sub>e</sub> ≪ T<sub>m</sub> ?</div>
-<div class="q"><b class="n">14</b>K<sub>m</sub> = <input class="r" data-a="1.82" data-t="0.02" style="width:70px"> (rad/s)/V ; t<sub>r5%</sub> = <input class="r" data-a="2.56" data-t="0.03" style="width:70px"> s <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">15</b>Valeur finale ω<sub>m∞</sub> = <input class="r" data-a="43.6" data-t="0.3" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">13</b>T<sub>e</sub> = <input class="r" data-a="1.04" data-t="0.01923" style="width:70px"> ms ; T<sub>m</sub> = <input class="r" data-a="0.855" data-t="0.0117" style="width:70px"> s <button class="b chk">Vérifier</button> A-t-on T<sub>e</sub> ≪ T<sub>m</sub> ?</div>
+<div class="q"><b class="n">14</b>K<sub>m</sub> = <input class="r" data-a="1.82" data-t="0.01099" style="width:70px"> (rad/s)/V ; t<sub>r5%</sub> = <input class="r" data-a="2.56" data-t="0.01172" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">15</b>Valeur finale ω<sub>m∞</sub> = <input class="r" data-a="43.6" data-t="0.006881" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
 <div class="q"><b class="n">16</b>Trace ω<sub>m</sub>(t) avec ses points particuliers (valeur finale, 63 % à T<sub>m</sub>, 95 % à t<sub>r5%</sub>, tangente à l'origine).<textarea></textarea></div>
 <div class="q"><b class="n">17</b>Évalue la précision du MCC.<textarea></textarea></div></div>
 
@@ -185,9 +185,9 @@ Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="
 <p class="f" style="text-align:center">H(p) = X(p)/X<sub>c</sub>(p) = 95 / (100 + p)</p>
 <table><tr><th>Critère</th><th>Écart statique relatif</th><th>Écart de poursuite</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> ≤ 10 %</td><td>e<sub>v∞</sub> ≤ 20 mm</td><td>t<sub>r5%</sub> ≤ 15 ms</td></tr></table>
 <p>À t = 0,01 s, on envoie un échelon de consigne de <b>+100 mm</b>.</p>
-<div class="q"><b class="n">1</b>Paramètres : K = <input class="r" data-a="0.95" data-t="0.005" style="width:70px"> ; τ = <input class="r" data-a="0.01" data-t="0.0005" style="width:70px"> s <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">2</b>Rapidité : t<sub>r5%</sub> = <input class="r" data-a="30" data-t="0.5" style="width:70px"> ms <button class="b chk">Vérifier</button> Le critère est-il respecté ?<textarea></textarea></div>
-<div class="q"><b class="n">3</b>Précision : écart statique relatif = <input class="r" data-a="5" data-t="0.1" style="width:70px"> % <button class="b chk">Vérifier</button> Conclus.</div>
+<div class="q"><b class="n">1</b>Paramètres : K = <input class="r" data-a="0.95" data-t="0.005263" style="width:70px"> ; τ = <input class="r" data-a="0.01" data-t="0.05" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Rapidité : t<sub>r5%</sub> = <input class="r" data-a="30" data-t="0.01667" style="width:70px"> ms <button class="b chk">Vérifier</button> Le critère est-il respecté ?<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Précision : écart statique relatif = <input class="r" data-a="5" data-t="0.02" style="width:70px"> % <button class="b chk">Vérifier</button> Conclus.</div>
 <div class="q"><b class="n">4</b>Trace la réponse indicielle (n'oublie pas le départ à t = 0,01 s).<textarea></textarea></div>
 <p>Entrée en <b>rampe</b> de pente V<sub>0</sub> = 30 mm/s :</p>
 <div class="q"><b class="n">5</b>Avec le théorème de la valeur finale, calcule l'erreur de traînage e<sub>v∞</sub> et conclus.<textarea></textarea></div>
@@ -200,12 +200,12 @@ Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="
 <p>Caméra orientable commandée par deux moteurs à courant continu. Orientation suivant l'axe vertical :</p>
 <p class="f" style="text-align:center">θ(p)/θ<sub>c</sub>(p) = 9800 / (10000 + 600p + 35p²)</p>
 <table><tr><th>Critère</th><th>Écart statique relatif</th><th>Stabilité</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> ≤ 2 %</td><td>D<sub>1%</sub> ≤ 15 %</td><td>t<sub>r5%</sub> ≤ 0,4 s</td></tr></table>
-<div class="q"><b class="n">1</b>Paramètres (2 décimales) : K = <input class="r" data-a="0.98" data-t="0.005" style="width:70px"> ; ω<sub>0</sub> = <input class="r" data-a="16.9" data-t="0.1" style="width:70px"> rad/s ; z = <input class="r" data-a="0.51" data-t="0.01" style="width:70px"> <button class="b chk">Vérifier</button></div>
-<div class="q"><b class="n">2</b>La réponse est-elle oscillatoire ? Si oui, T<sub>p</sub> = <input class="r" data-a="0.43" data-t="0.01" style="width:70px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1</b>Paramètres (2 décimales) : K = <input class="r" data-a="0.98" data-t="0.005102" style="width:70px"> ; ω<sub>0</sub> = <input class="r" data-a="16.9" data-t="0.005917" style="width:70px"> rad/s ; z = <input class="r" data-a="0.51" data-t="0.01961" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>La réponse est-elle oscillatoire ? Si oui, T<sub>p</sub> = <input class="r" data-a="0.43" data-t="0.02326" style="width:70px"> s <button class="b chk">Vérifier</button></div>
 <div class="q"><b class="n">3</b>Évalue la rapidité avec l'abaque.<textarea></textarea></div>
 <p>Échelon θ<sub>c</sub> = 20° à t = 0.</p>
-<div class="q"><b class="n">4</b>Nombre de dépassements supérieurs à 1 % ; valeurs relatives et absolues. D<sub>1</sub> = <input class="r" data-a="15.8" data-t="0.5" style="width:70px"> % <button class="b chk">Vérifier</button><textarea></textarea></div>
-<div class="q"><b class="n">5</b>Erreur statique : <input class="r" data-a="0.4" data-t="0.02" style="width:70px"> ° <button class="b chk">Vérifier</button> Conclus sur la précision.</div>
+<div class="q"><b class="n">4</b>Nombre de dépassements supérieurs à 1 % ; valeurs relatives et absolues. D<sub>1</sub> = <input class="r" data-a="15.8" data-t="0.03165" style="width:70px"> % <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">5</b>Erreur statique : <input class="r" data-a="0.4" data-t="0.05" style="width:70px"> ° <button class="b chk">Vérifier</button> Conclus sur la précision.</div>
 <div class="q"><b class="n">6</b>Trace l'allure de θ(t) avec ses points caractéristiques.<textarea></textarea></div></div>
 
 <div class="card" id="e14"><h2>Exercice 14 — Copie d'élève</h2>
@@ -216,13 +216,13 @@ Pour le schéma 1), vérifie le <b>gain statique</b> : <input class="r" data-a="
 <p>Pour ne pas abîmer les colis, on contrôle l'<b>accélération</b> γ(t) d'un colis à partir d'une consigne γ<sub>c</sub>(t). À t = 0, consigne en échelon de <b>200 m·s⁻²</b>.</p>
 <table><tr><th>Critère</th><th>Écart statique relatif</th><th>Stabilité</th><th>Rapidité</th></tr><tr><td>Niveau</td><td>e<sub>r∞%</sub> = 0 %</td><td>D<sub>1%</sub> ≤ 5 %</td><td>t<sub>r5%</sub> ≤ 1,5 s</td></tr></table>
 <h3>Premier réglage : Γ/Γ<sub>c</sub> = a<sub>1</sub>/(1 + b<sub>1</sub>p), a<sub>1</sub> = 0,95 ; b<sub>1</sub> = 0,7 s</h3>
-<div class="q"><b class="n">1–3</b>K = <input class="r" data-a="0.95" data-t="0.005" style="width:60px"> ; τ = <input class="r" data-a="0.7" data-t="0.01" style="width:60px"> s ; t<sub>r5%</sub> = <input class="r" data-a="2.1" data-t="0.05" style="width:60px"> s ; écart relatif = <input class="r" data-a="5" data-t="0.1" style="width:60px"> % <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">1–3</b>K = <input class="r" data-a="0.95" data-t="0.005263" style="width:60px"> ; τ = <input class="r" data-a="0.7" data-t="0.01429" style="width:60px"> s ; t<sub>r5%</sub> = <input class="r" data-a="2.1" data-t="0.02381" style="width:60px"> s ; écart relatif = <input class="r" data-a="5" data-t="0.02" style="width:60px"> % <button class="b chk">Vérifier</button></div>
 <div class="q"><b class="n">4</b>Trace l'allure de γ(t).<textarea></textarea></div>
 <h3>Deuxième réglage : a<sub>2</sub>/(1 + b<sub>2</sub>p + c<sub>2</sub>p²), a<sub>2</sub> = 0,98 ; b<sub>2</sub> = 1 s ; c<sub>2</sub> = 0,2 s²</h3>
-<div class="q"><b class="n">5–7</b>K = <input class="r" data-a="0.98" data-t="0.005" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.02" style="width:60px"> rad/s ; z = <input class="r" data-a="1.12" data-t="0.01" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité et précision.<textarea></textarea></div>
+<div class="q"><b class="n">5–7</b>K = <input class="r" data-a="0.98" data-t="0.005102" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.008929" style="width:60px"> rad/s ; z = <input class="r" data-a="1.12" data-t="0.008929" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité et précision.<textarea></textarea></div>
 <div class="q"><b class="n">8–9</b>Trace γ(t) sur le même graphe que le 1<sup>er</sup> réglage et compare.<textarea></textarea></div>
 <h3>Troisième réglage : a<sub>3</sub> = 1 ; b<sub>3</sub> = 0,62 s ; c<sub>3</sub> = 0,2 s²</h3>
-<div class="q"><b class="n">10–12</b>K = <input class="r" data-a="1" data-t="0.005" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.02" style="width:60px"> rad/s ; z = <input class="r" data-a="0.69" data-t="0.01" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité, précision et dépassement.<textarea></textarea></div>
+<div class="q"><b class="n">10–12</b>K = <input class="r" data-a="1" data-t="0.005" style="width:60px"> ; ω<sub>0</sub> = <input class="r" data-a="2.24" data-t="0.008929" style="width:60px"> rad/s ; z = <input class="r" data-a="0.69" data-t="0.01449" style="width:60px"> <button class="b chk">Vérifier</button> Évalue rapidité, précision et dépassement.<textarea></textarea></div>
 <div class="q"><b class="n">13–14</b>Trace γ(t) avec les deux autres réglages et conclus.<textarea></textarea></div>
 <div class="retenir">🧠 Les réglages améliorent les performances, mais on ne peut pas tout optimiser en même temps : on cherche le <b>meilleur compromis</b> entre précision, rapidité et stabilité, selon le cahier des charges.</div></div>
 <p class="src">Source : TD02 « Systèmes asservis » (PDF d'origine dans les Archives). Les figures et copies d'élèves sont reprises du document.</p>

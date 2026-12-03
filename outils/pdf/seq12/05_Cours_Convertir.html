@@ -1,0 +1,105 @@
+<!-- Convertir et transmettre l'énergie : énergétique, MCC et MAS | Séquence 12 · 12_c · Lancement, cours et fiches de synthèse | Travail, puissance, énergies, rendement, moteur à courant continu, moteur asynchrone, transmissions — calculateurs -->
+<div class="toc"><a href="#lancement">0. Lancement</a><a href="#energetique">1. Énergétique</a><a href="#rendement">2. Rendement</a><a href="#mcc">3. Le MCC</a><a href="#mas">4. Le MAS</a><a href="#calc">🧮 Calculateurs</a><a href="#machines">📄 Fiche machines</a><a href="#transmissions">📄 Fiche transmissions</a></div><br>
+<div class="info">🎯 Objectifs : identifier la machine qui <b>convertit</b> l'énergie, analyser les <b>transferts et pertes</b> d'énergie, analyser la <b>réversibilité</b> de la machine.</div>
+
+<div class="card" id="lancement"><h2>0. Lancement : la conversion d'énergie</h2>
+<p>Regarde les deux vidéos puis réponds :</p>
+<p>🎬 <a href="https://youtu.be/q4yZDYWMzJo" target="_blank" rel="noopener">Principe du moteur à courant continu (MCC)</a> &nbsp; 🎬 <a href="https://youtu.be/hUJbCE61Yk4" target="_blank" rel="noopener">Principe du moteur asynchrone (MAS)</a></p>
+<div class="q"><b class="n">1</b>Cite des secteurs d'activité où l'on trouve des moteurs électriques.<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Explique simplement le principe d'un moteur à courant continu.<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Rôle des balais et des bagues (le collecteur) ?<textarea></textarea></div>
+<div class="q"><b class="n">4</b>De quoi dépend la vitesse de rotation d'un moteur CC ?<textarea></textarea></div>
+<div class="q"><b class="n">5</b>Énergie en entrée d'un moteur CC : <select data-s="électrique"><option>—</option><option>électrique</option><option>mécanique</option><option>thermique</option></select> ; en sortie : <select data-s="mécanique"><option>—</option><option>électrique</option><option>mécanique</option><option>thermique</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">6</b>Explique en quelques mots le champ magnétique tournant d'un moteur asynchrone.<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Rôle du <b>stator</b> dans un MAS ? <b class="n" style="margin-left:6px">8</b> Rôle du <b>rotor</b> ?<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Qu'est-ce que le <b>glissement</b> d'un MAS ? Ordre de grandeur ?<textarea></textarea></div>
+<div class="q"><b class="n">10</b>De quelle grandeur dépend la vitesse d'un MAS ?<textarea></textarea></div></div>
+
+<div class="card" id="energetique"><h2>1. L'énergétique</h2>
+<table><tr><th>Notion</th><th>Formule</th><th>Unités</th></tr>
+<tr><td><b>Travail d'une force</b> (effort × déplacement)</td><td><span class="f">W = F · d</span> (si F a la direction du déplacement ; sinon W = F · d · cos α)</td><td>J = N × m</td></tr>
+<tr><td><b>Travail d'un couple</b></td><td><span class="f">W = C · θ</span></td><td>J = N·m × rad</td></tr>
+<tr><td><b>Puissance</b></td><td><span class="f">P = W / t</span> (dérivée : P = dW/dt)</td><td>W = J/s (1 ch = 736 W)</td></tr>
+<tr><td>Puissance d'une <b>force</b></td><td><span class="f">P = F · V · cos α</span></td><td>W = N × m/s</td></tr>
+<tr><td>Puissance d'un <b>couple</b></td><td><span class="f">P = C · ω</span></td><td>W = N·m × rad/s</td></tr></table>
+<figure><img src="media/en_couple.png" alt="travail d'un couple" style="max-width:320px;width:100%"></figure>
+<p>L'<b>énergie</b> est toute grandeur qui peut se transformer en travail mécanique (en joules). Le travail et l'énergie ne dépendent pas de la durée ; la puissance, si.</p>
+<h3>L'énergie mécanique</h3>
+<table><tr><th>Forme</th><th>Formule</th></tr>
+<tr><td><b>Potentielle de pesanteur</b> (« réserve »)</td><td><span class="f">E<sub>p</sub> = m · g · h</span></td></tr>
+<tr><td><b>Cinétique</b> en translation</td><td><span class="f">E<sub>c</sub> = ½ · m · V²</span></td></tr>
+<tr><td><b>Cinétique</b> en rotation (J moment d'inertie en kg·m²)</td><td><span class="f">E<sub>c</sub> = ½ · J · ω²</span></td></tr></table>
+<figure><img src="media/en_parachute.png" alt="énergie potentielle" style="max-width:420px;width:100%"></figure>
+<div class="retenir">🧠 <b>Théorème de l'énergie cinétique</b> : entre deux instants, la variation d'énergie cinétique = somme des travaux des forces extérieures.<br><b>Conservation</b> : sans frottement et sans échange avec l'extérieur, <span class="f">E<sub>mécanique</sub> = E<sub>p</sub> + E<sub>c</sub> = constante</span>.</div>
+<figure><img src="media/en_levier.png" alt="levier et moufle" style="max-width:440px;width:100%"><figcaption>Augmenter le déplacement permet de réduire l'effort : l'énergie reste la même (levier, poulies avec moufle).</figcaption></figure></div>
+
+<div class="card" id="rendement"><h2>2. Le rendement</h2>
+<figure><img src="media/en_rendement.png" alt="rendement" style="max-width:420px;width:100%"></figure>
+<div class="retenir">🧠 <span class="f">η = P<sub>utile</sub> / P<sub>absorbée</sub></span> (toujours &lt; 1). En série : <span class="f">η<sub>global</sub> = η<sub>1</sub> × η<sub>2</sub> × … × η<sub>n</sub></span>.</div>
+<p>Les pertes : frottements, fuites, effet Joule, vibrations… Elles finissent surtout en <b>chaleur</b>.</p>
+<div class="q"><b class="n">✔</b>Un moteur (η = 0,85) entraîne un réducteur (η = 0,9) puis un treuil (η = 0,8). η<sub>global</sub> = <input class="r" data-a="0.612" data-t="0.004902" style="width:70px"> <button class="b chk">Vérifier</button></div></div>
+
+<div class="card" id="mcc"><h2>3. Le moteur à courant continu (MCC)</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/mc_principe.png" alt="principe" style="width:150px"><div style="flex:1;min-width:250px"><p>Une spire parcourue par un courant I, placée dans un champ magnétique, subit des <b>forces de Laplace</b> : elles créent un <b>couple</b> qui la fait tourner. Tous les demi-tours, le <b>collecteur</b> (avec les balais) inverse le courant pour garder le même sens de rotation.</p></div></div>
+<figure><img src="media/mc_collecteur.png" alt="collecteur" style="max-width:380px;width:100%"><img src="media/mc_moteur.png" alt="constitution" style="max-width:360px;width:100%"></figure>
+<ul><li>Le <b>rotor</b> (induit) : noyau métallique avec un bobinage de cuivre ; il tourne.</li><li>Le <b>stator</b> (inducteur) : aimants permanents (ou bobines) qui créent le champ. L'espace entre les deux : l'<b>entrefer</b>.</li></ul>
+<h3>Modèle électrique</h3>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/mc_equiv.png" alt="schéma équivalent" style="width:120px"><div style="flex:1;min-width:250px">
+<p>Le moteur = une <b>résistance R</b> en série avec une <b>force électromotrice E</b>.</p>
+<p class="f">U = E + R · I &nbsp;&nbsp; E = K<sub>e</sub> · Ω &nbsp;&nbsp; C = K<sub>c</sub> · I</p>
+<p>La fem est proportionnelle à la <b>vitesse</b> ; le courant est proportionnel au <b>couple</b>. (En unités SI, K<sub>e</sub> = K<sub>c</sub>.)</p></div></div>
+<h3>Alimentation et variation de vitesse</h3>
+<p>Pour tourner dans les deux sens : un <b>pont en H</b>. Pour varier la vitesse : un <b>hacheur</b> (MLI / PWM) qui règle la tension moyenne, avec un très bon rendement.</p>
+<figure><img src="media/mc_ponth.png" alt="pont en H" style="max-width:340px;width:100%"><img src="media/mc_mli.png" alt="MLI" style="max-width:300px;width:100%"></figure>
+<p>➡️ Revois le <a href="03_Cours_Distribuer.html#ponth">simulateur du pont en H</a> et celui du <a href="03_Cours_Distribuer.html#hacheur">hacheur</a>.</p>
+<h3>Puissance, rendement, réversibilité</h3>
+<figure><img src="media/mc_bilan.png" alt="bilan" style="max-width:380px;width:100%"></figure>
+<p><span class="f">P<sub>abs</sub> = U · I</span> ; <span class="f">P<sub>u</sub> = C · Ω</span> ; pertes Joule R·I², pertes fer, pertes mécaniques.</p>
+<figure><img src="media/mc_rev.png" alt="réversibilité" style="max-width:300px;width:100%"><img src="media/mc_quadrants.png" alt="4 quadrants" style="max-width:380px;width:100%"></figure>
+<p>Le MCC est <b>réversible</b> : il peut être <b>moteur</b> (la batterie entraîne la mécanique) ou <b>générateur</b> (la mécanique entraîne le moteur, qui recharge la batterie). Il peut fonctionner dans les <b>4 quadrants</b>.</p></div>
+
+<div class="card" id="mas"><h2>4. Le moteur asynchrone (MAS)</h2>
+<figure><img src="media/ma_tri.png" alt="triphasé" style="max-width:440px;width:100%"></figure>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/ma_principe.png" alt="principe" style="width:150px"><div style="flex:1;min-width:250px"><p>Un aimant qu'on fait tourner entraîne un disque de cuivre… qui tourne <b>moins vite</b> que l'aimant : d'où le nom <b>asynchrone</b>. Dans le moteur, l'aimant est remplacé par <b>3 bobines</b> fixes décalées de 120° (le <b>stator</b>) alimentées en triphasé : elles créent un <b>champ tournant</b>. Le rotor est fait de barres d'aluminium ou de cuivre (« cage d'écureuil »).</p></div></div>
+<figure><img src="media/ma_constit.png" alt="constitution" style="max-width:360px;width:100%"></figure>
+<table><tr><th>Propriété</th><th>Formule</th></tr>
+<tr><td>Sens de rotation</td><td>on l'inverse en permutant <b>2 phases</b></td></tr>
+<tr><td>Vitesse de synchronisme</td><td><span class="f">N<sub>s</sub> = f / p</span> (tr/s ; p = paires de pôles)</td></tr>
+<tr><td>Glissement</td><td><span class="f">g = (N<sub>s</sub> − N<sub>R</sub>) / N<sub>s</sub></span> (quelques %)</td></tr>
+<tr><td>Puissance absorbée</td><td><span class="f">P<sub>a</sub> = √3 · U · I · cos φ</span></td></tr>
+<tr><td>Puissance utile</td><td><span class="f">P<sub>u</sub> = C<sub>M</sub> · Ω<sub>R</sub></span></td></tr></table>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/ma_couple.png" alt="couple vitesse" style="width:220px"><div style="flex:1;min-width:250px"><p><b>Caractéristique couple – vitesse</b> : C<sub>d</sub> couple de démarrage, C<sub>max</sub> couple maximal (au-delà le moteur cale), C<sub>n</sub> couple nominal à f<sub>n</sub>, f<sub>s</sub> vitesse de synchronisme (à vide). Dans la zone de travail, la courbe est presque une droite.</p></div></div>
+<h3>Le couplage</h3>
+<figure><img src="media/ma_couplage.png" alt="étoile triangle" style="max-width:300px;width:100%"></figure>
+<p>La 1<sup>re</sup> tension de la plaque signalétique est la tension que supporte <b>un enroulement</b>.</p>
+<div class="q"><b class="n">✔</b>Moteur 230 V / 400 V sur un réseau 230 V / 400 V : couplage <select data-s="étoile"><option>—</option><option>étoile</option><option>triangle</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+
+<div class="card" id="calc"><h2>🧮 Calculateurs</h2>
+<h3>Moteur à courant continu</h3>
+<p>U = <input type="number" id="mu" value="24" style="width:60px"> V &nbsp; R = <input type="number" id="mr" value="0.4" step="0.1" style="width:60px"> Ω &nbsp; K = <input type="number" id="mk" value="0.05" step="0.005" style="width:70px"> V/(rad/s) &nbsp; couple résistant C = <input type="number" id="mc" value="0.2" step="0.05" style="width:60px"> N·m</p>
+<p id="mres" style="font-weight:700"></p>
+<h3>Moteur asynchrone</h3>
+<p>f = <input type="number" id="af" value="50" style="width:60px"> Hz &nbsp; p = <input type="number" id="ap" value="2" min="1" style="width:50px"> &nbsp; g = <input type="number" id="ag" value="4" step="0.5" style="width:60px"> %</p>
+<p id="ares" style="font-weight:700"></p></div>
+
+<div class="card" id="machines"><h2>📄 Fiche de synthèse : les machines électriques</h2>
+<p>MCC (Laplace, collecteur, bilan de puissance), MAS triphasé (champ tournant, vitesse, couplage, bilan), moteur pas à pas, synchrone et brushless, asynchrone monophasé, universel, rendement de la chaîne, courbe couple/vitesse, réversibilité 4 quadrants.</p>
+<details><summary style="cursor:pointer;font-weight:700">Afficher les 6 pages de la fiche</summary><img src="media/fmach-1.jpg" alt="page 1" style="max-width:100%"><img src="media/fmach-2.jpg" alt="page 2" style="max-width:100%"><img src="media/fmach-3.jpg" alt="page 3" style="max-width:100%"><img src="media/fmach-4.jpg" alt="page 4" style="max-width:100%"><img src="media/fmach-5.jpg" alt="page 5" style="max-width:100%"><img src="media/fmach-6.jpg" alt="page 6" style="max-width:100%"></details>
+<table><tr><th>Moteur</th><th>À retenir</th></tr>
+<tr><td>Pas à pas</td><td>alimenté en continu ; des bobines alimentées l'une après l'autre font avancer le rotor « pas par pas » (imprimantes)</td></tr>
+<tr><td>Synchrone</td><td>inducteur au rotor, stator en alternatif ; entraîné par une turbine c'est un <b>alternateur</b> ; à aimants + variateur + codeur : moteur <b>brushless</b></td></tr>
+<tr><td>Asynchrone monophasé</td><td>deux bobines et un <b>condensateur</b> pour créer le champ tournant</td></tr>
+<tr><td>Universel</td><td>moteur CC avec inducteur en série, alimenté en 230 V ~ (petit électroménager)</td></tr></table></div>
+
+<div class="card" id="transmissions"><h2>📄 Fiche de synthèse : transmission de puissance</h2>
+<p>Approche fonctionnelle et structurelle d'une transmission, puis les solutions : accouplements, embrayages, freins, poulies-courroies, chaînes, engrenages, réducteurs, vis-écrou, pignon-crémaillère, bielle-manivelle, came…</p>
+<details><summary style="cursor:pointer;font-weight:700">Afficher la fiche (grande image)</summary><a href="media/ftrans-1.jpg" target="_blank" rel="noopener"><img src="media/ftrans-1.jpg" alt="fiche transmissions" style="max-width:100%"></a><p style="font-size:.85rem">Clique sur l'image pour l'ouvrir en grand.</p></details></div>
+<p class="src">Sources : « Lancement : la conversion », « Apports de connaissances : l'énergétique », « Apports de connaissances : MCC et MAS », fiches de synthèse machines et transmissions (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const $=i=>document.getElementById(i);
+document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});
+function m(){const U=+$('mu').value,R=+$('mr').value,K=+$('mk').value,C=+$('mc').value;const I=C/K,E=U-R*I,W=E/K,Pa=U*I,Pu=C*W;
+ $('mres').innerHTML=E<=0?'⚠️ Couple trop grand : le moteur ne peut pas tourner (E ≤ 0).':`I = C/K = ${I.toFixed(2)} A ; E = U − R·I = ${E.toFixed(2)} V ; Ω = E/K = ${W.toFixed(1)} rad/s (${(W*60/2/Math.PI).toFixed(0)} tr/min)<br>P<sub>abs</sub> = ${Pa.toFixed(1)} W ; P<sub>u</sub> = ${Pu.toFixed(1)} W ; η = ${(Pu/Pa*100).toFixed(1)} % (sans pertes mécaniques)`}
+function a(){const f=+$('af').value,p=Math.max(1,+$('ap').value),g=+$('ag').value/100;const Ns=f/p*60;$('ares').textContent=`Ns = f/p = ${Ns.toFixed(0)} tr/min ; N = (1 − g)·Ns = ${(Ns*(1-g)).toFixed(0)} tr/min`}
+['mu','mr','mk','mc'].forEach(i=>$(i).oninput=m);['af','ap','ag'].forEach(i=>$(i).oninput=a);m();a()})();
+</script>
