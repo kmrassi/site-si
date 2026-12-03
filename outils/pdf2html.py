@@ -62,12 +62,15 @@ document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent|
  m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
 </script>"""
 
+ANCRE = {}
+
 def nav(sid):
     return ('<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap">'
-            f'<a href="../index.html#{sid}" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>')
+            f'<a href="../index.html#{ANCRE.get(sid, sid)}" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour {"à la séquence" if sid.startswith("seq") else "au site"}</a></div>')
 
-for frag in sorted(glob.glob(os.path.join(ROOT, "outils", "pdf", "seq*", "*.html"))):
+for frag in sorted([f for f in glob.glob(os.path.join(ROOT, "outils", "pdf", "*", "*.html")) if "/lib/" not in f]):
     sid = os.path.basename(os.path.dirname(frag))
+    os.makedirs(os.path.join(ROOT, sid), exist_ok=True)
     txt = open(frag, encoding="utf-8").read()
     m = re.match(r"<!--(.*?)-->\s*", txt, re.S)
     titre, kick, sous = [x.strip() for x in m.group(1).split("|")]

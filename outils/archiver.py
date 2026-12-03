@@ -159,6 +159,10 @@ REMPLACE = {
  "1gDtsTDCRXSCaDGZ2Zw88n4EnJgGVeVnf": ("seq13/04_TP2_Dobot_tri.html", "Bras Dobot + caméra IA : chaîne de tri"),
  "1-KlHqcPrpQ1e9DiH-h9REQ5Y73-TVzU7": ("seq13/02_Synthese_IA.html#ia", "Types d'IA et repères historiques"),
  "1Ch5Kh7yaURhwWxQhr1zB3hW5E06wuKw7": ("seq13/02_Synthese_IA.html#mlfiche", "Machine learning, réseaux de neurones, deep learning"),
+# Projet 12h et Grand oral
+ "1sBdTuO3IMRChjWTNbGRSPm_nhE5xuCn2": ("projet12h/01_Projet_12h_consignes.html", "Mission, livrables, soutenance, planning — listes à cocher"),
+ "1fqXbXl98CfAxAcx0wsaJqaIpirCEa_WR": ("grandoral/01_Grand_oral_fiches.html", "Choisir ses questions, stress, temps 1 — minuteur et listes à cocher"),
+ "19kAlHUDJyByxfFcxvqp91TF-eo_dHC48": ("grandoral/01_Grand_oral_fiches.html#epreuve", "Déroulement de l'épreuve"),
 }
 
 src = open(IDX, encoding="utf-8").read()
@@ -182,7 +186,7 @@ for s in S:
         page, sous = REMPLACE[m.group(1)]
         old = r[3]
         if old not in deja:
-            arch["p"].append([r[0], r[1] + " (ancien PDF)", f"Remplacé par la page « {r[1]} »", old, 0, f"Séquence {s['n']} — {r[5]}"])
+            arch["p"].append([r[0], r[1] + " (ancien PDF)", f"Remplacé par la page « {r[1]} »", old, 0, (f"Séquence {s['n']} — {r[5]}" if s["id"].startswith("seq") else f"{s['t']} — {r[5]}")])
             deja.add(old)
         r[2], r[3], r[4] = sous, page, 1
         n += 1

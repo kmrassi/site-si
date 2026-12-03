@@ -1,0 +1,32 @@
+<!-- Projet 12 h : robotique et vision industrielle | Projet · 8 séances de 1 h 30 | Mission, livrables, soutenance et planning — suivi de l'équipe -->
+<div class="card"><h2>1. La mission : suivi et tri automatisé</h2>
+<p>Votre groupe doit concevoir un <b>robot</b> capable de <b>suivre une ligne</b>, de <b>saisir une canette</b> et de la <b>déposer</b> dans une zone qui dépend de sa <b>couleur</b>.</p>
+<table><tr><th>Partie</th><th>Solution imposée</th></tr><tr><td>Vision</td><td>caméra <b>HuskyLens</b></td></tr><tr><td>Structure</td><td>châssis en <b>CAO</b> ou en <b>découpe laser</b></td></tr><tr><td>Contrôle</td><td>carte <b>Arduino</b> ou <b>micro:bit</b></td></tr></table>
+<p>➡️ Pour la caméra, revois le <a href="../seq13/03_TP1_HuskyLens.html">TP HuskyLens</a> ; pour la puissance, les <a href="../seq11/01_Cours_Interrupteurs_parfaits.html">interrupteurs</a> et le <a href="../seq12/03_Cours_Distribuer.html#ponth">pont en H</a>.</p></div>
+
+<div class="card"><h2>2. Les livrables obligatoires (fin de la séance 8)</h2>
+<div id="liv"></div></div>
+
+<div class="card"><h2>3. La soutenance orale (4 points)</h2>
+<p>10 minutes : <b>5 min</b> de présentation + <b>5 min</b> de questions.</p>
+<table><tr><th>Critère</th><th>Points</th><th>Ce qui est attendu</th></tr>
+<tr><td><b>Maîtrise</b></td><td>2</td><td>expliquer le fonctionnement d'un composant ou du code</td></tr>
+<tr><td><b>Esprit d'équipe</b></td><td>1</td><td>répartition de la parole, gestion des imprévus</td></tr>
+<tr><td><b>Rigueur</b></td><td>1</td><td>utiliser le bon vocabulaire (I2C, PWM, interface de puissance…)</td></tr></table>
+<div class="q"><b class="n">✔</b>Vérifie ton vocabulaire : I2C est <select data-s="bus"><option>—</option><option value="bus">un bus de communication série</option><option value="cap">un capteur de couleur</option><option value="mot">un type de moteur</option></select> ; la PWM sert à <select data-s="vit"><option>—</option><option value="vit">faire varier une tension moyenne (vitesse d'un moteur)</option><option value="mes">mesurer une distance</option><option value="com">communiquer en Wi-Fi</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div></div>
+
+<div class="card"><h2>4. Le planning (8 séances de 1 h 30)</h2>
+<div id="plan"></div></div>
+<div class="retenir">🧠 <b>Conseil du professeur</b> : la réussite du projet repose à 50 % sur votre organisation. Un groupe qui ne suit pas son planning Gantt perdra un temps précieux lors de la programmation finale. <b>Anticipez les tests de la pince !</b></div>
+<p class="src">Source : fiche de consignes « Projet robotique et vision industrielle (12 h) » — M. M'rassi, 2025/2026 (PDF d'origine dans les Archives). Les cases cochées restent enregistrées dans ton navigateur.</p>
+<script>
+(function(){
+function list(id,key,items){const box=document.getElementById(id);let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ box.innerHTML=items.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:var(--clair);margin:5px 0;cursor:pointer"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''} style="margin-top:4px"> <span>${t}</span></label>`).join('')+`<p class="res" style="font-weight:700"></p>`;
+ const upd=()=>{const n=box.querySelectorAll('input:checked').length;box.querySelector('.res').textContent=`${n} / ${items.length} ${n===items.length?'✅':''}`};
+ box.querySelectorAll('input').forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()});upd()}
+list('liv','p12-livrables',['<b>Fichier GanttProject</b> : planning réel avec la répartition nominative des tâches','<b>Dossier technique</b> : schémas de câblage (puissance) et capture d\'écran de la CAO','<b>Code source</b> : algorithme commenté (gestion des couleurs et de la pince)','<b>Démonstration</b> : passage sur la piste devant le professeur']);
+list('plan','p12-planning',['<b>S1 – S2</b> : analyse du cahier des charges, GanttProject et commande des composants','<b>S3 – S5</b> : modélisation 3D, découpe laser et premiers tests HuskyLens','<b>S6 – S7</b> : câblage de puissance, assemblage et débogage du code','<b>S8</b> : évaluations finales et soutenances']);
+document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});
+})();
+</script>
