@@ -137,6 +137,10 @@ REMPLACE = {
  "1DeXWxD9ud_o7UxWaJZahP25Q3-mKQhtT": ("seq12/06_TD_Machines.html#radio", "Moteur, variateur et codeur — réponses vérifiées"),
  "1r7QZZFmg9-MG-XchEKjkCZoOFOBlgBCB": ("seq12/05_Cours_Convertir.html#machines", "MCC, MAS, pas à pas, synchrone, universel"),
  "1ok9QrZNnPApE1IFwXFLu4M7GVkQoFaPX": ("seq12/05_Cours_Convertir.html#transmissions", "Fiche transmissions de puissance"),
+ "1-hbVyBoulsB4sQWHnXA2RSqt4Ffn1iX3": ("seq12/07_TP_Aspirateur_autonome.html", "Vitesse et couple du Roomba — calculs vérifiés"),
+ "154iaAyrs7_v3I0YVtEuu0prHcLslSqB9": ("seq12/08_TP_Batteur_melangeur.html", "Mesures et rendements de la chaîne de puissance"),
+ "1qx9Geja5Dohv8Q9FsT3eGqH1aSPVDg4m": ("seq12/09_TP8_Rendement_pilote.html", "Rendement de chaque fonction du pilote — tableaux à remplir"),
+ "1PwlEBR9SdtYdoeXrbMPqJ-Ci8rZ1neZ8": ("seq12/10_TP_Pont_en_H.html", "Demi-pont et pont complet du pilote TP32"),
 }
 
 src = open(IDX, encoding="utf-8").read()

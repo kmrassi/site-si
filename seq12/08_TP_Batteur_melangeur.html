@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Le batteur-mélangeur : rendement global</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 12 · 12_d · TP</div><h1>TP Le batteur-mélangeur : rendement global</h1><p>Chaîne de puissance, mesures, rendements de chaque fonction et rendement global</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/p_bat_schema.png" alt="batteur" style="width:220px"><div style="flex:1;min-width:260px">
+<div class="info">🎯 Déterminer le <b>rendement global</b> du batteur pour une position et une charge données.</div>
+<p><b>Matériel</b> : batteur-mélangeur, demi-charge (mi-cuve), outil à palette, voltmètre TRMS, pince ampèremétrique MX200, tachymètre, chronomètre.</p>
+<p>Le batteur <b>Dito Sama BE10A</b> sert aux boulangers et pâtissiers : il pétrit, émulsionne, foisonne, mélange… à vitesse variable.</p></div></div>
+<div class="card"><h2>I. La chaîne de puissance</h2><figure><img src="media/p_bat_chaine.png" alt="p_bat_chaine" style="max-width:520px;width:100%"></figure></div>
+<div class="card"><h2>II. Préparation</h2>
+<div class="q"><b class="n">1</b>Nature des énergies :<br>E0 : <select data-s="électrique monophasée"><option>—</option><option>électrique monophasée</option><option>électrique triphasée</option><option>mécanique de rotation</option><option>mécanique de translation</option></select><br>E2 : <select data-s="électrique triphasée"><option>—</option><option>électrique monophasée</option><option>électrique triphasée</option><option>mécanique de rotation</option><option>mécanique de translation</option></select><br>E3 : <select data-s="mécanique de rotation"><option>—</option><option>électrique monophasée</option><option>électrique triphasée</option><option>mécanique de rotation</option><option>mécanique de translation</option></select><br>E4 : <select data-s="mécanique de rotation"><option>—</option><option>électrique monophasée</option><option>électrique triphasée</option><option>mécanique de rotation</option><option>mécanique de translation</option></select> <button class="b sel">Vérifier</button> <span class="res"></span></div>
+<div class="q"><b class="n">2</b>Relations des puissances P0, P2, P3, P4 et unités SI (électrique : U·I·cos φ ou √3·U·I·cos φ ; mécanique : C·ω).<textarea></textarea></div>
+<figure><img src="media/p_bat_transm.png" alt="p_bat_transm" style="max-width:440px;width:100%"></figure>
+<div class="q"><b class="n">3</b>Poulie motrice d = 35 mm, réceptrice D = 160 mm : K<sub>1</sub> = <input class="r" data-a="0.2188" data-t="0.005" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>K = K<sub>1</sub> × K<sub>2</sub> = <input class="r" data-a="0.0492" data-t="0.01" style="width:70px"> ; η<sub>T</sub> = η<sub>1</sub> × η<sub>2</sub> = <input class="r" data-a="0.48" data-t="0.005" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Indique la grandeur mesurée par chaque appareil (voltmètre TRMS, pince ampèremétrique, tachymètre, chronomètre).<textarea></textarea></div></div>
+<div class="card"><h2>III. Expérimentation (position 2, demi-charge)</h2>
+<div class="q"><b class="n">6</b>En présence du professeur, mesure :<table style="text-align:center"><tr><th>U<sub>moteur</sub> (V)</th><th>I<sub>moteur</sub> (A)</th><th>N<sub>moteur</sub> (tr/min)</th><th>N<sub>porte-satellite</sub> (tr/min)</th></tr><tr><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td><td><input class="r" style="width:80px"></td></tr></table></div></div>
+<div class="card"><h2>IV. Exploitation</h2><figure><img src="media/p_bat_donnees.png" alt="p_bat_donnees" style="max-width:520px;width:100%"></figure>
+<div class="q"><b class="n">7</b>Calcule (expression puis valeur) : P2, P3 (par le rendement du moteur), P4 (par le rendement de la transmission), C<sub>u moteur</sub>, C<sub>porte-satellite</sub>, puis les rendements.<table style="text-align:center"><tr><th>P2 (W)</th><th>P3 (W)</th><th>P4 (W)</th><th>C<sub>u mot</sub> (N·m)</th><th>C<sub>porte-sat</sub> (N·m)</th></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr></table>
+<table style="text-align:center"><tr><th>η A&amp;D</th><th>η Convertir</th><th>η Transmettre</th><th>η Global</th></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr></table></div></div>
+<div class="card"><h2>V. Synthèse</h2><figure><img src="media/p_bat_synthese.png" alt="p_bat_synthese" style="max-width:460px;width:100%"></figure><div class="q"><b class="n">8</b>Complète le schéma de synthèse avec les puissances, les rendements et les pertes de chaque fonction.<textarea></textarea></div>
+<div class="retenir">🧠 <span class="f">η<sub>G</sub> = η<sub>A&amp;D</sub> × η<sub>C</sub> × η<sub>T</sub></span></div></div>
+<p class="src">Source : activité pratique « Batteur-mélangeur » (PDF d'origine dans les Archives). Le dossier technique reste disponible en PDF sur la page de la séquence.</p><script>document.querySelectorAll('button.sel').forEach(b=>b.onclick=function(){const s=[...this.closest('.q').querySelectorAll('select')];const ok=s.every(x=>x.value===x.dataset.s);const r=this.nextElementSibling;r.textContent=ok?'✅ Bravo !':'❌ Pas encore.';r.style.color=ok?'#1f7a3d':'#a32a39'});</script><script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq12" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

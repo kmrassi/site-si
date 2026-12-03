@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP8 : le rendement de la chaîne d'énergie du pilote</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 12 · 12_d · TP</div><h1>TP8 : le rendement de la chaîne d'énergie du pilote</h1><p>Mesurer et calculer le rendement de chaque fonction, tracer les courbes, frottement de la vis-écrou</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="info">🎯 Déterminer l'influence des différents constituants sur le <b>rendement</b> et l'<b>autonomie</b> du pilote, autour du meilleur point de fonctionnement (effort de 250 N à 500 N).</div>
+<div class="card"><h2>Activité 1 — Préparation</h2><figure><img src="media/p_tp8_courbe.png" alt="rendement global mesuré" style="max-width:420px;width:100%"></figure>
+<div class="q"><b class="n">1</b>Sur le schéma électrique du pilote (document réponse), entoure les structures qui réalisent chaque fonction de l'analyse fonctionnelle.<textarea></textarea></div>
+<figure><img src="media/p_tp8_analyse.png" alt="p_tp8_analyse" style="max-width:480px;width:100%"></figure>
+<div class="q"><b class="n">2</b>Place les 4 points de mesure (« mesure 1 » à « mesure 4 ») sur l'analyse fonctionnelle et indique les informations disponibles sur chacun.<textarea></textarea></div></div>
+<div class="card"><h2>Activité 2 — Mesures</h2>
+<div class="q"><b class="n">3</b>Relève les grandeurs pour des masses de 25 kg à 50 kg (effort de 250 N à 500 N) :<table style="text-align:center"><tr><th>Masse (kg)</th><th>U alim (V)</th><th>I alim (A)</th><th>U moteur (V)</th><th>I moteur (A)</th><th>Période HE1 (s)</th></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr></table></div></div>
+<div class="card"><h2>Activité 3 — Exploitation</h2>
+<div class="q"><b class="n">4</b>Écris la relation de la puissance à l’entrée de la fonction ALIMENTER.<textarea></textarea></div>
+<figure><img src="media/p_tp8_schema.png" alt="p_tp8_schema" style="max-width:440px;width:100%"></figure>
+<div class="q"><b class="n">5</b>Retrouve dans le schéma électrique du pilote les composants de la chaîne d'énergie ci-dessus.<textarea></textarea></div>
+<div class="q"><b class="n">6</b>Avec I<sub>M</sub> le courant moteur, exprime le courant I<sub>A</sub> dans la diode D1 pendant la rentrée de la tige (TR10 et TR13 passants). Où mesurer +V<sub>S</sub> ?<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Puissance absorbée par l’amplificateur (TR10 à TR13) pendant la rentrée de la tige ; relation de la puissance à l’entrée de CONVERTIR.<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Avec R = 0,8 Ω, calcule la puissance électrique transformée en puissance mécanique (<span class="f">P = U·I − R·I²</span>), puis complète :<table style="text-align:center;font-size:.9rem"><tr><th>Force (N)</th><th>P entrée ALIMENTER (W)</th><th>P entrée DISTRIBUER (W)</th><th>P entrée CONVERTIR (W)</th><th>P entrée TRANSMETTRE (W)</th><th>P sortie tige (W)</th></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr></table></div>
+<div class="q"><b class="n">9</b>Calcule les rendements :<table style="text-align:center;font-size:.9rem"><tr><th>Force (N)</th><th>η ALIMENTER</th><th>η DISTRIBUER</th><th>η CONVERTIR</th><th>η TRANSMETTRE</th><th>η global</th></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr><tr><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td><td><input class="r" style="width:70px"></td></tr></table>Relation entre rendement global et rendements des fonctions ?<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Trace les courbes des rendements en fonction de la force. Classe les sous-ensembles du plus au moins gourmand en énergie.<textarea></textarea></div>
+<h3>Question 11 — La fonction Transmettre</h3><figure><img src="media/p_tp8_transm.png" alt="p_tp8_transm" style="max-width:440px;width:100%"></figure>
+<div class="q"><b class="n">11</b>η<sub>Transmettre</sub> = 0,42 ; η<sub>poulies-courroie</sub> = 0,6 ; η<sub>vis-écrou</sub> = 0,7. Vérifie : 0,6 × 0,7 = <input class="r" data-a="0.42" data-t="0.005" style="width:60px"> <button class="b chk">Vérifier</button>
+<br>Avec le diamètre nominal de la vis (9,5 mm), détermine le coefficient de frottement de la liaison vis-écrou. Vérifie que la vis-écrou est réversible. Fais le schéma des pertes pour 100 W en entrée.<textarea></textarea></div></div>
+<p class="src">Source : « TP8 : déterminer l'influence des différents constituants sur le rendement et l'autonomie » (PDF d'origine dans les Archives).</p><script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq12" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>
