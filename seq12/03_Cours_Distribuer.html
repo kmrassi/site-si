@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fonction Distribuer : tout ou rien et commande variable</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 12 · 12_b · Cours et synthèse</div><h1>La fonction Distribuer : tout ou rien et commande variable</h1><p>Relais, contacteur, hacheur, pont en H, variateur, redresseur, onduleur MLI, convertisseurs — simulateurs</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#tor">1. Tout ou rien</a><a href="#variable">2. Commande variable</a><a href="#hacheur">2.1 Hacheur</a><a href="#ponth">2.2 Pont en H</a><a href="#variateur">2.3 Variateur MAS</a><a href="#statique">2.4 Relais statique</a><a href="#convertisseurs">3. Synthèse convertisseurs</a></div><br>
+
+<div class="card" id="tor"><h2>1. La commande tout ou rien (TOR)</h2>
+<p>La fonction <b>Distribuer</b> établit ou coupe le circuit qui alimente l'actionneur. La partie commande travaille avec des courants faibles : il faut un <b>préactionneur</b> pour :</p>
+<ul><li><b>maîtriser</b> le moment où l'énergie est distribuée ;</li><li><b>choisir le sens</b> de rotation ou de translation ;</li><li><b>faire varier la vitesse</b>.</li></ul>
+<figure><img src="media/t_chaine.png" alt="chaîne de puissance" style="max-width:440px;width:100%"></figure>
+<p>Deux possibilités : la distribution <b>tout ou rien</b> (la source est reliée directement à l'actionneur) ou la distribution par <b>modulation d'énergie</b> (l'actionneur reçoit l'énergie progressivement).</p>
+<figure><img src="media/t_tor_prop.png" alt="TOR et proportionnel" style="max-width:100%"></figure>
+<p>En TOR : en <b>continu</b>, relais électromécaniques, relais statiques ou transistors en commutation ; en <b>alternatif</b>, contacteurs.</p>
+<h3>Le relais</h3>
+<p>Il comprend un <b>électroaimant</b> (bobine + circuit magnétique), une <b>palette mobile</b> qui porte le contact mobile, un <b>contact fixe</b> et un <b>ressort de rappel</b>. Bobine alimentée → contact fermé ; sans courant → le ressort ouvre le contact.</p>
+<figure><img src="media/t_relais.png" alt="relais" style="max-width:100%"></figure>
+<div class="q"><b class="n">✔</b>Bobine 24 V DC, résistance 320 Ω, pouvoir de coupure 10 A. Courant dans la bobine : <input class="r" data-a="75" data-t="1" style="width:60px"> mA <button class="b chk">Vérifier</button></div>
+<h3>Le contacteur</h3>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/t_contacteur.png" alt="contacteur" style="width:200px"><div style="flex:1;min-width:250px"><p>Même principe que le relais, mais pour des <b>puissances plus importantes</b> (réseau triphasé). Il a un fort <b>pouvoir de coupure</b> : on peut l'ouvrir « en charge », quand un courant le traverse.</p></div></div>
+<figure><img src="media/t_schema_moteur.png" alt="démarrage moteur triphasé" style="max-width:300px;width:100%"><figcaption>Commande du démarrage d'un moteur triphasé.</figcaption></figure>
+<div class="q"><b class="n">✔</b>Sur ce schéma : repère la <b>bobine</b> du contacteur (en rouge) et ses <b>contacts</b> (en vert).
+<br>Que se passe-t-il si on ferme S2 ? <input class="r" style="width:100%"><br>Et si on relâche S2 ? <input class="r" style="width:100%"><br>Comment arrêter le moteur ? <input class="r" style="width:100%"></div></div>
+
+<div class="card" id="variable"><h2>2. La commande variable</h2>
+<p>Faire varier la puissance avec un réducteur ou une boîte de vitesses a un <b>mauvais rendement</b>. Moduler l'énergie <b>électrique</b> avant le moteur, avec des semi-conducteurs, a un <b>bon rendement</b> (environ 95 %).</p></div>
+
+<div class="card" id="hacheur"><h2>2.1 Le hacheur (continu → continu)</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/v_hacheur.png" alt="hacheur" style="width:220px"><div style="flex:1;min-width:250px"><p>À partir d'une tension continue <b>fixe</b> V, il donne une tension continue <b>réglable</b>. Un transistor H joue le rôle d'interrupteur commandé ; la <b>diode de roue libre</b> D laisse circuler le courant d'une charge inductive (moteur) quand H s'ouvre.</p></div></div>
+<p>H est fermé pendant <b>T<sub>on</sub> = αT</b>, puis ouvert le reste de la période. <b>α</b> est le <b>rapport cyclique</b> : <span class="f">α = T<sub>on</sub> / T</span>.</p>
+<div class="retenir">🧠 Valeur moyenne aux bornes du moteur : <span class="f">&lt;u<sub>c</sub>&gt; = α · V</span></div>
+<p>V = <input type="number" id="hv" value="24" style="width:60px"> V &nbsp; α = <input type="range" id="ha" min="0" max="100" value="40" style="vertical-align:middle"> <b id="hav"></b></p>
+<svg id="hsv" viewBox="0 0 600 200" width="100%" style="max-width:600px"></svg>
+<p id="hres" style="font-weight:700;text-align:center"></p></div>
+
+<div class="card" id="ponth"><h2>2.2 Le pont en H (hacheur 4 quadrants)</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/v_ponth.png" alt="pont en H" style="width:150px"><div style="flex:1;min-width:250px"><p>Réversible en tension et en courant : le moteur peut tourner dans les <b>deux sens</b> et fonctionner en <b>génératrice</b> (récupérer de l'énergie au freinage).</p></div></div>
+<p>Clique sur les interrupteurs T1 à T4 :</p>
+<svg id="hb" viewBox="0 0 360 240" width="100%" style="max-width:360px;cursor:pointer"></svg>
+<p id="hbres" style="font-weight:700;text-align:center"></p>
+<div class="alerte">⚠️ Ne jamais fermer T1 et T2 (ou T3 et T4) en même temps : c'est un <b>court-circuit</b> de l'alimentation !</div>
+<figure><img src="media/v_synop_mcc.png" alt="synoptique variateur à hacheur" style="max-width:440px;width:100%"></figure>
+<p>① <b>Redresseur</b> (alternatif → redressé) ; ② <b>Filtrage</b> (lisse les ondulations) ; ③ <b>Récupération</b> (au freinage, transforme en chaleur l'énergie produite par le moteur) ; ④ <b>Hacheur</b> (règle la tension moyenne, donc la vitesse).</p></div>
+
+<div class="card" id="variateur"><h2>2.3 Le variateur de fréquence pour moteur asynchrone (onduleur MLI)</h2>
+<p>La vitesse d'un moteur asynchrone dépend de la <b>fréquence</b> de son alimentation. Le variateur crée une tension alternative de <b>fréquence variable</b> en gardant le rapport <b>U/f constant</b>.</p>
+<figure><img src="media/v_synop_mas.png" alt="synoptique variateur MAS" style="max-width:440px;width:100%"></figure>
+<p>① Redresseur ; ② Filtrage ; ③ Récupération (au freinage, le moteur devient génératrice : l'énergie va dans le condensateur puis est dissipée dans une résistance) ; ④ <b>Onduleur</b> (continu → alternatif de fréquence variable). La consigne de vitesse est souvent une tension de 0 à 10 V.</p>
+<details><summary style="cursor:pointer;font-weight:700">Le module de freinage</summary><img src="media/v_freinage.png" alt="freinage" style="max-width:100%"></details>
+<h3>A. Le redresseur (pont de Graetz)</h3>
+<p>Les diodes fonctionnent <b>deux par deux</b> : pendant que deux conduisent, les deux autres sont bloquées. Avec 4 diodes, on obtient un redressement <b>double alternance</b> (6 diodes en triphasé).</p>
+<figure><img src="media/v_graetz.png" alt="pont de Graetz" style="max-width:320px;width:100%"><img src="media/v_redressee.png" alt="tension redressée" style="max-width:100%"></figure>
+<h3>B. Le filtrage</h3>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/v_filtrage.png" alt="filtrage" style="width:240px"><div style="flex:1;min-width:250px"><p>Un condensateur en parallèle stocke l'énergie puis la rend. Le filtrage est meilleur si la <b>capacité est grande</b> et si la charge appelle <b>peu de courant</b> (R grande).</p></div></div>
+<h3>C. L'onduleur à modulation de largeur d'impulsion (MLI)</h3>
+<p>Il découpe une tension continue en impulsions de <b>largeurs différentes</b> pour obtenir un courant presque sinusoïdal. On compare une <b>modulante</b> (sinus) à une <b>porteuse</b> (triangle) : la sortie vaut 1 quand la modulante est plus grande. Les transistors (IGBT) commutent entre 300 Hz et 20 kHz.</p>
+<p>Fréquence de la sinusoïde : <input type="range" id="mf" min="1" max="4" value="1" style="vertical-align:middle"> &nbsp; Amplitude : <input type="range" id="ma" min="20" max="100" value="80" style="vertical-align:middle"></p>
+<svg id="mli" viewBox="0 0 600 220" width="100%" style="max-width:600px"></svg></div>
+
+<div class="card" id="statique"><h2>2.4 Le relais statique</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/v_relais_statique.png" alt="relais statique" style="width:120px"><div style="flex:1;min-width:250px"><p>Il remplace parfois un contacteur par de l'électronique (triac, thyristor). Il commute <b>sans pièce en mouvement</b> : durée de vie presque illimitée. Commande par une faible tension continue ou alternative.</p></div></div></div>
+
+<div class="card" id="convertisseurs"><h2>3. Synthèse : les 4 convertisseurs</h2>
+<table style="text-align:center"><tr><th></th><th>Sortie continue</th><th>Sortie alternative</th></tr>
+<tr><th>Entrée continue</th><td><b>Hacheur</b><br><span style="font-size:.85rem">variation de vitesse des MCC, alimentations à découpage</span></td><td><b>Onduleur</b><br><span style="font-size:.85rem">variateurs pour MAS, onduleurs (ASI), ballasts</span></td></tr>
+<tr><th>Entrée alternative</th><td><b>Redresseur</b><br><span style="font-size:.85rem">appareils sur secteur, alternateurs auto</span></td><td><b>Gradateur</b><br><span style="font-size:.85rem">variateurs d'éclairage, perceuses, fours</span></td></tr></table>
+<div class="retenir">🧠 Vitesse d'un moteur asynchrone : <span class="f">N<sub>s</sub> = f / p</span> ; glissement <span class="f">g = (N<sub>s</sub> − N) / N<sub>s</sub></span> ; <span class="f">N = (1 − g) · N<sub>s</sub></span>. On peut agir sur p, g ou <b>f</b> : la MLI agit sur <b>f</b>.</div>
+<div class="q"><b class="n">✔</b>Un moteur à 2 paires de pôles (p = 2) alimenté en 50 Hz : N<sub>s</sub> = <input class="r" data-a="1500" data-t="1" style="width:70px"> tr/min. Avec g = 4 %, N = <input class="r" data-a="1440" data-t="2" style="width:70px"> tr/min <button class="b chk">Vérifier</button></div>
+<details><summary style="cursor:pointer;font-weight:700">📄 Voir les fiches de synthèse complètes (3 pages)</summary><img src="media/synthC_1.jpg" alt="fiche 1" style="max-width:100%"><img src="media/synthC_2.jpg" alt="fiche 2" style="max-width:100%"><img src="media/synthC_3.jpg" alt="fiche 3" style="max-width:100%"></details></div>
+<p class="src">Sources : cours « Commande tout ou rien », « Les commandes variables » et « Fiche synthèse convertisseurs » (PDF d'origine dans les Archives). Simulateurs ajoutés.</p>
+<script>
+(function(){const $=i=>document.getElementById(i);
+function h(){const V=+$('hv').value,a=+$('ha').value/100;$('hav').textContent=Math.round(a*100)+' %';let p='M40 170';const T=170;for(let k=0;k<3;k++){const x=40+k*T;p+=`L${x} ${a>0?40:170}L${x+a*T} ${a>0?40:170}L${x+a*T} 170L${x+T} 170`}
+ const ym=170-130*a;$('hsv').innerHTML=`<path d="M40 170H560M40 20V180" stroke="#1d2733"/><text x="30" y="44" text-anchor="end" font-size="12">${V} V</text><text x="30" y="174" text-anchor="end" font-size="12">0</text><path d="${p}" fill="none" stroke="#1971c2" stroke-width="3"/><path d="M40 ${ym}H550" stroke="#d9480f" stroke-width="2.5" stroke-dasharray="7 5"/><text x="555" y="${ym-6}" text-anchor="end" fill="#d9480f" font-size="13">&lt;u&gt; = ${(a*V).toFixed(1)} V</text><path d="M40 190H${40+a*T}" stroke="#2f9e44" stroke-width="3"/><text x="${40+a*T/2}" y="186" text-anchor="middle" font-size="11" fill="#2f9e44">Ton</text><text x="${40+T}" y="196" font-size="11">T</text>`;
+ $('hres').textContent=`<u> = α · V = ${a.toFixed(2)} × ${V} = ${(a*V).toFixed(1)} V`}
+$('hv').oninput=h;$('ha').oninput=h;h();
+const st={T1:0,T2:0,T3:0,T4:0};const pos={T1:[90,60],T3:[270,60],T2:[90,170],T4:[270,170]};
+function hb(){let g=`<path d="M90 20H270M90 220H270M90 20V40M270 20V40M90 80V150M270 80V150M90 190V220M270 190V220M90 115H150M210 115H270" stroke="#1d2733" stroke-width="3" fill="none"/><text x="180" y="14" text-anchor="middle" font-size="12">+Vcc</text><text x="180" y="236" text-anchor="middle" font-size="12">0 V</text><circle cx="180" cy="115" r="28" fill="#fff" stroke="#1d2733" stroke-width="3"/><text x="180" y="122" text-anchor="middle" font-size="20" font-weight="700">M</text>`;
+ for(const k in pos){const [x,y]=pos[k],on=st[k];g+=`<g data-k="${k}"><rect x="${x-30}" y="${y-22}" width="60" height="44" fill="transparent"/><circle cx="${x}" cy="${y-20}" r="3"/><circle cx="${x}" cy="${y+20}" r="3"/><path d="M${x} ${y-20}L${on?x:x+18} ${y+18}" stroke="${on?'#2f9e44':'#a32a39'}" stroke-width="4"/><text x="${x<180?x-24:x+24}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700">${k}</text></g>`}
+ let r,c='#1d2733';const cc=(st.T1&&st.T2)||(st.T3&&st.T4);
+ if(cc){r='💥 Court-circuit ! Ne ferme jamais deux interrupteurs d\'une même branche.';c='#a32a39'}
+ else if(st.T1&&st.T4){r='↻ Le moteur tourne dans le sens 1 (courant de gauche à droite).';c='#1f7a3d';}
+ else if(st.T2&&st.T3){r='↺ Le moteur tourne dans le sens 2 (courant de droite à gauche).';c='#1f7a3d'}
+ else if((st.T1&&st.T3)||(st.T2&&st.T4)){r='⏹ Moteur court-circuité sur lui-même : freinage.';c='#d9480f'}
+ else r='Moteur arrêté (pas de chemin complet pour le courant).';
+ $('hb').innerHTML=g;$('hbres').textContent=r;$('hbres').style.color=c;
+ $('hb').querySelectorAll('g[data-k]').forEach(e=>e.onclick=()=>{st[e.dataset.k]^=1;hb()})}
+hb();
+function m(){const f=+$('mf').value,A=+$('ma').value/100;const X=t=>20+t*560,Yt=v=>80-v*55;let tri='',sin='',out='';const N=20*f>40?40:20;
+ for(let i=0;i<=800;i++){const t=i/800;const tr=1-2*Math.abs(((t*N*2)%2)-1);const s=A*Math.sin(2*Math.PI*f*t);if(i%2===0){tri+=(i?'L':'M')+X(t).toFixed(1)+' '+Yt(tr).toFixed(1);sin+=(i?'L':'M')+X(t).toFixed(1)+' '+Yt(s).toFixed(1)}out+=(i?'L':'M')+X(t).toFixed(1)+' '+(s>tr?150:200)}
+ $('mli').innerHTML=`<path d="${tri}" fill="none" stroke="#adb5bd" stroke-width="1"/><path d="${sin}" fill="none" stroke="#d9480f" stroke-width="2.5"/><path d="${out}" fill="none" stroke="#1971c2" stroke-width="2"/><text x="22" y="18" font-size="12" fill="#d9480f">modulante (sinus)</text><text x="160" y="18" font-size="12" fill="#868e96">porteuse (triangle)</text><text x="22" y="145" font-size="12" fill="#1971c2">sortie MLI</text>`}
+$('mf').oninput=m;$('ma').oninput=m;m();
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq12" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

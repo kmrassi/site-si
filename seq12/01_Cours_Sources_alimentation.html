@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fonction Alimenter : sources et signaux</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 12 · 12_a · Cours et synthèse</div><h1>La fonction Alimenter : sources et signaux</h1><p>Énergie, sources d'alimentation, signal continu, signaux périodiques, sinusoïdal mono et triphasé, puissances — calculateurs</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#energie">1. L'énergie</a><a href="#alimenter">2. Alimenter</a><a href="#continu">3. Signal continu</a><a href="#periodique">4. Signaux périodiques</a><a href="#sinus">5. Sinusoïdal</a><a href="#mono">6. Monophasé</a><a href="#tri">7. Triphasé</a><a href="#calc">🧮 Calculateurs</a></div><br>
+
+<div class="card" id="energie"><h2>1. Synthèse : l'énergie</h2>
+<p>Le mot vient du grec <i>enérgeia</i>, « force en action ». L'énergie est la capacité d'un système à <b>changer d'état</b> : produire un mouvement, de la lumière, de la chaleur… Elle ne se crée pas et ne disparaît pas : elle se <b>convertit</b> d'une forme à une autre ou se <b>transfère</b>.</p>
+<div class="retenir">🧠 <b>Énergie = Puissance × Temps</b> : <span class="f">E = P × t</span> (J = W × s). 1 Wh = 3 600 J.</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/e_primaire.png" alt="énergie primaire et finale" style="width:200px"><div style="flex:1;min-width:250px">
+<ul><li><b>Énergie primaire</b> : disponible dans la nature avant toute transformation (pétrole, vent, soleil…).</li><li><b>Énergie finale</b> : livrée prête à l'emploi (litre d'essence, électricité à la prise…).</li><li>À chaque conversion, une partie part en <b>pertes</b>, surtout sous forme de <b>chaleur</b>.</li></ul></div></div>
+<p><b>Formes d'énergie</b> : thermique, mécanique, chimique, rayonnante, nucléaire, électrique. Une même forme peut être primaire (géothermie, chute d'eau) ou finale (chauffage, pompage).</p>
+<h3>Renouvelables ou non ?</h3>
+<figure><img src="media/e_sources.png" alt="sources renouvelables et non renouvelables" style="max-width:380px;width:100%"></figure>
+<p><b>Renouvelables</b> : se renouvellent en permanence (soleil, vent, eau…). <b>Non renouvelables</b> : stocks limités, formés en millions d'années (pétrole, charbon, gaz) ; leur combustion émet des gaz à effet de serre.</p>
+<h3>La production d'électricité</h3>
+<figure><img src="media/e_production.png" alt="production d'électricité" style="max-width:460px;width:100%"></figure>
+<p>Presque toute l'électricité vient de <b>machines tournantes</b> (alternateurs) entraînées par de l'énergie mécanique, elle-même fournie à près de 70 % par de l'énergie thermique.</p>
+<figure><img src="media/e_tableau.png" alt="répartition des sources" style="max-width:460px;width:100%"><figcaption>Sources d'énergie primaire utilisées pour produire l'électricité (en %).</figcaption></figure>
+<h3>Le stockage de l'électricité</h3>
+<p>L'électricité se stocke mal : production et consommation doivent être en <b>équilibre permanent</b>. On la transforme en énergie stockable : <b>mécanique</b> (STEP, air comprimé CAES, volant d'inertie) ou <b>chimique</b> (hydrogène, accumulateurs).</p>
+<figure><img src="media/e_stockage.png" alt="stockage" style="max-width:100%"></figure>
+<p>🎬 <a href="https://www.youtube.com/watch?v=Mo1lWqjJgkw" target="_blank" rel="noopener">Vidéo : stockage par production d'hydrogène</a></p></div>
+
+<div class="card" id="alimenter"><h2>2. La fonction Alimenter</h2>
+<figure><img src="media/s_chaine.png" alt="chaîne de puissance" style="max-width:460px;width:100%"></figure>
+<p>Pour alimenter un objet technique, 3 cas :</p>
+<ul><li><b>Énergie électrique par réseau</b> : alternatif <b>50 Hz</b>, 230 V monophasé ou 400 V triphasé (BTA, HTA selon la puissance), avec raccordement et protection.</li><li><b>Énergie électrique locale</b> : produite sur place, ou <b>stockée</b> puis restituée (piles, batteries).</li><li><b>Énergie pneumatique</b> : produite par un compresseur, elle doit être <b>conditionnée</b> (filtre, régulateur, lubrificateur).</li></ul>
+<details><summary style="cursor:pointer;font-weight:700">Voir le tableau des 3 sources</summary><img src="media/s_tableau.png" alt="tableau des sources" style="max-width:100%"></details>
+<p>Pour l'électronique (téléphone, ordinateur), on part du réseau alternatif : un <b>transformateur</b> abaisse la tension (12 V, 5 V…), un <b>redresseur</b> (pont de diodes) la rend unidirectionnelle et un <b>lisseur</b> (condensateur) la rend continue.</p></div>
+
+<div class="card" id="continu"><h2>3. Le signal continu</h2>
+<p>Son amplitude est <b>constante</b> dans le temps (piles, accumulateurs).</p>
+<table><tr><th>Grandeur</th><th>Formule</th></tr><tr><td>Puissance</td><td><span class="f">P = U · I</span> (W)</td></tr><tr><td>Loi d'Ohm</td><td><span class="f">U = R · I</span></td></tr><tr><td>Effet Joule</td><td><span class="f">P = R · I² = U² / R</span></td></tr></table>
+<p>L'effet Joule fait chauffer les conducteurs : c'est une perte à limiter… ou un effet utile (radiateur, fer à repasser).</p></div>
+
+<div class="card" id="periodique"><h2>4. Les signaux périodiques</h2>
+<figure><img src="media/s_periodique.png" alt="signal périodique" style="max-width:420px;width:100%"></figure>
+<table><tr><th>Grandeur</th><th>Définition</th></tr>
+<tr><td><b>Période T</b> (s)</td><td>plus petite durée après laquelle le signal se répète</td></tr>
+<tr><td><b>Fréquence f</b> (Hz)</td><td>nombre de périodes par seconde : <span class="f">f = 1 / T</span></td></tr>
+<tr><td><b>Valeur moyenne</b> U<sub>moy</sub></td><td><span class="f">U<sub>moy</sub> = aire algébrique sur une période / T</span></td></tr>
+<tr><td><b>Valeur efficace</b> U<sub>eff</sub></td><td>racine carrée de la moyenne de u² : la tension continue qui produirait le <b>même effet</b> (même chaleur)</td></tr></table>
+<figure><img src="media/s_moyenne.png" alt="exemple valeur moyenne" style="max-width:100%"><figcaption>Aire positive 4 V·s, aire négative 2 V·s, T = 4 s → U<sub>moy</sub> = (4 − 2) / 4 = 0,5 V.</figcaption></figure>
+<div class="q"><b class="n">✔</b>Pour ce signal, f = <input class="r" data-a="0.25" data-t="0.005" style="width:60px"> Hz <button class="b chk">Vérifier</button></div></div>
+
+<div class="card" id="sinus"><h2>5. Le signal sinusoïdal</h2>
+<p class="f" style="text-align:center">s(t) = S · cos(ωt + φ) &nbsp; avec &nbsp; ω = 2πf</p>
+<ul><li><b>S</b> : amplitude (V ou A) ; <b>f</b> : fréquence (Hz) ; <b>ω</b> : pulsation (rad/s) ; <b>φ</b> : phase à l'origine (rad).</li></ul>
+<div class="retenir">🧠 En sinusoïdal (et seulement là) : <span class="f">U<sub>eff</sub> = U<sub>max</sub> / √2</span></div>
+<figure><img src="media/s_sinus.png" alt="sinus et déphasage" style="max-width:100%"></figure>
+<p><b>Déphasage</b> entre deux signaux de même période décalés de Δt : <span class="f">φ = Δt × 2π / T</span> (rad) ou <span class="f">φ = Δt × 360 / T</span> (°).</p>
+<table><tr><th>Dipôle</th><th>Déphasage entre u et i</th></tr><tr><td>Résistance</td><td>en phase (φ = 0)</td></tr><tr><td>Condensateur</td><td>90° (π/2) : le courant est <b>en avance</b></td></tr><tr><td>Inductance (bobine)</td><td>90° (π/2) : le courant est <b>en retard</b></td></tr></table></div>
+
+<div class="card" id="mono"><h2>6. Le monophasé</h2>
+<figure><img src="media/s_mono.png" alt="monophasé" style="max-width:300px;width:100%"></figure>
+<p>Deux conducteurs : la <b>phase</b> (L1) et le <b>neutre</b> (N). Utilisé pour les installations de faible ou moyenne puissance.</p>
+<table><tr><th>Puissance</th><th>Formule</th><th>Unité</th></tr>
+<tr><td><b>Active</b> P (réellement utilisée)</td><td><span class="f">P = U · I · cos φ</span></td><td>W</td></tr>
+<tr><td><b>Réactive</b> Q (bobines, condensateurs)</td><td><span class="f">Q = U · I · sin φ</span></td><td>VAR</td></tr>
+<tr><td><b>Apparente</b> S (dimensionner l'installation)</td><td><span class="f">S = U · I</span></td><td>VA</td></tr></table>
+<p><span class="f">S² = P² + Q²</span> ; <span class="f">tan φ = Q / P</span> ; facteur de puissance <span class="f">k = P / S = cos φ</span>.</p></div>
+
+<div class="card" id="tri"><h2>7. Le triphasé</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/s_tri.png" alt="tensions triphasées" style="width:220px"><div style="flex:1;min-width:250px"><p>Trois tensions sinusoïdales de <b>même fréquence</b>, <b>même valeur efficace</b>, <b>déphasées de 120°</b> (2π/3). Très utilisé dans l'industrie.</p></div></div>
+<figure><img src="media/s_simple.png" alt="tensions simples et composées" style="max-width:420px;width:100%"></figure>
+<ul><li><b>Tension simple</b> V : entre une phase et le neutre.</li><li><b>Tension composée</b> U : entre deux phases.</li></ul>
+<div class="retenir">🧠 <span class="f">U = V · √3</span> (en France : V = 230 V, U = 400 V). Couplage <b>triangle</b> : <span class="f">I = J · √3</span> (I courant de ligne, J courant dans un enroulement).</div>
+<figure><img src="media/s_couplages.png" alt="couplages étoile et triangle" style="max-width:420px;width:100%"></figure>
+<table><tr><th>Puissance (triphasé)</th><th>Formule</th></tr><tr><td>Active</td><td><span class="f">P = √3 · U · I · cos φ</span></td></tr><tr><td>Réactive</td><td><span class="f">Q = √3 · U · I · sin φ</span></td></tr><tr><td>Apparente</td><td><span class="f">S = √3 · U · I</span></td></tr></table>
+<figure><img src="media/s_resume.png" alt="résumé" style="max-width:460px;width:100%"></figure></div>
+
+<div class="card" id="calc"><h2>🧮 Calculateurs</h2>
+<h3>Sinusoïde</h3>
+<p>U<sub>max</sub> = <input type="number" id="umax" value="325" style="width:80px"> V &nbsp; f = <input type="number" id="fr" value="50" style="width:70px"> Hz</p>
+<p id="sres" style="font-weight:700"></p>
+<h3>Puissances (monophasé ou triphasé)</h3>
+<p><select id="ph"><option value="1">Monophasé</option><option value="3">Triphasé</option></select> U = <input type="number" id="uu" value="230" style="width:70px"> V &nbsp; I = <input type="number" id="ii" value="10" style="width:70px"> A &nbsp; cos φ = <input type="number" id="cp" value="0.8" step="0.01" min="0" max="1" style="width:70px"></p>
+<svg id="ptri" viewBox="0 0 360 200" width="100%" style="max-width:360px"></svg>
+<p id="pres" style="font-weight:700"></p></div>
+<p class="src">Sources : cours « Sources d'alimentation » et « Synthèse : l'énergie » (PDF d'origine dans les Archives). Figures reprises des documents.</p>
+<script>
+(function(){const $=id=>document.getElementById(id);
+function s(){const um=+$('umax').value,f=+$('fr').value;$('sres').innerHTML=`U<sub>eff</sub> = ${(um/Math.SQRT2).toFixed(1)} V ; T = ${(1000/f).toFixed(2)} ms ; ω = ${(2*Math.PI*f).toFixed(1)} rad/s`}
+function p(){const k=+$('ph').value===3?Math.sqrt(3):1,U=+$('uu').value,I=+$('ii').value,c=Math.min(1,Math.max(0,+$('cp').value)),S=k*U*I,P=S*c,Q=S*Math.sqrt(1-c*c),phi=Math.acos(c);
+ const L=300,x2=20+L*c,y2=170-L*Math.sin(phi)*0.5;
+ $('ptri').innerHTML=`<path d="M20 170H${x2}" stroke="#1971c2" stroke-width="4"/><path d="M${x2} 170V${y2}" stroke="#d9480f" stroke-width="4"/><path d="M20 170L${x2} ${y2}" stroke="#2f9e44" stroke-width="4"/><text x="${(20+x2)/2}" y="190" text-anchor="middle" fill="#1971c2" font-size="13">P = ${P.toFixed(0)} W</text><text x="${x2+6}" y="${(170+y2)/2}" fill="#d9480f" font-size="13">Q = ${Q.toFixed(0)} VAR</text><text x="${(20+x2)/2-20}" y="${(170+y2)/2-8}" text-anchor="end" fill="#2f9e44" font-size="13">S = ${S.toFixed(0)} VA</text><text x="60" y="164" font-size="12">φ = ${(phi*180/Math.PI).toFixed(1)}°</text>`;
+ $('pres').textContent=`S = ${S.toFixed(0)} VA ; P = ${P.toFixed(0)} W ; Q = ${Q.toFixed(0)} VAR`}
+['umax','fr'].forEach(i=>$(i).oninput=s);['ph','uu','ii','cp'].forEach(i=>$(i).oninput=p);$('ph').onchange=p;s();p()})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq12" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

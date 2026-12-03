@@ -119,6 +119,14 @@ REMPLACE = {
  "1Yj-BSJft_1KuohPlosZNua9OL-GixhmU": ("seq11/03_TP_Ouvre_porte_garage.html", "Simulation Matlab de l'interface de puissance — tableaux à remplir"),
  "1agw8FZNaAmhn4tGPeiL1TpSMvMWZgiNw": ("seq11/01_Cours_Interrupteurs_parfaits.html#synthese", "Tableau à retenir : diode, relais, bipolaire, MOSFET"),
  "1qBB80crHY7nUHD6jvxjYFutsB7yz_AGo": ("seq11/01_Cours_Interrupteurs_parfaits.html#distribuer", "Pourquoi un préactionneur : chaîne d'information → puissance"),
+# Séquence 12
+ "1wJK9RvTKYc8tpzY53LX0tg6WxzzZPOle": ("seq12/01_Cours_Sources_alimentation.html#alimenter", "Signaux continus et périodiques, mono et triphasé, puissances — calculateurs"),
+ "1OzW6djjHBvmctFFpEmJ_VhIlDSdAbjSF": ("seq12/02_Activite_decouverte_energies.html", "42 questions guidées par des vidéos, réponses dans la page"),
+ "1TxFoNxyrCFG3tVKTocLOkEMdYghnFrLa": ("seq12/01_Cours_Sources_alimentation.html#energie", "Formes, sources, production et stockage de l'énergie"),
+ "1mThpP0UjMEoZVlsE7wWusKZfEvEdxgAs": ("seq12/03_Cours_Distribuer.html#tor", "Relais et contacteur — calcul vérifié"),
+ "159p6ird84_30aYjVcUOZfHdFLLc7GIfl": ("seq12/03_Cours_Distribuer.html#variable", "Hacheur, pont en H, variateur MLI — simulateurs"),
+ "1GLhDizaw_rXxCJp4wWztRSvq_fR95-2k": ("seq12/04_TD_Convoyeur_copeaux.html", "Réducteur, moteur, sécurité — réponses vérifiées"),
+ "1mjL8pAyZFfrXc5xD5Usfg4vQVQqMP_T6": ("seq12/03_Cours_Distribuer.html#convertisseurs", "Les 4 convertisseurs et la MLI"),
 }
 
 src = open(IDX, encoding="utf-8").read()

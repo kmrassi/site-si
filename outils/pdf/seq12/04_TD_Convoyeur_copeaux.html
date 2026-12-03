@@ -1,0 +1,36 @@
+<!-- TD Le convoyeur de copeaux | Séquence 12 · 12_b · TD | Dimensionner le réducteur et le moteur asynchrone, régler la sécurité, étage de puissance du variateur — réponses vérifiées -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><img src="media/c_machine.png" alt="convoyeur" style="width:240px"><div style="flex:1;min-width:260px">
+<p>Les convoyeurs de la société SERMETO évacuent automatiquement les <b>copeaux</b> des machines-outils. Des <b>raclettes</b> fixées sur une chaîne raclent le fond du convoyeur. La chaîne est entraînée par un <b>pignon</b> relié à un <b>moto-réducteur</b> (moteur asynchrone + roue et vis sans fin).</p>
+<p>Un système de sécurité mesure le <b>courant absorbé</b> par le moteur et arrête le convoyeur si l'effort devient trop grand.</p>
+<div class="info">🎯 Dimensionner le moto-réducteur et régler la sécurité.</div></div></div>
+<figure><img src="media/c_chaine.png" alt="raclettes et chaîne" style="max-width:380px;width:100%"><img src="media/c_motored.png" alt="moto-réducteur" style="max-width:300px;width:100%"></figure>
+<figure><img src="media/c_sysml.png" alt="chaîne d'énergie" style="max-width:100%"><figcaption>Flux d'énergie : moteur asynchrone → réducteur roue et vis sans fin → pignon et chaîne.</figcaption></figure>
+<div class="card"><h2>Données</h2><ul>
+<li>Effort résistant dans la chaîne : <b>F = 500 N</b> ; effort maximal de sécurité : <b>F<sub>max</sub> = 1 000 N</b></li>
+<li>Vitesse des raclettes : <b>V = 15 m/min</b> ; diamètre primitif du pignon : <b>d = 8 cm</b></li>
+<li>Réducteur roue et vis sans fin, vis à <b>2 filets</b> ; rendement <b>η<sub>r</sub> = 0,6</b></li>
+<li>Réseau : <b>U = 400 V</b> entre phases</li>
+<li>Moteur asynchrone : 400 V / 690 V ; <b>N<sub>m</sub> = 1 445 tr/min</b> ; <b>cos φ = 0,77</b> ; <b>η<sub>m</sub> = 0,77</b></li></ul>
+<div class="retenir">🧠 Formules utiles : <span class="f">Ω = 2πN/60</span> ; <span class="f">V = Ω · R</span> ; <span class="f">P = F · V = C · Ω</span> ; <span class="f">η = P<sub>sortie</sub> / P<sub>entrée</sub></span> ; roue et vis : <span class="f">k = Z<sub>vis</sub> / Z<sub>roue</sub></span>.</div></div>
+
+<div class="card"><h2>1. Dimensionnement du réducteur</h2>
+<div class="q"><b class="n">1</b>V = <input class="r" data-a="0.25" data-t="0.002" style="width:70px"> m/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Vitesse angulaire du pignon : Ω<sub>p</sub> = <input class="r" data-a="6.25" data-t="0.05" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">3</b>Vitesse angulaire du moteur : Ω<sub>m</sub> = <input class="r" data-a="151.3" data-t="0.5" style="width:70px"> rad/s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">4</b>Rapport de transmission k = Ω<sub>p</sub> / Ω<sub>m</sub> = <input class="r" data-a="0.0413" data-t="0.0005" style="width:80px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Nombre de dents de la roue : Z<sub>r</sub> ≈ <input class="r" data-a="48" data-t="1" style="width:60px"> dents <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>2. Dimensionnement du moteur</h2>
+<div class="q"><b class="n">6</b>Puissance utile pour entraîner les raclettes : P<sub>ut</sub> = <input class="r" data-a="125" data-t="1" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">7</b>Couple sur l'arbre du pignon (2 méthodes : F × d/2 et P<sub>ut</sub>/Ω<sub>p</sub>) : C<sub>p</sub> = <input class="r" data-a="20" data-t="0.2" style="width:70px"> N·m <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">8</b>Puissance fournie par le moteur au réducteur : P<sub>méca</sub> = <input class="r" data-a="208.3" data-t="1" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">9</b>Couple sur l'arbre moteur : C<sub>m</sub> = <input class="r" data-a="1.38" data-t="0.02" style="width:70px"> N·m <button class="b chk">Vérifier</button></div></div>
+
+<div class="card"><h2>3. Réglage du système de sécurité</h2>
+<div class="q"><b class="n">10</b>Puissance électrique absorbée : P<sub>abs</sub> = <input class="r" data-a="270.6" data-t="1.5" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">11</b>Rendement du moto-réducteur : η = <input class="r" data-a="0.462" data-t="0.003" style="width:70px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">12</b>Puissance absorbée quand l'effort maximal de sécurité est atteint : P<sub>abs</sub>' = <input class="r" data-a="541" data-t="3" style="width:70px"> W <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">13</b>Choisis le moteur dans la documentation DT1 et justifie ton choix.<figure><img src="media/c_dt1.png" alt="DT1" style="max-width:100%"></figure><textarea></textarea></div>
+<div class="q"><b class="n">14</b>Le moteur est piloté par un variateur de vitesse. Complète l'étage de puissance (DR1) : nom de chaque bloc et allure des tensions U1, U2, U3.<figure><img src="media/c_dr1.png" alt="DR1" style="max-width:460px;width:100%"></figure><textarea></textarea>
+<p>➡️ Aide : revois le <a href="03_Cours_Distribuer.html#variateur">variateur de fréquence</a> dans le cours.</p></div></div>
+<p class="src">Source : TD « Convoyeur de copeaux » (PDF d'origine dans les Archives). Figures reprises du document.</p>
