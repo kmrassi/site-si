@@ -1,0 +1,46 @@
+<!-- Le bus I²C | Séquence 5 · 5_a · Apports de connaissances | Structure, protocole START / adresse / ACK / données / STOP -->
+<div class="card"><h2>Pourquoi un bus ?</h2><p>Un bus permet de <b>réduire le nombre de fils</b> et d'occuper <b>moins de broches</b> sur un microcontrôleur.</p></div>
+<div class="card"><h2>1. Structure du bus I²C</h2>
+<ul><li>Bus <b>série synchrone</b>, multipoints, <b>half-duplex</b>, avec seulement <b>2 signaux</b> :<ul><li><b>SDA</b> (Serial DAta) : les données ;</li><li><b>SCL</b> (Serial CLock) : l'horloge.</li></ul></li><li>Débit faible : <b>100 kbit/s</b>.</li>
+<li>Communication entre un <b>maître</b> (il fournit l'horloge) et des <b>esclaves</b>. Il peut y avoir plusieurs maîtres, mais <b>un seul</b> envoie l'horloge à la fois. Maître et esclave peuvent être émetteur ou récepteur.</li>
+<li>Tous les circuits sont branchés <b>en parallèle</b> sur SDA et SCL.</li><li>Au <b>repos</b>, SDA et SCL sont à <b>1</b>. Un maître qui veut parler attend que le bus soit au repos.</li></ul>
+<figure><svg viewBox="0 0 560 150" width="560" font-size="12" text-anchor="middle"><line x1="20" y1="30" x2="540" y2="30" stroke="#a32a39" stroke-width="2"/><text x="530" y="24" fill="#a32a39">Vcc</text><line x1="20" y1="60" x2="540" y2="60" stroke="#2f5d8f" stroke-width="3"/><text x="535" y="55" fill="#2f5d8f" font-weight="700">SDA</text><line x1="20" y1="85" x2="540" y2="85" stroke="#e8913a" stroke-width="3"/><text x="535" y="80" fill="#e8913a" font-weight="700">SCL</text>
+<g fill="#eef3f9" stroke="#1d2733"><rect x="50" y="105" width="90" height="34" rx="5"/><rect x="170" y="105" width="90" height="34" rx="5"/><rect x="290" y="105" width="90" height="34" rx="5" fill="#e5f5ea"/><rect x="410" y="105" width="90" height="34" rx="5" fill="#e5f5ea"/></g>
+<text x="95" y="127">Maître 1</text><text x="215" y="127">Maître 2</text><text x="335" y="127">Esclave 1</text><text x="455" y="127">Esclave 2</text>
+<g stroke="#1d2733"><path d="M80 60V105M110 85V105M200 60V105M230 85V105M320 60V105M350 85V105M440 60V105M470 85V105"/></g></svg></figure></div>
+<div class="card"><h2>2. Le protocole, étape par étape</h2>
+<div class="player"><button class="b alt" id="pv">◀</button><span class="st" id="ps"></span><button class="b" id="pn">▶</button></div>
+<figure><svg id="i2c" viewBox="0 0 640 190" width="640"></svg></figure><div class="etxt" id="pt"></div>
+<h3>🧪 Construis ton octet de contrôle</h3>
+<p>Adresse de l'esclave (7 bits) : <input class="r" id="ad" value="1010000" style="width:110px"> · opération <select class="r" id="rw" style="width:120px"><option value="0">écriture (W = 0)</option><option value="1">lecture (R = 1)</option></select></p>
+<p>Octet de contrôle : <span class="res" id="oc"></span></p></div>
+<div class="retenir">🧠 START = SDA passe à 0 pendant que SCL = 1 · octet de contrôle = adresse (7 bits) + R/W · l'esclave répond par ACK (SDA = 0) · données octet par octet, chacune suivie d'un ACK · STOP = SDA remonte à 1 pendant que SCL = 1.</div>
+<p class="src">Source : « Apports de connaissances — bus I²C » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const ST=[['<b>Repos</b> : aucun circuit n\'émet, SDA et SCL sont à 1.',[[0,40,1]],[[0,40,1]]],
+['<b>START</b> : le maître prend le bus en mettant <b>SDA à 0</b> alors que <b>SCL reste à 1</b>. Ensuite, SDA ne change que quand SCL est à 0.',[[0,4,1],[4,40,0]],[[0,6,1],[6,40,0]]],
+['<b>Octet de contrôle</b> : le maître envoie l\'<b>adresse</b> de l\'esclave sur <b>7 bits</b> (A6 … A0) puis le bit <b>R/W</b> (1 = lecture, 0 = écriture). Il génère 9 périodes d\'horloge.',null,null],
+['<b>ACK</b> (acquittement) : pendant la 9e période, l\'esclave qui reconnaît son adresse met <b>SDA à 0</b>. Les autres esclaves restent au repos. Si R/W = 1, l\'esclave parlera ; si R/W = 0, il écoute.',null,null],
+['<b>Données</b> : chaque donnée est un octet envoyé bit par bit sur SDA, suivi d\'un <b>ACK</b> du récepteur. En lecture, l\'esclave émet ; en écriture, le maître émet. L\'horloge vient toujours du maître.',null,null],
+['<b>STOP</b> : le maître met d\'abord <b>SCL à 1</b>, puis ramène <b>SDA à 1</b>. Ce changement de SDA pendant que SCL = 1 termine la communication et libère le bus.',null,null]];
+let k=0;function bitsAd(){return ((ad.value.match(/[01]/g)||[]).join('')+'0000000').slice(0,7)+rw.value}
+function draw(){const g=document.getElementById('i2c'),X=t=>20+t*15;let s=`<text x="4" y="50" font-size="12" font-weight="700" fill="#2f5d8f">SDA</text><text x="4" y="130" font-size="12" font-weight="700" fill="#e8913a">SCL</text>`;
+ const b=bitsAd(),seq=['S',...b,'A','d','d','d','d','d','d','d','d','A','P'];let sda='M30,40',scl='M30,120',t=1;const H=(y,v)=>v?y-20:y+20;
+ const show=[1,2,10,11,21,22][k]||1;
+ seq.slice(0,show+ (k>=2?0:0)).forEach((c,i)=>{});
+ let x=30;sda=`M${x},20`;scl=`M${x},100`;
+ const upto=[0,1,9,10,20,22][k];
+ for(let i=0;i<upto;i++){const c=seq[i];
+  if(c==='S'){sda+=`L${x+8},20L${x+8},60L${x+30},60`;scl+=`L${x+30},100`;s+=`<text x="${x+15}" y="180" font-size="11" text-anchor="middle" fill="#a32a39">START</text>`;x+=30;continue}
+  if(c==='P'){sda+=`L${x+10},60L${x+22},60L${x+22},20L${x+30},20`;scl+=`L${x+10},140L${x+10},100L${x+30},100`;s+=`<text x="${x+15}" y="180" font-size="11" text-anchor="middle" fill="#a32a39">STOP</text>`;x+=30;continue}
+  const v=c==='A'?0:c==='d'?(i%3?1:0):+c;const y=v?20:60;sda+=`L${x+3},${y}L${x+24},${y}`;scl+=`L${x+6},140L${x+6},140L${x+6},100L${x+18},100L${x+18},140L${x+24},140`;
+  s+=`<text x="${x+12}" y="${i<9?14:14}" font-size="10" text-anchor="middle" fill="${c==='A'?'#1f7a3d':'#1d2733'}">${c==='A'?'ACK':c==='d'?'':c}</text>`;
+  if(i===1)s+=`<text x="${x+80}" y="172" font-size="11" text-anchor="middle">adresse A6…A0</text>`;if(i===8)s+=`<text x="${x+12}" y="172" font-size="11" text-anchor="middle">R/W</text>`;if(i===11)s+=`<text x="${x+90}" y="172" font-size="11" text-anchor="middle">donnée (8 bits)</text>`;x+=24}
+ sda+=`L620,${k===5?20:sda.endsWith('60')?60:20}`;scl+=`L620,100`;
+ s+=`<path d="${sda}" fill="none" stroke="#2f5d8f" stroke-width="2.5"/><path d="${scl}" fill="none" stroke="#e8913a" stroke-width="2.5"/>`;g.innerHTML=s;
+ document.getElementById('pt').innerHTML=ST[k][0];document.getElementById('ps').textContent=`Étape ${k+1} / 6`;
+ const o=bitsAd();document.getElementById('oc').textContent=o+' = 0x'+parseInt(o,2).toString(16).toUpperCase().padStart(2,'0')}
+document.getElementById('pn').onclick=()=>{if(k<5){k++;draw()}};document.getElementById('pv').onclick=()=>{if(k>0){k--;draw()}};ad.oninput=draw;rw.onchange=draw;draw();
+})();
+</script>

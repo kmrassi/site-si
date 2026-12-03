@@ -1,0 +1,27 @@
+<!-- Exercices de numération | Séquence 5 · 5_c · Exercices | Conversions et décodage d'un message ASCII -->
+<div class="info">📘 Aide : <a href="13_Cours_Numeration.html">le cours sur la numération</a>. Écris tes calculs sur ta feuille, puis vérifie.</div>
+<div class="card"><h2>Exercice 1 — décimal → binaire</h2><div class="q" id="e1"></div></div>
+<div class="card"><h2>Exercice 2 — décimal → hexadécimal</h2><div class="q" id="e2"></div></div>
+<div class="card"><h2>Exercice 3 — binaire → décimal</h2><div class="q" id="e3"></div></div>
+<div class="card"><h2>Exercice 4 — binaire → hexadécimal</h2><div class="q" id="e4"></div></div>
+<div class="card"><h2>Exercice 5 — divisions successives</h2><p>Convertis en binaire par divisions successives, puis indique le bit de <b>poids fort</b> (MSB) et le bit de <b>poids faible</b> (LSB).</p><div class="q" id="e5"></div></div>
+<div class="card"><h2>Exercice 6 — décoder un message ASCII</h2>
+<p>Avec la table ASCII, traduis la trame hexadécimale suivante :</p>
+<p id="msg" style="font-family:monospace;font-size:1.02rem;line-height:1.9;word-spacing:4px"></p>
+<div class="q">Message décodé : <textarea id="dec" style="min-height:60px"></textarea><button class="b" id="dv">Vérifier</button> <span id="dr" style="font-weight:700"></span></div>
+<h3>Table ASCII (extrait)</h3><div id="asc" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px;font-family:monospace;font-size:.88rem"></div></div>
+<p class="src">Source : « Exercices de numération » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const mk=(id,list,from,to)=>{const e=document.getElementById(id);list.forEach((x,i)=>{const v=parseInt(x,from),ans=v.toString(to).toUpperCase();e.insertAdjacentHTML('beforeend',`<p><b>${i+1}.</b> (${x})<sub>${from}</sub> = <input class="r cv" data-v="${ans}" style="width:${to===2?160:90}px">(${to})</p>`)});e.insertAdjacentHTML('beforeend','<button class="b cvb">Vérifier</button> <span class="cvr" style="font-weight:700"></span>')};
+mk('e1',['14','42','103','4202','731'],10,2);mk('e2',['18','802','1493','669','3472'],10,16);mk('e3',['1010','1011011','1110010110','1101001','11110111001'],2,10);mk('e4',['101011','11010101','10001101011','101011','1111101'],2,16);
+const e5=document.getElementById('e5');[94,1805].forEach((n,i)=>{const b=n.toString(2);e5.insertAdjacentHTML('beforeend',`<p><b>${i+1}.</b> (${n})<sub>10</sub> = <input class="r cv" data-v="${b}" style="width:160px">(2) · MSB = <input class="r cv" data-v="1" style="width:40px"> · LSB = <input class="r cv" data-v="${b.slice(-1)}" style="width:40px"></p>`)});e5.insertAdjacentHTML('beforeend','<button class="b cvb">Vérifier</button> <span class="cvr" style="font-weight:700"></span>');
+document.querySelectorAll('.cvb').forEach(b=>b.onclick=()=>{const q=b.closest('.q');let ok=0,n=0;q.querySelectorAll('input.cv').forEach(i=>{n++;const g=i.value.trim().toUpperCase().replace(/\s/g,'').replace(/^0+(?=.)/,'')===i.dataset.v;i.style.background=g?'#e5f5ea':'#fbe4e6';if(g)ok++});const r=q.querySelector('.cvr');r.textContent=ok===n?'✅ Bravo !':'❌ '+(n-ok)+' à revoir';r.style.color=ok===n?'#1f7a3d':'#a32a39'});
+const M='Patience et longueur de temps font plus que force ni que rage.';document.getElementById('msg').textContent=[...M].map(c=>c.charCodeAt(0).toString(16).toUpperCase()).join(' ');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+document.getElementById('dv').onclick=()=>{const ok=norm(dec.value)===norm(M),r=document.getElementById('dr');r.textContent=ok?'✅ Bravo ! (Jean de La Fontaine, « Le Lion et le Rat »)':'❌ Pas encore : vérifie chaque code dans la table.';r.style.color=ok?'#1f7a3d':'#a32a39'};
+const a=document.getElementById('asc');a.insertAdjacentHTML('beforeend','<div style="background:#eef3f9;padding:3px 6px;border-radius:5px">20 = (espace)</div><div style="background:#eef3f9;padding:3px 6px;border-radius:5px">2E = .</div>');
+for(let c=65;c<=90;c++)a.insertAdjacentHTML('beforeend',`<div style="background:#f7f9fc;padding:3px 6px;border-radius:5px">${c.toString(16).toUpperCase()} = ${String.fromCharCode(c)}</div>`);
+for(let c=97;c<=122;c++)a.insertAdjacentHTML('beforeend',`<div style="background:#fff8ec;padding:3px 6px;border-radius:5px">${c.toString(16).toUpperCase()} = ${String.fromCharCode(c)}</div>`);
+})();
+</script>

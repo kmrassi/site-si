@@ -1,0 +1,53 @@
+<!-- TP Mise en œuvre d'un capteur à ultrasons | Séquence 5 · 5_c · TP (algorithmie) | Mesurer une distance avec un HC-SR04 et une carte Arduino -->
+<div class="card"><h2>Matériel</h2><ul><li>un capteur à ultrasons <b>HC-SR04</b> ;</li><li>une carte <b>Arduino Uno</b> ;</li><li>un oscilloscope si possible.</li></ul></div>
+<div class="card"><h2>1. Présentation — le principe</h2>
+<div class="q"><b class="n">1</b>Cherche la définition d'une <b>onde ultrasonore</b> et ses caractéristiques.<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Trouve des exemples d'applications dans le <b>monde animal</b> et dans l'<b>industrie</b>.<textarea></textarea></div>
+<div class="q"><b class="n">3</b>Sur quel principe repose la détection d'objets à distance ?<textarea></textarea></div></div>
+<div class="card"><h2>2. Le capteur à ultrasons</h2>
+<p>Il mesure des distances de <b>2 cm à 3 m</b> environ, sans contact. Il envoie une courte rafale d'ultrasons à <b>40 kHz</b> et « écoute » l'<b>écho</b> renvoyé par l'objet. Il donne au microcontrôleur une impulsion dont la <b>durée</b> = le temps de l'aller-retour de l'onde.</p>
+<h3>Les signaux</h3>
+<ol><li>Pour lancer une mesure : une impulsion <b>haute (5 V)</b> d'au moins <b>10 µs</b> sur l'entrée <b>Trig</b>.</li><li>Le capteur émet <b>8 impulsions</b> ultrasonores à 40 kHz.</li><li>Quand l'écho revient, la sortie <b>Echo</b> passe à l'état haut pendant une durée <b>proportionnelle à la distance</b>.</li></ol>
+<h3>🧪 Simulateur</h3>
+<p>Distance de l'objet : <input type="range" id="dd" min="2" max="300" value="50"> <b id="dv"></b></p>
+<figure><svg id="us"></svg></figure><p style="text-align:center">Durée de l'écho t<sub>echo</sub> = <span class="res" id="te"></span></p></div>
+<div class="card"><h2>3. Expérimentation</h2>
+<h3>3.1 Montage</h3>
+<table><tr><th>HC-SR04</th><th>Arduino</th></tr><tr><td>VCC</td><td>5 V</td></tr><tr><td>Trig</td><td>D7</td></tr><tr><td>Echo</td><td>D8</td></tr><tr><td>GND</td><td>GND</td></tr></table>
+<div class="q"><b class="n">4</b>Complète le tableau des entrées/sorties utilisées :
+<table><tr><th>Broche</th><th>E</th><th>S</th><th>Fonction</th></tr><tr><td>D0 / Rx</td><td>x</td><td>x</td><td>port série relié à la liaison USB</td></tr><tr><td>D7</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input class="r" style="width:200px"></td></tr><tr><td>D8</td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input class="r" style="width:200px"></td></tr></table></div>
+<p>Réalise le montage sur la platine Arduino.</p>
+<div class="q"><b class="n">5</b>Donne la formule de la distance en <b>cm</b> en fonction de la durée de l'écho t (en µs). Rappel : vitesse du son = <b>340 m/s</b> à 20 °C (l'onde fait l'<b>aller-retour</b>).
+<p>d (cm) = t (µs) × <input class="r" data-a="0.017" data-t="0.03" style="width:80px"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">6</b>À quelle phase du chronogramme correspond ce bloc de l'algorigramme ?<br><code>D7 à 0 pendant 2 µs → D7 à 1 pendant 10 µs → D7 à 0 → lire D8</code><textarea></textarea></div>
+<h3>3.2 Programmation</h3>
+<p>Complète le programme, puis ouvre <b>UltrasonSerie_Eleve.ino</b> (dans ton dossier) et complète-le. La durée de l'impulsion se mesure avec <code>pulseIn</code> (<a href="http://www.mon-club-elec.fr/pmwiki_reference_arduino/pmwiki.php?n=Main.PulseIn" target="_blank" rel="noopener">aide ↗</a>).</p>
+<pre style="background:#0f2a1d;color:#d3f9d8;border-radius:10px;padding:10px 14px;overflow:auto;font-size:.88rem">const int TRIG = 7, ECHO = 8;
+void setup() {
+  pinMode(TRIG, …);  pinMode(ECHO, …);
+  Serial.begin(9600);
+}
+void loop() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(…);
+  digitalWrite(TRIG, LOW);
+  long t = pulseIn(ECHO, HIGH);      // durée de l'écho en µs
+  float d = t * … ;                  // distance en cm
+  Serial.print("Distance : "); Serial.print(d); Serial.println(" cm");
+  delay(500);
+}</pre>
+<h3>3.3 Téléversement</h3><ol><li>Choisis la carte cible (Arduino Uno) et le port.</li><li>Téléverse le programme.</li><li>Contrôle les résultats dans le <b>moniteur série</b>.</li></ol></div>
+<div class="card"><h2>4. Validation des résultats</h2>
+<div class="q"><b class="n">7</b>Établis un <b>protocole de mesure</b> pour tester le bon fonctionnement (place un objet à des distances connues ; contrôle la durée t<sub>echo</sub> à l'oscilloscope sur la broche D8). Compare et conclus.
+<table id="vt"><tr><th>Distance réelle (cm)</th><th>Distance mesurée (cm)</th><th>Écart (%)</th></tr></table></div></div>
+<p class="src">Source : TP « Mise en œuvre d'un capteur ultrason » (PDF d'origine dans les Archives). Le câblage et le programme sont reconstitués d'après le texte du sujet.</p>
+<script>
+(function(){const d=document.getElementById('dd');function f(){const D=+d.value,t=2*D/100/340*1e6;document.getElementById('dv').textContent=D+' cm';document.getElementById('te').textContent=Math.round(t)+' µs';
+ const g=document.getElementById('us');g.setAttribute('viewBox','0 0 640 170');g.setAttribute('width',640);const X=u=>60+u*0.02*25;let s='';
+ const row=(y,l,c)=>s+=`<text x="4" y="${y+4}" font-size="12" font-weight="700" fill="${c}">${l}</text><line x1="60" y1="${y}" x2="630" y2="${y}" stroke="#eef2f6"/>`;row(40,'Trig','#e8913a');row(95,'US 40 kHz','#6b7785');row(150,'Echo','#2f5d8f');
+ s+=`<path d="M60,50L80,50L80,30L95,30L95,50L630,50" fill="none" stroke="#e8913a" stroke-width="2.5"/><text x="88" y="24" font-size="10" text-anchor="middle">10 µs</text>`;
+ let u='M60,95L100,95';for(let i=0;i<8;i++){const x=100+i*6;u+=`L${x},85L${x+3},85L${x+3},105L${x+6},105`}s+=`<path d="${u}L630,95" fill="none" stroke="#6b7785" stroke-width="1.5"/>`;
+ const x0=150,w=Math.min(470,t/17400*470);s+=`<path d="M60,160L${x0},160L${x0},140L${x0+w},140L${x0+w},160L630,160" fill="none" stroke="#2f5d8f" stroke-width="2.5"/><text x="${x0+w/2}" y="134" font-size="11" text-anchor="middle" fill="#2f5d8f">t echo = ${Math.round(t)} µs</text>`;g.innerHTML=s}
+d.oninput=f;f();const vt=document.getElementById('vt');[10,30,50,100,150].forEach(D=>vt.insertAdjacentHTML('beforeend',`<tr><td>${D}</td><td><input class="r vm" data-d="${D}" style="width:80px"></td><td class="ve">—</td></tr>`));
+vt.addEventListener('input',e=>{const i=e.target,m=parseFloat(i.value.replace(',','.')),D=+i.dataset.d;i.closest('tr').querySelector('.ve').textContent=isNaN(m)?'—':(Math.abs(m-D)/D*100).toFixed(1).replace('.',',')+' %'})})();
+</script>

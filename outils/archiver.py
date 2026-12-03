@@ -59,6 +59,25 @@ REMPLACE = {
  "13fcLVlwmrsQs91pAbEdTdmbs1u5xcZVz": ("seq04/10_Fiches_reseaux.html#r3", "Fiche"),
  "1lN_ZSPc-y0XIaf3OxVwyWEV280LcpjvE": ("seq04/10_Fiches_reseaux.html#r4", "Fiche"),
  "1rQiiRFHtl8gnRSQdkaxXhEA0wwkKv54F": ("seq04/10_Fiches_reseaux.html#iot", "Fiche"),
+ # Séquence 5
+ "1Uly3rhFCpgwDtYN5IoKn3ID-j4nJcBbl": ("seq05/01_Cours_Transmission_donnees.html", "Codages NRZ, NRZI, Manchester, débit, modes, bus — encodeur et trame UART interactifs"),
+ "1jspotTH4zca_GTITXjWEZu1XecwFymaT": ("seq05/02_TD_Bus_transmission.html#tondeuse", "ASCII et trame UART avec parité — réponses vérifiées dans la page"),
+ "1K4EOvIs9VLFpG2i34yVmY9u4mUCY3koN": ("seq05/02_TD_Bus_transmission.html#lunettes", "Carte magnétique ISO 2, alphabet 5 bits, RS-232 — réponses vérifiées dans la page"),
+ "11AAgyla4zusOE9mfY7phzOc1IkYPTH_z": ("seq05/02_TD_Bus_transmission.html#toit", "Sonde hygrométrique, CAN 13 bits, registre — réponses vérifiées dans la page"),
+ "11dOAyC_aVvl37P_r_c_Y8zeKt41dd06M": ("seq05/02_TD_Bus_transmission.html#projecteur", "Bus DMX512 : adressage, mot TILT, durée de trame — réponses vérifiées dans la page"),
+ "1v19GyAomTeKRFpkWie14rIML7fwdNloT": ("seq05/02_TD_Bus_transmission.html#triode", "Centrale inertielle, RS232, temps de réaction — réponses vérifiées dans la page"),
+ "1jwPyc9qfOMJ2lRXNOvtkSmjA1clQSqVl": ("seq05/07_Cours_Bus_I2C.html", "Structure et protocole START / adresse / ACK / STOP — chronogramme pas à pas"),
+ "19llgmPW9Vy4vJYNSEvO1cZ8j1-kbVBJO": ("seq05/08_TP_Pilote_bus_CAN.html", "Arbitrage, signaux CANH/CANL, trames SimNet — simulateurs d'arbitrage et de stuffing"),
+ "10VE88d4Jn6j9wX_dfp5XO9gvVuiC5hEh": ("seq05/09_Ressources_bus_CAN.html", "Présentation, arbitrage, signaux et trame du bus CAN"),
+ "1SB-YoLHRuyUEACJNCjtHClA42WQPiWWB": ("seq05/09_Ressources_bus_CAN.html#releve", "Relevé d'une trame du pilote TP32 (cap 181°)"),
+ "197z65G-q39qsFjP3LH6r7EUjqYAyJMDX": ("seq05/10_Cours_Algorithmie.html", "Algorithme, algorigramme, pseudo-code, structures en Python et Arduino"),
+ "1MijjzlA_6iR-SX-2qgCOFa8vkPV9a1to": ("seq05/11_TD_Algorithmie.html", "Porte de garage, chemin de la gare, état de l'eau, lave-linge"),
+ "17Xj1e3EI6TMaWSLrcagZa_OZvbq393tr": ("seq05/10_Cours_Algorithmie.html#struct", "Les structures de base (pseudo-code, Python, Arduino)"),
+ "10nPS0nO89Jl3KB-3OddF-z3EJZgcykQJ": ("seq05/10_Cours_Algorithmie.html#struct", "Structures et équivalents Python / Arduino"),
+ "1q65PznP2hILZG1-e2ntcWsQTKyNst-vy": ("seq05/13_Cours_Numeration.html", "Bases 2, 10, 16 et changements de base — convertisseur pas à pas"),
+ "19asWem0mKm0hTD6kfKq8JxdomCxH2RTY": ("seq05/14_TD_Numeration.html", "Tableau des bases, conversions — réponses vérifiées dans la page"),
+ "18gklkED41qZwE1dLZ6Z-NsYWigm19bTV": ("seq05/15_Exercices_Numeration.html", "6 exercices de conversion et message ASCII à décoder"),
+ "1Ltvrg6zQ2YxvQHCi3_Pz8vxC5e-hmef9": ("seq05/16_TP_Capteur_ultrasons.html", "HC-SR04 + Arduino : principe, montage, programme — simulateur de l'écho"),
 }
 
 src = open(IDX, encoding="utf-8").read()

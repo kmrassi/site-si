@@ -1,0 +1,24 @@
+<!-- Ressources TP7 : le bus de terrain CAN | Séquence 5 · 5_a · Document ressource | Présentation, arbitrage, signaux, trame standard, relevé d'une trame du pilote TP32 -->
+<div class="toc"><a href="#pres">1. Présentation</a><a href="#arb">2. Arbitrage</a><a href="#sig">3. Signaux</a><a href="#trame">4. Trame standard</a><a href="#releve">5. Relevé du pilote</a><a href="08_TP_Pilote_bus_CAN.html">↩ Le TP</a></div><br>
+<div class="card" id="pres"><h2>1. Présentation</h2>
+<p>Le CAN est lancé en 1990 pour l'automobile : en 2005, une voiture compte une centaine de microcontrôleurs. Un bus série évite 2 km de câbles (100 kg de cuivre). Dans une voiture, il y a souvent <b>3 bus CAN</b> :</p>
+<ul><li>un bus <b>très rapide</b> pour la sécurité (freinage, ABS, chocs, airbags) ;</li><li>un bus <b>moyen</b> pour le moteur ;</li><li>un bus <b>lent</b> pour les accessoires (lampes, petits moteurs, boutons).</li></ul>
+<p>Deux versions : <b>CAN 2.0A</b> (standard, identificateur <b>11 bits</b>) et <b>CAN 2.0B</b> (étendu, <b>29 bits</b>). Deux débits : <b>low speed</b> (125 kbit/s max) et <b>high speed</b> (1 Mbit/s max).</p></div>
+<div class="card" id="arb"><h2>2. L'arbitrage bit à bit</h2>
+<p>Les stations qui émettent en même temps comparent leur identificateur bit à bit. Câblage en « <b>ET câblé</b> » : <b>0 écrase 1</b>. 0 = <b>dominant</b>, 1 = <b>récessif</b>. Dès qu'une station émet un bit récessif et lit un bit dominant, elle a perdu : elle arrête d'émettre et devient réceptrice. Elle réessaiera quand le bus sera libre.</p></div>
+<div class="card" id="sig"><h2>3. Les signaux</h2>
+<p>Paire différentielle : <b>CAN L</b> et <b>CAN H</b>. Deux niveaux de tension seulement : codage <b>NRZ</b>. Les niveaux dépendent du type low speed ou high speed (voir le tableau du TP).</p></div>
+<div class="card" id="trame"><h2>4. La trame au format standard</h2>
+<table><tr><th>Champ</th><th>Taille</th><th>Rôle</th></tr>
+<tr><td>SOF</td><td>1 bit dominant</td><td>début de trame</td></tr><tr><td>Identificateur</td><td>11 bits</td><td>identifie le message et fixe sa priorité</td></tr><tr><td>RTR</td><td>1 bit</td><td>trame de données ou demande de message</td></tr><tr><td>IDE</td><td>1 bit</td><td>format standard (dominant) ou étendu (récessif)</td></tr><tr><td>r0</td><td>1 bit</td><td>réservé</td></tr><tr><td>DLC</td><td>4 bits</td><td>nombre d'octets de données</td></tr><tr><td>Données</td><td>0 à 8 octets</td><td>le message</td></tr><tr><td>CRC</td><td>15 bits + délimiteur</td><td>recalculé à la réception : s'il diffère, erreur CRC</td></tr><tr><td>ACK</td><td>1 bit + délimiteur</td><td>envoyé récessif ; les récepteurs qui ont bien reçu le forcent à dominant</td></tr><tr><td>EOF</td><td>7 bits récessifs</td><td>fin de trame</td></tr></table>
+<p><b>Bits de stuffing</b> : après 5 bits consécutifs identiques, on insère un bit complémentaire pour garder la synchronisation.</p></div>
+<div class="card" id="releve"><h2>5. Relevé d'une trame émise par le pilote TP32 (cap 181°)</h2>
+<p>Mesures avec un oscilloscope sur PC Velleman PCS500 (échantillonnage 6,25 MS/s, calibre 20 µs). Les bits de stuffing sont en <b style="color:#a32a39">rouge</b>.</p>
+<table style="font-family:monospace;font-size:.88rem"><tr><th>Champ</th><th>Bits relevés</th><th>Valeur</th></tr>
+<tr><td>SOF</td><td>0</td><td>début de trame</td></tr>
+<tr><td>Arbitrage + contrôle</td><td>0 1001 1111 0 00 11 01 0001 0010 0000 1 0000 0 1 00 1000</td><td>ID = <b>09F11200</b>h, DLC = 8</td></tr>
+<tr><td>Données (8 octets)</td><td>Data0 = FF · Data1 = 67 · Data2 = 7B · … (suite sur le document papier)</td><td>N<sub>cap</sub> = <b>7B67</b>h</td></tr>
+<tr><td>CRC</td><td>000101101011000</td><td>15 bits</td></tr><tr><td>Délimiteurs</td><td>1 (CRC) · 0 (ACK) · 1 (délimiteur ACK)</td><td></td></tr><tr><td>EOF</td><td>1111111</td><td>fin de trame, puis bus libre</td></tr></table>
+<p class="f">N<sub>cap</sub> = 7B67h = 31 599 &nbsp;→&nbsp; CAP ≈ N<sub>cap</sub> / 174 = 31 599 / 174 ≈ <b>181°</b></p>
+<div class="info">Le stuffing ne s'applique pas au délimiteur de CRC, au champ ACK ni à la fin de trame. Le CRC est calculé sur SOF, arbitrage, contrôle et données.</div></div>
+<p class="src">Sources : « Ressources TP7 — le bus de terrain CAN » et « Relevé de trame CAN sur pilote TP32 » (PDF d'origine dans les Archives). Les chronogrammes ne sont pas reproduits : utilise le document papier pour les détails.</p>

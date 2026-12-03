@@ -1,0 +1,26 @@
+<!-- TD Algorithmie | Séquence 5 · 5_b · TD | Écrire des algorigrammes et des pseudo-codes -->
+<div class="info">📘 Aide : <a href="10_Cours_Algorithmie.html#struct">les structures de base</a> et <a href="10_Cours_Algorithmie.html#sym">les symboles</a>. Pour chaque exercice : dessine l'<b>algorigramme</b> sur ta feuille et écris le <b>pseudo-code</b> ici. Tu peux recopier-coller les mots-clés.</div>
+<p style="text-align:center"><span class="b alt" style="display:inline-block;margin:2px">DEBUT</span> <span class="b alt" style="display:inline-block;margin:2px">FIN</span> <span class="b alt" style="display:inline-block;margin:2px">SI … ALORS … SINON … FIN SI</span> <span class="b alt" style="display:inline-block;margin:2px">TANT QUE … FAIRE … FIN TANT QUE</span> <span class="b alt" style="display:inline-block;margin:2px">RÉPÉTER … JUSQU'À …</span> <span class="b alt" style="display:inline-block;margin:2px">LIRE</span> <span class="b alt" style="display:inline-block;margin:2px">←</span></p>
+
+<div class="card"><h2>1. Ouverture de la porte d'un garage</h2>
+<p>Quand la voiture du propriétaire est détectée, la porte s'ouvre automatiquement.</p>
+<table style="max-width:420px"><tr><th>Variable</th><th>Description</th></tr><tr><td>PV</td><td>présence de la voiture (entrée)</td></tr><tr><td>OP</td><td>commande d'ouverture de la porte (sortie)</td></tr></table>
+<div class="q">Écris l'algorigramme et le pseudo-code de ce fonctionnement.<textarea style="min-height:130px;font-family:monospace" placeholder="DEBUT&#10;  …&#10;FIN"></textarea>
+<details><summary style="cursor:pointer;color:var(--bleu2)">💡 Un indice</summary><p>Le système surveille en permanence : utilise une boucle qui ne s'arrête jamais, et dedans un test sur PV.</p></details></div></div>
+
+<div class="card"><h2>2. Un conducteur égaré demande son chemin</h2>
+<blockquote style="border-left:4px solid var(--accent);margin:8px 0;padding:6px 12px;background:var(--jaune);border-radius:8px">— Pourriez-vous m'indiquer le chemin de la gare, s'il vous plaît ?<br>— Oui bien sûr : vous allez tout droit jusqu'au prochain carrefour. Si la rue à droite est autorisée à la circulation — hier elle était en travaux — alors prenez-la et ensuite c'est la deuxième à gauche et vous verrez la gare. Sinon, au carrefour, vous allez tout droit et vous prenez la première à droite, puis encore la première à droite et vous y êtes.</blockquote>
+<div class="q">Écris l'algorigramme et le pseudo-code du chemin vers la gare.<textarea style="min-height:130px;font-family:monospace"></textarea></div></div>
+
+<div class="card"><h2>3. L'état de l'eau</h2>
+<p>À pression ambiante, l'eau est de la <b>glace</b> en dessous de 0 °C, <b>liquide</b> entre 0 °C et 100 °C, et <b>vapeur</b> au-delà de 100 °C.</p>
+<div class="q">Écris un algorithme qui donne l'état de l'eau selon la température.<textarea style="min-height:130px;font-family:monospace"></textarea>
+<h3>🧪 Teste ton raisonnement</h3><p>Température : <input type="range" id="te" min="-30" max="150" value="20"> <b id="tv"></b> → état : <span class="res" id="ts"></span></p></div></div>
+
+<div class="card"><h2>4. Alimentation en eau d'un lave-linge</h2>
+<p>La cuve se remplit d'eau <b>jusqu'à ce que</b> le niveau atteigne le seuil haut NH.</p>
+<table style="max-width:460px"><tr><th>Variable</th><th>Description</th></tr><tr><td>capteurNiveau</td><td>nom du CAN qui mesure le niveau</td></tr><tr><td>n</td><td>valeur courante du niveau d'eau</td></tr><tr><td>NH</td><td>seuil de niveau haut</td></tr><tr><td>EV</td><td>commande de l'électrovanne</td></tr></table>
+<div class="q">Écris l'algorigramme et le pseudo-code.<textarea style="min-height:130px;font-family:monospace"></textarea>
+<details><summary style="cursor:pointer;color:var(--bleu2)">💡 Un indice</summary><p>Quelle structure répète une action jusqu'à ce qu'une condition soit vraie ? N'oublie pas de lire n à chaque tour, et de fermer l'électrovanne à la fin.</p></details></div></div>
+<p class="src">Source : TD « L'algorithmie » (PDF d'origine dans les Archives). Correction : voir le professeur.</p>
+<script>(function(){const t=document.getElementById('te');function f(){const v=+t.value;document.getElementById('tv').textContent=v+' °C';document.getElementById('ts').textContent=v<0?'🧊 glace':v<=100?'💧 liquide':'♨️ vapeur'}t.oninput=f;f()})();</script>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP7 Pilote TP32 : communiquer le cap sur le bus CAN</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 5 · 5_a · TP</div><h1>TP7 Pilote TP32 : communiquer le cap sur le bus CAN</h1><p>Bus CAN, signaux CANH/CANL, contenu des trames du réseau SimNet</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="info">📄 Garde les <a href="09_Ressources_bus_CAN.html">ressources du TP</a> ouvertes (cours CAN et relevé de trame).</div>
+<div class="card"><h2>Introduction</h2>
+<p>Le pilote automatique est fixé sur le banc de cockpit et à la barre (rotule). Il peut être relié aux instruments de bord : loch, girouette, anémomètre, compas électronique, GPS…</p>
+<p>Un <b>compas</b> mesure le cap. Si le bateau quitte son cap, le pilote commande le moteur pour faire bouger la tige reliée à la barre et ramener le bateau sur sa route.</p>
+<p>On étudie la fonction <b>COMMUNIQUER</b> : elle envoie l'ordre au moteur et transmet le <b>cap</b> sur le réseau <b>SimNet</b> (Navico/Simrad), un bus série dérivé du <b>bus CAN</b>. Un seul câble relie et alimente tous les appareils.</p></div>
+
+<div class="card"><h2>Partie 1 — Le bus CAN (≈ 35 min)</h2>
+<p>Le bus <b>CAN</b> (Controller Area Network) a été développé par <b>Bosch</b> au milieu des années 80 (norme ISO 11898) pour remplacer les lignes dédiées des voitures par un réseau série. Il permet d'échanger <b>2048 variables</b>, sur paire torsadée, infrarouge, radio ou fibre. Il détecte et corrige les erreurs dues aux parasites, et une seule prise (diagnostic) donne accès à toute l'électronique.</p>
+<ul><li>Débit jusqu'à <b>1 Mbit/s</b>.</li><li><b>Diffusion générale</b> : aucun destinataire n'est adressé ; chaque message a un <b>identificateur</b> et toutes les stations le reçoivent. Chacune garde ce qui la concerne.</li>
+<li>L'identificateur (11 bits en standard, 29 bits en étendu) fixe la <b>priorité</b> du message. Un message contient jusqu'à <b>8 octets</b> de données.</li></ul>
+<h3>L'arbitrage bit à bit</h3>
+<p>Si plusieurs stations émettent en même temps, elles comparent leur identificateur bit à bit. Le bus fonctionne en « <b>ET câblé</b> » : <b>0 écrase 1</b>. 0 = état <b>dominant</b>, 1 = état <b>récessif</b>. Une station qui émet un 1 mais lit un 0 a perdu : elle se tait et écoute.</p>
+<h3>🧪 Simule un arbitrage</h3>
+<table id="arb" style="font-family:monospace;text-align:center"></table><p id="arbt" style="text-align:center;font-weight:700"></p><div class="player"><button class="b" id="arbn">Bit suivant ▶</button><button class="b alt" id="arbr">↺</button></div>
+<div class="q"><b class="n">1</b>Quel est le mode de transmission des informations sur le bus ?<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Comment appelle-t-on l'état du bus quand il transmet un 0 logique ? un 1 logique ?<textarea></textarea></div></div>
+
+<div class="card"><h2>Partie 2 — Les signaux physiques (≈ 45 min)</h2>
+<p>Le câble SimNet a <b>deux paires torsadées</b> : l'alimentation (CAN 0 V et CAN +V = 12 V) et les données (<b>CAN H</b> et <b>CAN L</b>). La torsade limite les parasites.</p>
+<table><tr><th>Paramètre</th><th>CAN low speed</th><th>CAN high speed</th></tr><tr><td>Débit max</td><td>125 kbit/s</td><td>1 Mbit/s</td></tr><tr><td>Niveau dominant (0)</td><td>CAN H = 4 V · CAN L = 1 V</td><td>CAN H = 3,5 V · CAN L = 1,5 V (V<sub>H</sub> − V<sub>L</sub> = 2 V)</td></tr><tr><td>Niveau récessif (1)</td><td>CAN H = 1,75 V · CAN L = 3,25 V</td><td>CAN H = CAN L = 2,5 V (V<sub>H</sub> − V<sub>L</sub> = 0 V)</td></tr></table>
+<div class="q"><b class="n">3</b>Observe CAN L et CAN H à l'oscilloscope :
+<ul><li>débranche le <b>shunt courant moteur</b> et passe le pilote en mode <b>Auto</b> (bouton STBY AUTO, voyant rouge allumé) ;</li><li>branche l'USB de la maquette au PC et lance le logiciel d'analyse des trames ;</li><li>CAN L sur la voie 1, CAN H sur la voie 2 ; la sortie <b>synchro</b> de la maquette sur l'entrée de synchronisation externe ;</li><li>déclenchement sur front montant, mode normal ; base de temps ≈ <b>20 µs/div</b>, puis cale le début de la trame.</li></ul></div>
+<div class="q"><b class="n">4</b>Mesure les niveaux de CAN H et CAN L. Le bus est-il <b>low speed</b> ou <b>high speed</b> ?<textarea></textarea></div>
+<div class="info">Il n'y a que deux niveaux de tension : codage <b>NRZ</b>. De longues suites de 0 ou de 1 gêneraient la synchronisation : d'où les <b>bits de stuffing</b>.</div>
+<div class="q"><b class="n">5</b>Mesure la durée d'un bit et déduis-en le débit. Durée d'un bit = <input class="r" id="tb" style="width:70px"> µs → débit = <span class="res" id="db">—</span></div></div>
+
+<div class="card"><h2>Partie 3 — Le contenu des trames (≈ 55 min)</h2>
+<p>Deux formats : <b>standard</b> (identificateur 11 bits) et <b>étendu</b> (29 bits). SimNet utilise le format <b>étendu</b>. Une trame étendue :</p>
+<table style="font-size:.9rem"><tr><th>SOF</th><th>Arbitrage</th><th>Contrôle</th><th>Données</th><th>CRC</th><th>ACK</th><th>EOF</th></tr><tr><td>1 bit dominant</td><td>ID 11 bits + SRR + IDE + ID 18 bits + RTR</td><td>R1, R0 + 4 bits DLC (nombre d'octets)</td><td>0 à 8 octets</td><td>15 bits + délimiteur récessif</td><td>1 bit + délimiteur</td><td>7 bits récessifs</td></tr></table>
+<p><b>Stuffing</b> : après 5 bits identiques, on insère un bit de valeur opposée. Exemple : 00000<b>1</b>00111110111110 → <b>stuffing</b>.</p>
+<h3>🧪 Ajoute les bits de stuffing</h3>
+<p>Bits : <input class="r" id="sb" value="0000010011111011111" style="width:240px"> → <span id="so" style="font-family:monospace"></span></p>
+<div class="q"><b class="n">6</b>Repère le bit <b>SOF</b> de début de la première trame. Quel est son état ?<textarea></textarea></div>
+<div class="q"><b class="n">7</b>Délimite les bits du champ d'identification. Valeur de l'identificateur en binaire puis en hexadécimal :<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Augmente la base de temps et mesure la durée de la trame : <input class="r" style="width:90px"> µs</div>
+<div class="q"><b class="n">9–10</b>Lance <b>Analyse_trames</b>. Combien d'octets de données contient le message d'identifiant <b>09F11200h</b> ? <input class="r" data-a="8" style="width:60px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">11</b>Gamme des valeurs affichées par l'indicateur de cap <b>IS20</b>, et valeurs transmises dans les données (ordre : Data0 … Data7 ; le cap est en <b>Data1 (poids faibles)</b> et <b>Data2 (poids forts)</b> selon le relevé fourni). Sors le pilote de son support et fais-le tourner sur 360°.<textarea></textarea>
+<p>🧮 N<sub>cap</sub> (hexa) : <input class="r" id="nc" value="7B67" style="width:80px"> → <span class="res" id="ncd"></span> → cap ≈ N<sub>cap</sub> / 174 = <span class="res" id="cap"></span></p></div>
+<div class="q"><b class="n">12</b>🙋 Appelle le professeur. Repère le nord avec une boussole et oriente le pilote pour afficher le cap 0 sur l'IS20. Justifie la position du pilote. Puis : mode manuel (STBY), rebranche le shunt moteur, repasse en automatique et montre le rôle du pilote.<textarea></textarea></div></div>
+
+<div class="card"><h2>Partie 4 — Structure matérielle (≈ 20 min)</h2>
+<div class="q"><b class="n">13</b>Repère sur le schéma structurel du pilote TP32 le circuit <b>TJA1050</b> (interface entre le bus physique et le contrôleur CAN).<textarea></textarea></div>
+<div class="q"><b class="n">14</b>Quel composant gère le protocole CAN (contrôleur CAN) ?<textarea></textarea></div></div>
+<p class="src">Source : TP7 « Pilote TP32 : communiquer l'information cap sur le réseau SimNet » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+const S={'Station 1':'11010110101','Station 2':'11010010011','Station 3':'11010011100'};let k=0;
+function arb(){const t=document.getElementById('arb');let alive=Object.keys(S),bus='';let html='<tr><th></th>'+[...Array(11)].map((_,i)=>`<th>${10-i}</th>`).join('')+'</tr>';const lost={};
+ for(let i=0;i<k;i++){const vals=alive.map(n=>S[n][i]),b=vals.includes('0')?'0':'1';bus+=b;alive.forEach(n=>{if(S[n][i]!==b&&!lost[n])lost[n]=i});alive=alive.filter(n=>!(n in lost))}
+ Object.keys(S).forEach(n=>{html+=`<tr><th>${n}</th>`+[...S[n]].map((c,i)=>i>=k?'<td style="color:#ccc">?</td>':(n in lost&&i>lost[n])?'<td style="color:#ccc">–</td>':`<td style="${n in lost&&i===lost[n]?'background:#fbe4e6':''}">${c}</td>`).join('')+'</tr>'});
+ html+='<tr><th>Bus</th>'+[...bus].map(c=>`<td style="font-weight:700;background:#eef3f9">${c}</td>`).join('')+'<td></td>'.repeat(11-k)+'</tr>';t.innerHTML=html;
+ const r=Object.keys(S).filter(n=>!(n in lost));document.getElementById('arbt').textContent=k===11?`🏆 ${r[0]} gagne l'arbitrage (identificateur le plus petit = le plus prioritaire).`:Object.keys(lost).length?`${Object.keys(lost).join(', ')} a perdu : elle se tait et écoute.`:'Les 3 stations émettent en même temps…'}
+document.getElementById('arbn').onclick=()=>{if(k<11){k++;arb()}};document.getElementById('arbr').onclick=()=>{k=0;arb()};arb();
+const tb=document.getElementById('tb');tb.oninput=()=>{const v=parseFloat(tb.value.replace(',','.'));document.getElementById('db').textContent=v>0?(1000/v).toFixed(0)+' kbit/s':'—'};
+function st(){const b=(document.getElementById('sb').value.match(/[01]/g)||[]);let out='',run=0,last='';b.forEach(c=>{out+=c;run=c===last?run+1:1;last=c;if(run===5){const x=c==='0'?'1':'0';out+=`<b style="color:#a32a39">${x}</b>`;last=x;run=1}});document.getElementById('so').innerHTML=out}
+document.getElementById('sb').oninput=st;st();
+const nc=document.getElementById('nc');function cp(){const v=parseInt(nc.value,16);document.getElementById('ncd').textContent=isNaN(v)?'—':v+' en décimal';document.getElementById('cap').textContent=isNaN(v)?'—':(v/174).toFixed(0)+'°'}nc.oninput=cp;cp();
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq05" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

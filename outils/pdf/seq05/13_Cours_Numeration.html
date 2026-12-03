@@ -1,0 +1,32 @@
+<!-- Les systèmes de numération | Séquence 5 · 5_c · Synthèse | Décimal, binaire, hexadécimal : poids, changements de base -->
+<div class="card"><h2>1. Un système de numération</h2>
+<p>C'est la façon d'écrire les nombres. Il est défini par :</p><ul><li>un <b>alphabet</b> : les symboles (chiffres) utilisés ;</li><li>des <b>règles d'écriture</b>.</li></ul>
+<p>Aujourd'hui, on écrit les nombres en <b>juxtaposant</b> des chiffres : c'est la <b>position</b> d'un chiffre qui donne son <b>poids</b>. En décimal : unités, dizaines, centaines, milliers…</p>
+<p class="f">poids d'un chiffre = base<sup>rang</sup> &nbsp;&nbsp; (le rang commence à 0 à droite)</p>
+<p class="f">N = a<sub>n−1</sub>·B<sup>n−1</sup> + … + a<sub>2</sub>·B<sup>2</sup> + a<sub>1</sub>·B<sup>1</sup> + a<sub>0</sub>·B<sup>0</sup></p></div>
+<div class="card"><h2>2. Les bases utilisées en technologie</h2>
+<table><tr><th>Système</th><th>Base</th><th>Chiffres</th><th>Notations</th></tr><tr><td>Décimal</td><td>10</td><td>0 à 9</td><td>(N)<sub>10</sub>, (N)<sub>dec</sub>, N<sub>(10)</sub></td></tr><tr><td>Binaire</td><td>2</td><td>0 et 1</td><td>(N)<sub>2</sub>, (N)<sub>bin</sub>, 0bN, %N</td></tr><tr><td>Hexadécimal</td><td>16</td><td>0 à 9 puis A(10) à F(15)</td><td>(N)<sub>16</sub>, (N)<sub>hex</sub>, 0xN, $N, #N</td></tr></table></div>
+<div class="card"><h2>3. Les changements de base</h2>
+<h3>Base X → décimal : on additionne les poids</h3>
+<p>(1011)<sub>2</sub> = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 2 + 1 = <b>(11)<sub>10</sub></b></p>
+<p>(1A3)<sub>16</sub> = 1×16² + 10×16¹ + 3×16⁰ = 256 + 160 + 3 = <b>(419)<sub>10</sub></b></p>
+<h3>Décimal → base X : divisions successives</h3>
+<p>On divise par la base, on garde le <b>reste</b>, on recommence avec le quotient jusqu'à 0. On lit les restes <b>de bas en haut</b>. Exemples : (22)<sub>10</sub> = (10110)<sub>2</sub> ; (970)<sub>10</sub> = (3CA)<sub>16</sub>.</p>
+<h3>Base X → base Y : on passe par le décimal</h3>
+<p>(423)<sub>5</sub> = 4×25 + 2×5 + 3 = (113)<sub>10</sub> = (305)<sub>6</sub></p>
+<h3>Hexadécimal ↔ binaire : par paquets de 4</h3>
+<p>Chaque chiffre hexadécimal = <b>4 bits</b> (en partant de la droite) : (3CA)<sub>16</sub> = 0011 1100 1010.</p></div>
+<div class="card"><h2>🧮 Convertisseur pas à pas</h2>
+<p>Nombre <input class="r" id="nv" value="970" style="width:120px"> écrit en base <select class="r" id="nb" style="width:70px"><option>10</option><option>2</option><option>8</option><option>16</option></select> → convertir en base <select class="r" id="nt" style="width:70px"><option>2</option><option>8</option><option selected>16</option><option>10</option></select></p>
+<div id="nr" class="etxt"></div></div>
+<p class="src">Source : « Synthèse — les systèmes de numération » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const D='0123456789ABCDEF';function go(){const s=nv.value.trim().toUpperCase(),b=+nb.value,t=+nt.value,r=document.getElementById('nr');
+ if(!s||[...s].some(c=>D.indexOf(c)<0||D.indexOf(c)>=b)){r.innerHTML='Ce nombre ne s\'écrit pas en base '+b+'.';return}
+ const v=parseInt(s,b);let h='';if(b!==10){h+=`<b>1) Vers le décimal</b> : `+[...s].map((c,i)=>`${D.indexOf(c)}×${b}<sup>${s.length-1-i}</sup>`).join(' + ')+` = <b>${v}</b><br>`}
+ if(t===10){r.innerHTML=h+`Résultat : (${s})<sub>${b}</sub> = <b>(${v})<sub>10</sub></b>`;return}
+ let q=v,rows=[];if(q===0)rows.push([0,0,0]);while(q>0){rows.push([q,Math.floor(q/t),q%t]);q=Math.floor(q/t)}
+ h+=`<b>${b!==10?'2) ':''}Divisions successives par ${t}</b> :<table style="max-width:360px;margin:6px 0"><tr><th>nombre</th><th>÷ ${t} =</th><th>reste</th></tr>`+rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><b>${D[x[2]]}</b></td></tr>`).join('')+'</table>';
+ r.innerHTML=h+`On lit les restes de bas en haut : (${s})<sub>${b}</sub> = <b>(${v.toString(t).toUpperCase()})<sub>${t}</sub></b>`}
+['nv','nb','nt'].forEach(i=>document.getElementById(i).oninput=go);go()})();
+</script>

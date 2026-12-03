@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD Transmission de l'information : 5 systèmes réels</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 5 · 5_a · TD</div><h1>TD Transmission de l'information : 5 systèmes réels</h1><p>Robot tondeuse, laveur de lunettes, toit végétalisé, projecteur scénique, Tri'Ode</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<script>/* Petit traceur d'oscillogrammes partagé (inséré dans les pages par pdf2html.py quand la page utilise osc(...)) */
+function osc(id,o){const el=document.getElementById(id);if(!el)return;const W=o.w||440,H=o.h||(o.dy||8)*(W/(o.dx||10)),dx=o.dx||10,dy=o.dy||8,px=W/dx,py=H/dy,cy=o.cy!==undefined?o.cy:dy/2;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="${o.bg||'#0f2a1d'}"/>`;
+ for(let i=0;i<=dx;i++)s+=`<line x1="${i*px}" y1="0" x2="${i*px}" y2="${H}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ for(let j=0;j<=dy;j++)s+=`<line x1="0" y1="${j*py}" x2="${W}" y2="${j*py}" stroke="${o.grid||'#2f5d45'}" stroke-width="1"/>`;
+ s+=`<line x1="0" y1="${(dy-cy)*py}" x2="${W}" y2="${(dy-cy)*py}" stroke="#7fb89a" stroke-width="1.5"/>`;
+ (o.tr||[]).forEach(t=>{let p='';for(let k=0;k<=800;k++){const x=k/800*dx,y=t.f(x);p+=(p?'L':'M')+(x*px).toFixed(1)+','+((dy-cy-y)*py).toFixed(1)}
+  s+=`<path d="${p}" fill="none" stroke="${t.c}" stroke-width="2.5"/>`;if(t.l)s+=`<text x="${(t.lx||0.2)*px}" y="${(dy-cy-(t.ly||0))*py}" fill="${t.c}" font-size="13" font-weight="700">${t.l}</text>`});
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+function courbe(id,o){/* repère classique : o.pts (période), o.T, o.tmax, o.ymin, o.ymax, o.xl, o.yl, o.xt (graduations) */
+ const el=document.getElementById(id);if(!el)return;const W=o.w||300,H=o.h||190,L=36,B=H-28,R=W-10,T=12,X=t=>L+(R-L)*t/o.tmax,Y=v=>B-(B-T)*(v-o.ymin)/(o.ymax-o.ymin);
+ let s=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="#1d2733"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" stroke="#1d2733"/><text x="${R}" y="${Y(0)-5}" font-size="11" text-anchor="end">${o.xl||'t'}</text><text x="${L+4}" y="${T+8}" font-size="11">${o.yl||'u (V)'}</text>`;
+ (o.xt||[]).forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(0)-3}" y2="${Y(0)+3}" stroke="#1d2733"/><text x="${X(t)}" y="${Y(0)+14}" font-size="10" text-anchor="middle">${t}</text>`);
+ (o.yt||[]).forEach(v=>s+=`<line x1="${L-3}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${L-5}" y="${Y(v)+4}" font-size="10" text-anchor="end">${v}</text>`);
+ let p='';for(let k=0;k*o.T<o.tmax;k++)o.pts.forEach(([t,v])=>{const tt=t+k*o.T;if(tt<=o.tmax+1e-9)p+=(p?'L':'M')+X(tt).toFixed(1)+','+Y(v).toFixed(1)});
+ s+=`<path d="${p}" fill="none" stroke="${o.c||'#2f5d8f'}" stroke-width="2.5"/>`;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.innerHTML=s}
+</script>
+<div class="toc"><a href="#tondeuse">🌱 Robot tondeuse</a><a href="#lunettes">👓 Laveur de lunettes</a><a href="#toit">🌿 Toit végétalisé</a><a href="#projecteur">💡 Projecteur scénique</a><a href="#triode">🛵 Tri'Ode</a><a href="01_Cours_Transmission_donnees.html">📘 Le cours</a></div>
+<div class="info">Fais les TD donnés par le professeur. Écris ton calcul sur ta feuille, puis vérifie. Pour les trames, aide-toi du <a href="01_Cours_Transmission_donnees.html#syn">simulateur de trame du cours</a>.</div>
+
+<div class="card" id="tondeuse"><h2>🌱 TD Robot tondeuse Bosch Indego</h2>
+<p>Le robot tondeuse Bosch Indego 1200 Connect a une application connectée, un écran LCD et six boutons. Le <b>microcontrôleur</b> communique avec l'interface utilisateur par une liaison série <b>UART</b>. On étudie l'envoi du <b>taux de charge</b> de la batterie.</p>
+<p>Pour 25 %, la carte n'envoie pas le nombre 25 mais les codes <b>ASCII</b> du caractère « 2 » puis du caractère « 5 ». Exemples : « A » = 41<sub>(16)</sub>, « a » = 61<sub>(16)</sub>. Les chiffres « 0 » à « 9 » ont les codes 30<sub>(16)</sub> à 39<sub>(16)</sub>.</p>
+<div class="q"><b class="n">Q1</b>Code ASCII de « 2 » : <input class="r" data-a="32" style="width:60px">(16) = <input class="r" data-a="110010" style="width:110px">(2) · de « 5 » : <input class="r" data-a="35" style="width:60px">(16) = <input class="r" data-a="110101" style="width:110px">(2) <button class="b chk">Vérifier</button></div>
+<p>Paramètres de la liaison UART : <b>8 bits</b> de données, <b>1 bit de stop</b>, <b>1 bit de parité impaire</b>, <b>19 200 bauds</b>.</p>
+<div class="q"><b class="n">Q2</b>Complète la trame envoyée pour le caractère « 5 » (LSB envoyé en premier). Écris les 11 bits dans l'ordre d'envoi :
+<p>Start, b0…b7, parité, stop : <input class="r" data-a="01010110011" data-t="0" style="width:180px"> <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">Q3</b>Calcule la durée de transmission de la trame. <input class="r" data-a="0.573|573" data-t="0.01"> ms <button class="b chk">Vérifier</button></div></div>
+
+<div class="card" id="lunettes"><h2>👓 TD Robot laveur de lunettes BOBOPTIC</h2>
+<p>BOBOPTIC nettoie et stérilise automatiquement les lunettes. On paie avec une <b>carte à bande magnétique</b> (1 à 10 lavages, rechargeable). Objectif : vérifier que la lecture et le transfert des données de la carte prennent <b>moins de 50 ms</b>.</p>
+<p>Les cartes suivent la norme <b>ISO 7811</b> : 3 pistes. ISO 1 et ISO 3 : 210 bits par pouce (≈ 82 bits/cm) ; <b>ISO 2</b> : 75 bits par pouce (≈ 29 bits/cm). ISO 1 utilise un alphabet à 7 bits, ISO 2 et 3 un <b>alphabet à 5 bits</b>. Seule la piste <b>ISO 2</b> (40 caractères) est utilisée.</p>
+<table><tr><th>Fonction</th><th>Start</th><th>Type de carte</th><th>Nettoyages restants</th><th>Temps restant</th><th>Séparateur</th><th>ID de la ville</th><th>ID borne</th><th>End</th></tr>
+<tr><td>Nb de caractères</td><td>1</td><td>5</td><td>8</td><td>6</td><td>1</td><td>4</td><td>13</td><td>2</td></tr>
+<tr><td>Signification</td><td>;</td><td>87401 (1 nettoyage)<br>87402 (10 nettoyages)</td><td>entier positif</td><td>reste à déterminer</td><td>=</td><td>4109 (ville de Québec)<br>4006 (CES Las Vegas)</td><td>reste à déterminer</td><td>?&gt;</td></tr></table>
+
+<p style="font-family:monospace;font-size:1.02rem;background:#f7f9fc;padding:6px 10px;border-radius:8px">Carte A : <b>;87402000000054600000=41090001005406000?&gt;</b><br>Carte B : <b>;87401000000035000000=40060001005413000?&gt;</b></p>
+<div class="q"><b class="n">Q1</b>Pour chaque carte : type de carte, nombre de nettoyages restants, ID de la borne.
+<table><tr><th></th><th>Type (nettoyages)</th><th>Nettoyages restants</th><th>ID borne</th></tr><tr><th>Carte A</th><td><input class="r" data-a="10" style="width:60px"></td><td><input class="r" data-a="5" style="width:60px"></td><td><input class="r" style="width:170px"></td></tr><tr><th>Carte B</th><td><input class="r" data-a="1" style="width:60px"></td><td><input class="r" data-a="3" style="width:60px"></td><td><input class="r" style="width:170px"></td></tr></table><button class="b chk">Vérifier</button></div>
+<h3>Alphabet à 5 bits (piste ISO 2) — B5 = bit de parité</h3>
+<table style="max-width:420px;font-family:monospace;text-align:center"><tr><th>B5 B4 B3 B2 B1</th><th>Car.</th><th>Fonction</th></tr>
+<tr><td>1 0000</td><td>0</td><td>donnée</td></tr><tr><td>0 0001</td><td>1</td><td>donnée</td></tr><tr><td>0 0010</td><td>2</td><td>donnée</td></tr><tr><td>1 0011</td><td>3</td><td>donnée</td></tr><tr><td>0 0100</td><td>4</td><td>donnée</td></tr><tr><td>1 0101</td><td>5</td><td>donnée</td></tr><tr><td>1 0110</td><td>6</td><td>donnée</td></tr><tr><td>0 0111</td><td>7</td><td>donnée</td></tr><tr><td>0 1000</td><td>8</td><td>donnée</td></tr><tr><td>1 1001</td><td>9</td><td>donnée</td></tr>
+<tr><td>1 1010</td><td>:</td><td>contrôle</td></tr><tr><td>0 1011</td><td>;</td><td>Start Sentinel</td></tr><tr><td>1 1100</td><td>&lt;</td><td>contrôle</td></tr><tr><td>0 1101</td><td>=</td><td>Field Separator</td></tr><tr><td>0 1110</td><td>&gt;</td><td>contrôle</td></tr><tr><td>1 1111</td><td>?</td><td>End Sentinel</td></tr></table>
+<div class="q"><b class="n">Q2</b>L'ID de la ville de la carte A est <b>4109</b>. Traduis-le en binaire avec l'alphabet à 5 bits (4 groupes de 5 bits) :
+<p><input class="r" data-a="100" data-t="0" style="width:70px"> <input class="r" data-a="1" data-t="0" style="width:70px"> <input class="r" data-a="10000" data-t="0" style="width:70px"> <input class="r" data-a="11001" data-t="0" style="width:70px"> <button class="b chk">Vérifier</button></p></div>
+<p>Les données sont ensuite envoyées au microcontrôleur en <b>RS-232</b> : 1 bit de <b>start</b> (0), <b>8 bits</b> de données (LSB en premier), 1 bit de <b>stop</b> (1). Au repos, la ligne est à 1.</p>
+<div class="q"><b class="n">Q3</b>Dessine sur ta feuille le signal logique pour l'octet <b>1001 0000</b>. Ordre d'envoi (start, b0…b7, stop) : <input class="r" data-a="0000010011" data-t="0" style="width:150px"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q4</b>Les 40 caractères sont envoyés chacun sur 8 bits + start + stop. Nombre total de bits : <input class="r" data-a="400"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q5</b>Durée à <b>9 600 bit/s</b> : <input class="r" data-a="41.7|41.67" data-t="0.01"> ms. Conclus par rapport à l'exigence (50 ms). <button class="b chk">Vérifier</button><textarea></textarea></div></div>
+
+<div class="card" id="toit"><h2>🌿 TD Irrigation d'un toit végétalisé</h2>
+<p>La gare de Lausanne a un toit végétalisé, arrosé automatiquement selon les besoins des plantes. Des <b>sondes hygrométriques</b> mesurent le taux d'humidité du substrat. Une sonde se comporte comme une <b>résistance variable</b>, montée en série avec <b>R2 = 28,7 Ω</b> sous 5 V.</p>
+<table style="max-width:420px"><tr><th>i<sub>R2</sub> (mA)</th><th>État de la sonde</th><th>Taux d'humidité</th></tr><tr><td>0,2368</td><td>sèche</td><td>0 %</td></tr><tr><td>1,4000</td><td>mouillée</td><td>100 %</td></tr></table>
+<figure><svg id="hum"></svg><figcaption>Relevé d'une sonde : % d'humidité relative du substrat entre 20 h 20 et 21 h 20 (redessiné).</figcaption></figure>
+<div class="q"><b class="n">Q1</b>Taux d'humidité à <b>20 h 35</b> : <input class="r" data-a="1.5"> % <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q2</b>Tension V<sub>R2</sub> (loi d'Ohm V = R·i) : à 0 % <input class="r" data-a="6.8|6.796" data-t="0.01"> mV · à 100 % <input class="r" data-a="40.18|40.2" data-t="0.01"> mV <button class="b chk">Vérifier</button></div>
+<p>Dans chaque sonde, un <b>CAN</b> code V<sub>R2</sub> sur <b>13 bits</b> (12 bits de valeur + 1 bit de signe S, S = 0 si positif), avec une résolution de <b>15,625 µV</b> par bit. Le résultat est rangé dans le <b>« Current Register »</b> :</p>
+<table style="font-family:monospace;text-align:center;font-size:.9rem"><tr><th colspan="8">MSB — adresse 0E</th><th colspan="8">LSB — adresse 0F</th></tr><tr><td>S</td><td>2¹¹</td><td>2¹⁰</td><td>2⁹</td><td>2⁸</td><td>2⁷</td><td>2⁶</td><td>2⁵</td><td>2⁴</td><td>2³</td><td>2²</td><td>2¹</td><td>2⁰</td><td>X</td><td>X</td><td>X</td></tr></table>
+<div class="q"><b class="n">Q3</b>Tension maximale codable avec 12 bits : <input class="r" data-a="63.98|64" data-t="0.01"> mV. Le codage est-il adapté ? <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">Q4</b>Valeur mémorisée pour 100 % : N = <input class="r" data-a="2571|2572" data-t="0"> (en décimal). Complète le registre (16 cases) sur ta feuille. <button class="b chk">Vérifier</button></div></div>
+
+<div class="card" id="projecteur"><h2>💡 TD Communication du projecteur scénique (DMX512)</h2>
+<p>Un projecteur <b>lyre</b> crée des ambiances lumineuses de spectacle. Une dizaine de projecteurs sont commandés par un ordinateur sur un bus <b>DMX512</b>. Il faut vérifier que le bus peut : gérer assez d'appareils, exploiter leurs performances, et rafraîchir les ordres au moins à <b>20 Hz</b> (période 50 ms, limite de la persistance rétinienne).</p>
+<h3>Document technique 1 — message d'un projecteur (7 mots)</h3>
+<table><tr><th>Adresse</th><th>+0</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th><th>+5</th><th>+6</th></tr><tr><th>Fonction</th><td>PAN</td><td>TILT</td><td>Obturateur</td><td>Motif (gobo)</td><td>Couleur</td><td>libre</td><td>Gradateur</td></tr><tr><th>Format</th><td>8 bits</td><td>8 bits</td><td>8 bits</td><td>8 bits</td><td>8 bits</td><td>8 bits</td><td>8 bits</td></tr><tr><th>Plage</th><td>0° à 540°</td><td>0° à 270°</td><td>7 modes</td><td>16 modes</td><td>19 modes</td><td>réservé</td><td>0 à 100 %</td></tr></table>
+<h3>Document technique 2 — bus DMX512</h3>
+<ul><li>Liaison série <b>RS485</b>, vitesse fixe <b>250 kbit/s</b> ; topologie bus ; 1 maître (l'ordinateur) et des esclaves.</li><li>Trames périodiques : un <b>début de trame de 140 µs</b> puis jusqu'à <b>512 mots</b>.</li><li>Pas d'adresse transmise : chaque esclave lit les mots à <b>sa position</b> dans la trame (son adresse de configuration).</li><li>Chaque mot : 1 bit de <b>start</b>, <b>8 bits</b> de données (poids faible en premier), <b>2 bits de stop</b>, pas de parité.</li></ul>
+<p><b>Fig. 1</b> — la trame reçue : mot 15 (CH0), mot 16 (CH1, voir fig. 2), mot 17 (CH2) … mot 21 (CH6).</p>
+<figure><svg id="tilt"></svg><figcaption>Fig. 2 : chronogramme du mot 16 (TILT) — redessiné.</figcaption></figure>
+<div class="q"><b class="n">Q1</b>Nombre de projecteurs gérés par un bus DMX512 : <input class="r" data-a="73"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q2</b>Adresse de configuration du projecteur concerné par la trame : <input class="r" data-a="15"> <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q3</b>Valeur du mot 16 : <input class="r" style="width:60px">(16) = <input class="r" data-a="27" style="width:60px">(10) <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q4</b>Résolution de positionnement sur l'axe Tilt : <input class="r" data-a="1.059|1.055|1.06" data-t="0.01"> ° <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q5</b>Position angulaire si la valeur transmise vaut 200 : <input class="r" data-a="211.8|211" data-t="0.01"> ° <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q6</b>Durée d'un mot (start + data + stop) : <input class="r" data-a="44"> µs <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q7</b>Durée d'une trame complète (début + 512 mots) : <input class="r" data-a="22668|22.668" data-t="0.01"> µs <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">Q8</b>Conclus : le réseau répond-il au besoin ?<textarea></textarea></div></div>
+
+<div class="card" id="triode"><h2>🛵 TD Tri'Ode (extrait bac 2016)</h2>
+<p>Le Tri'Ode est un véhicule à 3 roues qui s'incline. Un <b>vérin hydraulique</b> double effet, avec deux électrovannes, bloque l'inclinaison pour éviter une chute :</p>
+<ul><li>à l'<b>arrêt</b> : les deux électrovannes sont fermées, le véhicule ne bascule pas ;</li><li>à <b>faible vitesse</b> (&lt; 8 km/h) : l'inclinaison est limitée à <b>5°</b> ;</li><li>si une <b>chute imminente</b> est détectée : blocage immédiat du vérin dans le sens du mouvement ;</li><li>à <b>haute vitesse</b> sans risque : la tige est libre.</li></ul>
+<p>Une <b>centrale inertielle</b> mesure l'accélération transverse avec <b>9 capteurs</b> (3 accéléromètres, 3 gyromètres, 3 magnétomètres). Sa trame contient : <b>1 octet</b> de début, <b>3 octets</b> d'identification, les <b>données</b> (4 octets par capteur), <b>1 octet</b> de contrôle (CS). Liaison <b>RS232</b> : 1 start, 8 données, 1 parité, 1 stop ; <b>19 200 bit/s</b>.</p>
+<div class="q"><b class="n">Q8</b>Temps pour transmettre une trame complète :
+<p>octets de données = <input class="r" data-a="36" style="width:60px"> · octets de la trame = <input class="r" data-a="41" style="width:60px"> · bits transmis = <input class="r" data-a="451" style="width:70px"> · durée = <input class="r" data-a="23.5|24" data-t="0.03" style="width:70px"> ms <button class="b chk">Vérifier</button></p></div>
+<div class="q"><b class="n">Q9</b>Les électrovannes réagissent en <b>45 ms</b> (le reste est négligeable). Temps de réaction du système : <input class="r" data-a="69|68.5" data-t="0.02"> ms. Le cahier des charges impose un blocage en moins de <b>300 ms</b> : conclus. <button class="b chk">Vérifier</button><textarea></textarea></div>
+<div class="q"><b class="n">Q10</b>Mouvement de la tige du vérin quand le véhicule bascule :
+<table><tr><td>de la verticale vers la <b>droite</b></td><td><select class="r" data-s="sortie" style="width:110px"><option>—</option><option value="sortie">sortie de tige</option><option value="rentree">rentrée de tige</option></select></td></tr><tr><td>de la verticale vers la <b>gauche</b></td><td><select class="r" data-s="rentree" style="width:110px"><option>—</option><option value="sortie">sortie de tige</option><option value="rentree">rentrée de tige</option></select></td></tr></table></div></div>
+<p class="src">Sources : TD « Robot tondeuse Bosch », « Robot laveur de lunettes », « Toit végétalisé », « Communication du projecteur scénique », « Tri'Ode » (PDF d'origine dans les Archives). Le chronogramme du mot TILT et le relevé d'humidité ont été redessinés.</p>
+<script>
+(function(){
+courbe('hum',{pts:[[0,1.4],[11,1.4],[11,1.5],[22,1.5],[22,1.4],[26,1.4],[26,1.6],[30,1.6],[30,1.5],[35,1.5],[35,1.6],[40,1.6],[40,1.3],[45,1.3],[45,1.5],[50,1.5],[50,1.6],[55,1.6],[55,1.7],[60,1.7]],T:1000,tmax:60,ymin:1.2,ymax:1.8,yt:[1.2,1.4,1.6,1.8],xt:[10,20,30,40,50,60],xl:'min après 20 h 20',yl:'humidité (%)',w:460,h:200});
+const bits=[['start',0],['D0',1],['D1',1],['D2',0],['D3',1],['D4',1],['D5',0],['D6',0],['D7',0],['stop',1],['stop',1]];
+courbe('tilt',{pts:[[0,1],[1,1],...bits.flatMap(([t,v],i)=>[[i+1,v],[i+2,v]]),[13,1]],T:100,tmax:13,ymin:-0.4,ymax:1.4,yt:[0,1],xt:[],xl:'t',yl:'niveau',w:520,h:150});
+const g=document.getElementById('tilt'),L=36,R=510,X=t=>L+(R-L)*t/13;bits.forEach(([t,v],i)=>g.insertAdjacentHTML('beforeend',`<text x="${X(i+1.5)}" y="140" font-size="10" text-anchor="middle">${t}</text>`));
+document.querySelectorAll('select[data-s]').forEach(s=>s.onchange=()=>{s.style.background=s.value===s.dataset.s?'#e5f5ea':'#fbe4e6'});
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq05" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

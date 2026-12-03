@@ -1,0 +1,22 @@
+<!-- TD Numération et codage de l'information | Séquence 5 · 5_c · TD | Décimal, binaire, octal, hexadécimal -->
+<div class="info">📘 Aide : <a href="13_Cours_Numeration.html">le cours sur la numération</a>. Fais les calculs sur ta feuille (divisions, puissances), puis vérifie. Le convertisseur du cours sert seulement à vérifier à la fin !</div>
+<div class="card"><h2>1. Complète le tableau</h2>
+<table id="t1" style="text-align:center"><tr><th>Décimal</th><th>Binaire (4 bits)</th><th>Hexadécimal</th><th>Octal</th></tr></table><button class="b chk">Vérifier</button>
+<p style="font-size:.85rem;color:var(--gris)">Pour l'hexadécimal, écris les lettres A à F en majuscules ou en minuscules.</p></div>
+<div class="card"><h2>2. Décompose en puissances de 2</h2>
+<div class="q">N1 = (11011)<sub>2</sub> = <input class="r" style="width:260px" placeholder="1×2⁴ + …"> = <input class="r" data-a="27">(10) <button class="b chk">Vérifier</button></div></div>
+<div class="card"><h2>3. Vérifie que (101 111 110)<sub>2</sub> = (382)<sub>10</sub></h2><div class="q"><textarea placeholder="Mon calcul…"></textarea></div></div>
+<div class="card"><h2>4. Valeur décimale</h2><div class="q">N1 = (FFE)<sub>16</sub> = <input class="r" data-a="4094"> · N2 = (A3C)<sub>16</sub> = <input class="r" data-a="2620"> <button class="b chk">Vérifier</button></div></div>
+<div class="card"><h2>5. Valeur binaire</h2><div class="q">N1 = (74)<sub>8</sub> = <input class="r" data-a="111100" data-t="0" style="width:150px"> · N2 = (44)<sub>8</sub> = <input class="r" data-a="100100" data-t="0" style="width:150px"><br>N3 = (FFE)<sub>16</sub> = <input class="r" data-a="111111111110" data-t="0" style="width:180px"> · N4 = (A3C)<sub>16</sub> = <input class="r" data-a="101000111100" data-t="0" style="width:180px"> <button class="b chk">Vérifier</button>
+<div style="font-size:.9rem;color:var(--gris)">💡 Octal → binaire : chaque chiffre octal = 3 bits. Hexadécimal → binaire : chaque chiffre = 4 bits.</div></div></div>
+<div class="card"><h2>6. En base 8 (divisions successives)</h2><div class="q">(295)<sub>10</sub> = <input class="r" data-a="447" data-t="0">(8) · (82)<sub>10</sub> = <input class="r" data-a="122" data-t="0">(8) <button class="b chk">Vérifier</button></div></div>
+<div class="card"><h2>7. En base 16 (divisions successives)</h2><div class="q">(250)<sub>10</sub> = <input class="r hex" data-h="FA" style="width:70px">(16) · (117)<sub>10</sub> = <input class="r hex" data-h="75" style="width:70px">(16) <button class="b" id="hx">Vérifier</button> <span id="hxr" style="font-weight:700"></span></div></div>
+<p class="src">Source : TD « Numération et codage de l'information » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const t=document.getElementById('t1');for(let n=0;n<=16;n++){const b=n.toString(2).padStart(4,'0'),h=n.toString(16).toUpperCase(),o=n.toString(8);const giv=[0,10,15,16].includes(n);
+ t.insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td>${giv?b:`<input class="r" data-a="${b}" data-t="0" style="width:70px">`}</td><td>${giv?h:`<input class="r hx1" data-hx="${h}" style="width:50px">`}</td><td>${giv?o:`<input class="r" data-a="${o}" data-t="0" style="width:50px">`}</td></tr>`)}
+/* hexa : on compare en texte */
+const chk=(i,v)=>{const ok=i.value.trim().toUpperCase().replace(/^0+(?=.)/,'')===v;i.style.background=ok?'#e5f5ea':'#fbe4e6';return ok};
+t.parentElement.querySelector('button.chk').addEventListener('click',()=>setTimeout(()=>{t.querySelectorAll('input.hx1').forEach(i=>chk(i,i.dataset.hx))},10));
+document.getElementById('hx').onclick=()=>{const r=[...document.querySelectorAll('input.hex')].map(i=>chk(i,i.dataset.h)),e=document.getElementById('hxr');e.textContent=r.every(Boolean)?'✅ Bravo !':'❌ À revoir';e.style.color=r.every(Boolean)?'#1f7a3d':'#a32a39'}})();
+</script>

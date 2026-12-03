@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ressources TP7 : le bus de terrain CAN</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 5 · 5_a · Document ressource</div><h1>Ressources TP7 : le bus de terrain CAN</h1><p>Présentation, arbitrage, signaux, trame standard, relevé d'une trame du pilote TP32</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#pres">1. Présentation</a><a href="#arb">2. Arbitrage</a><a href="#sig">3. Signaux</a><a href="#trame">4. Trame standard</a><a href="#releve">5. Relevé du pilote</a><a href="08_TP_Pilote_bus_CAN.html">↩ Le TP</a></div><br>
+<div class="card" id="pres"><h2>1. Présentation</h2>
+<p>Le CAN est lancé en 1990 pour l'automobile : en 2005, une voiture compte une centaine de microcontrôleurs. Un bus série évite 2 km de câbles (100 kg de cuivre). Dans une voiture, il y a souvent <b>3 bus CAN</b> :</p>
+<ul><li>un bus <b>très rapide</b> pour la sécurité (freinage, ABS, chocs, airbags) ;</li><li>un bus <b>moyen</b> pour le moteur ;</li><li>un bus <b>lent</b> pour les accessoires (lampes, petits moteurs, boutons).</li></ul>
+<p>Deux versions : <b>CAN 2.0A</b> (standard, identificateur <b>11 bits</b>) et <b>CAN 2.0B</b> (étendu, <b>29 bits</b>). Deux débits : <b>low speed</b> (125 kbit/s max) et <b>high speed</b> (1 Mbit/s max).</p></div>
+<div class="card" id="arb"><h2>2. L'arbitrage bit à bit</h2>
+<p>Les stations qui émettent en même temps comparent leur identificateur bit à bit. Câblage en « <b>ET câblé</b> » : <b>0 écrase 1</b>. 0 = <b>dominant</b>, 1 = <b>récessif</b>. Dès qu'une station émet un bit récessif et lit un bit dominant, elle a perdu : elle arrête d'émettre et devient réceptrice. Elle réessaiera quand le bus sera libre.</p></div>
+<div class="card" id="sig"><h2>3. Les signaux</h2>
+<p>Paire différentielle : <b>CAN L</b> et <b>CAN H</b>. Deux niveaux de tension seulement : codage <b>NRZ</b>. Les niveaux dépendent du type low speed ou high speed (voir le tableau du TP).</p></div>
+<div class="card" id="trame"><h2>4. La trame au format standard</h2>
+<table><tr><th>Champ</th><th>Taille</th><th>Rôle</th></tr>
+<tr><td>SOF</td><td>1 bit dominant</td><td>début de trame</td></tr><tr><td>Identificateur</td><td>11 bits</td><td>identifie le message et fixe sa priorité</td></tr><tr><td>RTR</td><td>1 bit</td><td>trame de données ou demande de message</td></tr><tr><td>IDE</td><td>1 bit</td><td>format standard (dominant) ou étendu (récessif)</td></tr><tr><td>r0</td><td>1 bit</td><td>réservé</td></tr><tr><td>DLC</td><td>4 bits</td><td>nombre d'octets de données</td></tr><tr><td>Données</td><td>0 à 8 octets</td><td>le message</td></tr><tr><td>CRC</td><td>15 bits + délimiteur</td><td>recalculé à la réception : s'il diffère, erreur CRC</td></tr><tr><td>ACK</td><td>1 bit + délimiteur</td><td>envoyé récessif ; les récepteurs qui ont bien reçu le forcent à dominant</td></tr><tr><td>EOF</td><td>7 bits récessifs</td><td>fin de trame</td></tr></table>
+<p><b>Bits de stuffing</b> : après 5 bits consécutifs identiques, on insère un bit complémentaire pour garder la synchronisation.</p></div>
+<div class="card" id="releve"><h2>5. Relevé d'une trame émise par le pilote TP32 (cap 181°)</h2>
+<p>Mesures avec un oscilloscope sur PC Velleman PCS500 (échantillonnage 6,25 MS/s, calibre 20 µs). Les bits de stuffing sont en <b style="color:#a32a39">rouge</b>.</p>
+<table style="font-family:monospace;font-size:.88rem"><tr><th>Champ</th><th>Bits relevés</th><th>Valeur</th></tr>
+<tr><td>SOF</td><td>0</td><td>début de trame</td></tr>
+<tr><td>Arbitrage + contrôle</td><td>0 1001 1111 0 00 11 01 0001 0010 0000 1 0000 0 1 00 1000</td><td>ID = <b>09F11200</b>h, DLC = 8</td></tr>
+<tr><td>Données (8 octets)</td><td>Data0 = FF · Data1 = 67 · Data2 = 7B · … (suite sur le document papier)</td><td>N<sub>cap</sub> = <b>7B67</b>h</td></tr>
+<tr><td>CRC</td><td>000101101011000</td><td>15 bits</td></tr><tr><td>Délimiteurs</td><td>1 (CRC) · 0 (ACK) · 1 (délimiteur ACK)</td><td></td></tr><tr><td>EOF</td><td>1111111</td><td>fin de trame, puis bus libre</td></tr></table>
+<p class="f">N<sub>cap</sub> = 7B67h = 31 599 &nbsp;→&nbsp; CAP ≈ N<sub>cap</sub> / 174 = 31 599 / 174 ≈ <b>181°</b></p>
+<div class="info">Le stuffing ne s'applique pas au délimiteur de CRC, au champ ACK ni à la fin de trame. Le CRC est calculé sur SOF, arbitrage, contrôle et données.</div></div>
+<p class="src">Sources : « Ressources TP7 — le bus de terrain CAN » et « Relevé de trame CAN sur pilote TP32 » (PDF d'origine dans les Archives). Les chronogrammes ne sont pas reproduits : utilise le document papier pour les détails.</p>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq05" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

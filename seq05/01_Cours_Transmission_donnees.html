@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmission des données et bus de communication</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 5 · 5_a · Apports de connaissances</div><h1>Transmission des données et bus de communication</h1><p>Codages NRZ, NRZI, Manchester, débit, modes de transmission, bus USB, CAN, KNX, I2C, SPI</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#gen">1. Généralités</a><a href="#cod">2. Codages</a><a href="#deb">3. Débit</a><a href="#mod">4. Modes</a><a href="#syn">5. Synchrone / asynchrone</a><a href="#par">6. Parité</a><a href="#bus">7. Les bus</a></div><br>
+<div class="card" id="gen"><h2>1. Généralités</h2>
+<p>Dans une chaîne d'information, il faut <b>communiquer</b> les informations d'une fonction à l'autre (acquérir → traiter → restituer…). On utilise de plus en plus des <b>bus</b> : moins de liaisons, configuration souple, détection des erreurs de transmission.</p>
+<ul><li>Un <b>port</b> (ou nœud) est un point de connexion.</li><li>Un <b>bus</b> regroupe plusieurs fils et se définit par son <b>protocole</b> (ses règles de communication).</li></ul>
+<p>Pour transmettre, il faut d'abord choisir le <b>codage</b> de l'information (son, texte, image…), analogique ou numérique.</p></div>
+
+<div class="card" id="cod"><h2>2. Les codages numériques</h2>
+<table><tr><th>Codage</th><th>Règle</th><th>Exemple d'utilisation</th></tr>
+<tr><td><b>NRZ</b> (Non Return to Zero)</td><td>1 → +V, 0 → −V : le niveau ne revient pas à zéro</td><td>bus CAN, liaison RS232</td></tr>
+<tr><td><b>NRZI</b> (NRZ inversé)</td><td>le signal <b>change d'état</b> quand le bit vaut <b>0</b>, ne change pas pour un 1</td><td>USB</td></tr>
+<tr><td><b>Manchester</b></td><td>OU exclusif entre l'horloge et les données : il y a toujours une <b>transition au milieu</b> de chaque bit (jamais de signal continu)</td><td>Ethernet 10 Mbit/s</td></tr></table>
+<h3>🧪 Code ta propre séquence</h3>
+<p>Bits : <input class="r" id="sq" value="00101101" style="width:160px"> <span style="font-size:.9rem;color:var(--gris)">(0 et 1 seulement)</span></p>
+<figure><svg id="cg" viewBox="0 0 640 330" width="640"></svg><figcaption>Convention Manchester utilisée ici : 1 = front descendant au milieu du bit, 0 = front montant. Certains livres utilisent l'inverse : vérifie la convention de ton cours.</figcaption></figure></div>
+
+<div class="card" id="deb"><h2>3. Rapidité : bauds et bits/s</h2>
+<ul><li><b>Bauds</b> : nombre de <b>symboles</b> transmis par seconde. Un symbole peut représenter plusieurs bits.</li><li><b>Bits/s</b> : nombre de <b>bits</b> transmis par seconde.</li></ul>
+<p>Exemple : avec 4 niveaux de tension (V1 à V4), un symbole représente <b>2 bits</b> (00, 01, 10, 11). À 2 symboles par seconde : <b>2 bauds</b> mais <b>4 bits/s</b>.</p>
+<p class="f">débit (bit/s) = rapidité (bauds) × nombre de bits par symbole</p></div>
+
+<div class="card" id="mod"><h2>4. Les modes de transmission</h2>
+<table><tr><th>Mode</th><th>Sens des données</th><th>Exemple</th></tr><tr><td><b>Simplex</b></td><td>un seul sens (émetteur → récepteur)</td><td>ordinateur → imprimante, souris → ordinateur, radio</td></tr><tr><td><b>Half-duplex</b></td><td>les 2 sens, mais <b>pas en même temps</b></td><td>talkie-walkie</td></tr><tr><td><b>Full-duplex</b></td><td>les 2 sens <b>en même temps</b></td><td>téléphone</td></tr></table>
+<h3>Série ou parallèle ?</h3>
+<table><tr><th>Parallèle</th><th>Série</th></tr><tr><td>8 bits envoyés en même temps sur 8 fils : <b>rapide</b><br>mais perturbations entre fils proches à haut débit, et beaucoup de fils</td><td>les bits sont envoyés <b>un par un</b> : plus lent<br>mais va <b>loin</b> et c'est universel : c'est le plus utilisé</td></tr></table></div>
+
+<div class="card" id="syn"><h2>5. Synchrone ou asynchrone ?</h2>
+<p>En série, un seul fil transporte l'information : l'émetteur et le récepteur doivent être <b>synchronisés</b>.</p>
+<ul><li><b>Synchrone</b> : les octets sont envoyés en continu ; émetteur et récepteur partagent la <b>même horloge</b>.</li>
+<li><b>Asynchrone</b> : les octets partent n'importe quand. Le récepteur a sa propre horloge (proche de celle de l'émetteur). Il détecte le début d'un octet grâce au <b>bit de start</b> (0), et la fin grâce au <b>bit de stop</b> (1). Sûr, mais un peu lent.</li></ul>
+<h3>🧪 Trame asynchrone (RS232 / UART)</h3>
+<p>Octet : <input class="r" id="oc" value="00110101" style="width:120px"> · parité <select class="r" id="pa" style="width:110px"><option value="n">aucune</option><option value="p">paire</option><option value="i">impaire</option></select> · bits de stop <select class="r" id="st" style="width:60px"><option>1</option><option>2</option></select> · vitesse <input class="r" id="vb" value="9600" style="width:80px"> bauds</p>
+<figure><svg id="tr" viewBox="0 0 640 150" width="640"></svg></figure><p id="trt" style="text-align:center"></p>
+<div class="info">⚠️ Le bit de <b>poids faible</b> (LSB, b0) est envoyé <b>en premier</b>. Au repos, la ligne est à 1.</div></div>
+
+<div class="card" id="par"><h2>6. Détecter les erreurs : la parité</h2>
+<p>Un <b>bit de parité</b> est ajouté pour repérer une erreur de transmission :</p>
+<ul><li><b>parité paire</b> : le nombre total de bits à 1 (données + parité) est <b>pair</b> ;</li><li><b>parité impaire</b> : ce nombre est <b>impair</b>.</li></ul></div>
+
+<div class="card" id="bus"><h2>7. Les principaux bus</h2>
+<table><tr><th>Bus</th><th>Où ?</th><th>À retenir</th></tr>
+<tr><td><b>USB</b> (Universal Serial Bus)</td><td>brancher des appareils sur un ordinateur</td><td>1996 (Intel, Microsoft…) ; série car câble moins cher et horloge plus rapide qu'en parallèle</td></tr>
+<tr><td><b>Ethernet</b></td><td>relier des ordinateurs</td><td>réseaux locaux</td></tr>
+<tr><td><b>CAN</b> (Controller Area Network)</td><td>automobile, engins, médical…</td><td>créé par <b>Bosch</b> (années 80, normalisé dès 1983) pour réduire le câblage (2000 m et 1800 connexions dans une voiture en 1995)</td></tr>
+<tr><td><b>KNX</b></td><td>bâtiment, domotique</td><td>2002 ; seul standard ouvert mondial (éclairage, stores, chauffage, alarmes…)</td></tr>
+<tr><td><b>I2C</b> (Inter Integrated Circuit)</td><td>entre circuits intégrés d'un appareil</td><td>Philips, années 80 ; série <b>half-duplex</b>, <b>synchrone</b>, multi-maître, 2 fils → <a href="07_Cours_Bus_I2C.html">cours I2C</a></td></tr>
+<tr><td><b>SPI</b> (Serial Peripheral Interface)</td><td>flux de données entre circuits</td><td>Motorola ; maître-esclave, <b>full-duplex</b>, synchrone, jusqu'à 20 Mbit/s ; plus de fils que I2C</td></tr></table></div>
+<p class="src">Source : « Apports de connaissances — transmission des données, bus de communication » (PDF d'origine dans les Archives).</p>
+<script>
+(function(){
+function draw(){const b=(sq.value.match(/[01]/g)||[]).slice(0,16);const n=b.length,W=640,L=90,w=(W-L-10)/Math.max(n,1);let s='';
+ const rows=[['Données',50],['NRZ',130],['NRZI',210],['Manchester',290]];
+ for(let i=0;i<=n;i++)s+=`<line x1="${L+i*w}" y1="15" x2="${L+i*w}" y2="320" stroke="#eef2f6"/>`;
+ b.forEach((x,i)=>s+=`<text x="${L+i*w+w/2}" y="30" font-size="14" font-weight="700" text-anchor="middle" fill="#1d2733">${x}</text>`);
+ rows.forEach(([t,y])=>s+=`<text x="8" y="${y+5}" font-size="13" font-weight="700" fill="#2f5d8f">${t}</text><line x1="${L}" y1="${y}" x2="${W}" y2="${y}" stroke="#dfe5ec" stroke-dasharray="3 3"/>`);
+ const H=22,path=(y0,lv)=>{let p='';lv.forEach(([x,v],k)=>{const Y=y0-(v?H:-H);p+=(k?'L'+x+','+(p.split(',').pop())+'':'M'+x+','+Y)+'L'+x+','+Y});return p};
+ let p1='',p2='',p3='',lvl=1,prev;
+ b.forEach((x,i)=>{const x0=L+i*w,x1=x0+w;const v=x==='1';const y=130-(v?H:-H);p1+=(i?`L${x0},${y}`:`M${x0},${y}`)+`L${x1},${y}`;
+  if(x==='0')lvl=1-lvl;const y2=210-(lvl?H:-H);p2+=(i?`L${x0},${y2}`:`M${x0},${y2}`)+`L${x1},${y2}`;
+  const a=v?1:0,b2=v?0:1,ya=290-(a?H:-H),yb=290-(b2?H:-H);p3+=(i?`L${x0},${ya}`:`M${x0},${ya}`)+`L${x0+w/2},${ya}L${x0+w/2},${yb}L${x1},${yb}`});
+ s+=`<path d="${p1}" fill="none" stroke="#e8913a" stroke-width="2.5"/><path d="${p2}" fill="none" stroke="#1f7a3d" stroke-width="2.5"/><path d="${p3}" fill="none" stroke="#a32a39" stroke-width="2.5"/>`;
+ document.getElementById('cg').innerHTML=s}
+sq.oninput=draw;draw();
+function trame(){const o=(oc.value.match(/[01]/g)||[]).join('').padStart(8,'0').slice(-8),d=[...o].reverse(),ones=d.filter(x=>x==='1').length;
+ let bits=[['S',0]];d.forEach((x,i)=>bits.push(['b'+i,+x]));if(pa.value!=='n')bits.push(['P',pa.value==='p'?ones%2:1-ones%2]);for(let i=0;i<+st.value;i++)bits.push(['Stop',1]);
+ const W=640,L=40,w=(W-L-40)/(bits.length+2);let s=`<text x="4" y="75" font-size="11">ligne</text>`,p=`M${L},45L${L+w},45`;
+ bits.forEach(([t,v],i)=>{const x0=L+(i+1)*w,y=v?45:95;p+=`L${x0},${y}L${x0+w},${y}`;s+=`<text x="${x0+w/2}" y="120" font-size="11" text-anchor="middle" fill="${t==='S'?'#a32a39':t==='P'?'#5f2f9a':t==='Stop'?'#1f7a3d':'#1d2733'}">${t}</text><text x="${x0+w/2}" y="138" font-size="12" font-weight="700" text-anchor="middle">${v}</text><line x1="${x0}" y1="30" x2="${x0}" y2="105" stroke="#eef2f6"/>`});
+ const xe=L+(bits.length+1)*w;p+=`L${xe},45L${xe+w},45`;s+=`<path d="${p}" fill="none" stroke="#2f5d8f" stroke-width="2.5"/>`;tr.innerHTML=s;
+ const V=parseFloat(vb.value.replace(',','.')),N=bits.length;trt.innerHTML=`${N} bits transmis → durée = ${N} / ${V} = <b>${isFinite(N/V)?(N/V*1e3).toFixed(3).replace('.',','):'—'} ms</b>`}
+['oc','pa','st','vb'].forEach(i=>document.getElementById(i).oninput=trame);trame();
+})();
+</script>
+
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq05" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

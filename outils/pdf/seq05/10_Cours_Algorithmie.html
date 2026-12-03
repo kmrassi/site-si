@@ -1,0 +1,48 @@
+<!-- L'algorithmie | Séquence 5 · 5_b · Apports de connaissances | Algorithme, algorigramme, pseudo-code, structures de base, Python et Arduino -->
+<style>.alg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.alg>div{background:var(--clair);border-radius:10px;padding:8px 10px}.alg pre{margin:4px 0;font-size:.85rem;white-space:pre-wrap;background:#fff;border-radius:6px;padding:6px 8px}.alg h4{margin:0 0 4px;font-size:.9rem;color:var(--bleu2)}</style>
+<div class="toc"><a href="#def">1. Définitions</a><a href="#chaine">2. Chaîne de développement</a><a href="#orga">3. Organisation</a><a href="#struct">4. Les structures</a><a href="#sym">5. Symboles</a><a href="11_TD_Algorithmie.html">✏️ Le TD</a></div><br>
+<div class="card" id="def"><h2>1. Définitions</h2>
+<table><tr><th>Mot</th><th>Définition</th></tr>
+<tr><td><b>Algorithme</b></td><td>suite <b>ordonnée</b> d'instructions qui indique comment résoudre une série de problèmes du même type</td></tr>
+<tr><td><b>Algorigramme</b></td><td>représentation <b>graphique</b> normalisée d'un algorithme</td></tr>
+<tr><td><b>Pseudo-code</b></td><td>écriture <b>textuelle</b> conventionnelle d'un algorithme</td></tr>
+<tr><td><b>Programme</b></td><td>suite d'instructions écrites dans un <b>langage informatique</b> que la machine sait décoder</td></tr>
+<tr><td><b>Langage de programmation</b></td><td>langage qui permet à un humain d'écrire un <b>code source</b> analysé par l'ordinateur</td></tr></table>
+<p>Un processeur ne « comprend » pas le langage humain : il ne traite que des suites de <b>0 et de 1</b>. Programmer, c'est lui expliquer en détail ce qu'il doit faire.</p></div>
+<div class="card" id="chaine"><h2>2. La chaîne de développement</h2>
+<figure><svg viewBox="0 0 680 90" width="680" font-size="11" text-anchor="middle"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#1d2733"/></marker></defs>
+<g fill="#e2ecfa" stroke="#1f4f8f"><rect x="5" y="20" width="110" height="46" rx="6"/><rect x="140" y="20" width="110" height="46" rx="6"/><rect x="275" y="20" width="120" height="46" rx="6"/><rect x="420" y="20" width="120" height="46" rx="6"/><rect x="565" y="20" width="110" height="46" rx="6" fill="#e5f5ea" stroke="#1f7a3d"/></g>
+<text x="60" y="40">Réaliser</text><text x="60" y="55">l'algorithme</text><text x="195" y="40">Programmation</text><text x="195" y="55">(langage haut niveau)</text><text x="335" y="40">Compilation</text><text x="335" y="55">(assembleur, bas niveau)</text><text x="480" y="40">Assemblage</text><text x="480" y="55">(langage machine, binaire)</text><text x="620" y="40">Processeur</text><text x="620" y="55">cible</text>
+<path d="M115 43H140M250 43H275M395 43H420M540 43H565" stroke="#1d2733" stroke-width="2" marker-end="url(#a)"/></svg></figure></div>
+<div class="card" id="orga"><h2>3. L'organisation d'un algorithme</h2>
+<ol><li><b>L'entête</b> : le nom de l'algorithme, ce qu'il fait, les données utilisées.</li><li><b>La partie déclarative</b> : les « objets » utilisés : <b>constantes</b> et <b>variables</b>.</li><li><b>La partie exécutive</b> (le corps) : les actions, entre <b>DEBUT</b> et <b>FIN</b>.</li></ol>
+<div class="info">💬 N'oublie pas de <b>commenter</b> ton programme pour qu'il soit facile à relire !</div></div>
+<div class="card" id="struct"><h2>4. Les structures de base</h2>
+<p>Choisis une structure :</p><div class="player" id="sb"></div>
+<div class="alg" id="sv"></div><div class="etxt" id="se"></div>
+<h3>🧪 Tester une boucle</h3>
+<p>Différence entre <b>TANT QUE</b> et <b>RÉPÉTER</b> : n = <input class="r" id="tn" value="5" style="width:50px">, condition « n &lt; 3 »</p><p id="tr"></p></div>
+<div class="card" id="sym"><h2>5. Les symboles de l'algorigramme</h2>
+<figure><svg viewBox="0 0 640 120" width="640" font-size="12" text-anchor="middle">
+<rect x="10" y="40" width="110" height="40" rx="20" fill="#e2ecfa" stroke="#1d2733"/><text x="65" y="65">Début / Fin</text>
+<rect x="145" y="40" width="110" height="40" fill="#fff" stroke="#1d2733"/><text x="200" y="65">Action</text>
+<polygon points="335,30 400,60 335,90 270,60" fill="#fdeedd" stroke="#1d2733"/><text x="335" y="64">Test ?</text>
+<polygon points="430,40 540,40 525,80 415,80" fill="#e5f5ea" stroke="#1d2733"/><text x="478" y="65">Entrée / sortie</text>
+<rect x="560" y="40" width="75" height="40" fill="#fff" stroke="#1d2733"/><line x1="570" y1="40" x2="570" y2="80" stroke="#1d2733"/><line x1="625" y1="40" x2="625" y2="80" stroke="#1d2733"/><text x="597" y="65">Sous-prog.</text>
+<text x="65" y="105" font-size="11" fill="#6b7785">terminal</text><text x="200" y="105" font-size="11" fill="#6b7785">traitement</text><text x="335" y="110" font-size="11" fill="#6b7785">décision (oui / non)</text><text x="478" y="105" font-size="11" fill="#6b7785">lire / afficher</text><text x="597" y="105" font-size="11" fill="#6b7785">appel</text></svg></figure></div>
+<p class="src">Source : « Apports de connaissances — l'algorithmie » (PDF d'origine dans les Archives). Les codes Python et Arduino viennent de la fiche « Algorithmie ».</p>
+<script>
+(function(){
+const S={
+'Linéaire':['Une suite d\'actions exécutées <b>l\'une après l\'autre</b>, dans l\'ordre.','FAIRE\n  Opération 1 ;\n  Opération 2 ;\n  …\nFIN FAIRE','action1()\naction2()','action1();\naction2();'],
+'SI … ALORS … SINON':['Deux issues possibles qui s\'excluent, selon une condition <b>vraie ou fausse</b>.','SI condition ALORS\n  FAIRE Opération 1 ;\nSINON\n  FAIRE Opération 2 ;\nFIN SI','if condition:\n    action1()\nelse:\n    action2()','if (condition) {\n  action1();\n} else {\n  action2();\n}'],
+'SELON':['Des actions différentes selon les <b>valeurs</b> d\'une même variable.','SELON cas\n  Cas 1 : FAIRE Opération 1 ;\n  Cas 2 : FAIRE Opération 2 ;\n  AUTREMENT : FAIRE Opération n+1 ;\nFIN SELON','match cas:\n    case 1: action1()\n    case 2: action2()\n    case _: autre()','switch (cas) {\n  case 1: action1(); break;\n  case 2: action2(); break;\n  default: autre();\n}'],
+'TANT QUE':['On <b>teste d\'abord</b> la condition ; si elle est vraie, on fait l\'opération, puis on recommence. ⚠️ L\'opération peut <b>ne jamais</b> être exécutée.','TANT QUE condition\n  FAIRE Opération ;\nFIN TANT QUE','while condition:\n    action()','while (condition) {\n  action();\n}'],
+'RÉPÉTER … JUSQU\'À':['On fait l\'opération, <b>puis</b> on teste ; on recommence jusqu\'à ce que la condition soit vraie. ⚠️ L\'opération est exécutée <b>au moins une fois</b>.','RÉPÉTER\n  Opération ;\nJUSQU\'À condition ;','while True:\n    action()\n    if condition:\n        break','do {\n  action();\n} while (!condition);'],
+'POUR':['L\'opération est répétée un <b>nombre de fois fixé</b> à l\'avance.','POUR i DE i1 À i2\n  FAIRE Opération ;\nFIN POUR','for i in range(i1, i2 + 1):\n    action()','for (int i = i1; i <= i2; i++) {\n  action();\n}']};
+const sb=document.getElementById('sb');function show(k){document.getElementById('sv').innerHTML=`<div><h4>Pseudo-code</h4><pre>${S[k][1]}</pre></div><div><h4>Python</h4><pre>${S[k][2]}</pre></div><div><h4>Arduino (C++)</h4><pre>${S[k][3].replace(/</g,'&lt;')}</pre></div>`;document.getElementById('se').innerHTML=S[k][0];[...sb.children].forEach(b=>b.className='b'+(b.textContent===k?'':' alt'))}
+Object.keys(S).forEach(k=>{const b=document.createElement('button');b.className='b alt';b.textContent=k;b.onclick=()=>show(k);sb.appendChild(b)});show('Linéaire');
+const tn=document.getElementById('tn');function lp(){let n=parseInt(tn.value);if(isNaN(n)){document.getElementById('tr').textContent='';return}let a=0,m=n;while(m<3&&a<20){a++;m++}let b=0,p=n;do{b++;p++}while(p<3&&b<20);
+ document.getElementById('tr').innerHTML=`TANT QUE n &lt; 3 FAIRE n ← n+1 : l'opération est faite <b>${a}</b> fois.<br>RÉPÉTER n ← n+1 JUSQU'À n ≥ 3 : l'opération est faite <b>${b}</b> fois.`}tn.oninput=lp;lp();
+})();
+</script>
