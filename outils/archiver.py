@@ -78,6 +78,16 @@ REMPLACE = {
  "19asWem0mKm0hTD6kfKq8JxdomCxH2RTY": ("seq05/14_TD_Numeration.html", "Tableau des bases, conversions — réponses vérifiées dans la page"),
  "18gklkED41qZwE1dLZ6Z-NsYWigm19bTV": ("seq05/15_Exercices_Numeration.html", "6 exercices de conversion et message ASCII à décoder"),
  "1Ltvrg6zQ2YxvQHCi3_Pz8vxC5e-hmef9": ("seq05/16_TP_Capteur_ultrasons.html", "HC-SR04 + Arduino : principe, montage, programme — simulateur de l'écho"),
+# Séquence 6
+ "1_MhPqcB62xcdZHo92D_jJQ3GrYV4OQVu": ("seq06/00_Cours_Schema_cinematique_liaisons.html#def", "Définitions, contacts, degrés de liberté — page interactive"),
+ "1Dqy0-MMeHmJi071gaNwSAhebj6CSQ6Nx": ("seq06/00_Cours_Schema_cinematique_liaisons.html#etapes", "CEC, graphe, schéma cinématique, méthode en 3 étapes"),
+ "11f-DYOEYRHoOfIxdhKgolXsEDqSVCQDk": ("seq06/00_Cours_Schema_cinematique_liaisons.html#liaisons", "Tableau des 11 liaisons avec symboles et ddl"),
+ "1DZB8pS7uWMNAElcVumDQ__6Vi5EWocui": ("seq06/03_Activite_decouverte_liaisons.html", "6 exercices guidés sur NewECligne — réponses vérifiées"),
+ "139YSKs1vqImrQnh7ni7UyETtzCpUcMxL": ("seq06/01_TD_Modelisation_liaisons_cinematiques.html#bride", "CEC, graphe et schéma de la bride — dans le TD interactif"),
+ "1RfbY5hB9u5hXvvPmH0bn59qDYvm6D1cx": ("seq06/01_TD_Modelisation_liaisons_cinematiques.html#dobot", "Dobot, étau, prothèse — dans le TD interactif"),
+ "1uz4IrlOyNdIZ8-hDmbKreMOgc-J6o2Ix": ("seq06/02_TP_Liaisons_cinematiques.html#pilote", "CEC, graphe et schéma du pilote — page interactive"),
+ "1pH_FAQDhDto4wiUT_RCfk2rDzVTfcl9z": ("seq06/02_TP_Liaisons_cinematiques.html#astrolab", "Rapports de réduction et écarts — calculs vérifiés"),
+ "1Cz36RZtoQ4EMlfXp_VdEHizSozEO-mSi": ("seq06/02_TP_Liaisons_cinematiques.html#meca3d", "Méthode Méca3D pas à pas"),
 }
 
 src = open(IDX, encoding="utf-8").read()

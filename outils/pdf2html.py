@@ -72,6 +72,7 @@ for frag in sorted(glob.glob(os.path.join(ROOT, "outils", "pdf", "seq*", "*.html
     m = re.match(r"<!--(.*?)-->\s*", txt, re.S)
     titre, kick, sous = [x.strip() for x in m.group(1).split("|")]
     corps = txt[m.end():]
+    corps = re.sub(r"<!--FIG:([\w-]+)(?:\|([^>]*))?-->", lambda m: f'<details class="card fig"><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">🖼️ {m.group(2) or "Voir les dessins du document original"}</summary><iframe src="https://drive.google.com/file/d/{m.group(1)}/preview" style="width:100%;height:80vh;border:0;border-radius:10px;margin-top:10px" loading="lazy" allow="autoplay"></iframe><p style="font-size:.85rem;color:var(--gris)">Si le document ne s\'affiche pas, connecte-toi avec ton compte du lycée.</p></details>', corps)
     if re.search(r"\b(osc|courbe)\(", corps):
         corps = "<script>" + open(os.path.join(ROOT, "outils", "pdf", "lib", "osc.js"), encoding="utf-8").read() + "</script>\n" + corps
     if "data-a=" in corps:
