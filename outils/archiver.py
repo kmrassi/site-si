@@ -141,6 +141,17 @@ REMPLACE = {
  "154iaAyrs7_v3I0YVtEuu0prHcLslSqB9": ("seq12/08_TP_Batteur_melangeur.html", "Mesures et rendements de la chaîne de puissance"),
  "1qx9Geja5Dohv8Q9FsT3eGqH1aSPVDg4m": ("seq12/09_TP8_Rendement_pilote.html", "Rendement de chaque fonction du pilote — tableaux à remplir"),
  "1PwlEBR9SdtYdoeXrbMPqJ-Ci8rZ1neZ8": ("seq12/10_TP_Pont_en_H.html", "Demi-pont et pont complet du pilote TP32"),
+ "13qm3VaDfTJbW21QBaVr3uMuRJY3OTAl0": ("seq12/11_Projet_IoT_Ressources.html#iot", "Objet connecté, IoT, M2M, domaines d'application"),
+ "1NF8POr_zqpbjM83c1Fs2ML1NQZ6wM7vK": ("seq12/11_Projet_IoT_Ressources.html#activation", "Le parcours du projet en 9 étapes"),
+ "1xbaEmwIZvHYxq7amXYt0I99Je25IsMiF": ("seq12/11_Projet_IoT_Ressources.html#act2", "Programmes PGR11 / PGR12 commentés"),
+ "1ouXsFIzcDESHOl9zkPsOtS1eR98bm01p": ("seq12/11_Projet_IoT_Ressources.html#act3", "Température sur ThingSpeak — programmes"),
+ "1blDm2LPSUFSEGtMQbYehKz1yksM51qaI": ("seq12/11_Projet_IoT_Ressources.html#annexes", "Carte micro:bit V1 / V2"),
+ "1RF5OHFBt4ZYXDWrjIHHwb-Fg4SbtAxbb": ("seq12/11_Projet_IoT_Ressources.html#annexes", "Carte Kitronik Compact Robotics"),
+ "1_3m1TY8ygI96fFxaeHC7wtZW1I6DpzTV": ("seq12/11_Projet_IoT_Ressources.html#annexes", "Programme CameraWebServer commenté"),
+ "1iKO8nb-rCow24c4jLjgVs7t8RJ613QTv": ("seq12/11_Projet_IoT_Ressources.html#act5", "Modifier le programme pour créer un point d'accès"),
+ "1UhbbbWIo9IWuQ7iuqraKZRtJMmL5US-C": ("seq12/11_Projet_IoT_Ressources.html#act6", "Webcam ESP32-CAM sur Internet avec e-mail"),
+ "1p8RBFrhDaWeWysgmAwaGl1qvmt0K45_W": ("seq12/11_Projet_IoT_Ressources.html#reseaux", "Supports, adresses IP, TCP/UDP, encapsulation"),
+ "1NwYF3upsUutLS7HwFyUBnbnG14jt5530": ("seq12/11_Projet_IoT_Ressources.html#go", "Web 1.0 à 4.0, enjeux et sobriété numérique"),
 }
 
 src = open(IDX, encoding="utf-8").read()

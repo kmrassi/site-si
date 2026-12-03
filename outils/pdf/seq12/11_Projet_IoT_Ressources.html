@@ -1,0 +1,247 @@
+<!-- Projet IoT : ressources et activités | Séquence 12 · 12_e · Projet | Objets connectés, réseaux, micro:bit, ThingSpeak, bras robotisé, ESP32-CAM, culture Grand oral -->
+<div class="toc"><a href="#iot">0. Généralités IoT</a><a href="#activation">1. Activation</a><a href="#act2">Act. 2 Barrière</a><a href="#act3">Act. 3 ThingSpeak</a><a href="#annexes">Act. 4 Annexes</a><a href="#act5">Act. 5 Point d'accès</a><a href="#act6">Act. 6 Webcam Internet</a><a href="#reseaux">Réseaux informatiques</a><a href="#go">Culture Grand oral</a></div><br>
+
+<div class="card" id="iot"><h2>0. Généralités sur les objets connectés et l'IoT</h2>
+<table><tr><th>Mot</th><th>Définition</th></tr>
+<tr><td><b>Objet connecté</b></td><td>objet capable d'échanger des données avec d'autres entités physiques ou numériques</td></tr>
+<tr><td><b>IoT</b> (Internet of Things) ou <b>IdO</b></td><td>extension du réseau Internet à des objets, des lieux et des environnements du monde physique (pas de définition unique)</td></tr>
+<tr><td><b>M2M</b> (machine to machine)</td><td>échange d'informations entre deux machines sans intervention humaine</td></tr>
+<tr><td><b>Monde numérique</b></td><td>systèmes qui manipulent des données numériques et réseaux qui les échangent</td></tr>
+<tr><td><b>Monde physique</b></td><td>systèmes vivants ou artificiels qui interagissent par des effets et grandeurs physiques</td></tr></table>
+<p>Les objets du quotidien contiennent de plus en plus de <b>capteurs</b>, d'<b>actionneurs</b>, de logiciels et une <b>connectivité</b> : ils peuvent être surveillés et commandés à distance.</p>
+<p><b>Domaines d'application</b> : ville intelligente (trafic, déchets), environnement (séismes, incendies, qualité de l'air), sécurité, logistique, contrôle industriel (prédiction des pannes), santé, agriculture, domotique…</p>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document complet (2 pages)</summary><img src="media/iot_gen-1.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_gen-2.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details></div>
+
+<div class="card" id="activation"><h2>1. Activation : le parcours du projet</h2>
+<ol><li><b>Acquisition de température</b> : micro:bit → liaison série UART → IHM Python (Tkinter).</li>
+<li><b>Barrière de parking sécurisée</b> : IHM de saisie d'un code → micro:bit → servomoteur.</li>
+<li><b>Stockage sur le Web</b> : micro:bit → PC → Wi-Fi → Internet → <b>ThingSpeak</b> (affichage, export .csv).</li>
+<li><b>Mini-projet</b> : bras robotisé piloté à distance en réseau local Wi-Fi, avec caméra embarquée (serveur web).</li>
+<li>ESP32-CAM en <b>point d'accès</b> logiciel.</li><li>Flux vidéo via <b>Internet</b> avec envoi d'e-mail.</li>
+<li>Principe et simulation d'un serveur web accessible depuis n'importe où.</li><li>Transmission via <b>Ethernet</b> : TCP/IP et encapsulation.</li><li>Culture Grand oral sur l'IoT.</li></ol>
+<div class="info">Pour ThingSpeak, il faut un compte MathWorks (gratuit pour un usage non commercial). Si le proxy du lycée bloque l'accès, on peut créer un réseau local Wi-Fi (clé Wi-Fi sur les postes fixes).</div>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Voir les schémas des topologies (3 pages)</summary><img src="media/iot_activ-1.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_activ-2.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_activ-3.jpg" alt="page 3" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details></div>
+
+<div class="card" id="act2"><h2>Activité 2 — Aide : la barrière de parking</h2>
+<p>L'IHM envoie un code à 3 chiffres <b>xyv</b> à la micro:bit : (x, y) = coordonnées de la LED à allumer, v = son intensité. Si <b>x = 1 et y = 1</b>, la barrière s'ouvre (servomoteur de 180° à 0°) ; le même code la referme.</p>
+<h3>PGR12.py — sur la carte micro:bit (à implanter en premier)</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code># PGR12 carte µBIT pour Barriere (mode micro:bit)
+from microbit import *
+# initialisation de la vitesse de transmission en bauds
+uart.init(baudrate=9600)
+pin1.set_analog_period_microseconds(20000)  # MLI période 20 ms
+impulsion = 1800
+
+def set_servo(impulsion):
+    alpha = (impulsion / 20000) * 100   # rapport cyclique de 0 à 100 %
+    duty = (alpha / 100) * 1023         # rapport cyclique de 0 à 1023
+    pin1.write_analog(duty)             # écrire le rapport cyclique sur P1
+
+while True:
+    # s&#x27;il y a un message dans la file de réception
+    if uart.any():
+        msg_bytes = uart.read()             # lecture du message (bytes)
+        msg = str(msg_bytes, &quot;utf-8&quot;)       # conversion en chaîne
+        x = int(msg[0])                     # 1er caractère
+        y = int(msg[1])                     # 2e caractère
+        v = int(msg[2])                     # 3e caractère
+        display.set_pixel(x, y, v)
+        if x == 1 and y == 1:
+            impulsion = impulsion - 1000
+        else:
+            impulsion = impulsion + 1000
+        set_servo(impulsion)
+        sleep(500)
+        display.clear()</code></pre>
+<ul><li><code>uart.init(baudrate=9600)</code> fixe la vitesse de la liaison série.</li><li>Le signal du servomoteur (broche 1) a une période de <b>20 ms</b> ; <code>impulsion</code> est la largeur de l'impulsion (1,8 ms au départ, barrière fermée).</li><li><code>alpha</code> = rapport cyclique en % ; <code>duty</code> = la même valeur sur 10 bits (0 à 1023).</li><li><code>uart.any()</code> surveille l'arrivée d'un message ; <code>uart.read()</code> le lit en <b>bytes</b> ; <code>str(…, "utf-8")</code> le convertit en texte.</li></ul>
+<h3>PGR11.py — l'IHM sur le PC (à implanter en second)</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code># PGR11 pour PC commande Barriere (mode Python 3)
+from serial import *
+from tkinter import *
+# port série à découvrir en ligne de commande avec mode
+port = &quot;COM34&quot;
+serie = Serial(port)
+# même vitesse de transmission que sur la carte
+serie.baudrate = 9600
+
+def envoie_message():
+    &quot;&quot;&quot;Fonction d&#x27;envoi&quot;&quot;&quot;
+    msg = texte_message.get()
+    message_bytes = bytes(msg, &quot;utf-8&quot;)
+    serie.write(message_bytes)
+
+# Fenêtre principale
+fenetre = Tk()
+fenetre.title(&quot;IHM Barriere&quot;)
+# Bouton pour envoyer un message
+button_message = Button(fenetre, text=&quot;Envoyer&quot;, command=envoie_message)
+button_message.pack()
+# Champ de saisie du message
+texte_message = StringVar()
+champ_message = Entry(fenetre, textvariable=texte_message, bg=&quot;bisque&quot;, fg=&quot;maroon&quot;, width=&quot;20&quot;)
+champ_message.focus_set()
+champ_message.pack()
+# boucle de capture d&#x27;événements
+fenetre.mainloop()</code></pre>
+<ul><li>Déclare le bon port COM (essaie COM3, COM4… si besoin) et la <b>même vitesse</b> que la carte.</li><li>Les messages circulent en <b>bytes</b> : <code>bytes(msg, "utf-8")</code> avant l'envoi avec <code>serie.write()</code>.</li><li>Pour ouvrir : saisis « 11x » et envoie <b>une seule fois</b> ; pour refermer : un autre code (ex. « 21x »).</li></ul>
+<div class="alerte">Pour limiter les vibrations du servomoteur, ajuste la valeur de <code>impulsion</code> et le pas de ±1000.</div>
+<details><summary style="cursor:pointer;font-weight:700">Programme préliminaire : régler le servomoteur avec les boutons A et B</summary><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code># Programme pilotage servomoteur avec BpA et BpB
+from microbit import *
+pin1.set_analog_period_microseconds(20000)  # MLI période 20 ms
+impulsion = 1800
+
+def set_servo(impulsion):
+    alpha = (impulsion / 20000) * 100   # rapport cyclique de 0 à 100 %
+    duty = (alpha / 100) * 1023         # rapport cyclique de 0 à 1023
+    pin1.write_analog(duty)
+
+while True:
+    if button_a.was_pressed():
+        impulsion = impulsion - 1000
+    if button_b.was_pressed():
+        impulsion = impulsion + 1000
+    set_servo(impulsion)
+    sleep(500)</code></pre></details>
+<div class="q"><b class="n">✔</b>Pour une impulsion de 1 800 µs sur une période de 20 000 µs, α = <input class="r" data-a="9" data-t="0.01" style="width:60px"> % et duty = <input class="r" data-a="92.07" data-t="0.01" style="width:70px"> <button class="b chk">Vérifier</button></div></div>
+
+<div class="card" id="act3"><h2>Activité 3 — IoT avec la micro:bit et ThingSpeak</h2>
+<p>Un IoT est un système physique et informatique connecté à Internet (il y a plus d'objets connectés que d'humains !). La micro:bit n'a pas de Wi-Fi : l'<b>ordinateur</b> sert de <b>passerelle</b> vers Internet.</p>
+<div class="info">🎯 Avec le logiciel <b>Mu</b>, mesurer la température toutes les <b>15 s</b> et l'envoyer vers ThingSpeak (graphique en ligne, export .csv).</div>
+<h3>PGR20.py — carte micro:bit (en premier)</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code># PGR20 à flasher dans la carte micro:bit (cliquer sur &quot;Flasher&quot;)
+# avec le logiciel Mu en mode &quot;BBC micro:bit&quot;
+from microbit import *      # bibliothèque microbit
+
+while True:                 # boucle infinie
+    Teta = temperature()    # mesure de la température
+    display.scroll(Teta)    # affichage sur la carte
+    print(Teta)             # envoi à l&#x27;ordinateur
+    sleep(15000)            # toutes les 15 s</code></pre>
+<h3>PGR21.py — PC (en second)</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code># PGR21 pour PC en mode Python 3
+from serial import *
+from requests import *
+
+port = &quot;COM34&quot;              # préciser votre port COM
+serie = Serial(port)        # ouverture du port série
+serie.baudrate = 115200     # vitesse de transmission
+
+# Channel Groupe 1 : https://thingspeak.com/channels/xxxxxx
+# Champ rempli : field2
+apiKey = &quot;????&quot;             # demander la clé au professeur
+
+while True:
+    # récupération des données sur l&#x27;entrée série
+    msg_bytes = serie.readline().strip()
+    msg = str(msg_bytes, &quot;utf-8&quot;)
+    # transmission des données par requête HTTP
+    r = get(&quot;https://api.thingspeak.com/update.json&quot;, params={&quot;field2&quot;: msg, &quot;key&quot;: apiKey})</code></pre>
+<p>La dernière ligne envoie la donnée par une <b>requête HTTP</b>. Le graphique est visible à l'adresse <code>https://thingspeak.com/channels/xxxxxx/private_show</code> (champ field2).</p></div>
+
+<div class="card" id="annexes"><h2>Activité 4 — Annexes du bras robotisé</h2>
+<h3>Annexe 1 : la carte micro:bit V1 et V2</h3><details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Voir le comparatif (1 page)</summary><img src="media/iot_anx1-1.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details>
+<h3>Annexe 2 : la carte Kitronik Compact Robotics</h3>
+<ul><li>Pilote <b>4 moteurs</b> (ou 2 moteurs pas à pas, 2 doubles ponts en H) et <b>8 servos</b>, commandés par la micro:bit en <b>I2C</b> (adresse par défaut <b>0x6C</b>, modifiable en 0x6D, 0x6E, 0x6F).</li>
+<li>Alimentation <b>3,0 V à 10,8 V</b> (conseillé 6 à 10,8 V) ; elle fournit 3,3 V régulés à la micro:bit ; 10 A max pour l'ensemble, 1,5 A max par moteur.</li>
+<li>17 broches d'E/S disponibles (5 mA max par broche) ; programmation avec l'extension Kitronik dans <b>MakeCode</b>.</li></ul>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document complet (2 pages)</summary><img src="media/iot_anx2-1.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_anx2-2.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details>
+<h3>Annexe 3 : le programme CameraWebServer commenté (ESP32-CAM)</h3><pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>#include &quot;esp_camera.h&quot;
+#include &lt;WiFi.h&gt;                       // bibliothèques Arduino
+
+#define CAMERA_MODEL_AI_THINKER         // choix du modèle de caméra (a de la PSRAM)
+#include &quot;camera_pins.h&quot;
+
+const char* ssid = &quot;*********&quot;;         // connexion au point d&#x27;accès Wi-Fi
+const char* password = &quot;*********&quot;;
+
+void startCameraServer();
+
+void setup() {
+  Serial.begin(115200);                 // port série à 115200 bauds
+  Serial.setDebugOutput(true);
+  Serial.println();
+
+  camera_config_t config;               // configuration de la caméra OV2640
+  config.ledc_channel = LEDC_CHANNEL_0;
+  config.ledc_timer = LEDC_TIMER_0;
+  config.pin_d0 = Y2_GPIO_NUM;  config.pin_d1 = Y3_GPIO_NUM;
+  config.pin_d2 = Y4_GPIO_NUM;  config.pin_d3 = Y5_GPIO_NUM;
+  config.pin_d4 = Y6_GPIO_NUM;  config.pin_d5 = Y7_GPIO_NUM;
+  config.pin_d6 = Y8_GPIO_NUM;  config.pin_d7 = Y9_GPIO_NUM;
+  config.pin_xclk = XCLK_GPIO_NUM;  config.pin_pclk = PCLK_GPIO_NUM;
+  config.pin_vsync = VSYNC_GPIO_NUM;  config.pin_href = HREF_GPIO_NUM;
+  config.pin_sscb_sda = SIOD_GPIO_NUM;  config.pin_sscb_scl = SIOC_GPIO_NUM;
+  config.pin_pwdn = PWDN_GPIO_NUM;  config.pin_reset = RESET_GPIO_NUM;
+  config.xclk_freq_hz = 20000000;
+  config.pixel_format = PIXFORMAT_JPEG;
+  if (psramFound()) {                   // résolution UXGA (1632x1232), qualité 10, 2 buffers
+    config.frame_size = FRAMESIZE_UXGA;
+    config.jpeg_quality = 10;
+    config.fb_count = 2;
+  } else {                              // sinon SVGA (800x600), qualité 12, 1 buffer
+    config.frame_size = FRAMESIZE_SVGA;
+    config.jpeg_quality = 12;
+    config.fb_count = 1;
+  }
+
+  esp_err_t err = esp_camera_init(&amp;config);   // initialisation de la caméra
+  if (err != ESP_OK) {
+    Serial.printf(&quot;Camera init failed with error 0x%x&quot;, err);
+    return;
+  }
+  sensor_t * s = esp_camera_sensor_get();      // réglage des capteurs
+  s-&gt;set_framesize(s, FRAMESIZE_QVGA);
+
+  WiFi.begin(ssid, password);           // tentative de connexion au Wi-Fi
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  Serial.println(&quot;&quot;);
+  Serial.println(&quot;WiFi connected&quot;);     // état de la connexion
+
+  startCameraServer();
+  Serial.print(&quot;Camera Ready! Use &#x27;http://&quot;);
+  Serial.print(WiFi.localIP());         // adresse IP pour accéder au serveur web
+  Serial.println(&quot;&#x27; to connect&quot;);
+}
+
+void loop() {
+  delay(10000);
+}</code></pre></div>
+
+<div class="card" id="act5"><h2>Activité 5 — L'ESP32-CAM en point d'accès Wi-Fi</h2>
+<p>Pour ne plus avoir besoin d'un routeur, on programme l'ESP32-CAM comme <b>point d'accès</b> (hotspot). Attention : les services Internet (envoi d'e-mail…) ne fonctionnent plus.</p>
+<ol><li>Ouvre l'exemple <b>CameraWebServer.ino</b> dans l'IDE Arduino.</li>
+<li>Change le nom et le mot de passe du point d'accès (au moins 8 caractères) :<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>const char* ssid = &quot;ESP32-CAM Access Point&quot;;
+const char* password = &quot;poste1&quot;;   // à adapter selon ton n° de poste</code></pre></li>
+<li>Dans <code>setup()</code>, supprime :<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>WiFi.begin(ssid, password);
+while (WiFi.status() != WL_CONNECTED) {
+  delay(500);
+  Serial.print(&quot;.&quot;);
+}
+Serial.println(&quot;&quot;);
+Serial.println(&quot;WiFi connected&quot;);</code></pre>et remplace par :<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem"><code>WiFi.softAP(ssid, password);
+IPAddress IP = WiFi.softAPIP();
+Serial.print(&quot;AP IP address: &quot;);
+Serial.println(IP);</code></pre></li></ol>
+<p>Option : <code>softAP(ssid, password, channel, ssid_hidden, max_connection)</code> — canal 1 à 13, SSID masqué (1) ou non (0), 1 à 4 clients.</p>
+<h3>Test</h3><p>Avec un smartphone ou un PC équipé du Wi-Fi : connecte-toi au réseau « ESP32-CAM Access Point », entre le mot de passe, puis tape l'adresse IP de l'ESP32-CAM dans le navigateur. La page de streaming vidéo doit s'afficher.</p></div>
+
+<div class="card" id="act6"><h2>Activité 6 — Webcam IoT sur Internet (ESP32-CAM)</h2>
+<p>Étapes : 1) connexion au point d'accès Wi-Fi ; 2) <b>envoi d'un e-mail</b> contenant l'adresse du futur serveur ; 3) configuration de la caméra OV2640 ; 4) création du serveur de flux vidéo. Câblage avec le convertisseur FTDI : comme à l'activité 4.</p>
+<p>Prolongement possible : ajouter un <b>détecteur de présence PIR</b> qui déclenche l'envoi de l'e-mail.</p>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document complet avec les programmes (13 pages)</summary><img src="media/iot_act6-01.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-02.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-03.jpg" alt="page 3" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-04.jpg" alt="page 4" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-05.jpg" alt="page 5" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-06.jpg" alt="page 6" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-07.jpg" alt="page 7" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-08.jpg" alt="page 8" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-09.jpg" alt="page 9" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-10.jpg" alt="page 10" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-11.jpg" alt="page 11" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-12.jpg" alt="page 12" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_act6-13.jpg" alt="page 13" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details>
+<!--FIG:1UhbbbWIo9IWuQ7iuqraKZRtJMmL5US-C|Ouvrir le document original (pour copier les programmes)--></div>
+
+<div class="card" id="reseaux"><h2>Généralités sur les réseaux informatiques</h2>
+<p>Supports (câbles, catégories CAT), topologies, adresses IP et classes, masques, modèle en couches, protocoles TCP et UDP, encapsulation des données.</p>
+<p>➡️ Voir aussi les <a href="../seq04/02_Cours_Reseaux.html">cours sur les réseaux de la séquence 4</a>.</p>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document complet (10 pages)</summary><img src="media/iot_reseaux-01.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-02.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-03.jpg" alt="page 3" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-04.jpg" alt="page 4" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-05.jpg" alt="page 5" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-06.jpg" alt="page 6" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-07.jpg" alt="page 7" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-08.jpg" alt="page 8" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-09.jpg" alt="page 9" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_reseaux-10.jpg" alt="page 10" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details></div>
+
+<div class="card" id="go"><h2>Culture Grand oral : l'Internet des objets</h2>
+<p>🎬 <a href="https://www.dailymotion.com/video/kXFgLm3nVTRSHTvmqaI" target="_blank" rel="noopener">Vidéo : l'Internet des objets</a></p>
+<ul><li><b>Définition</b> : l'interconnexion entre Internet et les objets du quotidien, qui crée de nouvelles masses de données.</li>
+<li><b>Web 1.0</b> statique → <b>2.0</b> social (partage) → <b>3.0</b> sémantique (donner du sens aux données, lien réel / virtuel) → <b>4.0</b> « intelligent » (immersion, questions de vie privée).</li>
+<li><b>Les dangers</b> : explosion du volume de données (big data), impact environnemental → <b>sobriété numérique</b>.</li>
+<li><b>Les défis</b> : transformer un objet du quotidien en interface informatique, passer du prototype à la production en série.</li>
+<li><b>Les enjeux économiques</b> : des dizaines de milliards d'objets connectés vers 2030 (réseaux 2G à 5G et réseaux basse consommation).</li></ul>
+<div class="q"><b class="n">💬</b>Prépare un argumentaire de 2 minutes : « Avons-nous vraiment besoin de tous ces objets connectés ? »<textarea></textarea></div>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--bleu)">📄 Afficher le document complet (4 pages)</summary><img src="media/iot_go-1.jpg" alt="page 1" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_go-2.jpg" alt="page 2" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_go-3.jpg" alt="page 3" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"><img src="media/iot_go-4.jpg" alt="page 4" style="max-width:100%;border:1px solid var(--ligne);margin:6px 0"></details></div>
+<p class="src">Sources : ressources du projet IoT de la séquence 12 (PDF d'origine dans les Archives). Les corrigés restent en PDF.</p>
