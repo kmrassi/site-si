@@ -1,0 +1,57 @@
+<!-- TP1 bis : le chauffage d'une maison | Séquence 9 · 9_c · TP (Matlab-Simulink) | Réponse indicielle, boucle ouverte, boucle fermée, consommation d'énergie -->
+<div class="info">🏠 <b>La situation</b> : la maison n'est pas chauffée au départ (température intérieure = température extérieure). On a un convecteur électrique de <b>2 kW</b> et on veut <b>20 °C</b> à l'intérieur. La simulation commence à <b>0 h 00 (minuit)</b> et dure <b>48 heures</b>.</div>
+<div class="alerte">⏱️ Dans Simulink, le temps est en <b>secondes</b>. 1 h = 3 600 s.</div>
+<div class="toc"><a href="#s1">1. Préparer</a><a href="#s2">2. Réponse indicielle</a><a href="#s3">3. Boucle ouverte</a><a href="#s4">4. Boucle fermée</a><a href="#s5">5. Consommation</a></div><br>
+
+<div class="card" id="s1"><h2>1. Préparer le logiciel</h2>
+<ol><li>Décompresse l'archive <b>Chauffage_Maison.zip</b> (dossier « TP1 bis : fichiers élèves » sur la page de la séquence) dans ton dossier de travail.</li>
+<li>Lance <b>Matlab</b>.</li><li>Dans <b>Current Folder</b>, choisis le dossier décompressé.</li><li>Lance <b>Simulink</b> (bouton dans la barre d'outils).</li></ol></div>
+
+<div class="card" id="s2"><h2>2. Réponse indicielle et ordre du système</h2>
+<p>Ouvre <b>Reponse_Indicielle.mdl</b>. On applique un <b>échelon</b> de puissance et on regarde la température.</p>
+<div class="q"><b class="n">1</b>Le chauffage démarre à <b>10 h du matin</b>. Quelle valeur mets-tu pour l'instant de l'échelon (en s) ? <input class="r" data-a="36000" style="width:110px"> s <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">2</b>Quelle durée de simulation pour <b>48 h</b> (en s) ? <input class="r" data-a="172800" style="width:110px"> s <button class="b chk">Vérifier</button></div>
+<p>Lance la simulation (bouton <b>Autoscale</b> dans le Scope pour voir toute la courbe).</p>
+<div class="q"><b class="n">3</b>Relève : température de départ <input class="r" style="width:70px"> °C ; température stabilisée <input class="r" style="width:70px"> °C ; temps de montée <input class="r" style="width:90px"></div>
+<div class="q"><b class="n">4</b>Quel est l'<b>ordre</b> du système ? Justifie à partir de l'allure de la courbe.<textarea></textarea></div>
+<div class="retenir">🧠 Un <b>1<sup>er</sup> ordre</b> part avec une pente non nulle (tangente à l'origine), sans dépassement. Un <b>2<sup>e</sup> ordre</b> démarre avec une tangente horizontale, ou oscille.</div></div>
+
+<div class="card" id="s3"><h2>3. Le système en boucle ouverte</h2>
+<h3>3.1 Sans perturbations</h3><p>Ouvre <b>B_O_Sans_perturbations.mdl</b>.</p>
+<div class="q"><b class="n">5</b>En essayant plusieurs valeurs, trouve la <b>puissance</b> qui maintient la maison à 20 °C : <input class="r" style="width:90px"> W</div>
+<div class="q"><b class="n">6</b>Sans changer cette puissance, refais la simulation avec une température extérieure de +3 °C, puis de −3 °C. Que constates-tu ? Pourquoi ?<textarea></textarea></div>
+<h3>3.2 Avec perturbations</h3><p>Ouvre <b>B_O_Avec_perturbations.mdl</b>.</p>
+<div class="q"><b class="n">7</b>En quoi ce modèle est-il différent du précédent ?<textarea></textarea></div>
+<div class="q"><b class="n">8</b>Relève les écarts maximum de température extérieure. Comment varie la température intérieure ? Quantifie les écarts.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Essaie plusieurs puissances pour tenir 20 °C. Que constates-tu ?<textarea></textarea></div></div>
+
+<div class="card" id="s4"><h2>4. Le système en boucle fermée</h2>
+<h3>4.1 L'asservissement</h3><p>Ouvre <b>B_F_Etude_asservissement.mdl</b>.</p>
+<div class="q"><b class="n">10</b>Repère la <b>boucle d'asservissement</b> : quels blocs forment le retour ?<textarea></textarea></div>
+<div class="q"><b class="n">11</b>Règle l'échelon : consigne de <b>5 °C</b> au départ, puis <b>20 °C</b> à partir de 10 h. Relève le temps de réponse <input class="r" style="width:90px"> et l'erreur statique <input class="r" style="width:90px"> (utilise le zoom du Scope).</div>
+<h3>4.2 Le modèle complet</h3><p>Ouvre <b>Modele_complet.mdl</b>, consigne 20 °C.</p>
+<div class="q"><b class="n">12</b>Commente les températures intérieure et extérieure. Quantifie les écarts entre l'attendu et le modèle.<textarea></textarea></div>
+<div class="q"><b class="n">13</b>Commente la courbe de la <b>puissance absorbée</b>.<textarea></textarea></div>
+<div class="q"><b class="n">14</b>Refais la simulation avec une consigne de <b>30 °C</b>. Pourquoi le fonctionnement n'est-il plus satisfaisant ? Que montre la courbe de puissance ?<textarea></textarea></div>
+<div class="info">💡 Indice : le convecteur ne peut pas donner plus de <b>2 kW</b>. Regarde si la puissance reste « collée » à son maximum (on parle de <b>saturation</b>).</div></div>
+
+<div class="card" id="s5"><h2>5. La consommation d'énergie</h2>
+<p>Ouvre <b>Etude_consommation.mdl</b>. Relève l'énergie consommée et le coût pour chaque consigne, puis la courbe se trace toute seule.</p>
+<table id="tc" style="text-align:center"><tr><th>Consigne (°C)</th><th>Énergie (kWh)</th><th>Coût (€)</th></tr></table>
+<div id="gc" style="margin-top:10px"></div>
+<div class="q"><b class="n">15</b>Quelle est la <b>nature</b> de la fonction qui relie le coût à la température (linéaire, exponentielle…) ?<textarea></textarea></div>
+<div class="q"><b class="n">16</b>Quel est le coût en € par mois de chaque degré de chauffage en plus ?<textarea></textarea></div></div>
+<!--FIG:1aVi5hypjeEXs-3dy3-Tod2KbdpzX0oWT|Voir les captures d'écran Simulink du document original-->
+<p class="src">Source : TP « Chauffage d'une maison » et fiche de présentation de la ressource (PDF d'origine dans les Archives).</p>
+<script>
+(function(){const t=document.getElementById('tc'),g=document.getElementById('gc');
+for(let c=15;c<=22;c++){const r=t.insertRow();r.innerHTML=`<td><b>${c}</b></td><td><input class="r" style="width:90px"></td><td><input class="r cout" data-c="${c}" style="width:90px"></td>`}
+function draw(){const p=[...t.querySelectorAll('.cout')].map(i=>[+i.dataset.c,parseFloat(i.value.replace(',','.'))]).filter(x=>!isNaN(x[1]));
+ if(p.length<2){g.innerHTML='<p style="color:var(--gris);font-size:.9rem">Entre au moins 2 coûts pour voir la courbe.</p>';return}
+ const ym=Math.max(...p.map(x=>x[1]))*1.15||1,X=c=>60+(c-15)*70,Y=v=>230-v/ym*200;
+ let s=`<svg viewBox="0 0 600 270" width="100%" style="max-width:600px" font-size="12"><path d="M60 30V230H560" stroke="#1d2733" fill="none"/>`;
+ for(let c=15;c<=22;c++)s+=`<text x="${X(c)}" y="248" text-anchor="middle">${c}</text>`;
+ for(let k=0;k<=4;k++){const v=ym*k/4;s+=`<text x="54" y="${Y(v)+4}" text-anchor="end">${v.toFixed(v<10?1:0)}</text><path d="M60 ${Y(v)}H560" stroke="#e3e8ef"/>`}
+ s+=`<polyline fill="none" stroke="#d9480f" stroke-width="2.5" points="${p.map(x=>X(x[0])+','+Y(x[1])).join(' ')}"/>`+p.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="4" fill="#d9480f"/>`).join('')+`<text x="310" y="266" text-anchor="middle">Consigne (°C)</text><text x="14" y="20">Coût (€)</text></svg>`;g.innerHTML=s}
+t.addEventListener('input',draw);draw()})();
+</script>

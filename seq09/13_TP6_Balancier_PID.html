@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP6 : asservissement d'un balancier avec Arduino</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+</style><div class="w"><div class="top"><div class="k">Séquence 9 · 9_g · TP (4 h)</div><h1>TP6 : asservissement d'un balancier avec Arduino</h1><p>Mettre en évidence le correcteur PID et l'influence de Kp, Ki, Kd</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+<div class="toc"><a href="#intro">1. Introduction</a><a href="#montage">2. Le montage et les programmes</a><a href="#analyse">3. Analyse et test</a><a href="#p">4. Correcteur P</a><a href="#i">5. Correcteur I</a><a href="#d">6. Correcteur D</a><a href="#sim">🎮 Simulateur</a><a href="#synth">7. Synthèse</a></div><br>
+
+<div class="card" id="intro"><h2>1. Introduction : se corriger tout seul</h2>
+<p><b>Exemple du drone</b> : un capteur à ultrasons mesure en permanence la hauteur. Si le drone descend trop, il accélère ses moteurs ; s'il monte trop, il les ralentit. Il <b>corrige sans arrêt</b> pour rester à la bonne hauteur.</p>
+<p><b>Notre balancier</b> : une balle de ping-pong roule sur un balancier incliné par un <b>servomoteur</b>. Un capteur à ultrasons mesure la distance de la balle. On veut que la balle reste à <b>13 cm</b> du capteur : si elle s'éloigne, le balancier s'incline pour la ramener ; si elle se rapproche, il s'incline dans l'autre sens.</p>
+<div class="retenir">🧠 Dans les deux cas, le système <b>compare la mesure</b> (capteur) à l'<b>objectif</b> (consigne), puis <b>agit</b> (hélices / balancier) pour corriger l'erreur : c'est un <b>asservissement</b>.</div></div>
+
+<div class="card" id="montage"><h2>2. Le montage et les programmes</h2>
+<p>Capteur à ultrasons sur la broche <b>7</b>, servomoteur sur la broche <b>5</b>. La consigne est <b>setP = 13 cm</b>.</p>
+<h3>Programme Arduino (pilote le balancier)</h3>
+<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.85rem"><code>#include &lt;Servo.h&gt;
+#include "Ultrasonic.h"
+Ultrasonic ultrasonic(7);
+Servo servo;
+#define kp 10   // on va changer
+#define ki 0    // ces 3 paramètres
+#define kd 0
+double priError = 0;
+double toError = 0;
+
+void setup() {
+  servo.attach(5);
+  Serial.begin(9600);
+  servo.write(65);
+}
+
+void loop() {
+  PID();
+}
+
+void PID() {
+  long RangeInCentimeters = ultrasonic.MeasureInCentimeters();
+  Serial.println(RangeInCentimeters);
+  int setP = 13;
+  double error = setP - RangeInCentimeters;
+  double Pvalue = error * kp;
+  double Ivalue = toError * ki;
+  double Dvalue = (error - priError) * kd;
+  double PIDvalue = Pvalue + Ivalue + Dvalue;
+  priError = error;
+  toError += error;
+  int Fvalue = (int)PIDvalue;
+  Fvalue = map(Fvalue, -135, 135, 135, 0);
+  if (Fvalue &lt; 0) { Fvalue = 0; }
+  if (Fvalue &gt; 135) { Fvalue = 135; }
+  servo.write(Fvalue);
+  delay(300);
+}</code></pre>
+<h3>Script Python (trace la courbe en fonction du temps)</h3>
+<pre style="background:#0f1b2b;color:#e6edf3;padding:12px;border-radius:10px;overflow:auto;font-size:.85rem"><code>import serial
+import matplotlib.pyplot as plt
+import time
+port_com = 'COM7'          # port série à adapter
+valeurs = []
+temps = []
+serie = serial.Serial(port_com, 9600)
+plt.style.use('bmh')
+plt.ylabel("valeur")
+plt.xlabel("temps en s")
+plt.ion()                  # mode interactif
+start = time.time()
+i = 0
+while i &lt; 60:              # 60 points
+    mesure = int(serie.readline())
+    valeurs.append(mesure)
+    instant = time.time() - start
+    temps.append(instant)
+    print(mesure, instant)
+    plt.plot(temps, valeurs, marker='o')
+    plt.draw()
+    i = i + 1
+plt.ioff()
+plt.show()</code></pre></div>
+
+<div class="card" id="analyse"><h2>3. Analyse du modèle et phase de test</h2>
+<div class="info">📝 Rédige un <b>compte rendu numérique</b> au fur et à mesure : colle chaque courbe et analyse-la en la reliant aux réglages.</div>
+<div class="q"><b class="n">1</b>Cherche la définition d'un <b>asservissement</b>.<textarea></textarea></div>
+<div class="q"><b class="n">2</b>Commente chaque ligne du programme Arduino. Pour vérifier ta compréhension :
+<br>• Que vaut <code>error</code> si la balle est à 10 cm ? <input class="r" data-a="3" style="width:60px"> cm <button class="b chk">Vérifier</button>
+<br>• Avec kp = 10, ki = kd = 0, que vaut <code>PIDvalue</code> ? <input class="r" data-a="30" style="width:60px"> <button class="b chk">Vérifier</button>
+<br>• Toutes les combien de millisecondes la correction est-elle recalculée (environ) ? <input class="r" data-a="300" data-t="20" style="width:70px"> ms <button class="b chk">Vérifier</button></div>
+<div class="alerte">✋ Appelle le professeur pour valider.</div>
+<div class="q"><b class="n">3</b>Téléverse le programme et observe le <b>moniteur série</b>. Que vois-tu ?<textarea></textarea></div>
+<div class="q"><b class="n">4</b>Ferme le moniteur série, lance <b>EduPython</b> et le script. Déplace légèrement la balle : que se passe-t-il ?<textarea></textarea></div>
+<div class="alerte">✋ Appelle le professeur pour valider.</div></div>
+
+<div class="card" id="p"><h2>4. Le correcteur proportionnel P</h2>
+<p>Fais 4 essais (ki = kd = 0). ⚠️ Après chaque modification : téléverse, puis <b>ferme et relance</b> le script Python.</p>
+<table><tr><th>kp</th><th>Ce que tu observes (oscillations, erreur, rapidité)</th></tr>
+<tr><td><b>3</b></td><td><input class="r" style="width:100%"></td></tr><tr><td><b>10</b></td><td><input class="r" style="width:100%"></td></tr><tr><td><b>30</b></td><td><input class="r" style="width:100%"></td></tr><tr><td><b>100</b></td><td><input class="r" style="width:100%"></td></tr></table>
+<div class="info">Remarque : quand kp augmente, l'erreur diminue mais le système devient plus instable, et l'erreur ne s'annule pas toujours. On l'appelle l'<b>écart statique</b>.</div>
+<h3>4.1 Limite de stabilité</h3>
+<div class="q"><b class="n">5</b>Augmente kp jusqu'à la <b>limite de l'instabilité</b> (mais encore stable). kp = <input class="r" style="width:70px"> ; erreur statique = <input class="r" style="width:70px"> cm</div>
+<h3>4.2 Régime amorti</h3>
+<div class="q"><b class="n">6</b>Trouve le plus grand kp <b>sans oscillation ni dépassement</b>. kp = <input class="r" style="width:70px"> ; erreur statique = <input class="r" style="width:70px"> cm</div>
+<div class="q"><b class="n">7</b>Conclus sur l'effet du correcteur P.<textarea></textarea></div>
+<div class="alerte">✋ Appelle le professeur pour valider.</div></div>
+
+<div class="card" id="i"><h2>5. Le correcteur à action intégrale I</h2>
+<p>Pour gagner en <b>précision</b>, on ajoute l'action intégrale : si l'écart dure, la commande augmente (la variable <code>toError</code> additionne les erreurs).</p>
+<div class="q"><b class="n">8</b>Garde ton kp, mets <b>ki = 1</b>. Lance et décris le comportement.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Règle kp et ki jusqu'à un comportement satisfaisant. kp = <input class="r" style="width:60px"> ki = <input class="r" style="width:60px">. Conclus sur l'effet du correcteur PI.<textarea></textarea></div></div>
+
+<div class="card" id="d"><h2>6. Le correcteur à action dérivée D</h2>
+<p>Le système est rapide et précis mais a tendance à dépasser. L'action dérivée réagit à la <b>vitesse de variation</b> de l'erreur pour freiner.</p>
+<div class="q"><b class="n">10</b>Garde kp et ki, mets <b>kd = 1</b>. Lance et décris le comportement.<textarea></textarea></div>
+<div class="q"><b class="n">11</b>Règle les 3 paramètres. kp = <input class="r" style="width:60px"> ki = <input class="r" style="width:60px"> kd = <input class="r" style="width:60px">. Conclus sur l'effet du PID.<textarea></textarea></div></div>
+
+<div class="card" id="sim"><h2>🎮 Simulateur du balancier (pour s'entraîner)</h2>
+<p>Ce modèle <b>simplifié</b> reprend le programme Arduino (correction toutes les 300 ms, mesure arrondie au cm). Il ne remplace pas les essais sur le vrai balancier : les bonnes valeurs ne seront pas les mêmes !</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">kp <input id="kp" type="number" value="10" step="1" style="width:70px"> ki <input id="ki" type="number" value="0" step="0.1" style="width:70px"> kd <input id="kd" type="number" value="0" step="1" style="width:70px">
+<button class="b" id="go">▶ Lancer (balle lâchée à 8 cm)</button><button class="b alt" id="push">👉 Pousser la balle</button></div>
+<svg id="beam" viewBox="0 0 600 120" width="100%" style="max-width:600px;margin-top:10px"></svg>
+<svg id="plot" viewBox="0 0 600 240" width="100%" style="max-width:600px"></svg>
+<p id="info" style="font-weight:700"></p></div>
+
+<div class="card" id="synth"><h2>7. Synthèse</h2>
+<p>La commande PID est la <b>somme</b> des trois actions : <span class="f">PID = kp·e + ki·Σe + kd·(e − e<sub>précédente</sub>)</span>. Trouver les bonnes valeurs de kp, ki, kd s'appelle le <b>réglage</b> du correcteur.</p>
+<div class="q"><b class="n">12</b>Complète le tableau : quand on <b>augmente</b> chaque action, que devient chaque critère ?
+<table style="text-align:center"><tr><th></th><th>Rapidité</th><th>Précision</th><th>Stabilité</th></tr>
+<tr><th>kp ↑</th><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td></tr>
+<tr><th>ki ↑</th><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td></tr>
+<tr><th>kd ↑</th><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td><td><select><option>—</option><option>améliorée</option><option>dégradée</option><option>peu d'effet</option></select></td></tr></table>
+Compare ensuite avec la <a href="04_Synthese_Asservissement.html#correcteurs">synthèse sur les correcteurs</a>.</div></div>
+<p class="src">Source : activité pratique « Mise en évidence du PID et de son influence » (Eduscol), PDF d'origine dans les Archives. Le simulateur est un modèle simplifié.</p>
+<script>
+(function(){
+let st=null,timer=null;const SP=13,dt=0.01,T=30;
+function reset(d0){const kp=+document.getElementById('kp').value,ki=+document.getElementById('ki').value,kd=+document.getElementById('kd').value;st={kp,ki,kd,d:d0,v:0,pri:0,to:0,th:0,t:0,next:0,pts:[]}}
+function step(){const s=st;if(s.t>=s.next){s.next+=0.3;const e=SP-Math.round(s.d);let pid=e*s.kp+s.to*s.ki+(e-s.pri)*s.kd;s.pri=e;s.to+=e;pid=Math.max(-135,Math.min(135,pid));s.th=pid/135*4*Math.PI/180}
+ const a=700*Math.sin(s.th)-1.5*s.v;s.v+=a*dt;s.d+=s.v*dt;if(s.d<3){s.d=3;s.v=0}if(s.d>30){s.d=30;s.v=0}s.t+=dt;if(Math.round(s.t*100)%5===0)s.pts.push([s.t,s.d])}
+function draw(){const s=st,bx=60,by=60,L=480,ang=-s.th*4;const c=Math.cos(ang),sn=Math.sin(ang);const px=d=>bx+d/30*L;
+ const bp=d=>[bx+(px(d)-bx)*c,by+(px(d)-bx)*sn];const [x1,y1]=bp(30),[xb,yb]=bp(s.d),[xs,ys]=bp(SP);
+ document.getElementById('beam').innerHTML=`<rect x="${bx-30}" y="${by-25}" width="28" height="22" rx="4" fill="#1d4e89"/><text x="${bx-16}" y="${by-34}" font-size="11" text-anchor="middle">capteur</text><line x1="${bx}" y1="${by}" x2="${x1}" y2="${y1}" stroke="#5c6b7a" stroke-width="8" stroke-linecap="round"/><path d="M${bx+L/2-12} 110L${bx+L/2} ${by+5}L${bx+L/2+12} 110z" fill="#ccd5df"/><line x1="${xs}" y1="${ys-18}" x2="${xs}" y2="${ys-6}" stroke="#2f9e44" stroke-width="3"/><text x="${xs}" y="${ys-22}" font-size="11" text-anchor="middle" fill="#2f9e44">13 cm</text><circle cx="${xb}" cy="${yb-13}" r="9" fill="#ff922b" stroke="#c2410c"/>`;
+ const X=t=>50+t/T*530,Y=d=>210-(d-3)/27*190;let g=`<path d="M50 20V210H580" stroke="#1d2733" fill="none"/>`;
+ for(let d=5;d<=30;d+=5)g+=`<text x="44" y="${Y(d)+4}" font-size="11" text-anchor="end">${d}</text><path d="M50 ${Y(d)}H580" stroke="#eef1f5"/>`;
+ for(let t=0;t<=T;t+=5)g+=`<text x="${X(t)}" y="226" font-size="11" text-anchor="middle">${t}</text>`;
+ g+=`<path d="M50 ${Y(SP)}H580" stroke="#2f9e44" stroke-dasharray="6 4"/><polyline fill="none" stroke="#d9480f" stroke-width="2" points="${s.pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}"/><text x="315" y="239" font-size="11" text-anchor="middle">temps (s)</text><text x="54" y="14" font-size="11">distance (cm)</text>`;
+ document.getElementById('plot').innerHTML=g;
+ const last=s.pts.slice(-60).map(p=>p[1]);document.getElementById('info').textContent=s.t>=T-0.01?`Fin : la balle oscille entre ${Math.min(...last).toFixed(1)} et ${Math.max(...last).toFixed(1)} cm sur les 3 dernières secondes.`:`t = ${s.t.toFixed(1)} s — distance ${s.d.toFixed(1)} cm`}
+function run(){clearInterval(timer);timer=setInterval(()=>{for(let k=0;k<5;k++){if(st.t<T)step()}draw();if(st.t>=T)clearInterval(timer)},20)}
+document.getElementById('go').onclick=()=>{reset(8);run()};
+document.getElementById('push').onclick=()=>{if(!st||st.t>=T){reset(13)}st.v+=25;run()};
+reset(8);draw();
+})();
+</script>
+<script>
+/* Vérification des réponses : <input class="r" data-a="valeur" data-t="tolérance relative (défaut 2 %)" data-u="unité"> + <button class="b chk"> */
+(function(){const n=x=>parseFloat(String(x).replace(/\s/g,'').replace(',','.'));
+document.querySelectorAll('button.chk').forEach(b=>{b.textContent=b.textContent||'Vérifier';b.onclick=()=>{const box=b.closest('.q')||b.parentElement;let ok=0,tot=0;
+ box.querySelectorAll('input[data-a]').forEach(i=>{tot++;const a=i.dataset.a.split('|').map(n),v=n(i.value),t=parseFloat(i.dataset.t||'0.02');
+  const good=!isNaN(v)&&a.some(x=>x===0?Math.abs(v)<1e-9:Math.abs(v-x)<=Math.abs(x)*t);i.style.background=good?'#e5f5ea':'#fbe4e6';if(good)ok++});
+ let m=box.querySelector('.fb');if(!m){m=document.createElement('span');m.className='fb';m.style.cssText='margin-left:10px;font-weight:700';b.after(m)}
+ m.textContent=ok===tot?'✅ Bravo !':'❌ '+(tot-ok)+' réponse(s) à revoir. Relis le cours et réessaie.';m.style.color=ok===tot?'#1f7a3d':'#a32a39'}})})();
+</script>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#seq09" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour à la séquence</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

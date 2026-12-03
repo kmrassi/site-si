@@ -88,6 +88,23 @@ REMPLACE = {
  "1uz4IrlOyNdIZ8-hDmbKreMOgc-J6o2Ix": ("seq06/02_TP_Liaisons_cinematiques.html#pilote", "CEC, graphe et schéma du pilote — page interactive"),
  "1pH_FAQDhDto4wiUT_RCfk2rDzVTfcl9z": ("seq06/02_TP_Liaisons_cinematiques.html#astrolab", "Rapports de réduction et écarts — calculs vérifiés"),
  "1Cz36RZtoQ4EMlfXp_VdEHizSozEO-mSi": ("seq06/02_TP_Liaisons_cinematiques.html#meca3d", "Méthode Méca3D pas à pas"),
+# Séquence 9
+ "1u5uLzusFBkaUttaxJ2dZ8Gvotdui6NlO": ("seq09/00_Cours_Systemes_asservis.html", "Boucle ouverte / fermée, SLCI, 1er et 2e ordre — cours animé"),
+ "14m5cfQrU_G1tpt0CsNIhV9fsyjapb-hq": ("seq09/04_Synthese_Asservissement.html#boucle", "Précision, stabilité, rapidité — page de synthèse"),
+ "15-0unYSet4B4Ph0ZyxnxyQUjoWoszlOt": ("seq09/12_TP1bis_Chauffage_maison.html", "Présentation de la ressource et TP chauffage"),
+ "175GtyBgUh119C9HkPElsoh9zCwMojK12": ("seq09/04_Synthese_Asservissement.html", "Fiche à retenir interactive"),
+ "1igmWJGZR3mXhDCslmqtGpgccsdJTuto2": ("seq09/03_TD_Asservissement_Schemas_blocs_et_courbes.html", "Schémas-blocs et courbes — réponses vérifiées"),
+ "12l4iZVMiCrZlhFhXLijvH9vze-uVCssn": ("seq09/11_TD_Pilote_bateau_PI8000.html", "Schéma-blocs, SLCI, boucle du safran, performances"),
+ "1JnBbrpNNFidJVb-MES9fyey3qzrqN5-U": ("seq09/06_TP1_Regulation_thermique_correction_interactive.html", "Trois modèles Simulink commentés — page interactive"),
+ "1aVi5hypjeEXs-3dy3-Tod2KbdpzX0oWT": ("seq09/12_TP1bis_Chauffage_maison.html", "Simulink : boucle ouverte, boucle fermée, consommation — courbe du coût"),
+ "1dP3p7YLQg7JbcFniQPi41dLjHi5thup-": ("seq09/07_TP2_Volant_SSI_systeme_asservi.html", "Réponse temporelle du volant — page interactive"),
+ "1m8Df4nJwLT9UNSBBWcAD51TVeS9aONTy": ("seq09/07_TP2_Volant_SSI_systeme_asservi.html", "Boucle ouverte, boucle fermée — page interactive"),
+ "1AIr3lPiHgIBW3Xsxsdf0oecvLsi9tBsX": ("seq09/08_TP4_Pilote_TP11_codeur_hysteresis_correction.html", "Effet Hall, codeur, hystérésis — page interactive"),
+ "1IJihJDaCnzfKfQU1pXZJFAOD93Tqajpd": ("seq09/08_TP4_Pilote_TP11_codeur_hysteresis_correction.html#a2", "Tableaux et diagrammes à remplir dans la page"),
+ "1rJfZZQfp6xYoZMjCSQIOGwa7CFS03Ib0": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html", "Bode, réponse indicielle, boucle fermée — page interactive"),
+ "1nyxDnbRDFHBFoWFOJzJuzZaYwafYyk7X": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html#a1", "Le modèle du voilier — dans le TP interactif"),
+ "1KFfeu2iNcSPPN62c5pC89Ue2Y8hV7S37": ("seq09/01_TP_Asservissement_TP12_Pilote_voilier.html#a1", "Diagramme de Bode commenté — dans le TP interactif"),
+ "1St639iXjsDAA-5JZ_gOaglU0VoFGV5v7": ("seq09/13_TP6_Balancier_PID.html", "Programmes Arduino / Python, réglage P, I, D + simulateur"),
 }
 
 src = open(IDX, encoding="utf-8").read()

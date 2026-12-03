@@ -1,0 +1,68 @@
+<!-- TD Pilote automatique de bateau PI8000 | Séquence 9 · 9_b · TD | Modéliser un système asservi : schéma-blocs, SLCI, boucle interne du safran, performances -->
+<div class="toc"><a href="#p1">1. Présentation</a><a href="#p2">2. Problématique</a><a href="#p3">3. Modélisation</a><a href="#p4">4. Boucle interne</a><a href="#p5">5. Performances globales</a></div><br>
+
+<div class="card" id="p1"><h2>1. Présentation</h2>
+<p>Sur un voilier, garder le <b>cap</b> (la direction du bateau) demande beaucoup d'attention au barreur, surtout par gros temps ou en solitaire. Le <b>pilote automatique</b> le fait à sa place, plus précisément.</p>
+<table><tr><th>Critère</th><th>Valeur</th></tr><tr><td>Mode de fonctionnement</td><td>Manu ou Auto</td></tr><tr><td>Autonomie</td><td>72 h</td></tr><tr><td>Erreur de cap</td><td>± 0,5°</td></tr><tr><td>Débattement du safran</td><td>± 30°</td></tr></table>
+<p>Le gouvernail est formé du <b>safran</b> (dans l'eau), du <b>bras de mèche</b> (l'axe du safran) et d'une <b>barre</b> (à roue ou franche).</p>
+<div class="q"><b class="n">1</b>Propose un <b>diagramme des cas d'utilisation</b> du pilote en mode automatique (acteurs : barreur, bateau, environnement…).<textarea></textarea></div>
+<h3>Les éléments du pilote PI8000 (Navico)</h3>
+<table><tr><th>Élément</th><th>Rôle</th></tr>
+<tr><td>Boîtier de commande <b>PC8000</b></td><td>le barreur saisit le cap et la vitesse voulus</td></tr>
+<tr><td>Boîte de jonction <b>JB8000</b></td><td>le « cerveau » : calcule l'écart entre cap voulu et cap réel</td></tr>
+<tr><td>Compas <b>HS8000</b></td><td>mesure le cap réel (comme une boussole)</td></tr>
+<tr><td>Boîtier de puissance <b>PAU1</b></td><td>fournit l'énergie électrique au groupe hydraulique</td></tr>
+<tr><td>Groupe hydraulique</td><td>moto-pompe + vérin</td></tr>
+<tr><td>Mécanisme</td><td>transforme la translation de la tige du vérin en rotation du safran</td></tr>
+<tr><td>Capteur d'angle <b>FB1</b></td><td>mesure l'angle du safran</td></tr>
+<tr><td>Batterie au plomb</td><td>alimente le pilote</td></tr></table></div>
+
+<div class="card" id="p2"><h2>2. Problématique : la structure de l'asservissement de cap</h2>
+<p>Le cap désiré ψ<sub>c</sub>(t) est saisi sur le PC8000 et envoyé au JB8000, qui calcule l'écart avec le cap réel ψ(t) mesuré par le compas. Le PAU1 fournit alors une tension u(t) au groupe hydraulique, qui délivre un débit q(t). Ce débit déplace la tige du vérin de x(t). Le mécanisme transforme ce déplacement en angle α(t) du safran, et le safran modifie le cap du bateau.</p>
+<div class="q"><b class="n">2</b>Range les blocs de la <b>chaîne directe</b> dans l'ordre (clique dans l'ordre) :
+<div class="player" id="ord"></div><p id="ordr" class="res"></p>
+<p style="font-size:.9rem">Le compas HS8000 est sur la <b>boucle de retour</b>. Dessine ensuite le schéma-blocs complet sur ta feuille avec les grandeurs ψ<sub>c</sub>, ε, u, q, x, α, ψ.</p></div>
+<div class="info">Le mécanisme (figure 5 du document) donne une relation <b>non linéaire</b> entre α(t) et x(t) : elle contient des carrés et des fonctions cos / sin de α.</div>
+<div class="q"><b class="n">3</b>Peut-on considérer l'asservissement de cap comme un <b>SLCI</b> (système linéaire, continu, invariant) ? Justifie.<textarea></textarea></div></div>
+
+<div class="card" id="p3"><h2>3. Modélisation de la boucle interne (angle du safran)</h2>
+<p>Une <b>boucle interne</b> asservit l'angle du safran α(t) ; une <b>boucle externe</b> asservit le cap.</p>
+<figure><svg viewBox="0 0 860 170" width="100%" font-size="13" text-anchor="middle"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1d2733"/></marker></defs>
+<g fill="#eef4fb" stroke="#1d4e89" stroke-width="2"><rect x="40" y="40" width="80" height="40" rx="6"/><rect x="190" y="40" width="85" height="40" rx="6"/><rect x="300" y="40" width="80" height="40" rx="6"/><rect x="405" y="40" width="80" height="40" rx="6"/><rect x="510" y="40" width="70" height="40" rx="6"/><rect x="605" y="40" width="90" height="40" rx="6"/><rect x="420" y="115" width="90" height="36" rx="6"/></g>
+<circle cx="150" cy="60" r="13" fill="#fff" stroke="#1d2733" stroke-width="2"/><text x="133" y="50" font-size="13" font-weight="700">+</text><text x="138" y="92" font-size="15" font-weight="700">−</text>
+<text x="80" y="65">Adaptateur</text><text x="232" y="65">Calculateur</text><text x="340" y="65">Moteur</text><text x="445" y="65">Pompe</text><text x="545" y="65">Vérin</text><text x="650" y="65">Mécanisme</text><text x="465" y="138">Capteur</text>
+<g stroke="#1d2733" stroke-width="2" fill="none" marker-end="url(#ar)"><path d="M5 60H38"/><path d="M120 60H136"/><path d="M163 60H188"/><path d="M275 60H298"/><path d="M380 60H403"/><path d="M485 60H508"/><path d="M580 60H603"/><path d="M695 60H760"/><path d="M730 60V133H512"/><path d="M418 133H150V75"/></g>
+<g font-size="12" fill="#1d4e89"><text x="18" y="50">α<tspan font-size="9">c</tspan></text><text x="127" y="34">u<tspan font-size="9">αc</tspan></text><text x="176" y="52">ε</text><text x="288" y="52">u<tspan font-size="9">m</tspan></text><text x="393" y="52">Ω<tspan font-size="9">m</tspan></text><text x="497" y="52">Q</text><text x="592" y="52">x</text><text x="780" y="64">α(t)</text><text x="300" y="128">u<tspan font-size="9">c</tspan></text></g></svg>
+<figcaption>Structure fonctionnelle de l'asservissement de l'angle du safran (redessinée).</figcaption></figure>
+<table><tr><th>Bloc</th><th>Modèle</th></tr>
+<tr><td>Mécanisme (linéarisé, petits angles)</td><td>α(t) = 0,3 · x(t)</td></tr>
+<tr><td>Adaptateur</td><td>gain K<sub>a</sub></td></tr><tr><td>Calculateur</td><td>gain K<sub>c</sub></td></tr>
+<tr><td>Moteur électrique</td><td>K<sub>m</sub>·u<sub>m</sub>(t) = Ω<sub>m</sub>(t) + τ<sub>m</sub>·dΩ<sub>m</sub>/dt</td></tr>
+<tr><td>Pompe</td><td>gain K<sub>p</sub></td></tr><tr><td>Vérin</td><td>S · dx/dt = Q(t)</td></tr>
+<tr><td>Capteur (potentiomètre)</td><td>gain K<sub>capt</sub></td></tr></table>
+<div class="info">📌 Le capteur fournit une variation de tension de <b>5 V</b> quand l'angle varie de <b>−30° à +30°</b>.</div>
+<div class="q"><b class="n">4</b>Calcule le gain du capteur K<sub>capt</sub> en <b>V/°</b> (3 chiffres après la virgule) : <input class="r" data-a="0.083" data-t="0.002" style="width:90px"> V/° <button class="b chk">Vérifier</button>
+<br>Puis en <b>V/rad</b> : <input class="r" data-a="4.77" data-t="0.05" style="width:90px"> V/rad <button class="b chk">Vérifier</button></div>
+<div class="q"><b class="n">5</b>Quelle relation entre K<sub>a</sub> et K<sub>capt</sub> pour que l'erreur en régime permanent (entrée échelon) soit <b>nulle</b> ?<textarea></textarea></div>
+<div class="q"><b class="n">6</b>Établis l'équation différentielle liant α(t) à α<sub>c</sub>(t) sous la forme <span class="f">a·d³α/dt³ + b·d²α/dt² + c·dα/dt + d·α = e·α<sub>c</sub></span> (exprime a, b, c, d, e avec les paramètres du modèle).<textarea></textarea></div></div>
+
+<div class="card" id="p4"><h2>4. Performances de la boucle interne</h2>
+<table><tr><th>Critère</th><th>Valeur attendue</th></tr><tr><td>Précision</td><td>erreur statique nulle pour un échelon</td></tr><tr><td>Stabilité</td><td>aucun dépassement</td></tr><tr><td>Rapidité</td><td>t<sub>5%</sub> ≤ 1 s</td></tr></table>
+<p>La simulation (figure 8 du document original) donne la réponse à un échelon d'amplitude <b>π rad</b>.</p>
+<div class="q"><b class="n">7</b>Analyse la courbe de simulation : lis la valeur finale, le dépassement et t<sub>5%</sub>. Les performances sont-elles validées ?<textarea></textarea></div>
+<p>Les ingénieurs proposent un modèle du <b>1<sup>er</sup> ordre</b> : <span class="f">τ · dα/dt + α(t) = α<sub>c</sub>(t)</span></p>
+<div class="q"><b class="n">8</b>Détermine l'expression de α(t) quand α<sub>c</sub>(t) = (π/6)·u(t) (échelon de π/6), avec α(0) = 0.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Trace l'allure de α(t). Place la valeur finale, la tangente à l'origine et le point à 63 % (à t = τ).<textarea placeholder="Décris ton tracé ou fais-le sur ta feuille"></textarea></div>
+<div class="retenir">🧠 Rappel 1<sup>er</sup> ordre : à t = τ, la sortie atteint <b>63 %</b> de sa valeur finale ; t<sub>5%</sub> = <b>3τ</b>.</div></div>
+
+<div class="card" id="p5"><h2>5. Performances globales du pilote (cap)</h2>
+<table><tr><th>Critère</th><th>Valeur attendue</th></tr><tr><td>Précision</td><td>± 0,5°</td></tr><tr><td>Stabilité</td><td>un seul dépassement, D<sub>1</sub> &lt; 10 %</td></tr><tr><td>Rapidité</td><td>t<sub>5%</sub> ≤ 15 s</td></tr></table>
+<p>La simulation (figure 10) donne la réponse du cap à un échelon de <b>10°</b>.</p>
+<div class="q"><b class="n">10</b>Analyse la courbe et dis si le pilote respecte le cahier des charges (précision, stabilité, rapidité).<textarea></textarea></div>
+<p>➡️ Pour t'entraîner avec un modèle animé, va voir la <a href="05_Synthese_correction_interactive_Exercices_application.html">page interactive des exercices d'application</a> (partie C).</p></div>
+<!--FIG:12l4iZVMiCrZlhFhXLijvH9vze-uVCssn|Voir les figures du document original (architecture, mécanisme, courbes de simulation)-->
+<p class="src">Source : TD « Pilote automatique de bateau PI8000 » (PDF d'origine dans les Archives). Le schéma-blocs est redessiné.</p>
+<script>
+(function(){const E=['PC8000 + JB8000 (écart)','PAU1 (puissance)','Groupe hydraulique','Vérin','Mécanisme','Safran / bateau'];let k=0;const o=document.getElementById('ord'),rr=document.getElementById('ordr');
+[3,0,5,1,4,2].forEach(i=>{const b=document.createElement('button');b.className='b alt';b.textContent=E[i];b.onclick=()=>{if(i===k){b.disabled=true;b.textContent=(k+1)+'. '+E[i];k++;rr.textContent=k===E.length?'✅ Bravo, la chaîne directe est dans l\'ordre !':'';rr.style.color='#1f7a3d'}else{rr.textContent='❌ Quel bloc vient en position '+(k+1)+' ?';rr.style.color='#a32a39'}};o.appendChild(b)})})();
+</script>
