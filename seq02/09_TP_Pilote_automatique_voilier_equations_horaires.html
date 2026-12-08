@@ -68,6 +68,9 @@ pre.code{background:#1e2533;color:#e6edf7;border-radius:10px;padding:12px 14px;o
 pre.code .c{color:#8fa3bf} pre.code input{background:#fff8e1;border:1px solid #f3d27a;border-radius:4px;font-family:monospace;font-size:.88rem;padding:2px 4px;width:300px}
 pre.code input.bon{background:#c8f0d2} pre.code input.faux{background:#fbd0d0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+svg.sim{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--bord);border-radius:8px}
+.simEcran{font-family:Consolas,"Courier New",monospace;background:#10202f;color:#7ee0a0;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.95rem;line-height:1.6}
+.simEcran b{color:#ffd166}
 @media (max-width:620px){header h1{font-size:1.2rem} input[type=range]{width:140px} .duo{grid-template-columns:1fr} pre.code input{width:200px}}
 </style>
 </head>
@@ -151,8 +154,16 @@ Course = 3,358 + 302,22 + 6,716 ≈ <b>312,3 mm</b> : c'est <b>plus que 250 mm</
 
 <section id="s4" data-titre="4. Valider">
 <h2>Simulation, mesure et validation</h2>
-<div class="card manip">Lance la simulation Matlab et relève la vitesse de la tige. Mesure ensuite la vitesse de la poulie motrice avec le <b>tachymètre optique</b> (en tr/min).</div>
-<div class="q"><b>Question 7.</b> La simulation donne V<sub>sim</sub> = −6,52042×10⁻² m/s (le signe donne juste le sens). Compare avec la vitesse calculée 67,16 mm/s.
+<div class="card manip">Lance la simulation du pilote ci-dessous et relève la vitesse de la tige. Mesure ensuite la vitesse de la poulie motrice avec le <b>tachymètre optique</b> (en tr/min).</div>
+<div class="lab"><div class="titre">Simulateur du pilote automatique</div>
+<svg class="sim" id="gMeca" viewBox="0 0 700 200" aria-label="Mécanisme du pilote : moteur, poulies, vis et tige"></svg>
+<p class="mini" style="margin:4px 0 8px">Les rotations sont ralenties à l'écran pour qu'on puisse les voir. La tige, elle, avance à sa vraie vitesse.</p>
+<svg class="sim" id="gSim" viewBox="0 0 700 220" aria-label="Courbe de vitesse de la tige donnée par la simulation"></svg>
+<div class="ctrl"><button class="btn" id="simGo">▶ Lancer la simulation</button><button class="btn sec" id="simRaz">⟲ Recommencer</button>
+<label>Curseur de lecture : <input type="range" id="simT" min="0" max="4.8" step="0.01" value="0" disabled></label></div>
+<div class="simEcran" id="simOut">Clique sur « Lancer la simulation ».</div>
+<p class="mini">Dans le logiciel, l'axe est orienté vers le moteur : quand la tige sort, sa vitesse est donc <b>négative</b>. Le signe « − » indique seulement le sens du déplacement.<br>Quand la simulation est finie, déplace le curseur de lecture pour lire la vitesse <b>pendant la phase à vitesse constante</b>.</p></div>
+<div class="q"><b>Question 7.</b> Relève dans le simulateur la vitesse V<sub>sim</sub> de la tige (phase à vitesse constante). Convertis-la en mm/s et compare avec la vitesse calculée 67,16 mm/s.
 <div class="calc">V<sub>sim</sub> = <input data-ans="65.2" data-tol="0.1"> mm/s &nbsp; écart = <input data-ans="2.9" data-tol="0.15"> % <button class="btn chk" data-aide="1 m = 1000 mm. Écart = |calcul − simulation| / calcul × 100.">Vérifier</button></div>
 <button class="btn sec" data-rev="r7">Voir la correction</button>
 <div class="reveal" id="r7">0,0652042 m/s = <b>65,20 mm/s</b>.<br>Écart = (67,16 − 65,20) / 67,16 × 100 ≈ <b>2,9 %</b> : le modèle informatique est cohérent avec le calcul.</div></div>
@@ -289,6 +300,51 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   requestAnimationFrame(loop);}
 drawBoat(0.5);drawV();drawT();drawTr();drawG();show('s0');requestAnimationFrame(loop);
 
+</script>
+<script>
+/* ===== Simulateur du pilote (section 4) ===== */
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var VS=65.2042,T1=0.1,T2=4.6,T3=4.8,PAS=3,R=20/71,RALENTI=40;
+ function v(t){return t<=0?0:t<T1?VS*t/T1:t<T2?VS:t<T3?VS*(T3-t)/(T3-T2):0}
+ function x(t){var a1=VS/T1,a3=VS/(T3-T2);if(t<=0)return 0;if(t<T1)return a1*t*t/2;var x1=VS*T1/2;if(t<T2)return x1+VS*(t-T1);var x2=x1+VS*(T2-T1);if(t<T3){var d=t-T2;return x2+VS*d-a3*d*d/2}return x2+VS*(T3-T2)/2}
+ function fr(n,d){return n.toFixed(d).replace('.',',')}
+ function sci(val){if(val===0)return '0,00000E+00';var e=Math.floor(Math.log10(Math.abs(val))),m=val/Math.pow(10,e);if(Math.abs(m)>=9.999995){m/=10;e++}return fr(m,5)+'E'+(e<0?'-':'+')+(Math.abs(e)<10?'0':'')+Math.abs(e)}
+ var meca=$('gMeca'),gs=$('gSim'),out=$('simOut'),sl=$('simT'),go=$('simGo'),raz=$('simRaz');
+ function poulie(cx,cy,r,ang,lab,ly){var s='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#dfe8f3" stroke="#1f4e8c" stroke-width="2"/>';
+  for(var k=0;k<3;k++){var a=ang+k*2*Math.PI/3;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r*.85*Math.cos(a)).toFixed(1)+'" y2="'+(cy+r*.85*Math.sin(a)).toFixed(1)+'" stroke="#1f4e8c" stroke-width="2"/>'}
+  return s+'<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#1f4e8c"/><text x="'+cx+'" y="'+ly+'" font-size="11" text-anchor="middle" fill="#5b6470">'+lab+'</text>'}
+ function drawMeca(t){var xx=x(t),tv=xx/PAS,tm=tv/R,s='';
+  var am=2*Math.PI*tm/RALENTI,av=2*Math.PI*tv/RALENTI;
+  s+='<rect x="15" y="28" width="85" height="50" rx="6" fill="#1f4e8c"/><text x="57" y="58" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Moteur</text><line x1="100" y1="53" x2="120" y2="53" stroke="#5b6470" stroke-width="4"/>';
+  s+='<line x1="120" y1="41" x2="105" y2="106" stroke="#444" stroke-width="3"/><line x1="144" y1="41" x2="171" y2="106" stroke="#444" stroke-width="3"/>';
+  s+=poulie(132,53,12,am,'',0)+poulie(138,140,34,av,'',0);
+  s+='<text x="160" y="30" font-size="11" fill="#5b6470">Petite poulie (20 dents)</text><text x="138" y="192" font-size="11" text-anchor="middle" fill="#5b6470">Grande poulie (71 dents)</text>';
+  s+='<rect x="172" y="134" width="300" height="12" fill="#c9ced6"/>';
+  var ph=(tv/RALENTI*24)%12;for(var k=-1;k<26;k++){var xa=172+k*12+ph;if(xa>172&&xa<470)s+='<line x1="'+xa.toFixed(1)+'" y1="134" x2="'+(xa+6).toFixed(1)+'" y2="146" stroke="#6b7480" stroke-width="1.5"/>'}
+  s+='<text x="250" y="126" font-size="11" fill="#5b6470">Vis (pas 3 mm)</text>';
+  s+='<rect x="330" y="118" width="150" height="44" rx="5" fill="rgba(31,78,140,.12)" stroke="#1f4e8c"/><text x="405" y="174" font-size="11" text-anchor="middle" fill="#5b6470">Corps du vérin</text>';
+  var bout=480+xx*0.6;s+='<rect x="440" y="131" width="'+(bout-440).toFixed(1)+'" height="18" fill="#e07a00" rx="3"/><circle cx="'+bout.toFixed(1)+'" cy="140" r="9" fill="#fff" stroke="#e07a00" stroke-width="3"/>';
+  s+='<text x="'+Math.min(bout,640).toFixed(1)+'" y="118" font-size="12" text-anchor="middle" fill="#e07a00" font-weight="700">Tige ➜</text>';
+  s+='<text x="690" y="194" font-size="11" text-anchor="end" fill="#5b6470">Tige sortie de '+fr(xx,1)+' mm</text>';
+  meca.innerHTML=s}
+ var L=80,RR=680,TOP=30,H=150;
+ function X(t){return L+(RR-L)*t/T3} function Y(val){return TOP+H*(-val)/0.08}
+ function drawG(tFin,tCur){var s='';
+  for(var k=0;k<=4;k++){var vv=-0.02*k;s+='<line x1="'+L+'" y1="'+Y(vv)+'" x2="'+RR+'" y2="'+Y(vv)+'" stroke="#eef1f5"/><text x="'+(L-6)+'" y="'+(Y(vv)+4)+'" font-size="11" text-anchor="end" fill="#5b6470">'+(k?'−0,0'+(2*k):'0')+'</text>'}
+  for(var k=0;k<=4;k++)s+='<text x="'+X(k)+'" y="'+(TOP+H+16)+'" font-size="11" text-anchor="middle" fill="#5b6470">'+k+'</text>';
+  s+='<line x1="'+L+'" y1="'+TOP+'" x2="'+L+'" y2="'+(TOP+H)+'" stroke="#5b6470"/><line x1="'+L+'" y1="'+Y(0)+'" x2="'+RR+'" y2="'+Y(0)+'" stroke="#5b6470"/>';
+  s+='<text x="'+(L+6)+'" y="'+(TOP-10)+'" font-size="12" fill="#5b6470">Vitesse de la tige (m/s)</text><text x="'+RR+'" y="'+(TOP+H+32)+'" font-size="12" text-anchor="end" fill="#5b6470">temps (s)</text>';
+  if(tFin>0){var p='';for(var t=0;t<=tFin+1e-9;t+=0.01){p+=(p?'L':'M')+X(t).toFixed(1)+','+Y(-v(t)/1000).toFixed(1)}s+='<path d="'+p+'" fill="none" stroke="#d62828" stroke-width="2.5"/>'}
+  if(tCur!=null){s+='<line x1="'+X(tCur)+'" y1="'+TOP+'" x2="'+X(tCur)+'" y2="'+(TOP+H)+'" stroke="#1f4e8c" stroke-dasharray="4 3"/><circle cx="'+X(tCur)+'" cy="'+Y(-v(tCur)/1000)+'" r="5" fill="#1f4e8c"/>'}
+  gs.innerHTML=s}
+ function ecran(t,fini){out.innerHTML=(fini?'Simulation terminée — ':'Simulation en cours… ')+'t = <b>'+fr(t,2)+' s</b><br>Vitesse de la tige : <b>'+sci(-v(t)/1000)+' m/s</b><br>Position de la tige : '+sci(-x(t)/1000)+' m'}
+ var an=null,fini=false;
+ function reset(){if(an)cancelAnimationFrame(an);an=null;fini=false;sl.value=0;sl.disabled=true;go.disabled=false;drawMeca(0);drawG(0,null);out.innerHTML='Clique sur « Lancer la simulation ».'}
+ go.onclick=function(){reset();go.disabled=true;var t0=null;function st(ts){if(!t0)t0=ts;var t=Math.min(T3,(ts-t0)/1000);drawMeca(t);drawG(t,null);ecran(t,false);if(t<T3)an=requestAnimationFrame(st);else{fini=true;sl.disabled=false;sl.value=T3;go.disabled=false;drawG(T3,T3);ecran(T3,true);out.innerHTML+='<br>➜ Déplace le curseur de lecture pour lire la vitesse.'}}an=requestAnimationFrame(st)};
+ sl.oninput=function(){if(!fini)return;var t=+sl.value;drawMeca(t);drawG(T3,t);ecran(t,true)};
+ raz.onclick=reset;reset();
+})();
 </script>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html" style="z-index:99999;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Sommaire</a><a class="btn-precedent" href="../index.html#seq02" onclick="if(history.length>1){history.back();return false}" style="z-index:99999;background:#2e6da4;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">↩ Page précédente</a></div><script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assistant-ia.js" defer></script>
