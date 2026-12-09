@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP1 : commande du moteur, rampes et sécurité blocage</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP1 · Élève 1</div><h1>TP1 : commande du moteur, rampes et sécurité blocage</h1><p><strong>Élève 1</strong> · Durée : 4 h</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card"><h2>Situation</h2>
+<p>Le cahier des charges impose, à chaque déplacement du panneau :</p>
+<ul>
+<li>
+<p>des phases d'<strong>accélération</strong> et de <strong>décélération</strong> pour limiter les contraintes
+  et le courant de démarrage (objectif : courant limité à <strong>50 % du courant nominal</strong>) ;</p>
+</li>
+<li>
+<p>une <strong>sécurité blocage</strong> : si le courant dépasse le courant établi de 50 %,
+  le moteur s'arrête, puis refait une tentative <strong>30 s</strong> plus tard.</p>
+</li>
+</ul>
+</div>
+<div class="card"><h2>Modèle</h2>
+<ol>
+<li>Dans le modèle multiphysique fourni (Scilab Xcos, OpenModelica ou Simulink),
+   simuler un démarrage brutal (échelon de tension 12 V). Relever le pic de courant.<textarea></textarea></li>
+<li>Remplacer l'échelon par une rampe de durée <code>Tr</code>. Tracer le pic de courant en
+   fonction de <code>Tr</code>. Quelle durée minimale respecte la limite de 50 % du courant nominal ?<textarea></textarea></li>
+<li>Simuler un blocage du plateau (couple résistant très grand). Quel courant
+   atteint-on ? En combien de temps ?<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Mesure</h2>
+<ol>
+<li>Lancer <a href="python/tp1_rampe_courant.py" download><code>tp1_rampe_courant.py</code></a> avec <code>DUREE_RAMPE</code> égale à la valeur trouvée.
+   Le programme fait un essai sans rampe puis un essai avec rampe et trace les
+   deux courbes.<textarea></textarea></li>
+<li>Relever le <strong>courant établi</strong> (palier) et le reporter dans <a href="python/config.py" download><code>config.py</code></a>
+   (<code>COURANT_ETABLI</code>).<textarea></textarea></li>
+<li>Lancer <a href="python/tp1_securite_blocage.py" download><code>tp1_securite_blocage.py</code></a> (réduire <code>ATTENTE_APRES_BLOCAGE</code> à 5 s
+   pour les essais). Freiner doucement le plateau à la main. Le moteur doit
+   s'arrêter puis repartir.<textarea></textarea></li>
+<li>Pourquoi le programme ignore-t-il le courant pendant les 0,5 premières secondes ?
+   Pourquoi attend-il 3 dépassements consécutifs ?<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Écarts</h2>
+<ol>
+<li>Superposer le courant mesuré (fichier <code>tp1_mesures.csv</code>) et le courant simulé.<textarea></textarea></li>
+<li>Calculer l'écart sur le pic de courant et sur le courant établi.<textarea></textarea></li>
+<li>Proposer des explications (frottements, résolution de la mesure, période
+   d'échantillonnage de Python, paramètres du modèle).<textarea></textarea></li>
+<li>Conclure : le programme de commande respecte-t-il le cahier des charges ?<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Pour aller plus loin</h2>
+<p>Remplacer la rampe linéaire par une rampe en S. Comparer.</p></div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La maquette PY TRACKER</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>La maquette PY TRACKER</h1></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card"><h2>Constitution</h2>
+<ul>
+<li>Panneau photovoltaïque 5 W monté sur un plateau tournant (rotation limitée à un tour par une butée).</li>
+<li>Batterie 12 V, 2,1 Ah.</li>
+<li>Carte d'interface à base d'<strong>Arduino Leonardo</strong> (pont en H pour le moteur, mesure de courants, relais).</li>
+<li>
+<p>Motoréducteur à courant continu avec codeur incrémental, deux versions possibles :
+  réducteur <strong>1:53</strong> ou <strong>1:227</strong> (Pololu).</p>
+</li>
+<li>
+<p>Transmission poulie-courroie entre le motoréducteur et le plateau.</p>
+</li>
+<li>
+<p>Deux photorésistances (LDR) séparées par une cloison : quand le panneau fait
+  face au soleil, elles reçoivent la même lumière.</p>
+</li>
+<li>
+<p>Pièces imprimées en 3D.</p>
+</li>
+</ul>
+</div>
+<div class="card"><h2>Chaîne d'information et d'énergie</h2>
+<pre><code> LDR1, LDR2 ──┐                                  ┌─&gt; pont en H ─&gt; moteur ─&gt; réducteur ─&gt; poulies ─&gt; plateau
+ codeur ──────┼─&gt; carte Leonardo &lt;─USB─&gt; PC Python ┤
+ capteurs I ──┘   (Prog-Arduino-JSON)            └─&gt; relais
+ panneau ─&gt; régulation ─&gt; batterie 12 V ─&gt; alimentation moteur et carte
+</code></pre>
+<p>La carte ne prend aucune décision : elle exécute les ordres reçus du PC et
+renvoie les mesures (voir <a href="02_Doc_Maquette_et_commandes.html#commandes">protocole.md</a>).</p>
+</div>
+<div class="card"><h2>Brochage (programme version 2)</h2>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Broche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moteur 1, commande sens + / sens − (PWM)</td>
+<td>D9 / D6</td>
+</tr>
+<tr>
+<td>Codeur moteur 1 : voie A (interruption) / voie B (sens)</td>
+<td>D3 / D7</td>
+</tr>
+<tr>
+<td>Courant moteur</td>
+<td>A2</td>
+</tr>
+<tr>
+<td>Courant batterie (capteur ±5 A)</td>
+<td>A1</td>
+</tr>
+<tr>
+<td>Tension panneau / charge (pont diviseur 1800 Ω / 470 Ω)</td>
+<td>A3</td>
+</tr>
+<tr>
+<td>LDR1 / LDR2 (pull-up interne)</td>
+<td>A4 / A5</td>
+</tr>
+<tr>
+<td>Potentiomètre</td>
+<td>A0</td>
+</tr>
+<tr>
+<td>Bouton-poussoir</td>
+<td>D8</td>
+</tr>
+<tr>
+<td>Relais</td>
+<td>D12</td>
+</tr>
+<tr>
+<td>Transistor MOS (lampe)</td>
+<td>D11</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="card"><h2>Résolution du codeur</h2>
+<p>Le programme compte chaque front de la voie A, soit environ :</p>
+<table>
+<thead>
+<tr>
+<th>Réducteur</th>
+<th>Impulsions par tour moteur</th>
+<th>Impulsions par tour de sortie du réducteur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:53</td>
+<td>6</td>
+<td>318</td>
+</tr>
+<tr>
+<td>1:227</td>
+<td>24</td>
+<td>5442</td>
+</tr>
+</tbody>
+</table>
+<p>Il faut multiplier ensuite par le rapport des poulies pour obtenir le nombre
+d'impulsions par tour de plateau (voir TP3 et <a href="python/config.py" download><code>config.py</code></a>).</p></div>
+<div class="card"><h2 id="commandes">Commandes comprises par la carte</h2><p>Le PC envoie un objet JSON terminé par <code>}</code>. La carte répond (une ligne terminée
+par <code>\n</code>) uniquement pour les demandes de mesure.</p>
+<p>Avec <a href="python/pytracker.py" download><code>pytracker.py</code></a> : <code>sortie(...)</code> pour une commande, <code>entree(...)</code> pour une
+mesure, ou les fonctions simplifiées de la dernière colonne.</p>
+</div>
+<div class="card"><h2>Commandes (pas de réponse)</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Effet</th>
+<th>Fonction Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"cible":"moteurCC1","action":"sensPlus","PWM":150}</code></td>
+<td>moteur sens +, rapport cyclique 150/255</td>
+<td><code>moteur(150)</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"moteurCC1","action":"sensMoins","PWM":150}</code></td>
+<td>moteur sens −</td>
+<td><code>moteur(-150)</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"moteurCC1","action":"stop"}</code></td>
+<td>roue libre</td>
+<td><code>stop()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"moteurCC1","action":"freinage"}</code></td>
+<td>court-circuit du moteur (freinage)</td>
+<td><code>freiner()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"codeurMoteurCC1","action":"reset"}</code></td>
+<td>remise à zéro du codeur</td>
+<td><code>reset_codeur()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"relais","etat":"on"}</code> / <code>"off"</code></td>
+<td>relais</td>
+<td><code>relais(True)</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"MOS","PWM":100}</code></td>
+<td>sortie transistor (lampe)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>{"cible":"led","couleur":"verte","etat":"on"}</code></td>
+<td>LED (rouge, verte, bleue)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="card"><h2>Mesures (une réponse)</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Réponse</th>
+<th>Fonction Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"cible":"version"}</code></td>
+<td>version du programme (2)</td>
+<td><code>version()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"codeurMoteurCC1","action":"lecture"}</code></td>
+<td>nombre d'impulsions (signé)</td>
+<td><code>lire_codeur()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"periodeMoteurCC1"}</code></td>
+<td>durée entre deux fronts du codeur (µs)</td>
+<td><code>periode_codeur_us()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"Imoteur"}</code></td>
+<td>courant moteur (A)</td>
+<td><code>courant_moteur()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"Ibat"}</code></td>
+<td>courant batterie (A)</td>
+<td><code>courant_batterie()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"Ucharge"}</code></td>
+<td>tension panneau / charge (V)</td>
+<td><code>tension_panneau()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"LDR1"}</code>, <code>{"cible":"LDR2"}</code></td>
+<td>0 à 1023</td>
+<td><code>ldr()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"potentiometre"}</code></td>
+<td>0 à 1023</td>
+<td><code>potentiometre()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"bp"}</code></td>
+<td>0 ou 1</td>
+<td><code>bouton()</code></td>
+</tr>
+<tr>
+<td><code>{"cible":"CAN","port":18}</code></td>
+<td>conversion analogique d'une broche</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="card"><h2>Remarques</h2>
+<ul>
+<li>
+<p>Les zéros des capteurs de courant sont mesurés au démarrage de la carte :
+  le moteur doit être arrêté à la mise sous tension.</p>
+</li>
+<li>
+<p>Le programme de la carte contient une sécurité minimale : si le courant moteur
+  dépasse 0,3 A pendant environ 1000 tours de boucle, le moteur est coupé 2 s.
+  Elle ne surveille qu'un seul sens de rotation ; la vraie sécurité blocage est
+  programmée en Python (TP1).</p>
+</li>
+</ul></div>
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP2 : paramètres de la chaîne d'énergie et capteurs de lumière</title>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP2 · Élève 2</div><h1>TP2 : paramètres de la chaîne d'énergie et capteurs de lumière</h1><p><strong>Élève 2</strong> · Durée : 4 h</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card"><h2>Situation</h2>
+<p>Le modèle de la chaîne d'énergie est fourni <strong>non paramétré</strong>. Il faut mesurer
+les caractéristiques du motoréducteur et du pivot, puis valider le modèle.
+L'élève est aussi responsable des capteurs de lumière.</p>
+</div>
+<div class="card"><h2>Mesure des paramètres du moteur</h2>
+<ol>
+<li><strong>Résistance d'induit R</strong> : moteur débranché, mesure à l'ohmmètre (faire
+   plusieurs mesures en tournant légèrement l'arbre). Reporter dans <a href="python/config.py" download><code>config.py</code></a>.<textarea></textarea></li>
+<li>Lancer <a href="python/tp2_parametres_moteur.py" download><code>tp2_parametres_moteur.py</code></a> (panneau à mi-course). Relever :<textarea></textarea></li>
+<li>le coefficient <strong>k</strong> (V/(rad/s) = N·m/A) ;<textarea></textarea></li>
+<li>le couple résistant à deux vitesses, le frottement visqueux <strong>f</strong> et le frottement sec <strong>Cs</strong> ;<textarea></textarea></li>
+<li>le moment d'inertie <strong>J</strong> ramené au moteur (essai de lâcher).<textarea></textarea></li>
+<li>Expliquer les relations utilisées : <code>E = U − R·I</code>, <code>k = E/Ω</code>, <code>C = k·I</code>,
+   <code>½·J·Ω² = C·θ</code>.<textarea></textarea></li>
+<li>Comparer k, R et la vitesse à vide avec la documentation du motoréducteur.<textarea></textarea></li>
+<li>Rapport de réduction et rendement du réducteur : à partir de la documentation,
+   puis par mesure (comparer vitesse moteur et vitesse de sortie).<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Validation du modèle</h2>
+<ol>
+<li>Saisir les paramètres mesurés dans le modèle.<textarea></textarea></li>
+<li>Simuler un démarrage à 12 V et comparer avec une mesure (<a href="python/tp1_rampe_courant.py" download><code>tp1_rampe_courant.py</code></a>
+   ou le fichier CSV de l'élève 1).<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Capteurs de lumière</h2>
+<ol>
+<li>Lancer <a href="python/tp2_ldr.py" download><code>tp2_ldr.py</code></a>. Éclairer avec une lampe de côté puis de face.<textarea></textarea></li>
+<li>Comment évoluent LDR1 et LDR2 ? Pourquoi une cloison entre les deux ?<textarea></textarea></li>
+<li>Régler le <code>SEUIL</code> pour que le panneau reste immobile quand il fait face à la lampe,
+   tout en réagissant à un décalage de <strong>±5°</strong> (cahier des charges).<textarea></textarea></li>
+<li>Vérifier que la position reste dans l'intervalle angulaire défini (voir TP3).<textarea></textarea></li>
+</ol>
+</div>
+<div class="card"><h2>Écarts</h2>
+<p>Tableau à compléter :</p>
+<table>
+<thead>
+<tr>
+<th>Paramètre</th>
+<th>Documentation</th>
+<th>Mesuré</th>
+<th>Valeur dans le modèle</th>
+<th>Écart (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R (Ω)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>k (N·m/A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vitesse à vide (tr/min)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>J (kg·m²)</td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Expliquer les écarts supérieurs à 10 %.</p></div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>
