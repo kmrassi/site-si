@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TP2 : paramètres de la chaîne d'énergie et capteurs de lumière</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,90 +52,102 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP2 · Élève 2</div><h1>TP2 : paramètres de la chaîne d'énergie et capteurs de lumière</h1><p><strong>Élève 2</strong> · Durée : 4 h</p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP2 · Élève 2</div><h1>TP2 : paramètres de la chaîne d'énergie et capteurs de lumière</h1><p>Durée : 4 h · Mesurer R, k, les frottements et l'inertie du motoréducteur ; régler les capteurs de lumière.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Situation</h2>
-<p>Le modèle de la chaîne d'énergie est fourni <strong>non paramétré</strong>. Il faut mesurer
-les caractéristiques du motoréducteur et du pivot, puis valider le modèle.
-L'élève est aussi responsable des capteurs de lumière.</p>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Le modèle de la chaîne d'énergie t'est fourni <b>non paramétré</b>. Tu dois mesurer ses paramètres, les comparer à la documentation, puis valider le modèle. Tu es aussi responsable des capteurs de lumière.</div>
+
+<div class="card"><h2>1. Résistance d'induit R</h2>
+<p>Moteur débranché, on mesure R à l'ohmmètre. La valeur change un peu selon la position des balais : il faut faire <b>plusieurs mesures</b> en tournant légèrement l'arbre.</p>
+<div class="lab"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+<svg id="ohm" width="220" height="190" viewBox="0 0 220 190"></svg>
+<div><button class="btn" id="mes">🔄 Tourner l'arbre et mesurer</button> <button class="btn sec" id="raz">Effacer</button>
+<p>Mesures : <span id="lst" class="val"></span></p></div></div></div>
+<div class="calc"><b>1.</b> Fais au moins 5 mesures. Moyenne : R = <input data-ans="=moyR" data-tol="0.03"> Ω <button class="btn chk" data-aide="Additionne tes mesures et divise par leur nombre.">Vérifier</button><span class="aide"></span></div>
+<p>Reporte ta valeur mesurée sur la maquette dans <a href="python/config.py" download><code>config.py</code></a> (<code>R_MOTEUR</code>).</p>
 </div>
-<div class="card"><h2>Mesure des paramètres du moteur</h2>
-<ol>
-<li><strong>Résistance d'induit R</strong> : moteur débranché, mesure à l'ohmmètre (faire
-   plusieurs mesures en tournant légèrement l'arbre). Reporter dans <a href="python/config.py" download><code>config.py</code></a>.<textarea></textarea></li>
-<li>Lancer <a href="python/tp2_parametres_moteur.py" download><code>tp2_parametres_moteur.py</code></a> (panneau à mi-course). Relever :<textarea></textarea></li>
-<li>le coefficient <strong>k</strong> (V/(rad/s) = N·m/A) ;<textarea></textarea></li>
-<li>le couple résistant à deux vitesses, le frottement visqueux <strong>f</strong> et le frottement sec <strong>Cs</strong> ;<textarea></textarea></li>
-<li>le moment d'inertie <strong>J</strong> ramené au moteur (essai de lâcher).<textarea></textarea></li>
-<li>Expliquer les relations utilisées : <code>E = U − R·I</code>, <code>k = E/Ω</code>, <code>C = k·I</code>,
-   <code>½·J·Ω² = C·θ</code>.<textarea></textarea></li>
-<li>Comparer k, R et la vitesse à vide avec la documentation du motoréducteur.<textarea></textarea></li>
-<li>Rapport de réduction et rendement du réducteur : à partir de la documentation,
-   puis par mesure (comparer vitesse moteur et vitesse de sortie).<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>2. Essai à vide : coefficient k et couple résistant</h2>
+<p>Le programme <a href="python/tp2_parametres_moteur.py" download><code>tp2_parametres_moteur.py</code></a> fait tourner le moteur à vide, mesure la vitesse (codeur) et le courant, puis calcule les paramètres. Regarde d'abord une exécution simulée.</p>
+<div class="lab"><button class="btn" id="run">▶ Exécuter tp2_parametres_moteur.py</button>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px"><div class="console" id="cons" style="flex:1;min-width:280px"></div><svg id="rot" width="150" height="150" viewBox="0 0 150 150"></svg></div></div>
+<p>Exploite toi-même une mesure : <b>U = 11,95 V</b> (PWM 254), <b>I = 0,142 A</b>, <b>Ω = 1 640 rad/s</b>, <b>R = 6 Ω</b>.</p>
+<div class="calc"><b>2.</b> Force électromotrice E = U − R·I = <input data-ans="11.098" data-tol="0.01"> V <button class="btn chk" data-aide="11,95 − 6 × 0,142.">Vérifier</button><span class="aide"></span></div>
+<div class="calc"><b>3.</b> Coefficient k = E / Ω = <input data-ans="0.006767" data-tol="0.00005"> V·s/rad <button class="btn chk" data-aide="Divise E par la vitesse angulaire en rad/s.">Vérifier</button><span class="aide"></span></div>
+<div class="calc"><b>4.</b> Couple résistant à vide C = k·I = <input data-ans="0.961" data-tol="0.01"> mN·m <button class="btn chk" data-aide="k × I donne des N·m ; multiplie par 1000 pour des mN·m.">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">5</b>À PWM 80, on mesure un couple de 0,70 mN·m pour Ω = 520 rad/s. Calcule le frottement visqueux f = (C₁ − C₂)/(Ω₁ − Ω₂) et le frottement sec C<sub>s</sub> = C₁ − f·Ω₁.<textarea></textarea></div>
 </div>
-<div class="card"><h2>Validation du modèle</h2>
-<ol>
-<li>Saisir les paramètres mesurés dans le modèle.<textarea></textarea></li>
-<li>Simuler un démarrage à 12 V et comparer avec une mesure (<a href="python/tp1_rampe_courant.py" download><code>tp1_rampe_courant.py</code></a>
-   ou le fichier CSV de l'élève 1).<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>3. Essai de lâcher : moment d'inertie J</h2>
+<p>On lance le moteur à pleine vitesse, puis on coupe l'alimentation. Le moteur ralentit sous l'effet du couple résistant : l'énergie cinétique <span class="f">½·J·Ω²</span> est dissipée par le couple résistant sur l'angle parcouru θ : <span class="f">½·J·Ω² = C·θ</span>.</p>
+<div class="lab"><button class="btn" id="lach">▶ Lâcher le moteur</button>
+<svg id="glach" width="640" height="210" style="width:100%;height:auto"></svg>
+<div class="kpi"><div>Temps d'arrêt<b id="ta">—</b></div><div>Angle parcouru θ<b id="th">—</b></div></div></div>
+<div class="calc"><b>6.</b> Avec Ω = 1 640 rad/s, C moyen = 0,90 mN·m et θ = 420 rad : J = 2·C·θ / Ω² = <input data-ans="2.81" data-tol="0.05"> × 10<sup>−7</sup> kg·m² <button class="btn chk" data-aide="2 × 0,0009 × 420 / 1640², puis exprime le résultat en 10⁻⁷ kg·m².">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">7</b>Compare k, R et la vitesse à vide à la documentation du motoréducteur. Mesure aussi le rapport de réduction (vitesse moteur / vitesse de sortie) et estime le rendement du réducteur.<textarea></textarea></div>
 </div>
-<div class="card"><h2>Capteurs de lumière</h2>
-<ol>
-<li>Lancer <a href="python/tp2_ldr.py" download><code>tp2_ldr.py</code></a>. Éclairer avec une lampe de côté puis de face.<textarea></textarea></li>
-<li>Comment évoluent LDR1 et LDR2 ? Pourquoi une cloison entre les deux ?<textarea></textarea></li>
-<li>Régler le <code>SEUIL</code> pour que le panneau reste immobile quand il fait face à la lampe,
-   tout en réagissant à un décalage de <strong>±5°</strong> (cahier des charges).<textarea></textarea></li>
-<li>Vérifier que la position reste dans l'intervalle angulaire défini (voir TP3).<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>4. Capteurs de lumière (LDR)</h2>
+<p>Tourne la lampe par rapport au panneau. Règle le <b>seuil</b> pour que le panneau reste immobile quand il fait face à la lampe, mais réagisse à un décalage de <b>±5°</b> (cahier des charges).</p>
+<div class="lab">
+<div class="row"><label>💡 Décalage de la lampe <input type="range" id="lp" min="-40" max="40" value="12"><output id="lpv"></output></label>
+<label>Seuil <input type="range" id="se" min="2" max="40" value="25"><output id="sev"></output></label></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><svg id="ldrv" width="230" height="200" viewBox="0 0 230 200"></svg><svg id="ldrg" width="420" height="200" style="flex:1;min-width:260px"></svg></div>
+<div class="kpi"><div>LDR1<b id="v1"></b></div><div>LDR2<b id="v2"></b></div><div>Écart<b id="ve"></b></div><div>Décision<b id="vd" style="font-size:.95rem"></b></div><div>Fenêtre immobile<b id="vf"></b></div></div>
+<div class="legende"><i style="background:#2f5d8f"></i>écart LDR1 − LDR2 selon le décalage <i style="background:#1f7a3d;opacity:.4"></i>zone « ne pas bouger »</div></div>
+<div class="calc"><b>8.</b> Quel seuil donne une fenêtre de ±5° ? Seuil ≈ <input data-ans="=seuil5" data-tol="1.5"> <button class="btn chk" data-aide="Place la lampe à 5° et lis l'écart : c'est le seuil cherché.">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">9</b>Sur la maquette, lance <a href="python/tp2_ldr.py" download><code>tp2_ldr.py</code></a> avec une lampe. Comment évoluent LDR1 et LDR2 ? Pourquoi une cloison entre les deux ? Quel seuil retiens-tu ?<textarea></textarea></div>
 </div>
-<div class="card"><h2>Écarts</h2>
-<p>Tableau à compléter :</p>
-<table>
-<thead>
-<tr>
-<th>Paramètre</th>
-<th>Documentation</th>
-<th>Mesuré</th>
-<th>Valeur dans le modèle</th>
-<th>Écart (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>R (Ω)</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>k (N·m/A)</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Vitesse à vide (tr/min)</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>J (kg·m²)</td>
-<td>—</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Expliquer les écarts supérieurs à 10 %.</p></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+
+<div class="card"><h2>5. Écarts</h2>
+<table><tr><th>Paramètre</th><th>Documentation</th><th>Mesuré</th><th>Dans le modèle</th><th>Écart (%)</th></tr>
+<tr><td>R (Ω)</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>k (N·m/A)</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>Vitesse à vide (tr/min)</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+<tr><td>J (kg·m²)</td><td>—</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr></table>
+<p class="legende">Clique dans les cases pour les remplir.</p>
+<div class="q"><b class="n">10</b>Saisis tes paramètres dans le modèle, simule un démarrage à 12 V et compare avec la mesure de l'élève 1. Explique les écarts supérieurs à 10 %.<textarea></textarea></div>
+</div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ /* ohmmètre */
+ var mesures=[],ang=0;window.moyR=function(){return mesures.length?mesures.reduce(function(a,b){return a+b},0)/mesures.length:NaN};
+ function ohm(v){var s='<rect x="20" y="10" width="110" height="160" rx="14" fill="#f2c94c" stroke="#a86b00" stroke-width="2"/><rect x="32" y="24" width="86" height="40" rx="5" fill="#c9d8c5"/><text x="75" y="53" font-size="22" text-anchor="middle" font-family="monospace">'+(v===null?'– – –':fr(v,2))+'</text><text x="75" y="90" font-size="13" text-anchor="middle">Ω</text><circle cx="75" cy="125" r="22" fill="#333"/>';
+  s+='<path d="M60,170 C60,185 150,185 160,150" stroke="#a32a39" stroke-width="3" fill="none"/><path d="M90,170 C90,190 170,190 175,150" stroke="#222" stroke-width="3" fill="none"/>';
+  s+='<circle cx="180" cy="120" r="30" fill="#2f5d8f"/><g transform="rotate('+ang+' 180 120)"><rect x="176" y="70" width="8" height="40" fill="#adb5bd"/></g>';$('ohm').innerHTML=s}
+ $('mes').onclick=function(){var k=0,t=setInterval(function(){ang+=12;ohm(null);if(++k>10){clearInterval(t);var v=+(5.8+Math.random()*0.6).toFixed(2);mesures.push(v);ohm(v);$('lst').textContent=mesures.map(function(x){return fr(x,2)}).join(' ; ')}},40)};
+ $('raz').onclick=function(){mesures=[];$('lst').textContent='';ohm(null)};ohm(null);
+ /* exécution simulée */
+ var vit=0;$('run').onclick=function(){var c=$('cons'),l=['Vitesse rapide : w = 1641.8 rad/s (15678 tr/min), I = 0.142 A','  k = 0.0068 V/(rad/s) = N.m/A    couple résistant = 0.96 mN.m','Vitesse lente  : w = 521.3 rad/s, I = 0.103 A, couple = 0.70 mN.m','Frottement visqueux f = 2.32e-07 N.m/(rad/s)','Frottement sec Cs     = 0.58 mN.m','Lâcher : arrêt en 0.47 s après 418.6 rad','Moment d\'inertie ramené au moteur J ≈ 2.79e-07 kg.m²'],i=0;
+  c.innerHTML='<span class="in">&gt;&gt;&gt; %Run tp2_parametres_moteur.py</span>\n';vit=254;(function s(){if(i===2)vit=80;if(i===5)vit=0;if(i>=l.length)return;c.innerHTML+=l[i++]+'\n';setTimeout(s,900)})()};
+ var r=0;setInterval(function(){r+=vit/12;var s='<circle cx="75" cy="75" r="60" fill="#eef4fb" stroke="#1e3a5f" stroke-width="3"/>';for(var k=0;k<4;k++){var a=(r+k*90)*Math.PI/180;s+='<line x1="75" y1="75" x2="'+(75+50*Math.cos(a))+'" y2="'+(75+50*Math.sin(a))+'" stroke="#2f5d8f" stroke-width="8" stroke-linecap="round"/>'}
+  $('rot').innerHTML=s+'<circle cx="75" cy="75" r="10" fill="#e8913a"/>'},40);
+ /* lâcher */
+ var M={J:2.8e-7,f:2.3e-7,Cs:5.8e-4};function lacher(){var w=1640,t=0,th=0,d=[],dt=0.001;while(w>0&&t<2){var dw=-(M.f*w+M.Cs)/M.J*dt;th+=w*dt;w=Math.max(0,w+dw);t+=dt;if(Math.round(t*1000)%5===0)d.push([t,w])}return {d:d,t:t,th:th}}
+ $('lach').onclick=function(){var r=lacher(),n=0,an=setInterval(function(){n+=4;trace($('glach'),{h:210,x0:0,x1:0.6,y0:0,y1:1800,xt:[0,0.1,0.2,0.3,0.4,0.5,0.6],yt:[0,600,1200,1800],xl:'t (s)',yl:'Ω (rad/s)',series:[{d:r.d.slice(0,n),c:'#2f5d8f'}]});
+  if(n>=r.d.length){clearInterval(an);$('ta').textContent=fr(r.t,2)+' s';$('th').textContent=Math.round(r.th)+' rad'}},20)};
+ trace($('glach'),{h:210,x0:0,x1:0.6,y0:0,y1:1800,xt:[0,0.1,0.2,0.3,0.4,0.5,0.6],yt:[0,600,1200,1800],xl:'t (s)',yl:'Ω (rad/s)'});
+ /* LDR */
+ function L(d){var a=d*Math.PI/180,b=400*Math.cos(a),s=Math.max(-0.5,Math.min(0.5,Math.sin(a)));return [Math.round(300+b*(1+0.15*s*2*Math.cos(a))),Math.round(300+b*(1-0.15*s*2*Math.cos(a)))]}
+ function ecart(d){var l=L(d);return l[0]-l[1]}
+ window.seuil5=function(){return ecart(5)};
+ var bruit=0;function maj(){var d=+$('lp').value,se=+$('se').value,l=L(d);l[0]+=bruit;$('lpv').textContent=d+'°';$('sev').textContent=se;
+  var e=l[0]-l[1];$('v1').textContent=l[0];$('v2').textContent=l[1];$('ve').textContent=(e>0?'+':'')+e;
+  $('vd').textContent=e>=se?'tourner sens −':e<=-se?'tourner sens +':'ne pas bouger';
+  var f=0;while(f<40&&Math.abs(ecart(f))<se)f+=0.5;$('vf').textContent='± '+fr(f,1)+'°';
+  var c=[];for(var x=-40;x<=40;x+=1)c.push([x,ecart(x)]);
+  trace($('ldrg'),{w:420,h:200,x0:-40,x1:40,y0:-80,y1:80,xt:[-40,-20,-5,0,5,20,40],yt:[-80,-40,0,40,80],xl:'décalage (°)',yl:'écart',series:[{d:c,c:'#2f5d8f'}],zones:[{x0:-f,x1:f,y0:-80,y1:80,c:'#1f7a3d'}],hl:[{y:se,c:'#e8913a',l:'+seuil'},{y:-se,c:'#e8913a',l:'−seuil'}],pts:[[d,e]]});
+  var a=d*Math.PI/180,s='<rect width="230" height="200" fill="#1d2733" rx="10"/>';
+  s+='<g transform="rotate('+(-d)+' 115 150)"><circle cx="115" cy="30" r="14" fill="#ffd43b"/><path d="M115,44 L95,150 L135,150Z" fill="#ffd43b" opacity=".18"/></g>';
+  s+='<rect x="65" y="150" width="100" height="12" fill="#2f5d8f"/><rect x="113" y="118" width="4" height="32" fill="#adb5bd"/>';
+  s+='<circle cx="98" cy="144" r="8" fill="'+(e>0?'#ffd43b':'#6b7785')+'"/><circle cx="132" cy="144" r="8" fill="'+(e<0?'#ffd43b':'#6b7785')+'"/>';
+  s+='<text x="98" y="185" fill="#fff" font-size="11" text-anchor="middle">LDR1</text><text x="132" y="185" fill="#fff" font-size="11" text-anchor="middle">LDR2</text>';$('ldrv').innerHTML=s}
+ $('lp').oninput=maj;$('se').oninput=maj;setInterval(function(){bruit=Math.round((Math.random()-0.5)*4);maj()},400);maj();
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

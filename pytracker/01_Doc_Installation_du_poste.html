@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installation du poste</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,109 +52,86 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>Installation du poste</h1></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>Installation du poste</h1><p>Préparer le PC et la carte pour piloter le suiveur solaire en Python.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<div class="card"><h2>1. Logiciels</h2>
-<table>
-<thead>
-<tr>
-<th>Logiciel</th>
-<th>Rôle</th>
-<th>Lien</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Thonny</td>
-<td>Éditeur Python pour les élèves</td>
-<td>https://thonny.org</td>
-</tr>
-<tr>
-<td>Arduino IDE 2</td>
-<td>Téléverser le programme dans la carte (une seule fois)</td>
-<td>https://www.arduino.cc/en/software</td>
-</tr>
-</tbody>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<div class="card"><h2>1. Les étapes, en animation</h2>
+<p>Clique sur ▶ pour dérouler l'installation, ou choisis une étape.</p>
+<div class="steps-nav" id="snav"></div>
+<div class="lab" style="min-height:250px">
+<svg id="sanim" width="640" height="150" viewBox="0 0 640 150" style="width:100%;height:auto"></svg>
+<div class="step" data-t="Installer Thonny"><b>Installer Thonny</b> (<a href="https://thonny.org" target="_blank" rel="noopener">thonny.org</a>), puis dans <b>Outils › Gérer les paquets</b> installer <code>pyserial</code> et <code>matplotlib</code>.<div class="info">Attention : le paquet s'appelle <b>pyserial</b>, pas <code>serial</code>. Le paquet <code>serial</code> donne l'erreur <code>module 'serial' has no attribute 'Serial'</code>.</div></div>
+<div class="step" data-t="Bibliothèque ArduinoJson"><b>Arduino IDE 2</b> (<a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc</a>) : <b>Outils › Gérer les bibliothèques</b>, chercher <b>ArduinoJson</b> et choisir la <b>version 5.13.5</b>.<div class="info">Le programme de la carte utilise <code>DynamicJsonBuffer</code>, supprimé dans les versions 6 et 7 : avec une version récente, la compilation échoue.</div></div>
+<div class="step" data-t="Téléverser le programme"><b>Type de carte</b> : Arduino Leonardo. <b>Port</b> : celui de la carte (ex. COM5). Ouvrir <code>Prog-Arduino-JSON.ino</code> (dossier du kit) puis <b>Téléverser</b>.<div class="info">Si le téléversement échoue : appuyer sur le bouton reset de la carte au moment où l'IDE affiche « Téléversement… ».</div></div>
+<div class="step" data-t="Trouver le port">Windows : <b>Gestionnaire de périphériques › Ports (COM et LPT)</b> › « Arduino Leonardo (COMx) ». <code>pytracker.py</code> cherche la carte tout seul ; sinon indiquer le port dans <a href="python/config.py" download><code>config.py</code></a> : <code>PORT = "COM5"</code>.</div>
+<div class="step" data-t="Tester">Ouvrir <a href="python/00_test_connexion.py" download><code>00_test_connexion.py</code></a> dans Thonny et cliquer sur le bouton vert. On doit lire <code>Version du programme Arduino : 2</code> puis <code>Communication OK</code>.</div>
+</div>
+<button class="btn" id="splay">▶ Dérouler</button>
+</div>
+
+<div class="card"><h2>2. Ma liste de contrôle</h2>
+<ul class="check">
+<li><label><input type="checkbox"> Thonny installé, paquets pyserial et matplotlib ajoutés</label></li>
+<li><label><input type="checkbox"> ArduinoJson 5.13.5 installé dans l'IDE Arduino</label></li>
+<li><label><input type="checkbox"> Programme Prog-Arduino-JSON téléversé (carte Leonardo)</label></li>
+<li><label><input type="checkbox"> Moniteur série de l'IDE Arduino fermé</label></li>
+<li><label><input type="checkbox"> Dossier des programmes Python décompressé et ouvert dans Thonny</label></li>
+<li><label><input type="checkbox"> <code>00_test_connexion.py</code> affiche « Communication OK »</label></li>
+</ul></div>
+
+<div class="card"><h2>3. Simulateur : le premier test</h2>
+<p>Choisis une situation, puis lance le programme comme dans Thonny. Observe le message obtenu.</p>
+<div class="lab"><div class="row"><label>Situation <select id="scen">
+<option value="ok">Tout est bien installé</option>
+<option value="occupe">Le moniteur série de l'IDE Arduino est ouvert</option>
+<option value="vide">La carte n'a pas de programme</option>
+<option value="serial">Le paquet « serial » est installé au lieu de « pyserial »</option>
+<option value="usb">Le câble USB est débranché</option></select></label>
+<button class="btn" id="run">▶ Exécuter 00_test_connexion.py</button></div>
+<div class="console" id="cons">&gt;&gt;&gt; </div></div>
+</div>
+
+<div class="card"><h2>4. Dépannage : à toi de jouer</h2>
+<p>Associe chaque symptôme à la bonne solution.</p>
+<div class="qs">
+<table><tr><th>Symptôme</th><th>Solution</th></tr>
+<tr><td><code>Aucune carte PY TRACKER trouvée</code> alors que la carte est branchée</td><td><select data-ans="moni"><option value="">— choisir —</option><option value="moni">Fermer le moniteur série / arrêter l'autre programme</option><option value="tele">Retéléverser Prog-Arduino-JSON</option><option value="pys">Installer pyserial</option><option value="cour">Vérifier courroie et poulie</option><option value="cod">Vérifier le câble du codeur</option></select></td></tr>
+<tr><td><code>Pas de réponse de la carte</code></td><td><select data-ans="tele"><option value="">— choisir —</option><option value="moni">Fermer le moniteur série / arrêter l'autre programme</option><option value="tele">Retéléverser Prog-Arduino-JSON</option><option value="pys">Installer pyserial</option><option value="cour">Vérifier courroie et poulie</option><option value="cod">Vérifier le câble du codeur</option></select></td></tr>
+<tr><td><code>module 'serial' has no attribute 'Serial'</code></td><td><select data-ans="pys"><option value="">— choisir —</option><option value="moni">Fermer le moniteur série / arrêter l'autre programme</option><option value="tele">Retéléverser Prog-Arduino-JSON</option><option value="pys">Installer pyserial</option><option value="cour">Vérifier courroie et poulie</option><option value="cod">Vérifier le câble du codeur</option></select></td></tr>
+<tr><td>Le codeur compte, mais le panneau ne bouge pas</td><td><select data-ans="cour"><option value="">— choisir —</option><option value="moni">Fermer le moniteur série / arrêter l'autre programme</option><option value="tele">Retéléverser Prog-Arduino-JSON</option><option value="pys">Installer pyserial</option><option value="cour">Vérifier courroie et poulie</option><option value="cod">Vérifier le câble du codeur</option></select></td></tr>
+<tr><td>Le moteur tourne mais le codeur reste à 0</td><td><select data-ans="cod"><option value="">— choisir —</option><option value="moni">Fermer le moniteur série / arrêter l'autre programme</option><option value="tele">Retéléverser Prog-Arduino-JSON</option><option value="pys">Installer pyserial</option><option value="cour">Vérifier courroie et poulie</option><option value="cod">Vérifier le câble du codeur</option></select></td></tr>
 </table>
-<p>Dans Thonny : menu <strong>Outils &gt; Gérer les paquets</strong>, installer <strong>pyserial</strong> et
-<strong>matplotlib</strong>. (Ou en ligne de commande : <code>pip install pyserial matplotlib</code>.)</p>
-<div class="info">
-<p>Attention : il faut installer <code>pyserial</code>, <strong>pas</strong> le paquet <code>serial</code>
-(qui porte le même nom d'import et provoque l'erreur
-<code>module 'serial' has no attribute 'Serial'</code>). Si c'est le cas, désinstaller <code>serial</code>.</p>
+<button class="btn chk" data-aide="Relis les messages du simulateur ci-dessus.">Vérifier</button> <span class="aide"></span></div>
 </div>
-</div>
-<div class="card"><h2>2. Programme de la carte (à faire une fois par carte)</h2>
-<p>Le programme <code>Prog-Arduino-JSON.ino</code> est fourni dans le dossier du kit
-(dossier « Prog Arduino »).</p>
-<ol>
-<li>Arduino IDE : <strong>Outils &gt; Gérer les bibliothèques</strong>, chercher <strong>ArduinoJson</strong>
-   et installer <strong>la version 5.13.5</strong> (le programme utilise <code>DynamicJsonBuffer</code>,
-   supprimé dans les versions 6 et 7 : avec une version récente, la compilation échoue).</li>
-<li><strong>Outils &gt; Type de carte</strong> : <em>Arduino Leonardo</em>.</li>
-<li><strong>Outils &gt; Port</strong> : choisir le port de la carte (ex. COM5).</li>
-<li>Ouvrir <code>Prog-Arduino-JSON.ino</code> et <strong>Téléverser</strong>.</li>
-</ol>
-<p>Si le téléversement échoue avec une Leonardo : appuyer sur le bouton reset de la
-carte juste quand l'IDE affiche « Téléversement… ».</p>
-</div>
-<div class="card"><h2>3. Trouver le port</h2>
-<ul>
-<li>Windows : Gestionnaire de périphériques &gt; Ports (COM et LPT) &gt; « Arduino Leonardo (COMx) ».</li>
-<li>Dans Python (console de Thonny) :</li>
-</ul>
-<pre><code class="language-python">from pytracker import lister_ports
-lister_ports()
-</code></pre>
-<p>Le module <a href="python/pytracker.py" download><code>pytracker.py</code></a> cherche la carte automatiquement. Si plusieurs cartes
-sont branchées ou si la recherche échoue, indiquer le port dans
-<a href="python/config.py" download><code>config.py</code></a> :</p>
-<pre><code class="language-python">PORT = &quot;COM5&quot;
-</code></pre>
-</div>
-<div class="card"><h2>4. Test</h2>
-<p>Ouvrir <a href="python/00_test_connexion.py" download><code>00_test_connexion.py</code></a> dans Thonny et cliquer sur le bouton vert.
-On doit lire <code>Version du programme Arduino : 2</code> puis <code>Communication OK</code>.</p>
-</div>
-<div class="card"><h2>Dépannage</h2>
-<table>
-<thead>
-<tr>
-<th>Symptôme</th>
-<th>Cause probable</th>
-<th>Solution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Aucune carte PY TRACKER trouvée</code></td>
-<td>port occupé (moniteur série de l'IDE Arduino ouvert, autre programme Thonny en cours)</td>
-<td>fermer le moniteur série, cliquer sur <em>Stop</em> dans Thonny</td>
-</tr>
-<tr>
-<td>Le programme reste bloqué sans erreur</td>
-<td>ancien <code>tools.py</code> sans délai d'attente</td>
-<td>utiliser <a href="python/pytracker.py" download><code>pytracker.py</code></a></td>
-</tr>
-<tr>
-<td><code>Pas de réponse de la carte</code></td>
-<td>programme Arduino non téléversé ou carte HS</td>
-<td>retéléverser <code>Prog-Arduino-JSON.ino</code></td>
-</tr>
-<tr>
-<td>Le moteur tourne mais le panneau ne bouge pas</td>
-<td>panneau en butée, courroie détendue</td>
-<td><a href="python/01_sortir_de_butee.py" download><code>01_sortir_de_butee.py</code></a>, vérifier courroie et poulie</td>
-</tr>
-<tr>
-<td>Le codeur reste à 0</td>
-<td>codeur débranché</td>
-<td>vérifier le câble du codeur moteur</td>
-</tr>
-</tbody>
-</table></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+<script>
+(function(){
+ var steps=[].slice.call(document.querySelectorAll('.step')),nav=$('snav'),cur=0,timer=null;
+ var icones=['🐍','📚','⬆️','🔌','✅'];
+ function dessine(n){var s='';for(var i=0;i<steps.length;i++){var x=40+i*140,on=i<=n;
+   s+='<circle cx="'+x+'" cy="60" r="30" fill="'+(i===n?'#e8913a':on?'#1f7a3d':'#dfe5ec')+'"/><text x="'+x+'" y="70" font-size="26" text-anchor="middle">'+icones[i]+'</text>';
+   s+='<text x="'+x+'" y="118" font-size="12" text-anchor="middle" fill="#1e3a5f" font-weight="'+(i===n?700:400)+'">'+steps[i].dataset.t+'</text>';
+   if(i<steps.length-1)s+='<line x1="'+(x+32)+'" x2="'+(x+108)+'" y1="60" y2="60" stroke="'+(i<n?'#1f7a3d':'#dfe5ec')+'" stroke-width="5" stroke-linecap="round"/>'}
+  // câble USB animé vers la carte à l'étape 3
+  if(n>=3)s+='<rect x="560" y="132" width="60" height="14" rx="4" fill="#1e3a5f"><animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/></rect>';
+  $('sanim').innerHTML=s}
+ function va(n){cur=n;steps.forEach(function(s,i){s.classList.toggle('on',i===n)});[].forEach.call(nav.children,function(b,i){b.classList.toggle('on',i===n)});dessine(n)}
+ steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=i+1;b.onclick=function(){clearInterval(timer);va(i)};nav.appendChild(b)});
+ $('splay').onclick=function(){clearInterval(timer);va(0);timer=setInterval(function(){if(cur>=steps.length-1){clearInterval(timer);return}va(cur+1)},2600)};
+ va(0);
+ var sorties={
+  ok:['Carte PY TRACKER trouvée sur COM5','Version du programme Arduino : 2','Potentiomètre : 512','LDR1, LDR2    : (431, 447)','Bouton        : 0','Courant moteur (moteur arrêté, doit être proche de 0) : 0.004 A','Codeur        : 0','Communication OK'],
+  occupe:['COM5       Arduino Leonardo (COM5)','!RuntimeError: Aucune carte PY TRACKER trouvée. Indiquez le port : init(\'COM5\')','!   (le port COM5 est déjà utilisé par un autre programme)'],
+  vide:['!RuntimeError: La carte ne répond pas sur COM5. Le programme Prog-Arduino-JSON est-il téléversé ?'],
+  serial:['!AttributeError: module \'serial\' has no attribute \'Serial\''],
+  usb:['!RuntimeError: Aucune carte PY TRACKER trouvée. Indiquez le port : init(\'COM5\')','!   (aucun port série visible)']};
+ $('run').onclick=function(){var c=$('cons'),l=sorties[$('scen').value],i=0;c.innerHTML='<span class="in">&gt;&gt;&gt; %Run 00_test_connexion.py</span>\n';
+  (function suite(){if(i>=l.length){c.innerHTML+='<span class="in">&gt;&gt;&gt; </span>';return}var t=l[i++];
+   c.innerHTML+=t.charAt(0)==='!'?'<span class="er">'+t.slice(1)+'</span>\n':t+'\n';c.scrollTop=c.scrollHeight;setTimeout(suite,i===1?900:350)})()};
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TP0 : prise en main de la maquette</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,51 +52,128 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP0</div><h1>TP0 : prise en main de la maquette</h1><p><strong>Durée :</strong> 1 h · <strong>Tous les élèves de l'îlot</strong></p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP0 · Tous les élèves de l'îlot</div><h1>TP0 : prise en main de la maquette</h1><p>Durée : 1 h · Identifier les chaînes d'énergie et d'information, faire parler Python et la carte.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Objectifs</h2>
-<ul>
-<li>Identifier les éléments de la chaîne d'énergie et de la chaîne d'information.</li>
-<li>Établir la communication entre Python et la carte.</li>
-<li>Commander le moteur et lire les capteurs.</li>
-</ul>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Réponds aux questions et utilise les boutons <b>Vérifier</b>. La partie 3 se fait d'abord sur le simulateur, puis sur la vraie maquette.</div>
+
+<div class="card"><h2>1. Découverte de la maquette (sans alimentation)</h2>
+<p>Repère chaque élément sur la maquette, puis retrouve son nom sur le schéma.</p>
+<svg id="schema" width="640" height="300" viewBox="0 0 640 300" style="width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px"></svg>
+<div class="qs"><div class="blocs">
+<div class="bloc"><div class="f">①</div><select data-ans="pan"></select></div>
+<div class="bloc"><div class="f">②</div><select data-ans="ldr"></select></div>
+<div class="bloc"><div class="f">③</div><select data-ans="pou"></select></div>
+<div class="bloc"><div class="f">④</div><select data-ans="mot"></select></div>
+<div class="bloc"><div class="f">⑤</div><select data-ans="cod"></select></div>
+<div class="bloc"><div class="f">⑥</div><select data-ans="bat"></select></div>
+</div><button class="btn chk" data-aide="Survole le schéma : la flèche orange montre la lumière, le trait gris la courroie.">Vérifier</button> <span class="aide"></span></div>
 </div>
-<div class="card"><h2>1. Découverte (sans alimentation)</h2>
-<ol>
-<li>Repérer sur la maquette : panneau, LDR, motoréducteur, codeur, poulies et
-   courroie, butée, batterie, carte de commande.<textarea></textarea></li>
-<li>Compléter le schéma suivant en indiquant les grandeurs transmises (énergie
-   électrique, mécanique, information) :
-   <code>Soleil → panneau → … → batterie → … → moteur → … → plateau</code><textarea></textarea></li>
-<li>Quel motoréducteur est monté (1:53 ou 1:227) ? Comment le savoir ?
-   Reporter la valeur dans <a href="python/config.py" download><code>config.py</code></a>.<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>2. Le trajet de l'énergie</h2>
+<p>Regarde l'animation : l'énergie part du soleil et finit par faire tourner le plateau. Indique la forme de l'énergie sur chaque liaison.</p>
+<svg id="flux" width="640" height="150" viewBox="0 0 640 150" style="width:100%;height:auto"></svg>
+<div class="qs"><table><tr><th>Liaison</th><th>Forme d'énergie</th></tr>
+<tr><td>Soleil → panneau</td><td><select data-ans="lum"><option value="">—</option><option value="lum">lumineuse (rayonnement)</option><option value="ele">électrique</option><option value="mec">mécanique de rotation</option><option value="chi">chimique</option></select></td></tr>
+<tr><td>Panneau → batterie</td><td><select data-ans="ele"><option value="">—</option><option value="lum">lumineuse (rayonnement)</option><option value="ele">électrique</option><option value="mec">mécanique de rotation</option><option value="chi">chimique</option></select></td></tr>
+<tr><td>Dans la batterie</td><td><select data-ans="chi"><option value="">—</option><option value="lum">lumineuse (rayonnement)</option><option value="ele">électrique</option><option value="mec">mécanique de rotation</option><option value="chi">chimique</option></select></td></tr>
+<tr><td>Moteur → réducteur → plateau</td><td><select data-ans="mec"><option value="">—</option><option value="lum">lumineuse (rayonnement)</option><option value="ele">électrique</option><option value="mec">mécanique de rotation</option><option value="chi">chimique</option></select></td></tr></table>
+<button class="btn chk" data-aide="La batterie stocke l'énergie sous forme chimique ; le moteur la convertit en rotation.">Vérifier</button> <span class="aide"></span></div>
+<div class="q"><b class="n">1</b>Quelles informations circulent des capteurs vers le PC ? Et du PC vers la carte ?<textarea></textarea></div>
+<div class="qs"><p><b>Quel motoréducteur est monté sur ta maquette ?</b> Comment le savoir sans démonter ?
+<select data-ans="cod"><option value="">— choisir —</option><option value="poids">En pesant le moteur</option><option value="cod">En comptant les impulsions du codeur pendant un tour de sortie (≈ 318 ou ≈ 5442)</option><option value="bruit">Au bruit du moteur</option></select>
+<button class="btn chk" data-aide="Le codeur donne 6 impulsions par tour moteur : multiplie par le rapport du réducteur.">Vérifier</button> <span class="aide"></span></p>
+<p>Reporte ensuite la valeur (53 ou 227) dans <a href="python/config.py" download><code>config.py</code></a>.</p></div>
 </div>
-<div class="card"><h2>2. Communication</h2>
-<ol>
-<li>Lire <a href="01_Doc_Installation_du_poste.html">Installation du poste</a>, installer les paquets.<textarea></textarea></li>
-<li>Lancer <a href="python/00_test_connexion.py" download><code>00_test_connexion.py</code></a>. Noter la version, les valeurs des LDR et du
-   potentiomètre.<textarea></textarea></li>
-<li>Ouvrir <a href="02_Doc_Maquette_et_commandes.html#commandes">Commandes de la carte</a>. Dans la console de Thonny, taper :<textarea></textarea></li>
-</ol>
-<pre><code>from pytracker import *
-init()
-moteur(100); import time; time.sleep(0.5); stop()
-lire_codeur()</code></pre>
-<p>Que représente la valeur renvoyée par <code>lire_codeur()</code> ? Recommencer avec
-   <code>moteur(-100)</code> : que remarque-t-on ?</p>
+
+<div class="card"><h2>3. Faire parler Python et la carte</h2>
+<p>Voici une <b>console Thonny simulée</b> reliée à une maquette virtuelle. Tape une commande et appuie sur Entrée. Commandes possibles : <code>init()</code>, <code>version()</code>, <code>moteur(100)</code>, <code>moteur(-100)</code>, <code>stop()</code>, <code>reset_codeur()</code>, <code>lire_codeur()</code>, <code>courant_moteur()</code>, <code>ldr()</code>, <code>time.sleep(0.5)</code>. Tu peux en enchaîner plusieurs avec <code>;</code>.</p>
+<div class="lab"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+<div style="flex:1;min-width:280px"><div class="console" id="tcons"><span class="in">&gt;&gt;&gt; from pytracker import *</span>
 </div>
-<div class="card"><h2>3. Mise en position</h2>
-<p>Avec <a href="python/01_sortir_de_butee.py" download><code>01_sortir_de_butee.py</code></a>, amener le panneau à mi-course. Observer le
-courant affiché quand le plateau arrive en butée.</p>
+<input id="tin" style="width:100%;font-family:Consolas,monospace;padding:8px;border-radius:8px;border:1px solid var(--ligne);margin-top:6px" placeholder="&gt;&gt;&gt; tape ici, par ex. init()"></div>
+<svg id="tplat" width="180" height="180" viewBox="0 0 180 180"></svg></div>
+<div class="row"><button class="btn sec" data-ex="init()">init()</button><button class="btn sec" data-ex="reset_codeur(); moteur(100); time.sleep(0.5); stop(); lire_codeur()">essai sens +</button><button class="btn sec" data-ex="reset_codeur(); moteur(-100); time.sleep(0.5); stop(); lire_codeur()">essai sens −</button></div></div>
+<div class="q"><b class="n">2</b>Lance <code>00_test_connexion.py</code> sur la vraie maquette (<a href="python/00_test_connexion.py" download><code>00_test_connexion.py</code></a>). Note la version, les valeurs des LDR et du potentiomètre.<textarea></textarea></div>
+<div class="qs"><p><b>3.</b> Que représente la valeur renvoyée par <code>lire_codeur()</code> ?
+<select data-ans="imp"><option value="">— choisir —</option><option value="vit">la vitesse du moteur</option><option value="imp">le nombre d'impulsions comptées depuis le dernier reset</option><option value="ang">l'angle du panneau en degrés</option></select>
+<button class="btn chk" data-aide="Fais deux essais de durées différentes : la valeur augmente avec la durée.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="qs"><p><b>4.</b> Après <code>moteur(-100)</code>, la valeur du codeur est :
+<select data-ans="neg"><option value="">— choisir —</option><option value="pos">positive</option><option value="neg">négative</option><option value="zero">nulle</option></select>
+<button class="btn chk" data-aide="Essaie le bouton « essai sens − ».">Vérifier</button> <span class="aide"></span></p></div>
+<div class="calc"><b>5.</b> Le codeur affiche 300 impulsions (réducteur 1:227, 24 impulsions par tour moteur). Le moteur a fait <input data-ans="12.5" data-tol="0.05"> tours, et la sortie du réducteur <input data-ans="0.0551" data-tol="0.001"> tour. <button class="btn chk" data-aide="300 ÷ 24 tours moteur, puis ÷ 227 pour la sortie.">Vérifier</button><span class="aide"></span></div>
 </div>
-<div class="card"><h2>À retenir</h2>
-<ul>
-<li>La carte ne décide rien : elle exécute les ordres du programme Python.</li>
-<li>Avant chaque TP : panneau loin des butées, moteur arrêté à la mise sous tension.</li>
-</ul></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+
+<div class="card"><h2>4. Mise en position et butée</h2>
+<p>Le plateau ne peut faire qu'un tour : une butée l'arrête. Déplace-le par petits pas et observe le courant.</p>
+<div class="lab"><div class="row"><button class="btn" id="bm">◀ pas −</button><button class="btn" id="bp">pas + ▶</button><span>Angle : <span class="val" id="ba">0°</span></span><span>Courant max du pas : <span class="val" id="bi">0 A</span></span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><svg id="bplat" width="220" height="220" viewBox="0 0 220 220"></svg><svg id="bgr" width="400" height="220" style="flex:1;min-width:260px"></svg></div></div>
+<div class="qs"><p>Quand le plateau arrive en butée, le courant moteur :
+<select data-ans="aug"><option value="">— choisir —</option><option value="aug">augmente fortement (moteur bloqué)</option><option value="dim">diminue</option><option value="nul">devient nul</option></select>
+<button class="btn chk" data-aide="Fais des pas jusqu'à la butée et regarde le graphique.">Vérifier</button> <span class="aide"></span></p></div>
+<p>Sur la vraie maquette, utilise <a href="python/01_sortir_de_butee.py" download><code>01_sortir_de_butee.py</code></a> pour amener le panneau à mi-course.</p>
+<div class="retenir"><b>À retenir.</b> La carte exécute les ordres du programme Python. Avant chaque TP : panneau loin des butées, moteur arrêté à la mise sous tension (la carte mesure alors le zéro des capteurs de courant).</div>
+</div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ /* schéma */
+ var noms=[['pan','Panneau photovoltaïque'],['ldr','LDR et cloison'],['pou','Poulies et courroie'],['mot','Motoréducteur'],['cod','Codeur incrémental'],['bat','Batterie 12 V']];
+ document.querySelectorAll('.bloc select').forEach(function(s){s.innerHTML='<option value="">— choisir —</option>'+noms.slice().sort(function(a,b){return a[1]<b[1]?-1:1}).map(function(n){return '<option value="'+n[0]+'">'+n[1]+'</option>'}).join('')});
+ var t=0;function schema(){t+=0.04;var s='<rect x="0" y="250" width="640" height="50" fill="#eef2f6"/>';
+  s+='<rect x="210" y="200" width="220" height="24" rx="6" fill="#9db8dc"/><rect x="300" y="110" width="40" height="92" fill="#6b7785"/>';
+  s+='<g transform="rotate('+(8*Math.sin(t))+' 320 110)"><rect x="200" y="92" width="240" height="18" rx="3" fill="#1e3a5f"/><rect x="312" y="70" width="4" height="22" fill="#a65411"/><circle cx="306" cy="86" r="5" fill="#e8913a"/><circle cx="322" cy="86" r="5" fill="#e8913a"/></g>';
+  s+='<ellipse cx="320" cy="232" rx="70" ry="10" fill="#c5d4e6"/><ellipse cx="470" cy="232" rx="18" ry="6" fill="#c5d4e6"/><path d="M320,222 L470,226 M320,242 L470,238" stroke="#6b7785" stroke-width="3"/>';
+  s+='<rect x="452" y="236" width="36" height="60" rx="5" fill="#2f5d8f"/><rect x="452" y="282" width="36" height="12" fill="#e8913a"/>';
+  s+='<rect x="60" y="230" width="90" height="56" rx="6" fill="#495057"/><text x="105" y="264" fill="#fff" font-size="13" text-anchor="middle">12 V</text>';
+  s+='<line x1="80" y1="20" x2="300" y2="85" stroke="#ffd43b" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1s" repeatCount="indefinite"/></line><circle cx="70" cy="20" r="16" fill="#ffd43b"/>';
+  [[440,95,'①'],[322,60,'②'],[395,226,'③'],[505,262,'④'],[505,290,'⑤'],[160,250,'⑥']].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="#e8913a"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">'+p[2]+'</text>'});
+  $('schema').innerHTML=s}
+ setInterval(schema,60);schema();
+ /* flux d'énergie */
+ var etapes=['☀️ Soleil','🔲 Panneau','⚡ Régulation','🔋 Batterie','🎚️ Pont en H','⚙️ Moteur','🔩 Réducteur','🔄 Plateau'],ph=0;
+ setInterval(function(){ph=(ph+0.015)%1;var s='';etapes.forEach(function(e,i){var x=40+i*80;s+='<rect x="'+(x-36)+'" y="50" width="72" height="44" rx="10" fill="'+(i===0?'#fff3bf':i<4?'#e5f5ea':'#e2ecfa')+'" stroke="#9db8dc"/><text x="'+x+'" y="77" font-size="11" text-anchor="middle" fill="#1e3a5f">'+e+'</text>';
+   if(i<etapes.length-1){var c=i===0?'#f3b300':i<4?'#1f7a3d':'#2f5d8f';s+='<line x1="'+(x+36)+'" x2="'+(x+44)+'" y1="72" y2="72" stroke="'+c+'" stroke-width="3"/>';
+    for(var k=0;k<2;k++){var f=(ph+k/2)%1;s+='<circle cx="'+(x+36+8*f)+'" cy="72" r="3" fill="'+c+'"/>'}}});
+  s+='<text x="40" y="125" font-size="11" fill="#6b7785">chaîne d\'énergie de charge</text><text x="420" y="125" font-size="11" fill="#6b7785">chaîne de puissance du mouvement</text>';
+  var f=ph;s+='<circle cx="'+(4+f*600)+'" cy="30" r="6" fill="'+(f<0.42?'#ffd43b':f<0.55?'#1f7a3d':'#2f5d8f')+'"/>';
+  $('flux').innerHTML=s},50);
+ /* console simulée */
+ var M={ok:false,pwm:0,cod:0,ang:0,t0:0};
+ setInterval(function(){M.cod+=M.pwm/255*24*45*0.05*1.0;M.ang+=M.pwm/255*0.6;plat()},50);
+ function plat(){var a=M.ang,s='<circle cx="90" cy="90" r="70" fill="#eef4fb" stroke="#1e3a5f" stroke-width="3"/>';
+  s+='<g transform="rotate('+a+' 90 90)"><rect x="30" y="82" width="120" height="16" rx="3" fill="#1e3a5f"/><circle cx="150" cy="90" r="6" fill="#e8913a"/></g>';
+  s+='<text x="90" y="176" font-size="11" text-anchor="middle" fill="#1e3a5f">codeur '+Math.round(M.cod)+'</text>';$('tplat').innerHTML=s}
+ var C=$('tcons');function ecrit(t,cl){C.innerHTML+=(cl?'<span class="'+cl+'">':'')+t.replace(/</g,'&lt;')+(cl?'</span>':'')+'\n';C.scrollTop=C.scrollHeight}
+ function cmd(c){c=c.trim();if(!c)return 0;var m;
+  if(c==='init()'){M.ok=true;ecrit('Carte PY TRACKER trouvée sur COM5');return 0}
+  if(!M.ok&&c.indexOf('time.')!==0){ecrit("Erreur : la communication n'est pas ouverte. Tape d'abord init()",'er');return -1}
+  if(c==='version()'){ecrit('2');return 0}
+  if(m=c.match(/^moteur\((-?\d+)\)$/)){M.pwm=Math.max(-255,Math.min(255,+m[1]));return 0}
+  if(c==='stop()'||c==='freiner()'){M.pwm=0;return 0}
+  if(c==='reset_codeur()'){M.cod=0;return 0}
+  if(c==='lire_codeur()'){ecrit(String(Math.round(M.cod)));return 0}
+  if(c==='courant_moteur()'){ecrit(M.pwm?(Math.sign(M.pwm)*(0.13+Math.random()*0.03)).toFixed(3):'0.004');return 0}
+  if(c==='ldr()'){ecrit('('+(420+Math.round(Math.random()*40))+', '+(430+Math.round(Math.random()*40))+')');return 0}
+  if(c==='potentiometre()'){ecrit('512');return 0}
+  if(m=c.match(/^time\.sleep\(([\d.]+)\)$/)){return Math.min(5,+m[1])*1000}
+  ecrit("Commande inconnue dans ce simulateur : "+c,'er');return -1}
+ function exec(ligne){ecrit('>>> '+ligne,'in');var l=ligne.split(';'),i=0;(function suite(){if(i>=l.length)return;var d=cmd(l[i++]);if(d<0)return;setTimeout(suite,d)})()}
+ $('tin').onkeydown=function(e){if(e.key==='Enter'){exec(this.value);this.value=''}};
+ document.querySelectorAll('[data-ex]').forEach(function(b){b.onclick=function(){exec(b.dataset.ex)}});plat();
+ /* butée */
+ var A=0,hist=[];function dessB(){var s='<circle cx="110" cy="110" r="90" fill="#eef4fb" stroke="#1e3a5f" stroke-width="3"/>';
+  s+='<rect x="104" y="14" width="12" height="22" fill="#a32a39"/><text x="122" y="30" font-size="11" fill="#a32a39">butée</text>';
+  s+='<g transform="rotate('+A+' 110 110)"><line x1="110" y1="110" x2="110" y2="36" stroke="#1e3a5f" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="40" r="8" fill="#e8913a"/></g>';
+  $('bplat').innerHTML=s;$('ba').textContent=Math.round(A-180)+'°';
+  trace($('bgr'),{w:400,h:220,x0:0,x1:Math.max(10,hist.length),y0:0,y1:2.2,yt:[0,0.5,1,1.5,2],xl:'pas',yl:'I max (A)',series:[{d:hist.map(function(v,i){return [i+1,v]}),c:'#a32a39'}],pts:hist.length?[[hist.length,hist[hist.length-1]]]:[]})}
+ A=180;function pas(sg){var cible=A+sg*25,bloque=false;if(cible>=345){cible=345;bloque=true}if(cible<=15){cible=15;bloque=true}
+  var dep=Math.abs(cible-A),i=bloque&&dep<25?(dep<1?1.9:1.6):0.15+Math.random()*0.03;A=cible;hist.push(i);$('bi').textContent=fr(i,2)+' A';dessB()}
+ $('bp').onclick=function(){pas(1)};$('bm').onclick=function(){pas(-1)};dessB();
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

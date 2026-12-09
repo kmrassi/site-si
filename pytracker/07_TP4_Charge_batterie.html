@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TP4 : charge de la batterie et production d'énergie</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,47 +52,90 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP4 · Élève 4</div><h1>TP4 : charge de la batterie et production d'énergie</h1><p><strong>Élève 4</strong> · Durée : 4 h</p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP4 · Élève 4</div><h1>TP4 : charge de la batterie et production d'énergie</h1><p>Durée : 4 h · Mesurer le courant de charge, calculer la charge accumulée, comparer panneau fixe et panneau suiveur.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Situation</h2>
-<p>Le cahier des charges demande de mesurer le courant de charge ou de décharge de
-la batterie toutes les <strong>0,1 s</strong>, de calculer la quantité d'électricité
-accumulée et de l'afficher dans une application Python. La production mesurée
-sera comparée à une estimation de la production locale.</p>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Le cahier des charges demande de mesurer le courant de la batterie toutes les <b>0,1 s</b>, de calculer la quantité d'électricité accumulée et de l'afficher dans une application Python. Tu compareras ensuite la production mesurée à une estimation locale.</div>
+
+<div class="card"><h2>1. Une journée de soleil : fixe ou suiveur ?</h2>
+<p>Lance la journée. Le panneau <b>fixe</b> regarde plein sud ; le panneau <b>suiveur</b> suit le soleil d'est en ouest. Ajoute des nuages pour voir l'effet sur le courant de charge.</p>
+<div class="lab">
+<div class="row"><button class="btn" id="play">▶ Lancer la journée</button><button class="btn sec" id="nuage">☁️ Nuage</button><label>Heure <input type="range" id="h" min="6" max="20" step="0.05" value="15"><output id="hv"></output></label></div>
+<svg id="ciel" width="640" height="200" viewBox="0 0 640 200" style="width:100%;height:auto"></svg>
+<svg id="gp" width="640" height="220" style="width:100%;height:auto"></svg>
+<div class="legende"><i style="background:#a65411"></i>courant de charge, panneau fixe <i style="background:#1f7a3d"></i>courant de charge, panneau suiveur</div>
+<div class="kpi" id="kq"></div></div>
+<div class="q"><b class="n">1</b>À quels moments de la journée le suiveur apporte-t-il le plus de gain ? Pourquoi ?<textarea></textarea></div>
 </div>
-<div class="card"><h2>Modèle</h2>
-<ol>
-<li>À partir des documentations, relever : puissance crête et tension à puissance
-   maximale du panneau, capacité et tension nominale de la batterie.<textarea></textarea></li>
-<li>Paramétrer le modèle de la chaîne de charge (panneau, régulation, batterie).<textarea></textarea></li>
-<li>Estimer avec un outil en ligne (par exemple <strong>PVGIS</strong>, Commission européenne)
-   la production journalière d'un panneau de 5 W dans votre ville, fixe et
-   orienté plein sud, puis avec suivi sur un axe.<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>2. Calculer la charge accumulée Q = Σ I·Δt</h2>
+<p>Le programme mesure le courant à intervalles réguliers Δt et additionne les petites quantités <span class="f">I·Δt</span> (aire des rectangles). Plus Δt est petit, plus le calcul est précis.</p>
+<div class="lab"><div class="row"><label>Δt <input type="range" id="dt" min="0.5" max="10" step="0.5" value="5"><output id="dtv"></output></label></div>
+<svg id="gq" width="640" height="220" style="width:100%;height:auto"></svg>
+<div class="kpi" id="kr"></div></div>
+<div class="calc"><b>2.</b> Un courant constant de 0,30 A pendant 10 min apporte Q = <input data-ans="180" data-tol="0.5"> C, soit <input data-ans="50" data-tol="0.2"> mAh <button class="btn chk" data-aide="Q = I × t avec t en secondes ; 1 mAh = 3,6 C.">Vérifier</button><span class="aide"></span></div>
+<div class="qs"><p><b>3.</b> Dans le programme, <code>q_mAh += i * dt * 1000 / 3600</code>. Pourquoi diviser par 3600 et multiplier par 1000 ?
+<select data-ans="ok"><option value="">— choisir —</option><option value="ok">dt est en secondes : ÷ 3600 donne des heures, × 1000 passe des A aux mA</option><option value="no1">pour convertir des watts en joules</option><option value="no2">pour corriger l'erreur du capteur</option></select>
+<button class="btn chk" data-aide="Une charge en mAh = courant en mA × durée en heures.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="calc"><b>4.</b> La batterie fait 2,1 Ah. Avec un courant de charge moyen de 0,25 A, il faut <input data-ans="8.4" data-tol="0.05"> h pour la recharger complètement (sans pertes). <button class="btn chk" data-aide="Durée = capacité ÷ courant.">Vérifier</button><span class="aide"></span></div>
 </div>
-<div class="card"><h2>Mesure</h2>
-<ol>
-<li>Mesurer la tension à vide et le courant de court-circuit du panneau au
-   multimètre, en plein soleil puis sous une lampe.<textarea></textarea></li>
-<li>Lancer <a href="python/tp4_charge_batterie.py" download><code>tp4_charge_batterie.py</code></a>. Le courant et la charge accumulée Q
-   s'affichent en direct ; les mesures sont enregistrées dans <code>tp4_charge.csv</code>.<textarea></textarea></li>
-<li>Expliquer le calcul <code>Q = Σ I·Δt</code>. Pourquoi diviser par 3600 et multiplier
-   par 1000 pour obtenir des mAh ?<textarea></textarea></li>
-<li>Comparer la charge accumulée en 10 min panneau fixe puis panneau orienté face
-   à la lumière.<textarea></textarea></li>
-<li>Combien de temps faudrait-il pour recharger complètement la batterie ?<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>3. Le programme de mesure en direct</h2>
+<p>Voici ce que montre <a href="python/tp4_charge_batterie.py" download><code>tp4_charge_batterie.py</code></a> : courant toutes les 0,1 s et charge accumulée. Passe la main devant le panneau (bouton) pour voir le courant chuter.</p>
+<div class="lab"><div class="row"><button class="btn" id="lgo">▶ Mesurer</button><button class="btn sec" id="lom">✋ Ombre sur le panneau</button><span>Mesures : <span class="val" id="ln">0</span></span></div>
+<svg id="gl1" width="640" height="170" style="width:100%;height:auto"></svg><svg id="gl2" width="640" height="150" style="width:100%;height:auto"></svg>
+<div class="kpi"><div>I<b id="li">—</b></div><div>U panneau<b id="lu">—</b></div><div>Q<b id="lq">—</b></div></div></div>
+<ol><li>Mesure au multimètre la tension à vide et le courant de court-circuit du panneau, en plein soleil puis sous une lampe.<textarea></textarea></li>
+<li>Lance <a href="python/tp4_charge_batterie.py" download><code>tp4_charge_batterie.py</code></a> sur la maquette. Compare la charge accumulée en 10 min avec le panneau fixe, puis orienté face à la lumière.<textarea></textarea></li></ol>
 </div>
-<div class="card"><h2>Écarts</h2>
-<ol>
-<li>Comparer les performances mesurées du panneau à la documentation.<textarea></textarea></li>
-<li>Comparer la production mesurée sur le terrain (ou extrapolée sur une journée)
-   à l'estimation PVGIS.<textarea></textarea></li>
-<li>Le suivi solaire est-il rentable ? Comparer l'énergie gagnée à l'énergie
-   consommée par le moteur (mesures du TP1 et du TP3).<textarea></textarea></li>
-</ol></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+
+<div class="card"><h2>4. Modèle et production locale</h2>
+<ol><li>Relève dans les documentations : puissance crête et tension à puissance maximale du panneau, capacité et tension nominale de la batterie. Paramètre le modèle de la chaîne de charge.<textarea></textarea></li>
+<li>Estime avec <a href="https://re.jrc.ec.europa.eu/pvg_tools/fr/" target="_blank" rel="noopener">PVGIS</a> la production journalière d'un panneau de 5 W dans ta ville, fixe plein sud, puis avec suivi sur un axe.<textarea></textarea></li></ol>
+<div class="q"><b class="n">5</b>Écarts : compare les performances mesurées du panneau à la documentation, puis la production mesurée (ou extrapolée sur une journée) à l'estimation PVGIS.<textarea></textarea></div>
+<div class="q"><b class="n">6</b>Le suivi solaire est-il rentable ? Compare l'énergie gagnée à l'énergie consommée par le moteur (mesures du TP1 et du TP3).<textarea></textarea></div>
+</div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ /* modèle de journée (soleil d'hiver simplifié) */
+ var nuages=[],jouer=null,Qf=0,Qs=0,hist=[];
+ function soleil(h){var az=(h-13)*15,el=Math.max(0,55*Math.sin(Math.PI*(h-6)/14));return {az:az,el:el}}
+ function nuageA(h){var k=1;nuages.forEach(function(n){if(Math.abs(h-n)<0.35)k=Math.min(k,0.25)});return k}
+ function courants(h){var s=soleil(h);if(s.el<=0)return [0,0];var G=1000*Math.pow(Math.sin(s.el*Math.PI/180),0.6)*nuageA(h),e=s.el*Math.PI/180,az=s.az*Math.PI/180;
+  var incF=Math.cos(e)*Math.cos(az)*Math.cos(35*Math.PI/180)+Math.sin(e)*Math.sin(35*Math.PI/180),incS=Math.cos(e)*Math.cos(35*Math.PI/180)+Math.sin(e)*Math.sin(35*Math.PI/180);
+  var P=function(c){return 5*G/1000*Math.max(0,c)*0.9};return [P(incF)/13.5,P(incS)/13.5]}
+ function recalc(hmax){Qf=0;Qs=0;hist=[];for(var h=6;h<=hmax+1e-9;h+=0.05){var c=courants(h);Qf+=c[0]*0.05*1000;Qs+=c[1]*0.05*1000;hist.push([h,c[0],c[1]])}}
+ function dess(){var h=+$('h').value,s=soleil(h),c=courants(h);$('hv').textContent=Math.floor(h)+' h '+String(Math.round((h%1)*60)).padStart(2,'0');
+  recalc(h);var sx=320+s.az*2.4,sy=180-s.el*2.8,nuit=s.el<=0;
+  var g='<rect width="640" height="200" fill="'+(nuit?'#1d2733':'#cfe8ff')+'"/><rect y="170" width="640" height="30" fill="#b7d7a8"/>';
+  if(!nuit)g+='<circle cx="'+sx+'" cy="'+sy+'" r="18" fill="#ffd43b"/>';
+  nuages.forEach(function(n){var x=320+(n-13)*15*2.4,o=Math.max(0,1-Math.abs(h-n)*1.2);if(o>0)g+='<g opacity="'+o+'"><ellipse cx="'+x+'" cy="'+(sy+5)+'" rx="40" ry="16" fill="#fff"/><ellipse cx="'+(x+22)+'" cy="'+(sy-6)+'" rx="26" ry="14" fill="#fff"/></g>'});
+  g+='<g transform="translate(200,160)"><rect x="-40" y="-6" width="80" height="10" fill="#a65411"/><text y="28" font-size="12" text-anchor="middle">fixe (sud)</text></g>';
+  g+='<g transform="translate(440,160) rotate('+(nuit?0:Math.max(-60,Math.min(60,s.az)))+')"><rect x="-40" y="-6" width="80" height="10" fill="#1f7a3d"/></g><text x="440" y="188" font-size="12" text-anchor="middle">suiveur</text>';
+  $('ciel').innerHTML=g;
+  trace($('gp'),{h:220,x0:6,x1:20,y0:0,y1:0.4,xt:[6,8,10,12,14,16,18,20],yt:[0,0.1,0.2,0.3,0.4],xl:'heure',yl:'I (A)',series:[{d:hist.map(function(q){return [q[0],q[1]]}),c:'#a65411'},{d:hist.map(function(q){return [q[0],q[2]]}),c:'#1f7a3d'}]});
+  $('kq').innerHTML='<div>Courant fixe<b>'+fr(c[0]*1000,0)+' mA</b></div><div>Courant suiveur<b>'+fr(c[1]*1000,0)+' mA</b></div><div>Q fixe<b>'+fr(Qf,0)+' mAh</b></div><div>Q suiveur<b>'+fr(Qs,0)+' mAh</b></div><div>Gain du suivi<b>'+(Qf>1?'+'+fr(100*(Qs-Qf)/Qf,0)+' %':'—')+'</b></div>'}
+ $('h').oninput=dess;$('play').onclick=function(){clearInterval(jouer);if(+$('h').value>=19.9)$('h').value=6;jouer=setInterval(function(){var h=+$('h').value+0.05;if(h>20){clearInterval(jouer);return}$('h').value=h;dess()},40)};
+ $('nuage').onclick=function(){nuages.push(+$('h').value+0.6);dess()};dess();
+ /* rectangles */
+ function I(t){return 0.25+0.08*Math.sin(t/6)+0.05*Math.sin(t/2.3)}
+ function rect(){var dt=+$('dt').value,s=0,rs=[],c=[];$('dtv').textContent=fr(dt,1)+' s';for(var t=0;t<60;t+=dt){s+=I(t)*dt;rs.push(t)}var ex=0;for(var t2=0;t2<60;t2+=0.001)ex+=I(t2)*0.001;
+  for(var x=0;x<=60;x+=0.2)c.push([x,I(x)]);trace($('gq'),{h:220,x0:0,x1:60,y0:0,y1:0.4,xt:[0,10,20,30,40,50,60],yt:[0,0.1,0.2,0.3,0.4],xl:'t (s)',yl:'I (A)',series:[{d:c,c:'#1f7a3d'}]});
+  var svg=$('gq'),L=48,R=628,B=190,T=12,X=function(x){return L+(R-L)*x/60},Y=function(y){return B-(B-T)*y/0.4},h='';rs.forEach(function(t){h+='<rect x="'+X(t)+'" y="'+Y(I(t))+'" width="'+(X(t+dt)-X(t))+'" height="'+(B-Y(I(t)))+'" fill="#e8913a" opacity=".35" stroke="#e8913a"/>'});
+  svg.innerHTML=svg.innerHTML+h;$('kr').innerHTML='<div>Σ I·Δt<b>'+fr(s,3)+' C</b></div><div>Valeur exacte<b>'+fr(ex,3)+' C</b></div><div>Erreur<b>'+fr(100*Math.abs(s-ex)/ex,2)+' %</b></div><div>Nombre de mesures<b>'+rs.length+'</b></div>'}
+ $('dt').oninput=rect;rect();
+ /* mesure en direct */
+ var L={on:false,t:0,q:0,om:false,d:[],dq:[]};
+ setInterval(function(){if(!L.on)return;L.t+=0.1;var i=(L.om?0.03:0.28)+(Math.random()-0.5)*0.02,u=L.om?12.6:13.8+(Math.random()-0.5)*0.1;L.q+=i*0.1*1000/3600;L.d.push([L.t,i*1000]);L.dq.push([L.t,L.q]);
+  if(L.d.length>300){L.d.shift();L.dq.shift()}var t0=L.d[0][0];$('ln').textContent=Math.round(L.t*10);$('li').textContent=fr(i*1000,0)+' mA';$('lu').textContent=fr(u,2)+' V';$('lq').textContent=fr(L.q,3)+' mAh';
+  trace($('gl1'),{h:170,x0:t0,x1:t0+30,y0:0,y1:400,yt:[0,100,200,300,400],xl:'t (s)',yl:'Ibat (mA)',series:[{d:L.d,c:'#2f5d8f'}]});
+  trace($('gl2'),{h:150,x0:t0,x1:t0+30,y0:0,y1:Math.max(1,Math.ceil(L.q)),yt:[0,Math.max(1,Math.ceil(L.q))],xl:'t (s)',yl:'Q (mAh)',series:[{d:L.dq,c:'#1f7a3d'}]})},100);
+ $('lgo').onclick=function(){L.on=!L.on;this.textContent=L.on?'⏸ Pause':'▶ Mesurer'};$('lom').onclick=function(){L.om=!L.om;this.classList.toggle('on',L.om)};
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

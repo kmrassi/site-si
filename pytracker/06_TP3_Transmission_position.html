@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TP3 : transmission, position angulaire et point de fonctionnement</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,50 +52,94 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP3 · Élève 3</div><h1>TP3 : transmission, position angulaire et point de fonctionnement</h1><p><strong>Élève 3</strong> · Durée : 4 h</p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP3 · Élève 3</div><h1>TP3 : transmission, position angulaire et point de fonctionnement</h1><p>Durée : 4 h · Choisir le motoréducteur, mesurer l'angle du panneau, faire travailler le moteur à bon rendement.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Situation</h2>
-<p>Deux motoréducteurs sont proposés (1:53 et 1:227). Il faut choisir le plus
-adapté, mesurer la position angulaire du panneau et vérifier que le moteur
-travaille dans une zone de bon rendement (<strong>20 % supérieurs de la courbe</strong>).</p>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Deux motoréducteurs sont proposés (1:53 et 1:227). Tu dois choisir le plus adapté, mesurer la position angulaire du panneau et vérifier que le moteur travaille dans les <b>20 % supérieurs</b> de sa courbe de rendement.</div>
+
+<div class="card"><h2>1. La transmission en mouvement</h2>
+<p>Moteur → réducteur → petite poulie (12 dents) → courroie → grande poulie du plateau (50 dents). Choisis le réducteur et la vitesse : l'animation est ralentie, les vitesses affichées sont les vraies.</p>
+<div class="lab">
+<div class="row"><label>Réducteur <select id="red"><option value="227">1:227</option><option value="53">1:53</option></select></label>
+<label>PWM <input type="range" id="pwm" min="0" max="255" value="255"><output id="pwmv"></output></label>
+<label>Vitesse moteur à vide (doc, 12 V) <input id="nv" value="15000" style="width:80px;padding:4px;border:1px solid var(--ligne);border-radius:6px"> tr/min</label></div>
+<svg id="tr" width="640" height="240" viewBox="0 0 640 240" style="width:100%;height:auto"></svg>
+<div class="kpi" id="kt"></div></div>
+<p>On prend une vitesse moteur de <b>15 000 tr/min</b> à 12 V.</p>
+<div class="calc"><b>1.</b> Réducteur 1:227 : vitesse de sortie = <input data-ans="66.1" data-tol="0.3"> tr/min ; plateau = <input data-ans="15.86" data-tol="0.1"> tr/min, soit <input data-ans="95.2" data-tol="0.8"> °/s <button class="btn chk" data-aide="15000 / 227, puis × 12/50 pour le plateau, puis × 360 / 60 pour des °/s.">Vérifier</button><span class="aide"></span></div>
+<div class="calc"><b>2.</b> Réducteur 1:53 : plateau = <input data-ans="67.9" data-tol="0.3"> tr/min <button class="btn chk" data-aide="15000 / 53 × 12 / 50.">Vérifier</button><span class="aide"></span></div>
+<div class="calc"><b>3.</b> Le soleil tourne de 15° par heure. Avec le 1:227, il faut combien de secondes de moteur pour suivre une heure de soleil ? <input data-ans="0.158" data-tol="0.005"> s <button class="btn chk" data-aide="15° divisés par la vitesse du plateau en °/s.">Vérifier</button><span class="aide"></span></div>
+<div class="calc"><b>4.</b> Résolution du plateau : 1:227 → <input data-ans="0.0159" data-tol="0.0005"> °/impulsion ; 1:53 → <input data-ans="0.2717" data-tol="0.003"> °/impulsion <button class="btn chk" data-aide="360 / (impulsions par tour moteur × rapport × 50/12). Le 1:53 donne 6 impulsions par tour moteur.">Vérifier</button><span class="aide"></span></div>
+<div class="qs"><p><b>5.</b> Le couple disponible sur le plateau est multiplié par le rapport total. Quel motoréducteur choisir pour le tracker ?
+<select data-ans="227"><option value="">— choisir —</option><option value="53">1:53, car il est plus rapide</option><option value="227">1:227 : vitesse largement suffisante, plus de couple, meilleure résolution</option></select>
+<button class="btn chk" data-aide="Le soleil est lent : la vitesse n'est pas un critère important ici.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="q"><b class="n">6</b>Justifie ton choix en comparant vitesse, couple, résolution et rendement. Compte les dents des poulies de ta maquette : le rapport est-il bien 12/50 ?<textarea></textarea></div>
 </div>
-<div class="card"><h2>Étude de la transmission</h2>
-<ol>
-<li>Compter les dents des deux poulies. Calculer le rapport de la transmission
-   par courroie et le rapport global moteur → plateau. Corriger <a href="python/config.py" download><code>config.py</code></a>.<textarea></textarea></li>
-<li>Pour chaque motoréducteur, calculer :<textarea></textarea></li>
-<li>la vitesse de rotation du plateau (°/s) à 12 V ;<textarea></textarea></li>
-<li>le couple disponible sur le plateau ;<textarea></textarea></li>
-<li>la résolution angulaire du plateau (degrés par impulsion du codeur).<textarea></textarea></li>
-<li>Le soleil se déplace de 15° par heure. Quelle vitesse de plateau est
-   réellement nécessaire ? Quel motoréducteur choisir ? Justifier en tenant
-   compte de la vitesse, du couple, de la résolution et du rendement.<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>2. Position angulaire du panneau</h2>
+<p>Le programme <a href="python/tp3_angle_panneau.py" download><code>tp3_angle_panneau.py</code></a> commande le moteur avec le potentiomètre (milieu = arrêt) et affiche l'angle calculé avec le codeur. Essaie ici.</p>
+<div class="lab"><div class="row"><label>🎛️ Potentiomètre <input type="range" id="pot" min="0" max="1023" value="512"><output id="potv"></output></label><button class="btn sec" id="rz">reset_codeur()</button><button class="btn sec" id="mid">milieu</button></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><svg id="cad" width="240" height="240" viewBox="0 0 240 240"></svg>
+<div class="console" id="pc" style="flex:1;min-width:260px;height:220px"></div></div></div>
+<div class="calc"><b>7.</b> Un tour complet de plateau donne combien d'impulsions avec le 1:227 ? <input data-ans="22700" data-tol="60"> <button class="btn chk" data-aide="24 × 227 × 50 / 12.">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">8</b>Sur la maquette, fais faire un tour complet au plateau (repère au crayon) et relève le nombre d'impulsions. Compare à la valeur calculée et conclus sur le rapport de transmission réel.<textarea></textarea></div>
+<div class="q"><b class="n">9</b>Améliore l'affichage : dessine l'angle dans une fenêtre graphique (Tkinter ou Matplotlib), par exemple un cadran comme ci-dessus.<textarea></textarea></div>
 </div>
-<div class="card"><h2>Position angulaire</h2>
-<ol>
-<li>Lancer <a href="python/tp3_angle_panneau.py" download><code>tp3_angle_panneau.py</code></a>. Le potentiomètre commande le moteur.<textarea></textarea></li>
-<li>Faire faire <strong>un tour complet</strong> au plateau (repère au crayon) et relever le
-   nombre d'impulsions. Comparer à la valeur calculée
-   (<code>Impulsions par tour de plateau</code> affiché au début). Conclure sur le rapport
-   de transmission réel.<textarea></textarea></li>
-<li>Améliorer l'affichage : afficher l'angle dans une fenêtre graphique (Tkinter
-   ou Matplotlib), par exemple une aiguille qui tourne.<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>3. Point de fonctionnement et rendement</h2>
+<p>Pour un moteur à courant continu à tension fixe, le rendement dépend du couple demandé. Déplace le point de fonctionnement : la zone verte correspond aux <b>20 % supérieurs</b> de la courbe.</p>
+<div class="lab"><div class="row"><label>Couple utile demandé au moteur <input type="range" id="cu" min="0" max="12" step="0.1" value="3"><output id="cuv"></output></label></div>
+<svg id="eta" width="640" height="240" style="width:100%;height:auto"></svg>
+<div class="kpi" id="ke"></div>
+<div class="legende"><i style="background:#1f7a3d"></i>rendement η <i style="background:#2f5d8f"></i>vitesse (échelle à droite ÷ 20) <i style="background:#1f7a3d;opacity:.4"></i>zone des 20 % supérieurs</div></div>
+<div class="calc"><b>10.</b> Rendement maximal du moteur (modèle) : η<sub>max</sub> ≈ <input data-ans="=etaMax" data-tol="1.5"> % <button class="btn chk" data-aide="Déplace le curseur jusqu'au sommet de la courbe verte.">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">11</b>Lance <a href="python/tp3_point_fonctionnement.py" download><code>tp3_point_fonctionnement.py</code></a> sur la maquette (avec le k mesuré au TP2). À quelle vitesse (quel PWM) faut-il déplacer le panneau pour rester dans la zone verte ?<textarea></textarea></div>
+<div class="q"><b class="n">12</b>Écarts : compare les points de fonctionnement attendu (documentation), simulé (modèle du TP2) et mesuré. Explique.<textarea></textarea></div>
 </div>
-<div class="card"><h2>Point de fonctionnement</h2>
-<ol>
-<li>Dans <a href="python/tp3_point_fonctionnement.py" download><code>tp3_point_fonctionnement.py</code></a>, saisir le k mesuré au TP2, puis lancer le programme.<textarea></textarea></li>
-<li>Tracer le rendement en fonction de la vitesse. Où se situe le rendement maximal ?<textarea></textarea></li>
-<li>À quelle vitesse (quel PWM) faut-il déplacer le panneau pour rester dans les
-   20 % supérieurs de la courbe ?<textarea></textarea></li>
-</ol>
-</div>
-<div class="card"><h2>Écarts</h2>
-<p>Comparer les points de fonctionnement <strong>attendu</strong> (documentation), <strong>simulé</strong>
-(modèle paramétré au TP2) et <strong>mesuré</strong>. Expliquer les écarts.</p></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ /* transmission */
+ var a={m:0,r:0,p:0};
+ function engr(cx,cy,R,n,ang,col){var s='<g transform="rotate('+ang+' '+cx+' '+cy+')"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+col+'"/>';for(var i=0;i<n;i++){var t=i*360/n;s+='<rect x="'+(cx-3)+'" y="'+(cy-R-6)+'" width="6" height="8" fill="'+col+'" transform="rotate('+t+' '+cx+' '+cy+')"/>'}
+  return s+'<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-R+4)+'" stroke="#fff" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#fff"/></g>'}
+ function vit(){var red=+$('red').value,pw=+$('pwm').value,nm=num($('nv').value)*pw/255,ns=nm/red,np=ns*12/50,imp=(red===227?24:6)*red*50/12;
+  return {red:red,nm:nm,ns:ns,np:np,dps:np*6,res:360/imp,imp:imp}}
+ setInterval(function(){var v=vit();$('pwmv').textContent=$('pwm').value;
+  a.m+=Math.min(40,v.nm/400);a.r+=v.ns*0.36*0.05*6;a.p+=v.np*0.36*0.05*6;
+  var s='<rect width="640" height="240" fill="#fff"/>';
+  s+='<rect x="20" y="80" width="90" height="70" rx="10" fill="#2f5d8f"/><text x="65" y="168" font-size="12" text-anchor="middle">moteur</text>'+engr(110,115,14,8,a.m,'#e8913a');
+  s+='<rect x="130" y="85" width="110" height="60" rx="8" fill="#adb5bd"/><text x="185" y="120" font-size="13" text-anchor="middle" fill="#1d2733">1:'+v.red+'</text><text x="185" y="168" font-size="12" text-anchor="middle">réducteur</text>';
+  s+='<line x1="268" y1="97" x2="480" y2="55" stroke="#495057" stroke-width="4"/><line x1="268" y1="133" x2="480" y2="175" stroke="#495057" stroke-width="4"/>';
+  s+=engr(268,115,18,12,a.r,'#1e3a5f')+engr(480,115,60,50,a.p,'#1e3a5f');
+  s+='<g transform="rotate('+a.p+' 480 115)"><rect x="430" y="108" width="100" height="14" rx="3" fill="#ffd43b" opacity=".85"/></g>';
+  s+='<text x="268" y="215" font-size="12" text-anchor="middle">poulie 12 dents</text><text x="480" y="215" font-size="12" text-anchor="middle">poulie 50 dents + plateau</text>';
+  $('tr').innerHTML=s;
+  $('kt').innerHTML='<div>Moteur<b>'+Math.round(v.nm)+' tr/min</b></div><div>Sortie réducteur<b>'+fr(v.ns,1)+' tr/min</b></div><div>Plateau<b>'+fr(v.np,2)+' tr/min · '+fr(v.dps,1)+' °/s</b></div><div>Impulsions / tour de plateau<b>'+Math.round(v.imp)+'</b></div><div>Résolution<b>'+fr(v.res,4)+' °/imp</b></div>'},50);
+ /* cadran */
+ var cod=0,last=Date.now(),lig=0;
+ function cadran(){var ang=cod*360/22700,s='<circle cx="120" cy="120" r="105" fill="#eef4fb" stroke="#1e3a5f" stroke-width="3"/>';
+  for(var g=0;g<360;g+=30)s+='<line x1="120" y1="20" x2="120" y2="32" stroke="#1e3a5f" stroke-width="2" transform="rotate('+g+' 120 120)"/>';
+  s+='<g transform="rotate('+ang+' 120 120)"><line x1="120" y1="120" x2="120" y2="30" stroke="#e8913a" stroke-width="6" stroke-linecap="round"/></g><circle cx="120" cy="120" r="8" fill="#1e3a5f"/>';
+  s+='<text x="120" y="160" font-size="20" text-anchor="middle" font-weight="700" fill="#1e3a5f">'+fr(ang,1)+'°</text>';$('cad').innerHTML=s}
+ setInterval(function(){var p=+$('pot').value,c=(Math.floor(p/4)-128)*2;if(Math.abs(c)<20)c=0;$('potv').textContent=p;
+  cod+=(-c/255)*(15000/60*24)*0.05;cadran();
+  if(++lig%6===0&&(c!==0||lig%60===0)){var pc=$('pc');pc.textContent+='PWM = '+(c>0?'-':'+')+String(Math.abs(c)).padStart(3)+'   codeur = '+String(Math.round(cod)).padStart(7)+'   angle plateau = '+fr(cod*360/22700,1)+'°\n';if(pc.textContent.length>3000)pc.textContent=pc.textContent.slice(-2000);pc.scrollTop=pc.scrollHeight}},50);
+ $('rz').onclick=function(){cod=0};$('mid').onclick=function(){$('pot').value=512};cadran();
+ /* rendement */
+ var k=0.0068,R=6,U=12,Cp=0.00058,fv=2.3e-7;
+ function pt(Cu){var C=Cu/1000,I=(C+Cp)/k,w;for(var it=0;it<30;it++){w=(U-R*I)/k;I=(C+Cp+fv*Math.max(0,w))/k}w=Math.max(0,(U-R*I)/k);return {I:I,w:w,eta:w>0?C*w/(U*I):0}}
+ var courbe=[],vit2=[],em=0;for(var c=0;c<=12;c+=0.05){var p=pt(c);courbe.push([c,100*p.eta]);vit2.push([c,p.w/20]);em=Math.max(em,100*p.eta)}
+ window.etaMax=function(){return em};
+ var z=courbe.filter(function(q){return q[1]>=0.8*em});
+ function majE(){var c=+$('cu').value,p=pt(c);$('cuv').textContent=fr(c,1)+' mN·m';
+  trace($('eta'),{h:240,x0:0,x1:12,y0:0,y1:100,xt:[0,2,4,6,8,10,12],yt:[0,20,40,60,80,100],xl:'couple utile (mN·m)',yl:'η (%)',zones:[{x0:z[0][0],x1:z[z.length-1][0],y0:0,y1:100,c:'#1f7a3d'}],series:[{d:courbe,c:'#1f7a3d'},{d:vit2,c:'#2f5d8f',dash:1}],pts:[[c,100*p.eta]]});
+  $('ke').innerHTML='<div>Courant<b>'+fr(p.I,3)+' A</b></div><div>Vitesse moteur<b>'+Math.round(p.w)+' rad/s</b></div><div>Rendement<b>'+fr(100*p.eta,1)+' %</b></div>'+(100*p.eta>=0.8*em?'<div class="retenir" style="margin:0">Dans les 20 % supérieurs ✓</div>':'<div class="alerte">Hors zone ✗</div>')}
+ $('cu').oninput=majE;majE();
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

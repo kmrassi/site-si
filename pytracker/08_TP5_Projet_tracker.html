@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TP5 : projet, programme complet du tracker</title>
+<title>TP5 : projet, le programme complet du tracker</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,79 +52,116 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP5 · Projet</div><h1>TP5 : projet, programme complet du tracker</h1><p><strong>Îlot complet</strong> · Durée : 6 à 8 h</p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP5 · Projet de l'îlot</div><h1>TP5 : projet, le programme complet du tracker</h1><p>Durée : 6 à 8 h · Réunir le travail des quatre élèves dans un seul programme qui pilote le tracker en autonomie.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Situation</h2>
-<p>Chaque élève a validé une partie du cahier des charges. Il faut maintenant les
-réunir dans <strong>un seul programme</strong> qui pilote le tracker en autonomie.</p>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Chaque élève a validé une partie du cahier des charges. Vous devez maintenant les réunir dans le programme <a href="python/tp5_tracker_complet.py" download><code>tp5_tracker_complet.py</code></a>, le régler avec vos mesures et prouver qu'il respecte le cahier des charges.</div>
+
+<div class="card"><h2>1. Le cahier des charges</h2>
+<table><tr><th>Exigence</th><th>Critère</th><th>Responsable</th></tr>
+<tr><td>☀️ Suivi du soleil</td><td>recalage à intervalle régulier, tolérance ±5°</td><td>élève 2</td></tr>
+<tr><td>📈 Accélération / décélération</td><td>rampes à chaque déplacement, courant limité</td><td>élève 1</td></tr>
+<tr><td>✋ Sécurité blocage</td><td>arrêt si I &gt; 1,5 × I établi, nouvel essai après 30 s</td><td>élève 1</td></tr>
+<tr><td>📐 Position angulaire</td><td>mesurée par le codeur</td><td>élève 3</td></tr>
+<tr><td>🔋 Courant batterie</td><td>mesuré toutes les 0,1 s, charge accumulée affichée</td><td>élève 4</td></tr>
+<tr><td>🌙 Retour à l'est</td><td>courant de charge nul depuis 30 min → retour à la position du matin ±5°</td><td>îlot</td></tr></table>
 </div>
-<div class="card"><h2>Cahier des charges à respecter</h2>
-<table>
-<thead>
-<tr>
-<th>Exigence</th>
-<th>Critère</th>
-<th>Responsable</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Suivi du soleil</td>
-<td>recalage à intervalle régulier, tolérance ±5°</td>
-<td>élève 2</td>
-</tr>
-<tr>
-<td>Accélération / décélération</td>
-<td>rampes à chaque déplacement, courant limité</td>
-<td>élève 1</td>
-</tr>
-<tr>
-<td>Sécurité blocage</td>
-<td>arrêt si I &gt; 1,5 × I établi, nouvel essai après 30 s</td>
-<td>élève 1</td>
-</tr>
-<tr>
-<td>Position angulaire</td>
-<td>mesurée par le codeur</td>
-<td>élève 3</td>
-</tr>
-<tr>
-<td>Courant batterie</td>
-<td>mesuré toutes les 0,1 s, charge accumulée affichée</td>
-<td>élève 4</td>
-</tr>
-<tr>
-<td>Retour à l'est</td>
-<td>quand le courant de charge est nul depuis 30 min, retour à la position du matin ±5°</td>
-<td>îlot</td>
-</tr>
-</tbody>
-</table>
+
+<div class="card"><h2>2. Le tracker virtuel</h2>
+<p>Ce simulateur exécute la même logique que le programme Python, en <b>mode essai</b> (durées réduites : recalage toutes les 10 s, nuit après 20 s sans charge, attente de 5 s après un blocage). Joue avec le soleil et provoque des événements.</p>
+<div class="lab">
+<div class="row"><button class="btn" id="go">▶ Lancer le programme</button><button class="btn sec" id="ev-sol">☀️ Avancer le soleil de 20°</button><button class="btn sec" id="ev-blq">✋ Bloquer le plateau</button><button class="btn sec" id="ev-nuit">🌙 Cacher le soleil</button></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><svg id="vue" width="300" height="250" viewBox="0 0 300 250"></svg><svg id="etats" width="340" height="250" viewBox="0 0 340 250" style="flex:1;min-width:280px"></svg></div>
+<div class="kpi"><div>État<b><span class="etat" id="et">arrêt</span></b></div><div>Angle<b id="ka">0°</b></div><div>Écart LDR<b id="ke">0</b></div><div>I moteur<b id="ki">0</b></div><div>Ibat<b id="kb">0</b></div><div>Q<b id="kq">0</b></div><div>Prochain recalage<b id="kr">—</b></div></div>
+<div class="console" id="log"></div></div>
 </div>
-<div class="card"><h2>Travail demandé</h2>
-<ol>
-<li>Lire <a href="python/tp5_tracker_complet.py" download><code>tp5_tracker_complet.py</code></a>. Pour chaque exigence du tableau, repérer les
-   lignes qui la réalisent.<textarea></textarea></li>
-<li>Dessiner l'<strong>algorigramme</strong> (ou le diagramme d'états) du programme : états
-   <em>jour</em>, <em>nuit</em>, <em>déplacement</em>, <em>blocage</em>.<textarea></textarea></li>
-<li>Remplacer les valeurs de réglage par celles mesurées dans les TP1 à TP4
-   (<a href="python/config.py" download><code>config.py</code></a> et en-tête du programme).<textarea></textarea></li>
-<li>Essais en mode <code>MODE_ESSAI = True</code> (durées réduites) :<textarea></textarea></li>
-<li>avec une lampe, vérifier le suivi et la fenêtre de tolérance ;<textarea></textarea></li>
-<li>bloquer le plateau : vérifier l'arrêt et la reprise ;<textarea></textarea></li>
-<li>masquer le panneau : vérifier le retour à l'est au bout de 60 s.<textarea></textarea></li>
-<li>Rédiger une <strong>fiche de validation</strong> : pour chaque exigence, protocole d'essai,
-   résultat attendu, résultat obtenu, conforme ou non.<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>3. Lire le programme</h2>
+<p>Ouvre <a href="python/tp5_tracker_complet.py" download><code>tp5_tracker_complet.py</code></a>. Pour chaque exigence, retrouve la fonction qui la réalise.</p>
+<div class="qs"><table><tr><th>Exigence</th><th>Fonction</th></tr>
+<tr><td>Suivi du soleil avec fenêtre de tolérance</td><td><select data-ans="suivre"></select></td></tr>
+<tr><td>Rampes et sécurité blocage pendant un mouvement</td><td><select data-ans="deplacer"></select></td></tr>
+<tr><td>Courant batterie toutes les 0,1 s et charge accumulée</td><td><select data-ans="bilan"></select></td></tr>
+<tr><td>Retour à la position du matin</td><td><select data-ans="retour"></select></td></tr>
+<tr><td>Angle du plateau à partir du codeur</td><td><select data-ans="angle"></select></td></tr></table>
+<button class="btn chk" data-aide="Lis les commentaires (docstrings) sous chaque def.">Vérifier</button> <span class="aide"></span></div>
+<div class="qs"><p>Au lancement, le programme fait <code>reset_codeur()</code>. Dans quelle position doit être le panneau ?
+<select data-ans="est"><option value="">— choisir —</option><option value="est">Orienté vers l'est (position du matin) : elle devient l'angle 0</option><option value="sud">Orienté plein sud</option><option value="but">Contre la butée</option></select>
+<button class="btn chk" data-aide="Le retour du soir ramène le panneau à l'angle 0.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="q"><b class="n">1</b>Dessinez l'<b>algorigramme</b> (ou le diagramme d'états) du programme : états jour, nuit, déplacement, blocage. Comparez-le au diagramme animé ci-dessus.<textarea></textarea></div>
 </div>
-<div class="card"><h2>Améliorations possibles</h2>
-<ul>
-<li>Interface graphique (Tkinter) : angle, courant, charge, état du tracker.</li>
-<li>Enregistrement d'une journée complète dans un fichier CSV et tracé de la production.</li>
-<li>Comparaison sur une journée : panneau fixe contre panneau suiveur.</li>
-</ul></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+
+<div class="card"><h2>4. Réglage et essais sur la maquette</h2>
+<ol><li>Remplacez les valeurs de réglage par celles mesurées dans les TP1 à TP4 (<a href="python/config.py" download><code>config.py</code></a> et en-tête du programme).<textarea></textarea></li>
+<li>Essais en <code>MODE_ESSAI = True</code> : avec une lampe, vérifiez le suivi et la fenêtre de tolérance.<textarea></textarea></li>
+<li>Bloquez le plateau : vérifiez l'arrêt et la reprise.<textarea></textarea></li>
+<li>Masquez le panneau : vérifiez le retour à l'est au bout de 60 s.<textarea></textarea></li></ol>
+</div>
+
+<div class="card"><h2>5. Fiche de validation</h2>
+<p>Pour chaque exigence : protocole d'essai, résultat attendu, résultat obtenu. Cochez quand l'exigence est validée sur la maquette.</p>
+<ul class="check">
+<li><label><input type="checkbox"> ☀️ Suivi du soleil : le panneau reste immobile dans la fenêtre ±5° et se recale ensuite</label></li>
+<li><label><input type="checkbox"> 📈 Rampes : pic de courant inférieur à la limite fixée au TP1</label></li>
+<li><label><input type="checkbox"> ✋ Blocage : arrêt, attente, nouvelle tentative</label></li>
+<li><label><input type="checkbox"> 📐 Angle affiché cohérent avec un repère au rapporteur</label></li>
+<li><label><input type="checkbox"> 🔋 Ibat et Q affichés, mesure toutes les 0,1 s</label></li>
+<li><label><input type="checkbox"> 🌙 Retour à l'est ±5° quand la charge est nulle</label></li></ul>
+<div class="q"><b class="n">2</b>Tableau de validation : protocole, attendu, obtenu, conforme ou non.<textarea style="min-height:140px"></textarea></div>
+<div class="info"><b>Améliorations possibles :</b> interface graphique Tkinter (angle, courant, charge, état) ; enregistrement d'une journée complète en CSV ; comparaison sur une journée panneau fixe contre panneau suiveur.</div>
+</div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ var fct=[['suivre','suivre_soleil()'],['deplacer','deplacer()'],['bilan','Bilan.mesurer()'],['retour','retour_est()'],['angle','angle()']];
+ document.querySelectorAll('.qs table select').forEach(function(s){s.innerHTML='<option value="">— choisir —</option>'+fct.map(function(f){return '<option value="'+f[0]+'">'+f[1]+'</option>'}).join('')});
+ var S={on:false,sol:20,pan:0,etat:'arret',t:0,prochain:0,sansCharge:0,cache:false,blq:false,att:0,q:0,ib:0,im:0,dir:0,pwm:0,dep:0,td:0,but:null};
+ var PER=10,NUIT=20,ATT=5,SEUIL=10,TOL=5;
+ function log(m){var l=$('log');l.textContent+='['+fr(S.t,1)+' s] '+m+'\n';l.scrollTop=l.scrollHeight}
+ function ecart(){if(S.cache)return 0;return Math.round(60*Math.sin((S.sol-S.pan)*Math.PI/180))}
+ var noms={arret:['arrêt',''],jour:['jour : attente','jour'],dep:['déplacement','dep'],blo:['blocage','blo'],nuit:['nuit','nuit'],ret:['retour à l\'est','dep']};
+ function setE(e){if(S.etat!==e){S.etat=e;var n=noms[e];$('et').textContent=n[0];$('et').className='etat '+n[1]}}
+ function demarre(dir,but){S.dir=dir;S.but=but;S.td=S.t;S.dep=0;setE(but==='est'?'ret':'dep')}
+ setInterval(function(){if(!S.on){dessine();return}var dt=0.1;S.t+=dt;
+  // bilan batterie
+  S.ib=S.cache?0.002:Math.max(0,0.28*Math.cos((S.sol-S.pan)*Math.PI/180));S.q+=S.ib*dt*1000/3600;
+  if(S.ib>0.005)S.sansCharge=0;else S.sansCharge+=dt;
+  if(S.etat==='blo'){S.att-=dt;S.im=0;if(S.att<=0){log('Nouvelle tentative');setE(S.but==='est'?'ret':'dep');S.td=S.t;S.dep=0}}
+  else if(S.etat==='dep'||S.etat==='ret'){var el=S.t-S.td;S.pwm=Math.min(160,160*el/0.5);
+   if(S.blq){S.im=el>0.2?1.6:0.5}else{S.im=0.14+(el<0.5?0.1:0);S.pan+=S.dir*S.pwm/160*1.2}
+   if(el>0.5){S.dep=S.im>0.21?S.dep+1:0}
+   if(S.dep>=3){log('BLOCAGE (I = '+fr(S.im,2)+' A) à '+fr(S.pan,1)+'°');S.att=ATT;setE('blo');S.im=0}
+   else if(S.but==='ldr'&&Math.abs(ecart())<SEUIL/2){S.im=0;log('Recalé à '+fr(S.pan,1)+'° (rampe de décélération)');setE('jour');S.prochain=S.t+PER}
+   else if(S.but==='est'&&Math.abs(S.pan)<=TOL){S.im=0;log('Arrivé à l\'est : '+fr(S.pan,1)+'°');setE('nuit')}}
+  else {S.im=0}
+  if(S.etat==='jour'&&S.sansCharge>NUIT){log('Plus de charge depuis '+NUIT+' s : nuit, retour à l\'est');if(Math.abs(S.pan)>TOL)demarre(S.pan>0?-1:1,'est');else setE('nuit')}
+  else if(S.etat==='nuit'&&!S.cache){log('La charge reprend : jour');setE('jour');S.prochain=S.t}
+  else if(S.etat==='jour'&&S.t>=S.prochain){var e=ecart();if(Math.abs(e)>=SEUIL){log('Recalage : écart LDR = '+(e>0?'+':'')+e);demarre(e>0?1:-1,'ldr')}else{S.prochain=S.t+PER}}
+  dessine()},100);
+ function dessine(){var s='<rect width="300" height="250" fill="'+(S.cache?'#1d2733':'#cfe8ff')+'" rx="10"/>',cx=150,cy=150;
+  if(!S.cache){var a=(S.sol-90)*Math.PI/180;s+='<circle cx="'+(cx+110*Math.cos(a))+'" cy="'+(cy+110*Math.sin(a))+'" r="16" fill="#ffd43b"/>'}
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="#eef4fb" stroke="#1e3a5f" stroke-width="2"/>';
+  s+='<g transform="rotate('+S.pan+' '+cx+' '+cy+')"><rect x="'+(cx-55)+'" y="'+(cy-8)+'" width="110" height="16" rx="3" fill="#1e3a5f"/><line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-80)+'" stroke="#e8913a" stroke-width="3"/></g>';
+  s+='<line x1="'+cx+'" y1="'+(cy-64)+'" x2="'+cx+'" y2="'+(cy-78)+'" stroke="#6b7785" stroke-dasharray="3 3"/><text x="'+cx+'" y="'+(cy+85)+'" font-size="11" text-anchor="middle" fill="#1e3a5f">0° = est (matin)</text>';
+  if(S.blq)s+='<text x="'+(cx+70)+'" y="'+(cy-50)+'" font-size="26">✋</text>';
+  $('vue').innerHTML=s;
+  var E=[['arret','Arrêt',40,30],['jour','Jour : attente',170,30],['dep','Déplacement (rampes)',170,125],['blo','Blocage : attente',40,215],['nuit','Nuit',300,215],['ret','Retour à l\'est',300,125]];
+  var g='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6b7785"/></marker></defs>';
+  [[0,1],[1,2],[2,1],[2,3],[3,2],[1,5],[5,4],[4,1],[5,3]].forEach(function(t){var a=E[t[0]],b=E[t[1]],dx=b[2]-a[2],dy=b[3]-a[3],d=Math.hypot(dx,dy),o=t[0]>t[1]?6:-6;
+   g+='<line x1="'+(a[2]+dx*30/d+o)+'" y1="'+(a[3]+dy*20/d+o)+'" x2="'+(b[2]-dx*34/d+o)+'" y2="'+(b[3]-dy*22/d+o)+'" stroke="#6b7785" stroke-width="1.5" marker-end="url(#ar)"/>'});
+  E.forEach(function(e){var on=S.etat===e[0];g+='<rect x="'+(e[2]-55)+'" y="'+(e[3]-16)+'" width="110" height="32" rx="16" fill="'+(on?'#e8913a':'#fff')+'" stroke="'+(on?'#e8913a':'#9db8dc')+'" stroke-width="2"/><text x="'+e[2]+'" y="'+(e[3]+4)+'" font-size="11" text-anchor="middle" fill="'+(on?'#fff':'#1e3a5f')+'" font-weight="'+(on?700:400)+'">'+e[1]+'</text>'});
+  $('etats').innerHTML=g;
+  $('ka').textContent=fr(S.pan,1)+'°';$('ke').textContent=ecart();$('ki').textContent=fr(S.im,2)+' A';$('kb').textContent=fr(S.ib*1000,0)+' mA';$('kq').textContent=fr(S.q,2)+' mAh';
+  $('kr').textContent=S.etat==='jour'?fr(Math.max(0,S.prochain-S.t),0)+' s':'—'}
+ $('go').onclick=function(){S.on=!S.on;this.textContent=S.on?'⏹ Arrêter':'▶ Lancer le programme';if(S.on){S.pan=0;S.t=0;S.q=0;S.prochain=0;$('log').textContent='';log('Démarrage : position de départ = est = 0°');setE('jour')}else setE('arret')};
+ $('ev-sol').onclick=function(){S.sol+=20;if(S.sol>160)S.sol=10};
+ $('ev-blq').onclick=function(){S.blq=!S.blq;this.classList.toggle('on',S.blq);this.textContent=S.blq?'👐 Débloquer':'✋ Bloquer le plateau'};
+ $('ev-nuit').onclick=function(){S.cache=!S.cache;this.classList.toggle('on',S.cache);this.textContent=S.cache?'☀️ Montrer le soleil':'🌙 Cacher le soleil'};
+ dessine();
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

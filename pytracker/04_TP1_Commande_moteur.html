@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TP1 : commande du moteur, rampes et sécurité blocage</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,58 +52,111 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP1 · Élève 1</div><h1>TP1 : commande du moteur, rampes et sécurité blocage</h1><p><strong>Élève 1</strong> · Durée : 4 h</p></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · TP1 · Élève 1</div><h1>TP1 : commande du moteur, rampes et sécurité blocage</h1><p>Durée : 4 h · Modèle, mesure, écarts : démarrer en douceur et protéger le moteur.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card consigne">Utilise les simulateurs pour préparer tes essais, puis fais les mesures sur la maquette avec les programmes Python. Les boutons <b>Vérifier</b> contrôlent tes calculs.</div>
+
 <div class="card"><h2>Situation</h2>
 <p>Le cahier des charges impose, à chaque déplacement du panneau :</p>
-<ul>
-<li>
-<p>des phases d'<strong>accélération</strong> et de <strong>décélération</strong> pour limiter les contraintes
-  et le courant de démarrage (objectif : courant limité à <strong>50 % du courant nominal</strong>) ;</p>
-</li>
-<li>
-<p>une <strong>sécurité blocage</strong> : si le courant dépasse le courant établi de 50 %,
-  le moteur s'arrête, puis refait une tentative <strong>30 s</strong> plus tard.</p>
-</li>
-</ul>
+<ul><li>des phases d'<b>accélération</b> et de <b>décélération</b> pour limiter les contraintes et le courant de démarrage (objectif : courant limité à <b>50 % du courant nominal</b>) ;</li>
+<li>une <b>sécurité blocage</b> : si le courant dépasse le courant établi de 50 %, le moteur s'arrête, puis refait une tentative <b>30 s</b> plus tard.</li></ul>
+<div class="calc"><b>1.</b> Au démarrage, le moteur est immobile : sa force électromotrice E = k·Ω est nulle. Avec U = 12 V et R = 6 Ω, le courant de démarrage brutal vaut I = U / R = <input data-ans="2" data-tol="0.02"> A <button class="btn chk" data-aide="E = 0 donc U = R·I.">Vérifier</button><span class="aide"></span></div>
 </div>
-<div class="card"><h2>Modèle</h2>
-<ol>
-<li>Dans le modèle multiphysique fourni (Scilab Xcos, OpenModelica ou Simulink),
-   simuler un démarrage brutal (échelon de tension 12 V). Relever le pic de courant.<textarea></textarea></li>
-<li>Remplacer l'échelon par une rampe de durée <code>Tr</code>. Tracer le pic de courant en
-   fonction de <code>Tr</code>. Quelle durée minimale respecte la limite de 50 % du courant nominal ?<textarea></textarea></li>
-<li>Simuler un blocage du plateau (couple résistant très grand). Quel courant
-   atteint-on ? En combien de temps ?<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>1. Modèle : démarrage avec ou sans rampe</h2>
+<p>Ce simulateur résout les équations du moteur à courant continu : <span class="f">U = R·i + L·di/dt + k·Ω</span> et <span class="f">J·dΩ/dt = k·i − C<sub>r</sub></span>. Valeurs d'exemple : R = 6 Ω, k = 0,0068 V·s/rad, J = 1,2·10<sup>−6</sup> kg·m² (à remplacer par celles du TP2).</p>
+<div class="lab">
+<div class="row"><label>Durée de rampe Tr <input type="range" id="tr" min="0" max="4" step="0.05" value="0"><output id="trv"></output></label>
+<label>PWM max <input type="range" id="pw" min="60" max="255" value="200"><output id="pwv"></output></label></div>
+<div class="row"><label>Courant nominal (doc) <input id="inom" value="0,5" style="width:70px;padding:4px;border:1px solid var(--ligne);border-radius:6px"> A</label>
+<label><input type="checkbox" id="blq"> Bloquer le plateau à t = 3 s</label>
+<button class="btn" id="go">▶ Lancer la simulation</button></div>
+<svg id="gi" width="640" height="230" style="width:100%;height:auto"></svg>
+<svg id="gw" width="640" height="190" style="width:100%;height:auto"></svg>
+<div class="legende"><i style="background:#a32a39"></i>courant i(t) <i style="background:#2f5d8f"></i>vitesse moteur Ω(t) <i style="background:#e8913a"></i>limite = 50 % du courant nominal</div>
+<div class="kpi" id="k1"></div>
 </div>
-<div class="card"><h2>Mesure</h2>
-<ol>
-<li>Lancer <a href="python/tp1_rampe_courant.py" download><code>tp1_rampe_courant.py</code></a> avec <code>DUREE_RAMPE</code> égale à la valeur trouvée.
-   Le programme fait un essai sans rampe puis un essai avec rampe et trace les
-   deux courbes.<textarea></textarea></li>
-<li>Relever le <strong>courant établi</strong> (palier) et le reporter dans <a href="python/config.py" download><code>config.py</code></a>
-   (<code>COURANT_ETABLI</code>).<textarea></textarea></li>
-<li>Lancer <a href="python/tp1_securite_blocage.py" download><code>tp1_securite_blocage.py</code></a> (réduire <code>ATTENTE_APRES_BLOCAGE</code> à 5 s
-   pour les essais). Freiner doucement le plateau à la main. Le moteur doit
-   s'arrêter puis repartir.<textarea></textarea></li>
-<li>Pourquoi le programme ignore-t-il le courant pendant les 0,5 premières secondes ?
-   Pourquoi attend-il 3 dépassements consécutifs ?<textarea></textarea></li>
-</ol>
+<div class="calc"><b>2.</b> Avec PWM max = 200 et un courant nominal de 0,5 A, cherche avec le simulateur la <b>durée de rampe minimale</b> qui respecte la limite : T<sub>r</sub> ≈ <input data-ans="=trMin" data-tol="0.15"> s <button class="btn chk" data-aide="Augmente Tr jusqu'à ce que le pic de courant passe sous la ligne orange (laisse PWM = 200 et 0,5 A).">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">3</b>Pourquoi une rampe plus longue diminue-t-elle le pic de courant ? Aide-toi de l'équation J·dΩ/dt = k·i − C<sub>r</sub>.<textarea></textarea></div>
+<div class="calc"><b>4.</b> Coche « Bloquer le plateau ». Le courant atteint alors environ <input data-ans="=iBloc" data-tol="0.08"> A. <button class="btn chk" data-aide="Lis la valeur finale du courant après t = 3 s (plateau bloqué, rampe terminée).">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">5</b>En combien de temps le courant atteint-il cette valeur après le blocage ? Pourquoi est-ce dangereux pour le moteur et la batterie ?<textarea></textarea></div>
 </div>
-<div class="card"><h2>Écarts</h2>
-<ol>
-<li>Superposer le courant mesuré (fichier <code>tp1_mesures.csv</code>) et le courant simulé.<textarea></textarea></li>
-<li>Calculer l'écart sur le pic de courant et sur le courant établi.<textarea></textarea></li>
-<li>Proposer des explications (frottements, résolution de la mesure, période
-   d'échantillonnage de Python, paramètres du modèle).<textarea></textarea></li>
-<li>Conclure : le programme de commande respecte-t-il le cahier des charges ?<textarea></textarea></li>
-</ol>
+
+<div class="card"><h2>2. Programme de sécurité blocage</h2>
+<p>Voici le principe du programme <a href="python/tp1_securite_blocage.py" download><code>tp1_securite_blocage.py</code></a>, rejoué en direct. Bloque et débloque le plateau pour le tester.</p>
+<pre><code>seuil = 1.5 * COURANT_ETABLI
+moteur(PWM) ; depassements = 0
+tant que vrai :
+    i = courant_moteur()
+    si temps depuis le départ > 0,5 s :
+        si i > seuil : depassements += 1   sinon : depassements = 0
+    si depassements >= 3 :
+        stop() ; attendre 30 s ; redémarrer</code></pre>
+<div class="lab">
+<div class="row"><button class="btn" id="sgo">▶ Démarrer</button><button class="btn sec" id="sblq">✋ Bloquer le plateau</button><label><input type="checkbox" id="court" checked> attente réduite à 5 s (mode essai)</label>
+<span>État : <span class="etat" id="setat">arrêt</span></span></div>
+<svg id="sg" width="640" height="220" style="width:100%;height:auto"></svg>
+<div class="kpi"><div>Courant<b id="si">0</b></div><div>Seuil<b id="ss"></b></div><div>Dépassements<b id="sd">0</b></div><div>Tentatives<b id="st">0</b></div></div>
 </div>
-<div class="card"><h2>Pour aller plus loin</h2>
-<p>Remplacer la rampe linéaire par une rampe en S. Comparer.</p></div>
-<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) : </p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresser le dossier sur le PC, puis l'ouvrir dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+<div class="qs"><p><b>6.</b> Pourquoi le programme ignore-t-il le courant pendant les 0,5 premières secondes ?
+<select data-ans="pic"><option value="">— choisir —</option><option value="pic">Pour ne pas confondre le pic de démarrage avec un blocage</option><option value="calc">Pour laisser le temps à Python de calculer</option><option value="bat">Pour économiser la batterie</option></select>
+<button class="btn chk" data-aide="Regarde la courbe au démarrage dans le simulateur.">Vérifier</button> <span class="aide"></span></p>
+<p><b>7.</b> Pourquoi attendre 3 dépassements consécutifs ?
+<select data-ans="bruit"><option value="">— choisir —</option><option value="vite">Pour arrêter plus vite</option><option value="bruit">Pour ne pas réagir à une seule mesure parasitée (bruit)</option><option value="py">Parce que Python ne peut pas lire plus vite</option></select>
+<button class="btn chk" data-aide="Les mesures de courant sont un peu bruitées.">Vérifier</button> <span class="aide"></span></p></div>
+</div>
+
+<div class="card"><h2>3. Mesure sur la maquette</h2>
+<ol><li>Lance <a href="python/tp1_rampe_courant.py" download><code>tp1_rampe_courant.py</code></a> avec <code>DUREE_RAMPE</code> égale à la valeur trouvée. Le programme fait un essai sans rampe, un essai avec rampe, trace les courbes et enregistre <code>tp1_mesures.csv</code>.<textarea></textarea></li>
+<li>Relève le <b>courant établi</b> (palier) et reporte-le dans <a href="python/config.py" download><code>config.py</code></a> (<code>COURANT_ETABLI</code>).<textarea></textarea></li>
+<li>Lance <a href="python/tp1_securite_blocage.py" download><code>tp1_securite_blocage.py</code></a> (mets <code>ATTENTE_APRES_BLOCAGE = 5</code> pour les essais) et freine doucement le plateau à la main. Le moteur doit s'arrêter puis repartir.<textarea></textarea></li></ol>
+</div>
+
+<div class="card"><h2>4. Écarts entre modèle et mesure</h2>
+<div class="calc"><b>8.</b> Exemple : le modèle donne un pic de 0,42 A et la mesure 0,47 A. Écart relatif par rapport à la mesure = <input data-ans="10.6" data-tol="0.3"> % <button class="btn chk" data-aide="(0,47 − 0,42) / 0,47 × 100.">Vérifier</button><span class="aide"></span></div>
+<div class="q"><b class="n">9</b>Superpose ton courant mesuré (fichier CSV) et le courant simulé. Calcule l'écart sur le pic et sur le courant établi.<textarea></textarea></div>
+<div class="q"><b class="n">10</b>Propose des explications : frottements, résolution de la mesure, période d'échantillonnage de Python, paramètres du modèle…<textarea></textarea></div>
+<div class="q"><b class="n">11</b>Conclusion : le programme de commande respecte-t-il le cahier des charges ?<textarea></textarea></div>
+<div class="info"><b>Pour aller plus loin :</b> remplace la rampe linéaire par une rampe en S et compare les courants.</div>
+</div>
+<div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
+<script>
+(function(){
+ function profil(Tr,U,tmax){var Tp=Math.max(1.5,tmax-2*Tr-0.6);return function(t){if(Tr>0&&t<Tr)return U*t/Tr;if(t<Tr+Tp)return U;if(Tr>0&&t<2*Tr+Tp)return U*(2*Tr+Tp-t)/Tr;return 0}}
+ function sim(Tr,pwm,blq){var U=12*pwm/255,tmax=Math.max(4.5,2*Tr+2.2);return {r:simuleMoteur({tmax:tmax,u:profil(Tr,U,tmax),blocage:blq?function(t){return t>=3}:null,pas:0.01}),tmax:tmax}}
+ function pic(Tr,pwm){var r=sim(Tr,pwm,false).r;return Math.max.apply(null,r.i)}
+ window.trMin=function(){var a=0,b=6;for(var k=0;k<25;k++){var m=(a+b)/2;if(pic(m,200)>0.25)a=m;else b=m}return b};
+ window.iBloc=function(){return 12*(+$('pw').value)/255/6};
+ var anim=null;
+ function lance(){var Tr=+$('tr').value,pw=+$('pw').value,lim=num($('inom').value)/2,o=sim(Tr,pw,$('blq').checked),r=o.r,n=0;clearInterval(anim);
+  var ymax=Math.max(0.5,Math.ceil(Math.max.apply(null,r.i)*5)/5),wmax=Math.max(200,Math.ceil(Math.max.apply(null,r.w)/200)*200);
+  function xt(){var a=[];for(var x=0;x<=o.tmax;x+=1)a.push(x);return a}
+  anim=setInterval(function(){n=Math.min(r.t.length,n+8);var I=[],W=[];for(var k=0;k<n;k++){I.push([r.t[k],r.i[k]]);W.push([r.t[k],r.w[k]])}
+   trace($('gi'),{x0:0,x1:o.tmax,y0:0,y1:ymax,xt:xt(),yt:[0,ymax/4,ymax/2,3*ymax/4,ymax].map(function(v){return +v.toFixed(2)}),xl:'t (s)',yl:'i (A)',series:[{d:I,c:'#a32a39'}],hl:[{y:lim,c:'#e8913a',l:'limite '+fr(lim,2)+' A'}],pts:n?[[r.t[n-1],r.i[n-1],'#a32a39',5]]:[]});
+   trace($('gw'),{h:190,x0:0,x1:o.tmax,y0:0,y1:wmax,xt:xt(),yt:[0,wmax/2,wmax],xl:'t (s)',yl:'Ω (rad/s)',series:[{d:W,c:'#2f5d8f'}]});
+   if(n>=r.t.length){clearInterval(anim);var ip=Math.max.apply(null,r.i),ie=r.i[Math.floor(r.t.length*0.55)],ok=ip<=lim;
+    $('k1').innerHTML='<div>Pic de courant<b>'+fr(ip,3)+' A</b></div><div>Courant établi (palier)<b>'+fr(ie,3)+' A</b></div><div>Vitesse max moteur<b>'+Math.round(Math.max.apply(null,r.w))+' rad/s</b></div>'+(ok?'<div class="retenir" style="margin:0">Limite respectée ✓</div>':'<div class="alerte">Limite dépassée ✗</div>')}},30)}
+ ['tr','pw'].forEach(function(id){$(id).oninput=function(){$('trv').textContent=fr($('tr').value,2)+' s';$('pwv').textContent=$('pw').value}});$('tr').oninput();
+ $('go').onclick=lance;lance();
+ /* sécurité blocage en temps réel */
+ var p=MOT,S={on:false,i:0,w:0,t:0,td:0,dep:0,tent:0,att:0,blq:false,h:[]},IE=0.14,seuil=1.5*IE;$('ss').textContent=fr(seuil,2)+' A';
+ function etat(e,c){var x=$('setat');x.textContent=e;x.className='etat '+(c||'')}
+ setInterval(function(){var dt=1e-4,U=0;S.t+=0.05;
+  if(S.on&&S.att<=0){U=12*150/255}
+  if(S.att>0){S.att-=0.05;etat('attente '+Math.ceil(S.att)+' s','blo');if(S.att<=0){S.td=S.t;S.dep=0;S.tent++;etat('moteur en marche','dep')}}
+  for(var k=0;k<500;k++){S.i+=dt*(U-p.R*S.i-p.k*S.w)/p.L;if(S.blq){S.w=0}else{S.w+=dt*(p.k*S.i-p.f*S.w-(S.w>1e-3?p.Cs:Math.min(p.Cs,p.k*S.i)))/p.J;if(S.w<0)S.w=0}}
+  var mes=Math.max(0,S.i+(Math.random()-0.5)*0.02);
+  if(S.on&&S.att<=0&&S.t-S.td>0.5){S.dep=mes>seuil?S.dep+1:0;if(S.dep>=3){S.att=$('court').checked?5:30;etat('BLOCAGE détecté','blo')}}
+  S.h.push([S.t,mes]);if(S.h.length>200)S.h.shift();
+  $('si').textContent=fr(mes,3)+' A';$('sd').textContent=S.dep;$('st').textContent=S.tent;
+  var t0=S.h[0][0];trace($('sg'),{h:220,x0:t0,x1:t0+10,y0:0,y1:2.2,yt:[0,0.5,1,1.5,2],xl:'t (s)',yl:'i (A)',series:[{d:S.h,c:'#a32a39'}],hl:[{y:seuil,c:'#e8913a',l:'seuil 1,5 × I établi'}]})},50);
+ $('sgo').onclick=function(){S.on=!S.on;S.td=S.t;S.dep=0;S.att=0;this.textContent=S.on?'⏹ Arrêter':'▶ Démarrer';etat(S.on?'moteur en marche':'arrêt',S.on?'dep':'')};
+ $('sblq').onclick=function(){S.blq=!S.blq;this.textContent=S.blq?'👐 Débloquer le plateau':'✋ Bloquer le plateau';this.classList.toggle('on',S.blq)};
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

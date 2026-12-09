@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La maquette PY TRACKER</title>
+<title>La maquette et les commandes de la carte</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
 </head>
 <body>
 <style>
@@ -50,250 +52,155 @@ pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overfl
 code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
 pre code{background:none;padding:0;color:inherit}
 .dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
-</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>La maquette PY TRACKER</h1></div>
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>La maquette et les commandes de la carte</h1><p>Comment le suiveur solaire voit la lumière, tourne, mesure… et comment Python lui parle.</p></div>
 <div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
-<div class="card"><h2>Constitution</h2>
-<ul>
-<li>Panneau photovoltaïque 5 W monté sur un plateau tournant (rotation limitée à un tour par une butée).</li>
-<li>Batterie 12 V, 2,1 Ah.</li>
-<li>Carte d'interface à base d'<strong>Arduino Leonardo</strong> (pont en H pour le moteur, mesure de courants, relais).</li>
-<li>
-<p>Motoréducteur à courant continu avec codeur incrémental, deux versions possibles :
-  réducteur <strong>1:53</strong> ou <strong>1:227</strong> (Pololu).</p>
-</li>
-<li>
-<p>Transmission poulie-courroie entre le motoréducteur et le plateau.</p>
-</li>
-<li>
-<p>Deux photorésistances (LDR) séparées par une cloison : quand le panneau fait
-  face au soleil, elles reçoivent la même lumière.</p>
-</li>
-<li>
-<p>Pièces imprimées en 3D.</p>
-</li>
-</ul>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card"><h2>1. Le suiveur en action</h2>
+<p>Déplace le soleil. Les deux photorésistances (LDR) sont séparées par une cloison : tant que le panneau ne fait pas face au soleil, l'une est plus éclairée que l'autre.</p>
+<div class="lab">
+<div class="row"><label>☀️ Position du soleil <input type="range" id="sol" min="70" max="290" value="150"><output id="solv"></output></label>
+<label><input type="checkbox" id="auto" checked> Suivi automatique</label></div>
+<svg id="trk" width="640" height="300" viewBox="0 0 640 300" style="width:100%;height:auto"></svg>
+<div class="kpi"><div>LDR1<b id="l1"></b></div><div>LDR2<b id="l2"></b></div><div>Écart LDR1 − LDR2<b id="ec"></b></div><div>Décision<b id="dec" style="font-size:.95rem"></b></div><div>Angle du panneau<b id="ang"></b></div></div>
 </div>
-<div class="card"><h2>Chaîne d'information et d'énergie</h2>
-<pre><code> LDR1, LDR2 ──┐                                  ┌─&gt; pont en H ─&gt; moteur ─&gt; réducteur ─&gt; poulies ─&gt; plateau
- codeur ──────┼─&gt; carte Leonardo &lt;─USB─&gt; PC Python ┤
- capteurs I ──┘   (Prog-Arduino-JSON)            └─&gt; relais
- panneau ─&gt; régulation ─&gt; batterie 12 V ─&gt; alimentation moteur et carte
-</code></pre>
-<p>La carte ne prend aucune décision : elle exécute les ordres reçus du PC et
-renvoie les mesures (voir <a href="02_Doc_Maquette_et_commandes.html#commandes">protocole.md</a>).</p>
+<div class="retenir">La carte ne prend <b>aucune décision</b> : c'est le programme Python sur le PC qui lit les LDR, calcule l'écart et commande le moteur.</div>
 </div>
-<div class="card"><h2>Brochage (programme version 2)</h2>
-<table>
-<thead>
-<tr>
-<th>Fonction</th>
-<th>Broche</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Moteur 1, commande sens + / sens − (PWM)</td>
-<td>D9 / D6</td>
-</tr>
-<tr>
-<td>Codeur moteur 1 : voie A (interruption) / voie B (sens)</td>
-<td>D3 / D7</td>
-</tr>
-<tr>
-<td>Courant moteur</td>
-<td>A2</td>
-</tr>
-<tr>
-<td>Courant batterie (capteur ±5 A)</td>
-<td>A1</td>
-</tr>
-<tr>
-<td>Tension panneau / charge (pont diviseur 1800 Ω / 470 Ω)</td>
-<td>A3</td>
-</tr>
-<tr>
-<td>LDR1 / LDR2 (pull-up interne)</td>
-<td>A4 / A5</td>
-</tr>
-<tr>
-<td>Potentiomètre</td>
-<td>A0</td>
-</tr>
-<tr>
-<td>Bouton-poussoir</td>
-<td>D8</td>
-</tr>
-<tr>
-<td>Relais</td>
-<td>D12</td>
-</tr>
-<tr>
-<td>Transistor MOS (lampe)</td>
-<td>D11</td>
-</tr>
-</tbody>
-</table>
+
+<div class="card"><h2>2. Constitution</h2>
+<ul><li>Panneau photovoltaïque <b>5 W</b> sur un plateau tournant (rotation limitée à un tour par une butée).</li>
+<li>Batterie <b>12 V, 2,1 Ah</b>.</li>
+<li>Carte d'interface à base d'<b>Arduino Leonardo</b> : pont en H pour le moteur, mesure des courants, relais.</li>
+<li>Motoréducteur à courant continu avec <b>codeur incrémental</b> : réducteur <b>1:53</b> ou <b>1:227</b>.</li>
+<li>Transmission <b>poulie-courroie</b> entre le motoréducteur et le plateau.</li>
+<li>Deux <b>photorésistances</b> (LDR) séparées par une cloison.</li></ul>
+<h3>Place chaque constituant dans la chaîne</h3>
+<div class="blocs-zone"><div class="blocs">
+<div class="bloc"><div class="f">ACQUÉRIR</div><select data-ans="ldr"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+<div class="bloc"><div class="f">TRAITER</div><select data-ans="carte"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+<div class="bloc"><div class="f">ALIMENTER</div><select data-ans="bat"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+<div class="bloc"><div class="f">DISTRIBUER</div><select data-ans="pont"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+<div class="bloc"><div class="f">CONVERTIR</div><select data-ans="mot"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+<div class="bloc"><div class="f">TRANSMETTRE</div><select data-ans="red"><option value="">— choisir —</option><option value="bat">Batterie 12 V</option><option value="ldr">LDR et codeur</option><option value="carte">Carte Leonardo + PC</option><option value="pont">Pont en H</option><option value="mot">Moteur CC</option><option value="red">Réducteur + poulies</option></select></div>
+</div><button class="btn chk" data-aide="L'énergie va de la batterie au plateau ; l'information va des capteurs vers le programme.">Vérifier</button> <span class="aide"></span></div>
 </div>
-<div class="card"><h2>Résolution du codeur</h2>
-<p>Le programme compte chaque front de la voie A, soit environ :</p>
-<table>
-<thead>
-<tr>
-<th>Réducteur</th>
-<th>Impulsions par tour moteur</th>
-<th>Impulsions par tour de sortie du réducteur</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1:53</td>
-<td>6</td>
-<td>318</td>
-</tr>
-<tr>
-<td>1:227</td>
-<td>24</td>
-<td>5442</td>
-</tr>
-</tbody>
-</table>
-<p>Il faut multiplier ensuite par le rapport des poulies pour obtenir le nombre
-d'impulsions par tour de plateau (voir TP3 et <a href="python/config.py" download><code>config.py</code></a>).</p></div>
-<div class="card"><h2 id="commandes">Commandes comprises par la carte</h2><p>Le PC envoie un objet JSON terminé par <code>}</code>. La carte répond (une ligne terminée
-par <code>\n</code>) uniquement pour les demandes de mesure.</p>
-<p>Avec <a href="python/pytracker.py" download><code>pytracker.py</code></a> : <code>sortie(...)</code> pour une commande, <code>entree(...)</code> pour une
-mesure, ou les fonctions simplifiées de la dernière colonne.</p>
+
+<div class="card"><h2>3. Le codeur incrémental</h2>
+<p>Deux capteurs (voies A et B) décalés d'un quart de période. À chaque front de A, la carte regarde B pour savoir dans quel sens compter.</p>
+<div class="lab"><div class="row"><button class="btn" id="cplus">Sens +</button><button class="btn sec" id="cmoins">Sens −</button><button class="btn sec" id="cstop">⏸ Arrêt</button>
+<span>Compteur : <span class="val" id="cpt">0</span></span></div>
+<svg id="cod" width="640" height="170" viewBox="0 0 640 170" style="width:100%;height:auto"></svg></div>
+<table><tr><th>Réducteur</th><th>Impulsions par tour moteur</th><th>Impulsions par tour de sortie du réducteur</th></tr>
+<tr><td>1:53</td><td>6</td><td>318</td></tr><tr><td>1:227</td><td>24</td><td>≈ 5442</td></tr></table>
+<div class="calc">Avec le réducteur 1:227 : 24 × 227 = <input data-ans="5448" data-tol="1"> impulsions par tour de sortie <button class="btn chk" data-aide="Multiplie le nombre d'impulsions par tour moteur par le rapport du réducteur.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Poulies 12 dents / 50 dents : impulsions pour <b>un tour de plateau</b> = <input data-ans="22700" data-tol="30"> <button class="btn chk" data-aide="Le plateau tourne 50/12 fois moins vite que la sortie du réducteur : 5448 × 50 / 12.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Résolution angulaire du plateau : <input data-ans="0.0159" data-tol="0.0005"> ° par impulsion <button class="btn chk" data-aide="360° divisés par le nombre d'impulsions pour un tour de plateau.">Vérifier</button><span class="aide"></span></div>
 </div>
-<div class="card"><h2>Commandes (pas de réponse)</h2>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>Effet</th>
-<th>Fonction Python</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>{"cible":"moteurCC1","action":"sensPlus","PWM":150}</code></td>
-<td>moteur sens +, rapport cyclique 150/255</td>
-<td><code>moteur(150)</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"moteurCC1","action":"sensMoins","PWM":150}</code></td>
-<td>moteur sens −</td>
-<td><code>moteur(-150)</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"moteurCC1","action":"stop"}</code></td>
-<td>roue libre</td>
-<td><code>stop()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"moteurCC1","action":"freinage"}</code></td>
-<td>court-circuit du moteur (freinage)</td>
-<td><code>freiner()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"codeurMoteurCC1","action":"reset"}</code></td>
-<td>remise à zéro du codeur</td>
-<td><code>reset_codeur()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"relais","etat":"on"}</code> / <code>"off"</code></td>
-<td>relais</td>
-<td><code>relais(True)</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"MOS","PWM":100}</code></td>
-<td>sortie transistor (lampe)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>{"cible":"led","couleur":"verte","etat":"on"}</code></td>
-<td>LED (rouge, verte, bleue)</td>
-<td></td>
-</tr>
-</tbody>
-</table>
+
+<div class="card"><h2>4. Brochage (programme version 2)</h2>
+<table><tr><th>Fonction</th><th>Broche</th></tr>
+<tr><td>Moteur, commande sens + / sens − (PWM)</td><td>D9 / D6</td></tr>
+<tr><td>Codeur : voie A (interruption) / voie B (sens)</td><td>D3 / D7</td></tr>
+<tr><td>Courant moteur</td><td>A2</td></tr>
+<tr><td>Courant batterie (capteur ±5 A)</td><td>A1</td></tr>
+<tr><td>Tension panneau / charge (pont diviseur 1800 Ω / 470 Ω)</td><td>A3</td></tr>
+<tr><td>LDR1 / LDR2</td><td>A4 / A5</td></tr>
+<tr><td>Potentiomètre / bouton-poussoir</td><td>A0 / D8</td></tr>
+<tr><td>Relais / transistor MOS (lampe)</td><td>D12 / D11</td></tr></table>
+<div class="calc">Le pont diviseur réduit la tension par (1800 + 470) / 470. Si la carte lit 2,5 V sur A3, la tension du panneau vaut <input data-ans="12.07" data-tol="0.1"> V <button class="btn chk" data-aide="U = 2,5 × 2270 / 470.">Vérifier</button><span class="aide"></span></div>
 </div>
-<div class="card"><h2>Mesures (une réponse)</h2>
-<table>
-<thead>
-<tr>
-<th>Message</th>
-<th>Réponse</th>
-<th>Fonction Python</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>{"cible":"version"}</code></td>
-<td>version du programme (2)</td>
-<td><code>version()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"codeurMoteurCC1","action":"lecture"}</code></td>
-<td>nombre d'impulsions (signé)</td>
-<td><code>lire_codeur()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"periodeMoteurCC1"}</code></td>
-<td>durée entre deux fronts du codeur (µs)</td>
-<td><code>periode_codeur_us()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"Imoteur"}</code></td>
-<td>courant moteur (A)</td>
-<td><code>courant_moteur()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"Ibat"}</code></td>
-<td>courant batterie (A)</td>
-<td><code>courant_batterie()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"Ucharge"}</code></td>
-<td>tension panneau / charge (V)</td>
-<td><code>tension_panneau()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"LDR1"}</code>, <code>{"cible":"LDR2"}</code></td>
-<td>0 à 1023</td>
-<td><code>ldr()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"potentiometre"}</code></td>
-<td>0 à 1023</td>
-<td><code>potentiometre()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"bp"}</code></td>
-<td>0 ou 1</td>
-<td><code>bouton()</code></td>
-</tr>
-<tr>
-<td><code>{"cible":"CAN","port":18}</code></td>
-<td>conversion analogique d'une broche</td>
-<td></td>
-</tr>
-</tbody>
-</table>
+
+<div class="card" id="commandes"><h2>5. Parler à la carte : les commandes JSON</h2>
+<p>Python envoie un message JSON terminé par <code>}</code>. La carte répond seulement aux demandes de mesure. Compose un message et envoie-le à la carte virtuelle.</p>
+<div class="lab">
+<div class="row"><label>Cible <select id="jc"><option value="moteurCC1">moteurCC1</option><option value="codeurMoteurCC1">codeurMoteurCC1</option><option value="Imoteur">Imoteur</option><option value="Ibat">Ibat</option><option value="Ucharge">Ucharge</option><option value="LDR1">LDR1</option><option value="LDR2">LDR2</option><option value="potentiometre">potentiometre</option><option value="relais">relais</option><option value="version">version</option></select></label>
+<label id="ja">Action <select id="jac"></select></label>
+<label id="jp">PWM <input type="range" id="jpwm" min="0" max="255" value="150"><output id="jpv">150</output></label></div>
+<pre id="jmsg"></pre>
+<div class="row"><button class="btn" id="jsend">Envoyer</button><span>Fonction Python équivalente : <code id="jpy"></code></span></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div class="console" id="jcons" style="flex:1;min-width:260px"></div>
+<svg id="jmot" width="150" height="150" viewBox="0 0 150 150"></svg></div>
 </div>
-<div class="card"><h2>Remarques</h2>
-<ul>
-<li>
-<p>Les zéros des capteurs de courant sont mesurés au démarrage de la carte :
-  le moteur doit être arrêté à la mise sous tension.</p>
-</li>
-<li>
-<p>Le programme de la carte contient une sécurité minimale : si le courant moteur
-  dépasse 0,3 A pendant environ 1000 tours de boucle, le moteur est coupé 2 s.
-  Elle ne surveille qu'un seul sens de rotation ; la vraie sécurité blocage est
-  programmée en Python (TP1).</p>
-</li>
-</ul></div>
-<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Le dossier technique et le programme Arduino sont fournis avec la maquette.</p>
+<table><tr><th>Message</th><th>Réponse</th><th>Fonction Python</th></tr>
+<tr><td><code>{"cible":"moteurCC1","action":"sensPlus","PWM":150}</code></td><td>—</td><td><code>moteur(150)</code></td></tr>
+<tr><td><code>{"cible":"moteurCC1","action":"sensMoins","PWM":150}</code></td><td>—</td><td><code>moteur(-150)</code></td></tr>
+<tr><td><code>{"cible":"moteurCC1","action":"stop"}</code> / <code>"freinage"</code></td><td>—</td><td><code>stop()</code> / <code>freiner()</code></td></tr>
+<tr><td><code>{"cible":"codeurMoteurCC1","action":"reset"}</code></td><td>—</td><td><code>reset_codeur()</code></td></tr>
+<tr><td><code>{"cible":"codeurMoteurCC1","action":"lecture"}</code></td><td>impulsions</td><td><code>lire_codeur()</code></td></tr>
+<tr><td><code>{"cible":"Imoteur"}</code> / <code>{"cible":"Ibat"}</code></td><td>courant (A)</td><td><code>courant_moteur()</code> / <code>courant_batterie()</code></td></tr>
+<tr><td><code>{"cible":"Ucharge"}</code></td><td>tension (V)</td><td><code>tension_panneau()</code></td></tr>
+<tr><td><code>{"cible":"LDR1"}</code>, <code>{"cible":"LDR2"}</code></td><td>0 à 1023</td><td><code>ldr()</code></td></tr>
+<tr><td><code>{"cible":"relais","etat":"on"}</code></td><td>—</td><td><code>relais(True)</code></td></tr>
+<tr><td><code>{"cible":"version"}</code></td><td>2</td><td><code>version()</code></td></tr></table>
+<div class="qs"><p><b>Question.</b> Quel message permet de lire la position du codeur ?
+<select data-ans="b"><option value="">— choisir —</option><option value="a">{"cible":"codeurMoteurCC1","action":"reset"}</option><option value="b">{"cible":"codeurMoteurCC1","action":"lecture"}</option><option value="c">{"cible":"periodeMoteurCC1"}</option></select>
+<button class="btn chk" data-aide="« reset » remet à zéro, la période donne la durée entre deux fronts.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="alerte">Le programme de la carte contient une sécurité minimale (coupure si le courant dépasse 0,3 A longtemps), mais elle ne surveille qu'un sens de rotation. La vraie sécurité blocage est programmée en Python (TP1).</div>
+</div>
+<script>
+(function(){
+ /* --- suiveur vu de dessus --- */
+ var pan=150,cx=320,cy=170;
+ function lum(sol,p){var d=(sol-p)*Math.PI/180,b=Math.max(0,Math.cos(d))*620;return [Math.round(120+b*(1+0.9*Math.max(-0.4,Math.min(0.4,Math.sin(d))))), Math.round(120+b*(1-0.9*Math.max(-0.4,Math.min(0.4,Math.sin(d)))))]}
+ function dessine(){var sol=+$('sol').value,a=sol*Math.PI/180;$('solv').textContent=sol+'°';
+  var L=lum(sol,pan),e=L[0]-L[1];$('l1').textContent=L[0];$('l2').textContent=L[1];$('ec').textContent=(e>0?'+':'')+e;
+  $('dec').textContent=e>=10?'tourner sens −':e<=-10?'tourner sens +':'ne pas bouger';$('ang').textContent=Math.round(pan-150)+'°';
+  var sx=cx-230*Math.cos(a),sy=cy-130*Math.sin(a)+20;
+  var p=pan*Math.PI/180,dx=Math.cos(p),dy=Math.sin(p);
+  var s='<rect width="640" height="300" fill="#eaf4ff"/><path d="M90,'+(cy+20)+' A230,130 0 0 1 550,'+(cy+20)+'" fill="none" stroke="#f3d27a" stroke-dasharray="6 6" stroke-width="2"/>';
+  s+='<text x="80" y="'+(cy+42)+'" font-size="13" fill="#6b7785">EST</text><text x="530" y="'+(cy+42)+'" font-size="13" fill="#6b7785">OUEST</text>';
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+sx+'" y2="'+sy+'" stroke="#ffd43b" stroke-width="3" stroke-dasharray="3 6"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur=".6s" repeatCount="indefinite"/></line>';
+  s+='<circle cx="'+sx+'" cy="'+sy+'" r="22" fill="#ffd43b"/><circle cx="'+sx+'" cy="'+sy+'" r="30" fill="#ffd43b" opacity=".3"><animate attributeName="r" values="26;34;26" dur="2s" repeatCount="indefinite"/></circle>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="70" fill="#dfe5ec" stroke="#9db8dc" stroke-width="2"/>';
+  // panneau : segment perpendiculaire à la direction p
+  var px=-dy,py=dx;
+  s+='<line x1="'+(cx-55*-px)+'" y1="'+(cy-55*-py)+'" x2="'+(cx+55*-px)+'" y2="'+(cy+55*-py)+'" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round" transform="translate('+(-dx*0)+',0)"/>';
+  // cloison + LDR
+  var bx=cx-dx*20,by=cy-dy*20;
+  s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx-dx*28)+'" y2="'+(by-dy*28)+'" stroke="#a65411" stroke-width="4"/>';
+  s+='<circle cx="'+(bx-dx*14+px*10)+'" cy="'+(by-dy*14+py*10)+'" r="6" fill="'+(e>0?'#e8913a':'#fff')+'" stroke="#a65411"/><circle cx="'+(bx-dx*14-px*10)+'" cy="'+(by-dy*14-py*10)+'" r="6" fill="'+(e<0?'#e8913a':'#fff')+'" stroke="#a65411"/>';
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-dx*90)+'" y2="'+(cy-dy*90)+'" stroke="#e8913a" stroke-width="2" marker-end="url(#fl)"/>';
+  s+='<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8913a"/></marker></defs>';
+  s+='<text x="'+cx+'" y="'+(cy+95)+'" font-size="12" text-anchor="middle" fill="#1e3a5f">plateau (vu de dessus)</text>';
+  $('trk').innerHTML=s;return e}
+ setInterval(function(){var e=dessine();if($('auto').checked&&Math.abs(e)>=10)pan+=e>0?0.8:-0.8;else if($('auto').checked&&Math.abs(e)>=3)pan+=e>0?0.2:-0.2},60);
+ $('sol').oninput=dessine;dessine();
+ /* --- codeur --- */
+ var ph=0,sens=0,cpt=0,prevA=1;
+ function sq(x){return ((x%4)+4)%4<2?1:0}
+ function dcod(){var s='<rect width="640" height="170" fill="#0f2a1d" rx="8"/>';
+  ['A','B'].forEach(function(v,j){var p='',y0=j?140:70;for(var k=0;k<=600;k++){var x=k/60+ph+(j?1:0);p+=(k?'L':'M')+(20+k)+','+(y0-40*sq(x))}
+   s+='<path d="'+p+'" fill="none" stroke="'+(j?'#74c0fc':'#ffd43b')+'" stroke-width="2.5"/><text x="626" y="'+(y0-15)+'" fill="'+(j?'#74c0fc':'#ffd43b')+'" font-size="14" font-weight="700" text-anchor="end">'+v+'</text>'});
+  s+='<line x1="320" x2="320" y1="10" y2="160" stroke="#fff" stroke-dasharray="4 4" opacity=".6"/><text x="326" y="22" fill="#fff" font-size="11">lecture</text>';
+  $('cod').innerHTML=s}
+ setInterval(function(){if(!sens)return;ph+=sens*0.06;var A=sq(ph+5);if(A!==prevA){cpt+=sens;prevA=A;$('cpt').textContent=cpt}dcod()},40);
+ $('cplus').onclick=function(){sens=1};$('cmoins').onclick=function(){sens=-1};$('cstop').onclick=function(){sens=0};dcod();
+ /* --- commandes JSON --- */
+ var actions={moteurCC1:['sensPlus','sensMoins','stop','freinage'],codeurMoteurCC1:['reset','lecture'],relais:['on','off']};
+ var etat={pwm:0,cod:0,rel:false},rot=0;
+ function msg(){var c=$('jc').value,a=$('jac').value,o={cible:c};
+  if(actions[c]){if(c==='relais')o.etat=a;else o.action=a}
+  if(c==='moteurCC1'&&(a==='sensPlus'||a==='sensMoins'))o.PWM=+$('jpwm').value;return o}
+ function maj(){var c=$('jc').value,ac=actions[c];$('ja').style.display=ac?'':'none';
+  if(ac&&$('jac').dataset.c!==c){$('jac').innerHTML=ac.map(function(x){return '<option>'+x+'</option>'}).join('');$('jac').dataset.c=c}
+  var o=msg();$('jp').style.display=o.PWM!==undefined?'':'none';$('jpv').textContent=$('jpwm').value;$('jmsg').textContent=JSON.stringify(o);
+  var py={Imoteur:'courant_moteur()',Ibat:'courant_batterie()',Ucharge:'tension_panneau()',LDR1:'ldr()[0]',LDR2:'ldr()[1]',potentiometre:'potentiometre()',version:'version()'}[c];
+  if(c==='moteurCC1')py={sensPlus:'moteur('+o.PWM+')',sensMoins:'moteur(-'+o.PWM+')',stop:'stop()',freinage:'freiner()'}[o.action];
+  if(c==='codeurMoteurCC1')py=o.action==='reset'?'reset_codeur()':'lire_codeur()';if(c==='relais')py='relais('+(o.etat==='on'?'True':'False')+')';
+  $('jpy').textContent=py}
+ ['jc','jac','jpwm'].forEach(function(id){$(id).oninput=maj;$(id).onchange=maj});maj();
+ $('jsend').onclick=function(){var o=msg(),r=null,c=o.cible;
+  if(c==='moteurCC1'){etat.pwm=o.action==='sensPlus'?o.PWM:o.action==='sensMoins'?-o.PWM:0}
+  else if(c==='codeurMoteurCC1'){if(o.action==='reset')etat.cod=0;else r=Math.round(etat.cod)}
+  else if(c==='relais')etat.rel=o.etat==='on';
+  else r={Imoteur:(etat.pwm?(0.14+Math.random()*0.02)*Math.sign(etat.pwm):0.003).toFixed(3),Ibat:(0.085+Math.random()*0.01).toFixed(3),Ucharge:(13.4+Math.random()*0.2).toFixed(2),LDR1:400+Math.round(Math.random()*30),LDR2:410+Math.round(Math.random()*30),potentiometre:512,version:2}[c];
+  var k=$('jcons');k.innerHTML+='<span class="in">PC → carte : '+JSON.stringify(o)+'</span>\n'+(r!==null?'carte → PC : '+r+'\n':'(pas de réponse)\n');k.scrollTop=k.scrollHeight};
+ setInterval(function(){rot+=etat.pwm/25;etat.cod+=etat.pwm/255*24*1.2;var s='<circle cx="75" cy="75" r="60" fill="#eef4fb" stroke="#1e3a5f" stroke-width="3"/>';
+  for(var i=0;i<6;i++){var a=(rot+i*60)*Math.PI/180;s+='<line x1="75" y1="75" x2="'+(75+50*Math.cos(a))+'" y2="'+(75+50*Math.sin(a))+'" stroke="#2f5d8f" stroke-width="6" stroke-linecap="round"/>'}
+  s+='<circle cx="75" cy="75" r="10" fill="#e8913a"/><text x="75" y="146" font-size="11" text-anchor="middle" fill="#1e3a5f">moteur PWM '+etat.pwm+'</text>';$('jmot').innerHTML=s},50);
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
 </div>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
 <script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
