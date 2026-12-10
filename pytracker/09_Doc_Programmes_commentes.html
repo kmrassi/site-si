@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les programmes Python commentés</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><div class="k">PY TRACKER · Document ressource</div><h1>Les programmes Python commentés</h1><p>Pour chaque programme du kit : son rôle, la commande envoyée à la carte, la broche de la Leonardo et le composant qui agit. C'est le lien entre le matériel et le logiciel.</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div></div>
+<div class="card"><h2>Le principe : du code Python au composant</h2>
+<p>Un programme Python ne touche jamais directement un composant. Il passe toujours par la même chaîne :</p>
+<div class="blocs" style="grid-template-columns:repeat(5,1fr)">
+<div class="bloc"><div class="f">1. PYTHON</div><small>sur le PC, dans Thonny</small></div>
+<div class="bloc"><div class="f">2. MESSAGE JSON</div><small>envoyé par le câble USB (port COM5)</small></div>
+<div class="bloc"><div class="f">3. PROGRAMME ARDUINO</div><small>Prog-Arduino-JSON lit la « cible »</small></div>
+<div class="bloc"><div class="f">4. BROCHE</div><small>de la Leonardo (D9, A2…)</small></div>
+<div class="bloc"><div class="f">5. COMPOSANT</div><small>sur la carte CREAPROJECT ou la maquette</small></div></div>
+<div class="alerte"><b>Alimentation :</b> la maquette s'alimente uniquement par le jack de la <b>carte CREAPROJECT</b>, jamais par le jack de la Leonardo.</div>
+</div>
+
+<div class="card"><h2>Choisis un programme</h2>
+<div id="liste"></div>
+<div class="lab" style="padding:8px">
+<svg id="carte" width="900" height="440" viewBox="0 0 900 440" style="width:100%;height:auto"></svg>
+<div class="legende"><i style="background:#e8913a"></i>liaison utilisée par le programme · les points circulent dans le sens de l'information (vers la carte = sortie, vers le PC = entrée)</div>
+</div>
+<div id="fiche"></div>
+</div>
+
+<div class="card"><h2>Vérifie que tu as compris</h2>
+<div class="qs"><table><tr><th>Programme</th><th>Composant sur lequel il agit</th></tr>
+<tr><td>02-potentiometre.py</td><td><select data-ans="pot"></select></td></tr>
+<tr><td>05-relais.py</td><td><select data-ans="rel"></select></td></tr>
+<tr><td>09-MOS-lampe.py</td><td><select data-ans="lam"></select></td></tr>
+<tr><td>12-codeur.py (mesure)</td><td><select data-ans="cod"></select></td></tr>
+<tr><td>16-courant moteur.py (mesure)</td><td><select data-ans="imo"></select></td></tr>
+<tr><td>08-courant-tension.py</td><td><select data-ans="bat"></select></td></tr></table>
+<button class="btn chk" data-aide="Choisis chaque programme dans la liste : le schéma montre le composant.">Vérifier</button> <span class="aide"></span></div>
+<div class="qs"><table><tr><th>Cible JSON</th><th>Broche de la Leonardo</th></tr>
+<tr><td><code>moteurCC1</code> en sensPlus</td><td><select data-ans="D9"></select></td></tr>
+<tr><td><code>Imoteur</code></td><td><select data-ans="A2"></select></td></tr>
+<tr><td><code>Ibat</code></td><td><select data-ans="A1"></select></td></tr>
+<tr><td><code>Ucharge</code></td><td><select data-ans="A3"></select></td></tr>
+<tr><td><code>relais</code></td><td><select data-ans="D12"></select></td></tr>
+<tr><td>voie A du codeur</td><td><select data-ans="D3"></select></td></tr></table>
+<button class="btn chk" data-aide="Regarde les étiquettes des broches sur le schéma de la Leonardo.">Vérifier</button> <span class="aide"></span></div>
+<div class="qs"><p>Dans <code>init()</code>, pourquoi faut-il <code>port.dtr = True</code> puis une pause de 2 s ?
+<select data-ans="leo"><option value="">— choisir —</option><option value="leo">La Leonardo n'envoie rien tant que DTR n'est pas actif, et elle peut redémarrer à l'ouverture du port</option><option value="vit">Pour augmenter la vitesse de communication</option><option value="bat">Pour laisser la batterie se charger</option></select>
+<button class="btn chk" data-aide="Relis la fiche de tools.py.">Vérifier</button> <span class="aide"></span></p></div>
+</div>
+<script>
+(function(){
+/* ---------- schéma ---------- */
+var PINS=[['D9',70],['D6',95],['A2',120],['D3',152],['D7',176],['A1',210],['A3',240],['D12',266],['A4',298],['A5',322],['A0',352],['D8',378],['D11',408]];
+var PY={};PINS.forEach(function(p){PY[p[0]]=p[1]});
+/* liaisons : id, broche, segments carte puis composant */
+var W={
+ D9:'M362,70 H420', D6:'M362,95 H420', A2:'M362,120 H420',
+ pont_mot:'M540,95 H660', D3:'M362,152 H660', D7:'M362,176 H660',
+ A1:'M362,210 H420', ibat_bat:'M540,210 H660', A3:'M362,240 H420', div_pan:'M540,240 H600 V262 H660',
+ D12:'M362,266 H420', rel_bat:'M540,266 H620 V214 H660',
+ A4:'M362,298 H660', A5:'M362,322 H660', A0:'M362,352 H420', D8:'M362,378 H420', D11:'M362,408 H420', mos_lam:'M540,408 H660',
+ usb:'M150,240 H200'};
+var BLOCS=[['pont','Pont en H',420,58,120,74],['ibat','Capteur de courant ±5 A',420,198,120,24],['div','Pont diviseur 1800/470',420,229,120,22],['rel','Relais de charge',420,256,120,20],['pot','Potentiomètre',420,342,120,20],['bp','Bouton-poussoir',420,368,120,20],['mos','Transistor MOS',420,398,120,20]];
+var COMPS=[['mot','Moteur CC + réducteur',660,72,200,46],['cod','Codeur (voies A et B)',660,140,200,46],['bat','Batterie 12 V',660,198,200,28],['pan','Panneau PV 5 W',660,252,200,22],['ldr1','LDR1',660,288,200,20],['ldr2','LDR2',660,312,200,20],['lam','Lampe',660,398,200,20]];
+var actif={w:[],b:[],c:[],p:[],dir:{},msg:''};
+function dessine(){var s='<defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4"><circle cx="5" cy="5" r="5" fill="#e8913a"/></marker></defs>';
+ s+='<rect x="5" y="5" width="890" height="430" rx="12" fill="#fff"/>';
+ s+='<rect x="20" y="190" width="130" height="100" rx="10" fill="'+(actif.w.length||actif.msg?'#1e3a5f':'#9db8dc')+'"/><text x="85" y="225" fill="#fff" font-size="14" text-anchor="middle" font-weight="700">PC</text><text x="85" y="245" fill="#fff" font-size="12" text-anchor="middle">Thonny · Python</text><text x="85" y="265" fill="#fff" font-size="11" text-anchor="middle">pytracker / tools</text>';
+ s+='<text x="175" y="232" font-size="10" text-anchor="middle" fill="#6b7785">USB</text><text x="175" y="258" font-size="10" text-anchor="middle" fill="#6b7785">COM5</text>';
+ s+='<rect x="200" y="40" width="160" height="385" rx="10" fill="#1864ab"/><text x="280" y="30" font-size="13" text-anchor="middle" font-weight="700" fill="#1864ab">Arduino Leonardo</text><text x="270" y="232" fill="#fff" font-size="11" text-anchor="middle">Prog-Arduino-</text><text x="270" y="246" fill="#fff" font-size="11" text-anchor="middle">JSON (V2)</text>';
+ PINS.forEach(function(p){var on=actif.p.indexOf(p[0])>=0;s+='<rect x="330" y="'+(p[1]-8)+'" width="32" height="16" rx="3" fill="'+(on?'#e8913a':'#fff')+'"/><text x="346" y="'+(p[1]+4)+'" font-size="10" text-anchor="middle" font-weight="700" fill="'+(on?'#fff':'#1864ab')+'">'+p[0]+'</text>'});
+ s+='<rect x="405" y="40" width="150" height="385" rx="10" fill="none" stroke="#1f7a3d" stroke-width="2" stroke-dasharray="6 4"/><text x="480" y="30" font-size="13" text-anchor="middle" font-weight="700" fill="#1f7a3d">Carte CREAPROJECT</text>';
+ for(var k in W){var on=actif.w.indexOf(k)>=0,d=actif.dir[k]||'out';s+='<path d="'+W[k]+'" fill="none" stroke="'+(on?'#e8913a':'#dfe5ec')+'" stroke-width="'+(on?4:2)+'"/>';
+  if(on)s+='<path d="'+W[k]+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 12"><animate attributeName="stroke-dashoffset" from="'+(d==='out'?15:0)+'" to="'+(d==='out'?0:15)+'" dur=".5s" repeatCount="indefinite"/></path>'}
+ BLOCS.forEach(function(b){var on=actif.b.indexOf(b[0])>=0;s+='<rect x="'+b[2]+'" y="'+b[3]+'" width="'+b[4]+'" height="'+b[5]+'" rx="6" fill="'+(on?'#fff3bf':'#e5f5ea')+'" stroke="'+(on?'#e8913a':'#9cc9a8')+'" stroke-width="'+(on?3:1)+'"/><text x="'+(b[2]+b[4]/2)+'" y="'+(b[3]+b[5]/2+4)+'" font-size="10.5" text-anchor="middle" fill="#1d2733">'+b[1]+'</text>'});
+ COMPS.forEach(function(c){var on=actif.c.indexOf(c[0])>=0;s+='<rect x="'+c[2]+'" y="'+c[3]+'" width="'+c[4]+'" height="'+c[5]+'" rx="8" fill="'+(on?'#e8913a':'#eef4fb')+'" stroke="'+(on?'#e8913a':'#9db8dc')+'" stroke-width="2"/><text x="'+(c[2]+c[4]/2)+'" y="'+(c[3]+c[5]/2+4)+'" font-size="12" text-anchor="middle" font-weight="'+(on?700:400)+'" fill="'+(on?'#fff':'#1e3a5f')+'">'+c[1]+'</text>';
+  if(on)s+='<rect x="'+(c[2]-3)+'" y="'+(c[3]-3)+'" width="'+(c[4]+6)+'" height="'+(c[5]+6)+'" rx="10" fill="none" stroke="#e8913a" stroke-width="2"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>'});
+ if(actif.msg){var m=actif.msg,L=[];while(m.length){L.push(m.slice(0,27));m=m.slice(27)}L=L.slice(0,3);L.push(actif.rep?'← réponse : '+actif.rep:'(pas de réponse)');
+  s+='<rect x="12" y="300" width="182" height="'+(16+L.length*15)+'" rx="8" fill="#1d2733"/>';L.forEach(function(t,i){s+='<text x="20" y="'+(318+i*15)+'" fill="'+(i===L.length-1?'#d7f5dd':'#ffd43b')+'" font-size="10.5" font-family="monospace">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>'})}
+ $('carte').innerHTML=s}
+
+/* liaisons utilisées par cible JSON : [liaisons, blocs, composants, broches, sens] */
+var CIBLES={
+ version:[[],[],[],[],'in'],
+ potentiometre:[['A0'],['pot'],[],['A0'],'in'],
+ bp:[['D8'],['bp'],[],['D8'],'in'],
+ LDR1:[['A4'],[],['ldr1'],['A4'],'in'], LDR2:[['A5'],[],['ldr2'],['A5'],'in'],
+ relais:[['D12','rel_bat'],['rel'],['bat','pan'],['D12'],'out'],
+ MOS:[['D11','mos_lam'],['mos'],['lam'],['D11'],'out'],
+ moteur:[['D9','D6','pont_mot'],['pont'],['mot'],['D9','D6'],'out'],
+ Imoteur:[['A2','pont_mot'],['pont'],['mot'],['A2'],'in'],
+ codeur:[['D3','D7'],[],['cod'],['D3','D7'],'in'],
+ Ibat:[['A1','ibat_bat'],['ibat'],['bat'],['A1'],'in'],
+ Ucharge:[['A3','div_pan'],['div'],['pan'],['A3'],'in']};
+var LIGNE={
+ version:['{"cible":"version"}','renvoie le texte de version (2)','—','la Leonardo elle-même','entrée'],
+ potentiometre:['{"cible":"potentiometre"}','analogRead(A0) : CAN 10 bits, 0 à 1023','A0','potentiomètre de la carte','entrée'],
+ bp:['{"cible":"bp"}','digitalRead(8) : 0 ou 1','D8','bouton-poussoir de la carte','entrée'],
+ LDR1:['{"cible":"LDR1"} ou {"cible":"CAN","port":4}','analogRead(A4) ; résistance de tirage interne (pull-up) + LDR = pont diviseur','A4','photorésistance LDR1','entrée'],
+ LDR2:['{"cible":"LDR2"} ou {"cible":"CAN","port":5}','analogRead(A5), même montage','A5','photorésistance LDR2','entrée'],
+ relais:['{"cible":"relais","etat":"on"}','digitalWrite(12, HIGH ou LOW)','D12','relais du circuit de charge (panneau ↔ batterie)','sortie'],
+ MOS:['{"cible":"MOS","PWM":0…255}','analogWrite(11, PWM) : signal MLI','D11','transistor MOS → lampe','sortie'],
+ moteur:['{"cible":"moteurCC1","action":"sensPlus","PWM":…}','sensPlus : MLI sur D9, D6 à 0 · sensMoins : MLI sur D6, D9 à 0 · stop : les deux à 0 · freinage : les deux à 255','D9 / D6','pont en H → moteur à courant continu','sortie'],
+ Imoteur:['{"cible":"Imoteur"}','moyenne de 10 analogRead(A2), conversion en ampères','A2','capteur de courant du pont en H','entrée'],
+ codeur:['{"cible":"codeurMoteurCC1","action":"lecture"} / "reset"','une interruption sur chaque front de la voie A (D3) ; la voie B (D7) donne le sens ; le compteur monte ou descend','D3 / D7','codeur incrémental du moteur','entrée'],
+ Ibat:['{"cible":"Ibat"}','moyenne de 10 analogRead(A1), environ 0,18 V par ampère','A1','capteur de courant batterie ±5 A','entrée'],
+ Ucharge:['{"cible":"Ucharge"}','analogRead(A3) × 5/1023 × 2270/470','A3','pont diviseur sur la tension du panneau / de charge','entrée']};
+
+var P=[
+{f:'tools.py',g:'Communication',t:'La boîte à outils',c:[],msg:'{testPort}',rep:'1',
+ role:"Ce n'est pas un programme à lancer : c'est le <b>module</b> importé par tous les autres (<code>from tools import *</code>). Il ouvre le port série et fournit 4 fonctions : <code>init()</code> ouvre la liaison USB, <code>sortie()</code> envoie un ordre sans attendre de réponse, <code>entree()</code> envoie une demande et renvoie la valeur reçue, <code>close()</code> ferme la liaison.",
+ code:`from serial import *              # bibliothèque pyserial : dialogue avec un port série
+import serial.tools.list_ports    # pour lister les ports COM du PC
+import time
+
+def init():
+    global port                   # "port" sera utilisé par toutes les autres fonctions
+    # VERSION QUI FONCTIONNE SUR NOTRE MAQUETTE (carte sur COM5) :
+    port = Serial(port="COM5", baudrate=115200, timeout=2)  # 115200 bauds = vitesse du programme Arduino
+    port.dtr = True               # la Leonardo n'envoie rien tant que le signal DTR n'est pas actif
+    time.sleep(2)                 # la carte peut redémarrer à l'ouverture du port : on attend
+    port.write('}'.encode())      # termine un éventuel message incomplet côté Arduino
+    port.reset_input_buffer()     # vide les octets parasites reçus
+
+    # (La version d'origine cherchait un port dont le nom contient « Arduino »
+    #  et n'avait pas de timeout : sur certains PC elle ne trouvait rien ou restait bloquée.)
+
+def sortie(commande):             # ORDRE : PC -> carte, pas de réponse
+    port.write(commande.encode()) # le texte JSON est converti en octets et envoyé par l'USB
+
+def entree(commande):             # MESURE : PC -> carte, puis carte -> PC
+    port.write(commande.encode())
+    rep = port.readline()         # attend la ligne de réponse (terminée par un retour à la ligne)
+    rep = rep[0:len(rep)-1]       # enlève le caractère de fin de ligne
+    if (b'.' in rep):             # un point dans la réponse : c'est un nombre décimal
+        return float(rep)         #   ex. courant 0.142
+    else:
+        return int(rep)           # sinon un entier, ex. LDR 512
+
+def close():
+    port.close()                  # libère le port COM pour un autre programme`,
+ obs:"Si un autre programme utilise COM5 (moniteur série de l'IDE Arduino, autre script Thonny encore en marche), l'ouverture échoue. Le module <code>pytracker.py</code> du site reprend ces fonctions en plus robuste.",
+ att:"Le programme Arduino ne comprend un message qu'à la réception du caractère <code>}</code> : chaque commande JSON doit se terminer par une accolade fermante."},
+{f:'01-version.py',g:'Communication',t:'Version du programme Arduino',c:['version'],msg:'{"cible":"version"}',rep:'2',
+ role:"Premier test : vérifie que Python et la carte se comprennent. Aucun composant n'est commandé.",
+ code:`from tools import *                   # fonctions init, entree, sortie, close
+
+init()                                # ouvre la liaison USB avec la Leonardo (COM5)
+
+# demande la version du programme Arduino
+version = entree('{"cible":"version"}')   # message JSON envoyé, la carte répond "2"
+print("Version : V" + str(version))       # affiche  Version : V2
+
+close()                               # ferme le port`,
+ obs:"Doit afficher <code>Version : V2</code>. Sinon : programme Arduino non téléversé, mauvais port, ou port occupé.",att:""},
+{f:'02-potentiometre.py',g:'Entrées',t:'Lire le potentiomètre',c:['potentiometre'],msg:'{"cible":"potentiometre"}',rep:'512',
+ role:"Lit en boucle la position du potentiomètre de la carte CREAPROJECT. Le potentiomètre est un pont diviseur : sa tension (0 à 5 V) est convertie par le CAN 10 bits de la Leonardo en un nombre de 0 à 1023.",
+ code:`from tools import *
+import time
+
+init()
+
+while (True):                                   # boucle infinie (bouton Stop de Thonny pour arrêter)
+    # lecture de l'entrée analogique A0 (potentiomètre)
+    print(entree('{"cible":"potentiometre"}'))  # 0 = butée gauche, 1023 = butée droite
+    time.sleep(0.2)                             # une mesure toutes les 0,2 s`,
+ obs:"Tourne le bouton : la valeur varie de 0 à 1023. Quantum : 5 V / 1024 ≈ 4,9 mV.",att:""},
+{f:'03-BP.py',g:'Entrées',t:'Lire le bouton-poussoir',c:['bp'],msg:'{"cible":"bp"}',rep:'0',
+ role:"Lit l'état logique du bouton-poussoir de la carte (entrée tout ou rien).",
+ code:`from tools import *
+import time
+
+init()
+
+while (True):
+    # lecture de l'entrée numérique D8 (bouton-poussoir de la carte)
+    print(entree('{"cible":"bp"}'))   # 0 ou 1 selon que le bouton est relâché ou appuyé
+    time.sleep(0.2)`,
+ obs:"La valeur passe de 0 à 1 (ou l'inverse selon le câblage) quand on appuie.",att:""},
+{f:'04-CAN.py',g:'Entrées',t:'Lecture directe du CAN',c:['LDR1','LDR2'],msg:'{"cible":"CAN","port":4}',rep:'431',
+ role:"Lit directement deux entrées analogiques par leur numéro : port 4 = A4 (LDR1) et port 5 = A5 (LDR2). Montre que la cible <code>CAN</code> permet de lire n'importe quelle entrée analogique.",
+ code:`from tools import *
+import time
+
+init()
+
+while (True):
+    # lecture des entrées analogiques A4 et A5, où sont branchées les LDR
+    print(entree('{"cible":"CAN","port":4}'),   # analogRead(4) = entrée A4 = LDR1
+          " ",
+          entree('{"cible":"CAN","port":5}'))   # analogRead(5) = entrée A5 = LDR2
+    time.sleep(0.2)`,
+ obs:"Deux nombres de 0 à 1023. Cache une LDR avec le doigt : sa valeur change.",att:""},
+{f:'05-relais.py',g:'Sorties',t:'Commander le relais de charge',c:['relais'],msg:'{"cible":"relais","etat":"on"}',rep:'',
+ role:"Fait battre le relais toutes les secondes. Le relais ouvre ou ferme le circuit de charge entre le panneau et la batterie.",
+ code:`from tools import *
+import time
+
+init()
+
+# commande du relais pour la charge de la batterie
+while True:
+    sortie("{ 'cible':'relais','etat':'on'}")   # D12 à l'état haut : relais collé
+    time.sleep(1)
+    sortie("{ 'cible':'relais','etat':'off'}")  # D12 à l'état bas : relais relâché
+    time.sleep(1)`,
+ obs:"On entend le « clic » du relais chaque seconde.",att:"Les apostrophes <code>'</code> dans le JSON sont acceptées par la bibliothèque ArduinoJson version 5."},
+{f:'06-LDR 1.py',g:'Entrées',t:'Lire une LDR',c:['LDR2'],msg:'{"cible":"LDR2"}',rep:'447',
+ role:"Affiche la valeur d'une seule photorésistance. La LDR et la résistance de tirage interne de la Leonardo forment un pont diviseur : plus il y a de lumière, plus la résistance de la LDR baisse et plus la valeur change.",
+ code:`from tools import *
+import time
+
+init()
+
+# Lecture de l'entrée LDR1 ou LDR2           <- dans le fichier d'origine il manque le # : erreur de syntaxe !
+while (True):
+    print(entree('{"cible":"LDR2"}'))         # lit A5 (LDR2) ; remplacer par LDR1 pour lire A4
+    time.sleep(0.2)`,
+ obs:"La valeur varie quand on éclaire ou qu'on masque la LDR.",att:"Le fichier d'origine contient une ligne de commentaire sans <code>#</code> : Python refuse de le lancer. Il porte le nom « LDR 1 » mais lit LDR2."},
+{f:'07-LDR 2.py',g:'Entrées',t:'Écart entre les deux LDR',c:['LDR1','LDR2'],msg:'{"cible":"LDR1"}',rep:'452',
+ role:"Calcule l'écart de luminosité entre les deux LDR. C'est l'information qui permet de savoir de quel côté se trouve le soleil.",
+ code:`from tools import *
+import time
+
+init()
+
+while (True):
+    # entrées analogiques des LDR
+    LDR1 = entree('{"cible":"LDR1"}')   # A4
+    LDR2 = entree('{"cible":"LDR2"}')   # A5
+    delta = LDR1 - LDR2                 # > 0 : un côté plus éclairé ; < 0 : l'autre côté
+    print(delta)                        # proche de 0 : le panneau fait face à la lumière
+    time.sleep(0.2)`,
+ obs:"Avec une lampe sur le côté, l'écart devient nettement positif ou négatif.",att:""},
+{f:'08-courant-tension.py',g:'Mesures',t:'Courant batterie et tension panneau',c:['relais','Ibat','Ucharge'],msg:'{"cible":"Ibat"}',rep:'0.085',
+ role:"Ferme le relais de charge puis mesure en boucle le courant de la batterie (capteur ±5 A sur A1) et la tension côté panneau (pont diviseur sur A3).",
+ code:`from tools import *
+import time
+
+init()
+
+# mesure du courant dans la batterie (charge ou décharge)
+sortie("{ 'cible':'relais','etat':'on'}")      # ferme le circuit de charge (D12)
+while (True):
+    print(entree('{"cible":"Ibat"}'))          # courant batterie en A (capteur sur A1) ; signe = charge ou décharge
+    print(entree('{"cible":"Ucharge"}'))       # tension en V (A3) : la carte multiplie par 2270/470
+    print()
+    time.sleep(0.2)`,
+ obs:"Au soleil, le courant de charge augmente ; panneau masqué, il tombe vers 0.",att:"Le zéro du capteur de courant est mesuré au démarrage de la carte : ne pas brancher l'USB pendant que le moteur tourne."},
+{f:'09-MOS-lampe.py',g:'Sorties',t:'Lampe commandée par le potentiomètre',c:['potentiometre','MOS','Ibat'],msg:'{"cible":"MOS","PWM":128}',rep:'',
+ role:"Le potentiomètre règle la luminosité d'une lampe par MLI (modulation de largeur d'impulsion) sur le transistor MOS. Le courant pris à la batterie est affiché.",
+ code:`from tools import *
+import time
+
+init()
+
+# allumage de la lampe sur la sortie MOS
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')    # 0 à 1023 (A0)
+    consigne = int(consigne / 4)                      # ramené à 0 à 255 (MLI sur 8 bits)
+    sortie("{ 'cible':'MOS','PWM':" + str(consigne) + "}")   # rapport cyclique = consigne / 255 sur D11
+    print(str(1000*entree('{"cible":"Ibat"}')) + "mA")       # courant batterie en mA
+    time.sleep(0.2)`,
+ obs:"La lampe s'allume progressivement ; le courant batterie augmente avec la luminosité.",att:""},
+{f:'10-moteur.py',g:'Moteur',t:'Vitesse du moteur au potentiomètre',c:['potentiometre','moteur'],msg:'{"cible":"moteurCC1","action":"sensMoins","PWM":128}',rep:'',
+ role:"Le potentiomètre règle la vitesse du moteur, dans un seul sens. Le PWM (0 à 255) fixe le rapport cyclique du pont en H, donc la tension moyenne aux bornes du moteur.",
+ code:`from tools import *
+import time
+
+init()
+
+# commande de la rotation du moteur avec le potentiomètre
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')   # 0 à 1023
+    consigne = int(consigne / 4)                     # 0 à 255
+    sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")
+    #  sensMoins : MLI sur D6, D9 à 0 -> le pont en H alimente le moteur dans le sens -
+    #  tension moyenne ≈ 12 V × consigne / 255
+    print(consigne)`,
+ obs:"Le moteur accélère quand on tourne le potentiomètre.",att:"Le panneau va vers une butée : surveille-le et arrête avec <code>21-stop moteur.py</code>."},
+{f:'11-moteur AV AR.py',g:'Moteur',t:'Deux sens de rotation',c:['potentiometre','moteur'],msg:'{"cible":"moteurCC1","action":"sensPlus","PWM":200}',rep:'',
+ role:"Potentiomètre au milieu = arrêt ; d'un côté le moteur tourne dans un sens, de l'autre côté dans l'autre sens. Utile pour sortir le panneau d'une butée.",
+ code:`from tools import *
+import time
+
+init()
+
+# commande avec deux sens de rotation
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)                 # 0 à 255, le milieu vaut 128
+    if (consigne >= 128):                        # moitié droite du potentiomètre
+        consigne = (consigne - 128) * 2          # 0 au milieu -> 254 en butée
+        sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")  # MLI sur D6
+    else:                                        # moitié gauche
+        consigne = (128 - consigne) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(consigne) + "}")   # MLI sur D9
+    print(consigne)`,
+ obs:"Au milieu, le moteur s'arrête ; de chaque côté il tourne dans un sens différent.",att:"Le moteur ne démarre qu'au-delà d'un certain PWM (frottement sec) : il existe une petite zone morte."},
+{f:'12-codeur.py',g:'Codeur',t:'Compter les impulsions du codeur',c:['potentiometre','moteur','codeur'],msg:'{"cible":"codeurMoteurCC1","action":"lecture"}',rep:'433',
+ role:"Commande le moteur avec le potentiomètre et affiche le compteur du codeur. Le comptage est fait par la Leonardo (interruption sur D3), Python ne fait que lire le résultat.",
+ code:`from tools import *
+import time
+
+init()
+
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")   # compteur remis à 0
+
+# comptage des impulsions en sortie du codeur
+# 5442 impulsions par tour (moteur 1/227) ; 318 impulsions par tour (moteur 1/53)
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)
+    if (consigne >= 128):
+        consigne = (consigne - 128) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")
+    else:
+        consigne = (128 - consigne) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(consigne) + "}")
+
+    # ces lignes doivent être DANS la boucle (indentation corrigée)
+    impulsions = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}")   # valeur signée
+    print("Nombre d'impulsions du codeur : " + str(int(impulsions)))
+    time.sleep(1)`,
+ obs:"Sur notre maquette (dépannage du 9 décembre) : <b>433 impulsions</b> affichées, le codeur compte bien. Le nombre augmente dans un sens et diminue dans l'autre.",att:"Si le codeur compte mais que le plateau ne bouge pas : courroie détendue ou poulie qui patine sur l'arbre."},
+{f:'13-tours-moteur.py',g:'Codeur',t:'Nombre de tours du moteur',c:['potentiometre','moteur','codeur'],msg:'{"cible":"codeurMoteurCC1","action":"lecture"}',rep:'480',
+ role:"Comme 12-codeur, mais convertit les impulsions en tours de l'arbre moteur (24 impulsions par tour avec le réducteur 1:227).",
+ code:`from tools import *
+import time
+
+init()
+
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")
+
+# comptage des tours moteur (24 impulsions par tour)
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)
+    if (consigne >= 128):
+        consigne = (consigne - 128) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")
+    else:
+        consigne = (128 - consigne) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(consigne) + "}")
+
+    tours = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}") / 24   # impulsions -> tours moteur
+    print("Nombre de tours du moteur : " + str(int(tours)) + " tours")
+    time.sleep(0.5)`,
+ obs:"480 impulsions → 20 tours moteur, soit 20/227 ≈ 0,09 tour en sortie du réducteur.",att:"Avec le réducteur 1:53, il faut diviser par 6 et non par 24."},
+{f:'14-suivi soleil.py',g:'Programmes complets',t:'Suivi du soleil',c:['LDR1','LDR2','moteur'],msg:'{"cible":"moteurCC1","action":"sensMoins","PWM":80}',rep:'',
+ role:"Premier vrai programme de tracker : il compare les deux LDR et fait tourner le moteur vers le côté le plus éclairé, jusqu'à ce que l'écart revienne dans une fenêtre de ±10.",
+ code:`from tools import *
+import time
+
+init()
+
+# suivi automatique du soleil
+while (True):
+    LDR1 = entree('{"cible":"LDR1"}')       # A4
+    LDR2 = entree('{"cible":"LDR2"}')       # A5
+    delta = LDR1 - LDR2                     # différence de luminosité
+    print(delta)
+    if (delta >= 10):                       # LDR1 plus éclairée -> on tourne dans le sens -
+        sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':80}")
+    if (delta <= -10):                      # LDR2 plus éclairée -> sens +
+        sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':80}")
+    if (delta < 10) and (delta > -10):      # dans la fenêtre : arrêt
+        sortie("{ 'cible':'moteurCC1','action':'stop'}")
+    time.sleep(0.2)`,
+ obs:"Déplace une lampe : le panneau la suit. PWM 80 = vitesse lente.",att:"Si le panneau s'éloigne de la lumière au lieu de s'en rapprocher, le sens du moteur est inversé : échange sensPlus et sensMoins. Ce programme ne gère ni les rampes, ni le blocage, ni la nuit : voir le TP5."},
+{f:'15-angle panneau.py',g:'Codeur',t:'Angle du panneau',c:['potentiometre','moteur','codeur'],msg:'{"cible":"codeurMoteurCC1","action":"lecture"}',rep:'5448',
+ role:"Calcule l'angle du plateau à partir du codeur : impulsions → tours moteur → tours de sortie du réducteur → tours de plateau (poulies) → degrés.",
+ code:`from tools import *
+import time
+
+init()
+
+# mesure de la position angulaire du panneau
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")   # angle 0 = position au lancement
+
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)
+    if (consigne >= 128):
+        consigne = (consigne - 128) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")
+    else:
+        consigne = (128 - consigne) * 2
+        sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(consigne) + "}")
+
+    # (indentation corrigée : ces lignes sont dans la boucle)
+    toursMoteur = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}") / 24  # 24 impulsions par tour moteur
+    anglePanneau = (toursMoteur / 227) * (10 / 58) * 360    # réducteur 1:227, puis poulies, puis degrés
+    print("Angle de rotation : " + str(int(anglePanneau)) + " degrés")
+    time.sleep(0.5)`,
+ obs:"Fais faire un quart de tour au plateau et vérifie que l'angle affiché vaut environ 90°.",att:"Le rapport de poulies 10/58 du script ne correspond pas à la documentation (12/50) : compte les dents de ta maquette et corrige."},
+{f:'16-courant moteur.py',g:'Mesures',t:'Courant du moteur',c:['potentiometre','moteur','Imoteur'],msg:'{"cible":"Imoteur"}',rep:'0.142',
+ role:"Fait tourner le moteur avec le potentiomètre et affiche le courant qu'il consomme, mesuré par le capteur du pont en H (A2).",
+ code:`from tools import *
+import time
+
+init()
+
+while (True):
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)
+    sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':" + str(consigne) + "}")
+    print(entree('{"cible":"Imoteur"}'))     # courant moteur en A (moyenne de 10 mesures sur A2)
+    time.sleep(0.2)`,
+ obs:"À vide, le courant est faible (≈ 0,15 A) ; freine le plateau à la main : le courant augmente.",att:""},
+{f:'17-graphe courant moteur.py',g:'Mesures',t:'Graphe du courant en direct',c:['potentiometre','moteur','Imoteur'],msg:'{"cible":"Imoteur"}',rep:'0.150',
+ role:"Même mesure que 16, mais tracée en direct dans une fenêtre Tkinter : un nouveau segment de courbe toutes les 10 ms.",
+ code:`from tools import *
+from tkinter import *       # bibliothèque de fenêtres graphiques
+import time
+
+init()
+
+x0 = 0                      # point de départ du tracé
+y01 = 100
+
+def graphe():               # appelée en boucle par la fenêtre
+    global x1, y1, x0, y01
+    consigne = entree('{"cible":"potentiometre"}')
+    consigne = int(consigne / 4)
+    sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(consigne) + "}")
+    Courant = (-1000 * (entree('{"cible":"Imoteur"}')))   # en mA ; signe - car sens plus
+    x1 = x0 + 1                                  # un pixel plus loin
+    y1 = 100 + Courant / 10                      # échelle : 10 mA par pixel
+    canevas.create_line(x0, y01, x1, y1, width=1, fill='red')   # trace un segment
+    x0 = x1
+    y01 = y1
+    fenetre.after(10, graphe)                    # rappelle graphe() dans 10 ms
+
+fenetre = Tk()
+canevas = Canvas(fenetre, width=500, height=200, bd=0, bg="white")
+canevas.pack(padx=10, pady=10)
+canevas.create_line(0, y01, 500, y01, width=1, fill='blue')    # axe du zéro
+Bouton_Quitter = Button(fenetre, text='Quitter', command=fenetre.destroy)
+Bouton_Quitter.pack()
+graphe()
+fenetre.mainloop()          # boucle principale de la fenêtre`,
+ obs:"La courbe rouge monte quand on freine le plateau.",att:"Le moteur continue de tourner après « Quitter » : lance <code>21-stop moteur.py</code>."},
+{f:'18-rotation-butee.py',g:'Moteur',t:'Rampe puis arrêt en butée',c:['moteur','Imoteur'],msg:'{"cible":"moteurCC1","action":"sensPlus","PWM":119}',rep:'',
+ role:"Démarre le moteur avec une rampe (PWM de 0 à 119), puis le laisse tourner jusqu'à ce que le courant dépasse 0,35 A : c'est le signe que le plateau est arrivé en butée.",
+ code:`from tools import *
+import time
+
+init()
+
+# rampe de démarrage
+for Vitesse in range(0, 120):                 # PWM augmente de 0 à 119
+    sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':" + str(Vitesse) + "}")
+    courant = entree('{"cible":"Imoteur"}')   # chaque lecture prend un peu de temps : c'est la durée de la rampe
+    print(courant)
+
+courant = 0
+while (courant < 0.35):                       # tant que le moteur n'est pas bloqué
+    courant = entree('{"cible":"Imoteur"}')
+    print(courant)
+sortie("{ 'cible':'moteurCC1','action':'stop'}")   # butée détectée : arrêt`,
+ obs:"Le plateau tourne puis s'arrête tout seul contre la butée.",att:"Le seuil de 0,35 A est fixé « à la main ». Dans le TP1, on le calcule : 1,5 × courant établi."},
+{f:'19- courbes demarrage.py',g:'Mesures',t:'Courbes de démarrage',c:['moteur','Imoteur','codeur'],msg:'{"cible":"periodeMoteurCC1"}',rep:'2950',
+ role:"Démarre le moteur à pleine puissance et enregistre pendant 2 s le courant et la vitesse, puis trace les deux courbes avec Matplotlib. La vitesse vient de la durée entre deux fronts du codeur (cible <code>periodeMoteurCC1</code>, mesurée en µs par la carte).",
+ code:`from tools import *
+import matplotlib.pyplot as plt
+import time
+
+init()
+
+vitesse = []; courant = []; temps = []        # listes de mesures
+Tmax = 2                                      # durée de l'enregistrement (s)
+
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")
+sortie("{ 'cible':'moteurCC1','action':'sensMoins','PWM':254}")   # démarrage brutal, pleine tension
+instant = -0.00000001
+start = time.time()                           # t = 0
+n = 0
+while (instant < Tmax):
+    instant = time.time() - start
+    courant.append(1000 * entree('{"cible":"Imoteur"}'))          # courant en mA (A2)
+    temps.append(instant)
+    periodeCodeur = entree("{ 'cible':'periodeMoteurCC1'}")        # µs entre deux fronts de la voie A (D3)
+    if (n == 0):
+        vitesse.append(0)
+    else:
+        vitesse.append(2*3.14*(1000000/(periodeCodeur*24)))       # 24 fronts par tour -> rad/s
+    n = n + 1
+sortie("{ 'cible':'moteurCC1','action':'stop'}")
+
+plt.figure(1, figsize=(10, 5))
+plt.xlabel("Temps en seconde"); plt.ylabel("Valeurs"); plt.grid(True)
+plt.title("Courbes de vitesse et courant")
+plt.plot(temps, vitesse, "r", linewidth=0.8, label='Vitesse (rad/s)')
+plt.plot(temps, courant, "b", label='Courant (mA)')
+plt.legend(loc="upper left")
+plt.show()`,
+ obs:"Pic de courant au démarrage, puis le courant redescend pendant que la vitesse monte : c'est la réponse du moteur à un échelon.",att:"Le panneau tourne 2 s à pleine vitesse : place-le à mi-course avant."},
+{f:'20-mesure modele moteur.py',g:'Mesures',t:'Paramètres du moteur',c:['moteur','Imoteur','codeur'],msg:'{"cible":"codeurMoteurCC1","action":"lecture"}',rep:'1312',
+ role:"Fait trois essais à vide pour calculer les paramètres du modèle : coefficient k (E = U − R·I et k = E/Ω), couple résistant à deux vitesses, frottements visqueux et sec, puis moment d'inertie avec un essai de lâcher.",
+ code:`from tools import *
+import time
+
+init()
+
+Umot = 12          # tension d'alimentation (V)
+Rmot = 6           # résistance d'induit (Ω), à mesurer à l'ohmmètre
+resolution = 24    # impulsions par tour moteur (1:227) ; 6 pour le 1:53
+                   # (le fichier d'origine met 48 ici et 24 plus bas : une seule valeur !)
+
+# 1) vitesse maximale
+sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':254}")
+time.sleep(0.1)                                         # accélération
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")
+time.sleep(1)                                           # on compte pendant 1 s
+impulsions = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}")
+vitAng1 = 2*3.14*(impulsions/resolution)                # vitesse en rad/s
+courant = entree('{"cible":"Imoteur"}')
+fem = Umot - (Rmot * courant)                           # E = U - R.I
+k = fem / vitAng1                                       # k = E / Ω
+couple1 = k * courant                                   # C = k.I
+print("Coef k : " + str(k) + " V/rad.s-1 (Nm/A)")
+
+# 2) vitesse lente (PWM 80) : même calcul -> couple2
+sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':80}")
+time.sleep(0.5)
+sortie("{ 'cible':'codeurMoteurCC1','action':'reset'}")
+time.sleep(1)
+impulsions = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}")
+vitAng2 = 2*3.14*(impulsions/resolution)
+couple2 = k * entree('{"cible":"Imoteur"}')
+coupleVisq = (couple1 - couple2) / (vitAng1 - vitAng2)  # frottement visqueux f
+coupleStat = couple1 - (coupleVisq * vitAng1)           # frottement sec
+sortie("{ 'cible':'moteurCC1','action':'stop'}")
+
+# 3) essai de lâcher : on coupe et on compte l'angle parcouru jusqu'à l'arrêt
+sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':254}")
+time.sleep(1)
+sortie("{ 'cible':'moteurCC1','action':'sensPlus','PWM':0}")
+impulsionsPrec = 0
+impulsions = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}")
+impulsionsIni = impulsions
+while (impulsions != impulsionsPrec):                   # tant que le codeur bouge encore
+    impulsionsPrec = impulsions
+    impulsions = entree("{ 'cible':'codeurMoteurCC1','action':'lecture'}")
+angle = ((impulsions - impulsionsIni) / resolution) * 2 * 3.14
+coupleMoyen = (couple1 + couple2) / 2
+j = (coupleMoyen * angle) / (0.5 * vitAng1 * vitAng1)   # ½.J.Ω² = C.θ
+print("Moment d'inertie : " + str(j) + " kg.m²")
+sortie("{ 'cible':'moteurCC1','action':'stop'}")`,
+ obs:"Résultats à comparer à la documentation (TP2). Le script d'origine affiche aussi chaque étape intermédiaire.",att:"Le plateau doit pouvoir tourner librement environ 3 s : pars de la mi-course."},
+{f:'21-stop moteur.py',g:'Moteur',t:"Arrêt d'urgence du moteur",c:['moteur'],msg:'{"cible":"moteurCC1","action":"stop"}',rep:'',
+ role:"Programme de secours : envoie seulement l'ordre d'arrêt. Très pratique quand un autre programme a été interrompu alors que le moteur tournait.",
+ code:`from tools import *
+import time
+
+init()
+
+# demande de l'arrêt du moteur (pratique pendant les tests)
+sortie("{ 'cible':'moteurCC1','action':'stop'}")   # D9 et D6 à 0 : le pont en H ne fournit plus de tension
+close()`,
+ obs:"Le moteur s'arrête immédiatement.",att:"Quand on clique sur Stop dans Thonny, le dernier ordre reste actif dans la carte : le moteur continue de tourner. D'où ce programme."}
+];
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function colore(code){return code.split('\n').map(function(l){var i=-1,q=null;for(var k=0;k<l.length;k++){var ch=l[k];if(q){if(ch===q)q=null}else if(ch==='"'||ch==="'")q=ch;else if(ch==='#'){i=k;break}}
+  var a=i>=0?l.slice(0,i):l,b=i>=0?l.slice(i):'';
+  a=esc(a).replace(/(&quot;|"[^"]*"|'[^']*')/g,'<span style="color:#ffd43b">$1</span>').replace(/\b(from|import|while|if|else|for|in|def|global|return|and)\b/g,'<span style="color:#74c0fc">$1</span>');
+  return a+(b?'<span style="color:#8ce99a">'+esc(b)+'</span>':'')}).join('\n')}
+var groupes=['Communication','Entrées','Sorties','Moteur','Codeur','Mesures','Programmes complets'],cur=0;
+var h='';groupes.forEach(function(g){h+='<div style="margin:6px 0"><b class="legende" style="display:inline-block;width:150px">'+g+'</b>';P.forEach(function(p,i){if(p.g===g)h+='<button class="btn sec pbtn" data-i="'+i+'" style="margin:2px">'+esc(p.f)+'</button>'});h+='</div>'});
+$('liste').innerHTML=h;
+function choisir(i){cur=i;var p=P[i];document.querySelectorAll('.pbtn').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i);b.className='btn pbtn'+(+b.dataset.i===i?'':' sec')});
+ actif={w:[],b:[],c:[],p:[],dir:{},msg:p.msg,rep:p.rep};
+ p.c.forEach(function(c){var x=CIBLES[c];x[0].forEach(function(w){if(actif.w.indexOf(w)<0)actif.w.push(w);actif.dir[w]=x[4]});actif.b=actif.b.concat(x[1]);actif.c=actif.c.concat(x[2]);actif.p=actif.p.concat(x[3])});
+ if(p.f==='tools.py'||p.f==='01-version.py')actif.w.push('usb');else if(actif.w.length)actif.w.push('usb');actif.dir.usb='out';
+ dessine();
+ var rows=p.c.map(function(c){var l=LIGNE[c];return '<tr><td><code>'+esc(l[0])+'</code></td><td>'+esc(l[1])+'</td><td><b>'+l[2]+'</b></td><td>'+esc(l[3])+'</td><td>'+(l[4]==='entrée'?'⬅️ entrée':'➡️ sortie')+'</td></tr>'}).join('');
+ $('fiche').innerHTML='<h3 style="font-size:1.15rem;color:var(--bleu)">'+esc(p.f)+' · '+esc(p.t)+'</h3><p>'+p.role+'</p>'+
+  (rows?'<table><tr><th>Message JSON</th><th>Ce que fait le programme Arduino</th><th>Broche</th><th>Composant</th><th>Sens</th></tr>'+rows+'</table>':'')+
+  '<pre id="codepy" style="max-height:560px;white-space:pre-wrap">'+colore(p.code)+'</pre><button class="btn sec" id="copie">📋 Copier le code commenté</button>'+
+  (p.obs?'<div class="retenir"><b>Ce qu\'on observe.</b> '+p.obs+'</div>':'')+(p.att?'<div class="alerte"><b>Attention.</b> '+p.att+'</div>':'')+
+  '<div class="row" style="display:flex;justify-content:space-between;margin-top:8px"><button class="btn sec" id="prec">◀ Programme précédent</button><button class="btn sec" id="suiv">Programme suivant ▶</button></div>';
+ $('copie').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(p.code);this.textContent='✓ Copié'};
+ $('prec').onclick=function(){choisir((cur+P.length-1)%P.length)};$('suiv').onclick=function(){choisir((cur+1)%P.length)}}
+document.querySelectorAll('.pbtn').forEach(function(b){b.onclick=function(){choisir(+b.dataset.i);$('carte').scrollIntoView({behavior:'smooth',block:'start'})}});
+choisir(0);
+/* quiz */
+var comps=[['pot','Potentiomètre (A0)'],['rel','Relais de charge (D12)'],['lam','Lampe via le transistor MOS (D11)'],['cod','Codeur incrémental (D3/D7)'],['imo','Capteur de courant moteur (A2)'],['bat','Capteur de courant batterie (A1) et tension panneau (A3)']];
+var broches=['A0','A1','A2','A3','A4','A5','D3','D6','D7','D8','D9','D11','D12'];
+document.querySelectorAll('.qs table').forEach(function(t,j){t.querySelectorAll('select').forEach(function(s){s.innerHTML='<option value="">— choisir —</option>'+(j===0?comps.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}):broches.map(function(b){return '<option>'+b+'</option>'})).join('')})});
+})();
+</script>
+
+<p class="src">Fiche réalisée pour la maquette de suiveur solaire PY TRACKER. Les simulations utilisent des valeurs d'exemple : tes mesures sur la maquette font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#pytracker" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au PY TRACKER</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

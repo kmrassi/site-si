@@ -44,3 +44,5 @@ svg text{font-family:system-ui,sans-serif}
 .legende i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 4px 2px 10px;vertical-align:middle}
 .prog{height:10px;background:var(--ligne);border-radius:99px;overflow:hidden;margin:6px 0}
 .prog div{height:100%;background:var(--vert);width:0;transition:width .3s}
+.bloc small{display:block;color:var(--gris);margin-top:4px}
+td code{white-space:normal;word-break:break-word}
