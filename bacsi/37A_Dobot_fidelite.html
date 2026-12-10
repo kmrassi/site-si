@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC SI · Sujet 37A — Dobot Magician : fidélité de positionnement</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
+<script src="bac.js"></script>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><span class="bacbadge">🎓 BAC SI</span><div class="k">Épreuve pratique 2025 · Sujet 37A · Bras robot Dobot Magician</div><h1>Sujet 37A — Dobot Magician : fidélité de positionnement</h1><p>Le bras revient-il toujours exactement au même endroit ? Comparateur, programme Python, moteur pas à pas et écarts.</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div><div class="tirage">🎲 Les mesures des simulateurs sont tirées au hasard pour toi (valeurs d'exemple). <button class="btn sec" onclick="nouveauTirage()">Nouveau tirage</button></div></div>
+<div class="card consigne">Problématique : déterminer la fidélité (répétabilité) du déplacement du bras Magician sur l'axe de rotation de la base, pour savoir si le positionnement est assez efficace. Mesure avec un comparateur, simulation du moteur pas à pas, comparaison au constructeur.</div>
+
+<div class="card"><h2>0. Le mouvement étudié</h2>
+<p>La base tourne de 120° puis revient. Au retour, la pointe du comparateur (à d = 210 mm de l'axe) mesure le petit écart de position.</p>
+<div class="lab"><div class="row"><button class="btn" id="anim">▶ Aller-retour</button></div><svg id="vue" width="640" height="260" style="width:100%;height:auto"></svg></div>
+<figure><svg id="tri" width="640" height="270" style="width:100%;height:auto"></svg></figure>
+<script>triangle('tri')</script>
+</div>
+
+<div class="card"><h2>1. Prise en main du système</h2>
+<div class="qs ordre">
+<p><select data-ans="3"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Choisir le port de communication (par exemple COM6) et connecter le robot.</p>
+<p><select data-ans="1"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Allumer le robot avec le bouton ON/OFF.</p>
+<p><select data-ans="5"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Dans Script, ouvrir et lancer <code>Prise en main du système.py</code>.</p>
+<p><select data-ans="2"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Lancer le logiciel DobotStudio.</p>
+<p><select data-ans="4"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Lancer la position <i>home</i>.</p>
+<button class="btn chk" data-aide="Robot allumé → logiciel → connexion → home → programme.">Vérifier</button> <span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>2. Performance attendue</h2>
+<div class="calc">Dans le diagramme des exigences, relève l'erreur autorisée : Δ<sub>attendu</sub> = <input id="da"> mm</div>
+<div class="qs"><p>La <b>fidélité</b> (ou répétabilité) d'un robot, c'est… <select data-ans="ok"><option value="">—</option><option value="no1">sa vitesse maximale</option><option value="ok">sa capacité à revenir au même point quand on répète le même mouvement</option><option value="no2">la charge maximale qu'il peut porter</option></select>
+<button class="btn chk" data-aide="On répète le même mouvement et on regarde la dispersion des positions d'arrivée.">Vérifier</button> <span class="aide"></span></p></div>
+</div>
+
+<div class="card"><h2>3. Performance mesurée : 10 retours en position</h2>
+<h3>a) Modifier le programme</h3>
+<p>Le programme d'exemple fait 7 répétitions avec 7 s pour lire le comparateur. Complète cette version (illustration simplifiée) pour <b>10 mesures</b> :</p>
+<div class="calc"><pre><code>for i in range(<input id="rep" data-ans="10" data-tol="0" style="width:50px">):
+    aller_a(120)      # rotation de la base
+    aller_a(0)        # retour en position initiale
+    attendre(<input id="del" data-ans="=DEL" data-tol="100" style="width:50px">)  # en secondes : le temps de lire le comparateur</code></pre>
+<button class="btn chk" data-aide="10 répétitions ; garde un délai de quelques secondes (par exemple 7 s) pour noter la mesure.">Vérifier</button><span class="aide"></span></div>
+<h3>b) Lire le comparateur</h3>
+<p>Clique sur « Mouvement suivant » : le bras fait l'aller-retour, puis lis le comparateur (1 graduation = 0,01 mm) et note l'écart dans le tableau.</p>
+<div class="lab"><div class="row"><button class="btn" id="next">▶ Mouvement suivant</button><span>Mesure n° <span class="val" id="nm">0</span> / 10</span></div>
+<svg id="comp" width="640" height="250" style="width:100%;height:auto"></svg></div>
+<div class="calc"><table class="rel"><tr><th>n°</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td>écart (mm)</td><td><input data-ans="=L0" data-tol="0.006"></td><td><input data-ans="=L1" data-tol="0.006"></td><td><input data-ans="=L2" data-tol="0.006"></td><td><input data-ans="=L3" data-tol="0.006"></td><td><input data-ans="=L4" data-tol="0.006"></td><td><input data-ans="=L5" data-tol="0.006"></td><td><input data-ans="=L6" data-tol="0.006"></td><td><input data-ans="=L7" data-tol="0.006"></td><td><input data-ans="=L8" data-tol="0.006"></td><td><input data-ans="=L9" data-tol="0.006"></td></tr></table>
+<button class="btn chk" data-aide="Lis l'aiguille : chaque petit trait vaut 0,01 mm. Fais les 10 mouvements.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Δ<sub>mesuré</sub> = somme des écarts ÷ nombre de relevés = <input data-ans="=MOY" data-tol="0.002"> mm <button class="btn chk" data-aide="Additionne les 10 valeurs du tableau et divise par 10.">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>4. Performance simulée : le moteur pas à pas</h2>
+<p>Dans Matlab (<code>position_eleve</code>), paramètre le bloc moteur pas à pas avec la documentation constructeur :</p>
+<table><tr><th>Paramètre constructeur</th><th>Valeur</th></tr><tr><td>Phases</td><td>2</td></tr><tr><td>Angle de pas</td><td>1,8° ± 5 %</td></tr><tr><td>Résistance</td><td>2,1 Ω ± 10 % par phase</td></tr><tr><td>Inductance</td><td>3,0 mH ± 20 % par phase</td></tr><tr><td>Courant</td><td>1,2 A par phase</td></tr><tr><td>Couple de maintien</td><td>0,12 N·m max</td></tr></table>
+<div class="lab"><div class="calc" style="margin:0">Nombre de phases <input data-ans="2" data-tol="0"> · inductance <input data-ans="0.003" data-tol="0.00001"> H · résistance <input data-ans="2.1" data-tol="0.01"> Ω · angle de pas <input data-ans="1.8" data-tol="0.01"> °
+<button class="btn chk" data-aide="Attention aux unités : 3,0 mH = 0,003 H.">Vérifier</button><span class="aide"></span></div>
+<div class="row"><button class="btn" id="sim">▶ Lancer la simulation</button><span>Différence de position finale : <span class="val" id="th">—</span></span></div>
+<svg id="gs" width="640" height="210" style="width:100%;height:auto"></svg></div>
+<div class="calc">Avec θ lu sur la simulation : Δ<sub>simulé</sub> = 2π × d × θ ÷ 360 = <input data-ans="=DS" data-tol="0.003"> mm (d = 210 mm) <button class="btn chk" data-aide="Longueur d'arc = rayon × angle en radians = 2π × 210 × θ ÷ 360.">Vérifier</button><span class="aide"></span></div>
+<div class="qs"><p>Pourquoi un moteur pas à pas peut-il terminer légèrement à côté de sa position ?
+<select data-ans="ok"><option value="">—</option><option value="ok">tolérance sur l'angle de pas (± 5 %) et jeu/élasticité dans la transmission</option><option value="no1">parce qu'il tourne trop vite pour être mesuré</option><option value="no2">parce qu'il n'a pas de bobinage</option></select>
+<button class="btn chk" data-aide="Regarde les tolérances du tableau constructeur.">Vérifier</button> <span class="aide"></span></p></div>
+</div>
+
+<div class="card"><h2>5. Validation de la performance</h2>
+<div id="ec"></div><script>blocEcarts('ec','écart de position','mm')</script>
+<div class="q"><b class="n">✍</b>Conclus : la fidélité du bras est-elle suffisante ? Causes des écarts (lecture et installation du comparateur, vis mal serrées, jeu dans les réducteurs, modèle sans jeu ni frottement…).<textarea></textarea></div>
+</div>
+
+<script>
+(function(){
+ var L=[];for(var i=0;i<10;i++)L.push(+tirage('l'+i,0,0.09,2));for(var i=0;i<10;i++)(function(i){window['L'+i]=function(){return L[i]}})(i);
+ window.MOY=function(){return L.reduce(function(a,b){return a+b},0)/10};window.DEL=function(){var d=v('del');return d>=3&&d<=20?d:-999};
+ var ang=0,n=0,en=false;
+ function vue(){var ra=ang*Math.PI/180,s='<rect width="640" height="260" fill="#fff"/><g transform="translate(320,140)"><circle r="40" fill="#263238"/><path d="M0 0 L'+(-170*Math.cos(Math.PI/3))+' '+(-170*Math.sin(Math.PI/3))+'" stroke="#dfe5ec" stroke-dasharray="5 4"/>';
+  s+='<path d="M -170 0 A 170 170 0 0 1 '+(-170*Math.cos(Math.PI*2/3))+' '+(-170*Math.sin(Math.PI*2/3))+'" fill="none" stroke="#e8913a" stroke-width="2" stroke-dasharray="6 4"/><text x="0" y="-120" text-anchor="middle" fill="#e8913a" font-weight="700">120°</text>';
+  s+='<g transform="rotate('+ang+')"><rect x="-170" y="-12" width="170" height="24" rx="10" fill="#1f4f8f"/><circle cx="-170" cy="0" r="10" fill="#e8913a"/></g><circle r="14" fill="#fff"/>';
+  s+='<rect x="-215" y="-6" width="30" height="12" fill="#888"/><text x="-215" y="28" font-size="11">comparateur</text><text x="-120" y="50" font-size="11" fill="#6b7785">d = 210 mm</text></g>';
+  $('vue').setAttribute('viewBox','0 0 640 260');$('vue').innerHTML=s}
+ function aller(cb){var t=0;var tm=setInterval(function(){t+=0.03;ang=t<1?120*Math.sin(Math.PI/2*t):120*Math.cos(Math.PI/2*(t-1));if(t>=2){ang=0;clearInterval(tm);if(cb)cb()}vue()},25)}
+ $('anim').onclick=function(){aller()};vue();
+ function comp(val){var s='<rect width="640" height="250" fill="#fff"/><g transform="translate(320,125)"><circle r="105" fill="#f7f7f2" stroke="#333" stroke-width="6"/>';
+  for(var k=0;k<100;k++){var a=k*3.6*Math.PI/180,r2=k%10?92:84;s+='<line x1="'+(98*Math.sin(a))+'" y1="'+(-98*Math.cos(a))+'" x2="'+(r2*Math.sin(a))+'" y2="'+(-r2*Math.cos(a))+'" stroke="#333" stroke-width="'+(k%10?1:2)+'"/>';if(k%10===0)s+='<text x="'+(72*Math.sin(a))+'" y="'+(-72*Math.cos(a)+5)+'" text-anchor="middle" font-size="13">'+k+'</text>'}
+  var a=(val||0)*100*3.6*Math.PI/180;s+='<line x1="0" y1="0" x2="'+(95*Math.sin(a))+'" y2="'+(-95*Math.cos(a))+'" stroke="#d32f2f" stroke-width="3"/><circle r="7" fill="#333"/><text y="40" text-anchor="middle" font-size="11">0,01 mm</text></g>';
+  s+='<text x="470" y="120" font-size="14">'+(en?'Mesure n° '+n+' : lis l\'aiguille':'')+'</text>';
+  $('comp').setAttribute('viewBox','0 0 640 250');$('comp').innerHTML=s}
+ comp(0);
+ $('next').onclick=function(){if(n>=10)return;var b=this;b.disabled=true;en=false;comp(0);aller(function(){n++;en=true;$('nm').textContent=n;comp(L[n-1]);b.disabled=n>=10})};
+ /* simulation pas à pas */
+ var th=tirage('th',0.08,0.16,2);window.DS=function(){return 2*Math.PI*210*th/360};
+ $('sim').onclick=function(){var pts=[],z=[];for(var t=0;t<=4;t+=0.02){var c=t<1?120*t:t<2?120:t<3?120-120*(t-2)+(t>2.9?th*(t-2.9)/0.1:0):th;var st=Math.round(c/1.8)*1.8;pts.push([t,t<3?st:th])}
+  var n2=0;(function an(){n2=Math.min(pts.length,n2+4);trace($('gs'),{x0:0,x1:4,y0:-5,y1:130,xt:[0,1,2,3,4],yt:[0,30,60,90,120],xl:'temps (s)',yl:'position (°)',series:[{d:pts.slice(0,n2),c:'#5f2f9a',w:2}]});
+   if(n2<pts.length)requestAnimationFrame(an);else $('th').textContent='θ = '+fr(th,2)+' ° (zoom : écart final)'})()};
+})();
+</script>
+
+<p class="src">BAC SI — entraînement à l'épreuve pratique de sciences de l'ingénieur. Les simulateurs de cette page utilisent des valeurs d'exemple : le jour de l'épreuve, seuls le dossier ressources, tes mesures sur le système et le modèle Matlab font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#bacsi" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au BAC SI</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

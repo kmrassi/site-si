@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC SI · La méthode de l'épreuve pratique de SI</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
+<script src="bac.js"></script>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><span class="bacbadge">🎓 BAC SI</span><div class="k">Épreuve pratique · Méthode commune à tous les sujets</div><h1>La méthode de l'épreuve pratique de SI</h1><p>Attendu, mesuré, simulé : la même démarche revient dans chaque sujet. Comprends-la ici, entraîne-toi au calcul des écarts, puis choisis un sujet.</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div><div class="tirage">🎲 Les mesures des simulateurs sont tirées au hasard pour toi (valeurs d'exemple). <button class="btn sec" onclick="nouveauTirage()">Nouveau tirage</button></div></div>
+<div class="card consigne">Lis l'animation, fais les trois exercices, puis ouvre un sujet (Tracker solaire 27A, 27B, 27C ou bras robot Dobot 37A, 37B, 37C).</div>
+
+<div class="card"><h2>1. Les 5 parties d'un sujet</h2>
+<div class="etapes">
+<div style="--c:#334155"><b>1. Prise en main</b>Mettre en marche le système avec la procédure du dossier ressources.</div>
+<div style="--c:#a65411"><b>2. Attendu</b>Relever la performance du cahier des charges (diagramme des exigences, texte).</div>
+<div style="--c:#1f7a3d"><b>3. Mesuré</b>Réaliser le protocole, le faire vérifier par le jury, traiter les mesures.</div>
+<div style="--c:#5f2f9a"><b>4. Simulé</b>Paramétrer le modèle multiphysique Matlab Simulink et relever le résultat.</div>
+<div style="--c:#e8913a"><b>5. Validation</b>Calculer ε1, ε2, ε3, expliquer les causes, répondre à la problématique.</div>
+</div>
+<figure><svg id="tri" width="640" height="270" style="width:100%;height:auto"></svg></figure>
+<script>triangle('tri')</script>
+</div>
+
+<div class="card"><h2>2. S'entraîner : calculer un écart relatif</h2>
+<p>Un écart relatif se calcule toujours par rapport à une <b>référence</b> (ici la première grandeur citée) :</p>
+<p style="text-align:center"><span class="f">ε(a/b) = |a − b| ÷ a × 100 &nbsp;(en %)</span></p>
+<div class="calc" id="ex1"></div>
+<script>(function(){var a=tirage('a',2,6,1),m=+(a*(1+tirage('pm',-0.18,0.18,3))).toFixed(2),s=+(a*(1+tirage('ps',-0.12,0.12,3))).toFixed(2);
+ window.E1=function(){return ecart(a,m)};window.E2=function(){return ecart(m,s)};window.E3=function(){return ecart(a,s)};
+ $('ex1').innerHTML='Un constructeur annonce <b>'+fr(a,1)+' tr/min</b>. On mesure <b>'+fr(m,2)+' tr/min</b> et le modèle donne <b>'+fr(s,2)+' tr/min</b>.<br>ε1 = <input data-ans="=E1" data-tol="0.15"> % · ε2 = <input data-ans="=E2" data-tol="0.15"> % · ε3 = <input data-ans="=E3" data-tol="0.15"> % <button class="btn chk" data-aide="ε1 = |attendu − mesuré| ÷ attendu × 100 ; ε2 = |mesuré − simulé| ÷ mesuré × 100 ; ε3 = |attendu − simulé| ÷ attendu × 100.">Vérifier</button><span class="aide"></span>'})()</script>
+</div>
+
+<div class="card"><h2>3. D'où viennent les écarts ?</h2>
+<p>Classe chaque cause : vient-elle surtout de la <b>mesure</b>, du <b>modèle</b> ou du <b>système réel</b> lui-même ?</p>
+<div class="qs">
+<p>a) Le chronomètre est déclenché à la main, avec un temps de réaction. <select data-ans="mes"><option value="">—</option><option value="mes">mesure</option><option value="mod">modèle</option><option value="sys">système réel</option></select></p>
+<p>b) Le modèle ne tient pas compte des frottements dans la courroie. <select data-ans="mod"><option value="">—</option><option value="mes">mesure</option><option value="mod">modèle</option><option value="sys">système réel</option></select></p>
+<p>c) La batterie est un peu usée et ne stocke plus toute sa capacité. <select data-ans="sys"><option value="">—</option><option value="mes">mesure</option><option value="mod">modèle</option><option value="sys">système réel</option></select></p>
+<p>d) Le multimètre est réglé sur un calibre trop grand : peu de chiffres significatifs. <select data-ans="mes"><option value="">—</option><option value="mes">mesure</option><option value="mod">modèle</option><option value="sys">système réel</option></select></p>
+<p>e) Les paramètres du moteur viennent d'une documentation, pas du moteur réellement monté. <select data-ans="mod"><option value="">—</option><option value="mes">mesure</option><option value="mod">modèle</option><option value="sys">système réel</option></select></p>
+<button class="btn chk" data-aide="Mesure = instrument ou opérateur ; modèle = hypothèses et paramètres ; système réel = état de la maquette.">Vérifier</button> <span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>4. Bien conclure devant le jury</h2>
+<div class="qs"><p>Une bonne conclusion…
+<select data-ans="ok"><option value="">— choisir —</option><option value="no1">donne seulement les trois écarts en %</option><option value="ok">compare les écarts à un seuil, cite des causes précises et répond à la problématique par oui ou non</option><option value="no2">explique que le modèle est forcément faux</option></select>
+<button class="btn chk" data-aide="Le jury attend une réponse argumentée à la question posée au début du sujet.">Vérifier</button> <span class="aide"></span></p></div>
+<div class="retenir">✔️ Annonce les valeurs avec leur unité · ✔️ Appelle le jury pour faire vérifier ton protocole · ✔️ Un écart de quelques % est souvent acceptable, au-delà de 10 à 15 % cherche une cause · ✔️ Termine par une phrase qui répond à la problématique.</div>
+<div class="q"><b class="n">✍</b>Écris ici une phrase type de conclusion que tu réutiliseras :<textarea></textarea></div>
+</div>
+
+<p class="src">BAC SI — entraînement à l'épreuve pratique de sciences de l'ingénieur. Les simulateurs de cette page utilisent des valeurs d'exemple : le jour de l'épreuve, seuls le dossier ressources, tes mesures sur le système et le modèle Matlab font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#bacsi" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au BAC SI</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

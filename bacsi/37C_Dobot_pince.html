@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC SI · Sujet 37C — Dobot Magician : force de préhension de la pince</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
+<script src="bac.js"></script>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><span class="bacbadge">🎓 BAC SI</span><div class="k">Épreuve pratique 2025 · Sujet 37C · Bras robot Dobot Magician</div><h1>Sujet 37C — Dobot Magician : force de préhension de la pince</h1><p>La pince serre-t-elle assez fort pour tenir la charge annoncée ? Capteur FSR 402 sur Arduino, vérin pneumatique, simulation et écarts.</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div><div class="tirage">🎲 Les mesures des simulateurs sont tirées au hasard pour toi (valeurs d'exemple). <button class="btn sec" onclick="nouveauTirage()">Nouveau tirage</button></div></div>
+<div class="card consigne">Problématique : déterminer l'effort de serrage de la pince du bras Magician, pour savoir si le robot peut maintenir la charge donnée par le constructeur. Mesure avec un capteur de force FSR relié à une carte Arduino, simulation du mécanisme de pince, comparaison au constructeur.</div>
+
+<div class="card"><h2>0. La pince pneumatique</h2>
+<p>La pompe alimente un petit vérin ; le mécanisme (biellettes) transforme la poussée du vérin en serrage des mâchoires. Fais varier la pression :</p>
+<div class="lab"><div class="row"><label>Pression <input type="range" id="pp" min="0" max="50" value="35"><output id="ppv"></output></label><button class="btn" id="ferme">✊ Fermer / ouvrir</button></div>
+<svg id="pince" width="640" height="220" style="width:100%;height:auto"></svg></div>
+<div class="qs"><p>Si la pression d'alimentation double, l'effort du vérin (F = p × S)…
+<select data-ans="x2"><option value="">—</option><option value="x2">double aussi</option><option value="x4">est multiplié par 4</option><option value="eg">ne change pas</option></select>
+<button class="btn chk" data-aide="F = p × S : la section S du vérin ne change pas.">Vérifier</button> <span class="aide"></span></p></div>
+<figure><svg id="tri" width="640" height="270" style="width:100%;height:auto"></svg></figure>
+<script>triangle('tri')</script>
+</div>
+
+<div class="card"><h2>1. Prise en main du système</h2>
+<div class="qs ordre">
+<p><select data-ans="2"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Lancer DobotStudio.</p>
+<p><select data-ans="5"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Activer puis désactiver la fermeture de la pince.</p>
+<p><select data-ans="1"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Allumer le robot (ON/OFF).</p>
+<p><select data-ans="4"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Lancer la position <i>home</i>.</p>
+<p><select data-ans="3"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> Choisir le port et connecter le robot.</p>
+<button class="btn chk" data-aide="Robot → logiciel → connexion → home → action.">Vérifier</button> <span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>2. Performance attendue</h2>
+<div class="calc">Dans le diagramme des exigences, relève l'effort attendu F<sub>attendu</sub> = <input id="fa"> N et la pression fournie par l'aspiration p = <input data-ans="35" data-tol="0.1"> kPa <button class="btn chk" data-aide="La pression d'aspiration est celle utilisée dans la simulation (dossier ressources).">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>3. Performance mesurée : capteur FSR 402 et Arduino</h2>
+<div class="qs"><p>Le FSR 402 est une résistance qui… <select data-ans="dim"><option value="">—</option><option value="dim">diminue quand la force appuyée augmente</option><option value="aug">augmente quand la force augmente</option><option value="cst">reste constante</option></select></p>
+<p>L'Arduino lit le capteur grâce à… <select data-ans="pont"><option value="">—</option><option value="pont">un pont diviseur de tension relié à une entrée analogique (0 à 1023)</option><option value="num">une entrée numérique qui donne 0 ou 1</option><option value="pwm">une sortie PWM</option></select>
+<button class="btn chk" data-aide="Plus on appuie, plus la résistance du FSR baisse ; on la convertit en tension avec une résistance fixe.">Vérifier</button> <span class="aide"></span></p></div>
+<p>Téléverse <code>mesure_force_Arduino_proposition.ino</code> (banc virtuel ci-dessous), puis ferme 5 fois la pince sur le capteur.</p>
+<div class="lab"><div class="row"><button class="btn sec" id="up">⬆ Téléverser le programme</button><button class="btn" id="mf">✊ Fermer la pince (mesure)</button><span>Mesure n° <span class="val" id="nf">0</span> / 5</span></div>
+<div style="text-align:center;margin:8px 0"><span class="lcd" id="lcd">&nbsp;<br>&nbsp;</span></div></div>
+<div class="calc"><table class="rel"><tr><th>n°</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>effort (N)</td><td><input data-ans="=F0" data-tol="0.005"></td><td><input data-ans="=F1" data-tol="0.005"></td><td><input data-ans="=F2" data-tol="0.005"></td><td><input data-ans="=F3" data-tol="0.005"></td><td><input data-ans="=F4" data-tol="0.005"></td></tr></table>
+<button class="btn chk" data-aide="Recopie la valeur affichée sur l'écran LCD après chaque fermeture.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">F<sub>mesuré</sub> (moyenne) = <input data-ans="=MOY" data-tol="0.005"> N <button class="btn chk" data-aide="Somme des 5 efforts ÷ 5.">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>4. Performance simulée : le modèle de la pince</h2>
+<p>Dans <code>GripperMatlab.slx</code>, on règle la source de pression du vérin puis on lit l'effort de serrage sur le scope. Même démarche sur ce modèle d'exemple :</p>
+<div class="lab"><div class="calc" style="margin:0">Pression dans le vérin : <input id="sp" data-ans="35" data-tol="0.1"> kPa <button class="btn chk" data-aide="Utilise la pression d'aspiration du diagramme des exigences.">Vérifier</button><span class="aide"></span></div>
+<div class="row"><button class="btn" id="sim">▶ Lancer la simulation</button><span>Scope : <span class="val" id="sf">—</span></span></div>
+<svg id="gs" width="640" height="210" style="width:100%;height:auto"></svg></div>
+<div class="calc">F<sub>simulé</sub> lu sur le scope (palier) = <input data-ans="=FS" data-tol="0.03"> N <button class="btn chk" data-aide="Lis la valeur du palier une fois la pince fermée.">Vérifier</button><span class="aide"></span></div>
+<div class="info">Pour aller plus loin sur ce mécanisme (calcul p × S, rapport des biellettes), voir aussi la page « TP Dobot Magician : la pince serre-t-elle assez fort ? » de la séquence 7.</div>
+</div>
+
+<div class="card"><h2>5. Validation de la performance</h2>
+<div id="ec"></div><script>blocEcarts('ec','effort de serrage','N')</script>
+<div class="q"><b class="n">✍</b>Conclus : la pince peut-elle tenir la charge du constructeur ? Causes des écarts (position du FSR entre les mâchoires, étalonnage du capteur, fuites d'air, frottements dans les biellettes, modèle idéal…).<textarea></textarea></div>
+</div>
+
+<script>
+(function(){
+ var ferm=false;function pince(){var p=+$('pp').value,o=ferm?6:40;$('ppv').textContent=p+' kPa';
+  var s='<rect width="640" height="220" fill="#fff"/><rect x="290" y="10" width="60" height="70" rx="6" fill="#1f4f8f"/><text x="320" y="50" text-anchor="middle" fill="#fff" font-size="12">vérin</text><rect x="314" y="80" width="12" height="'+(ferm?40:20)+'" fill="#555"/>';
+  s+='<path d="M320 '+(ferm?120:100)+' L'+(320-o-20)+' 140" stroke="#555" stroke-width="6"/><path d="M320 '+(ferm?120:100)+' L'+(320+o+20)+' 140" stroke="#555" stroke-width="6"/>';
+  s+='<rect x="'+(320-o-30)+'" y="135" width="16" height="60" rx="3" fill="#e8913a"/><rect x="'+(320+o+14)+'" y="135" width="16" height="60" rx="3" fill="#e8913a"/>';
+  if(ferm){var F=p*0.11;s+='<rect x="304" y="150" width="32" height="30" fill="#78909c"/><text x="320" y="170" text-anchor="middle" fill="#fff" font-size="10">FSR</text>';for(var k=0;k<2;k++){var x=k?345:295,d=k?1:-1;s+='<path d="M'+(x-d*30)+' 165 h'+(d*Math.min(40,F*8))+'" stroke="#a32a39" stroke-width="4" marker-end="url(#fp)"/>'}}
+  $('pince').setAttribute('viewBox','0 0 640 220');$('pince').innerHTML='<defs><marker id="fp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#a32a39"/></marker></defs>'+s}
+ $('pp').oninput=pince;$('ferme').onclick=function(){ferm=!ferm;pince()};pince();
+ var F=[],m=tirage('fm',2.6,3.6,2);for(var i=0;i<5;i++)F.push(+(m+tirage('f'+i,-0.25,0.25,2)).toFixed(2));
+ for(var i=0;i<5;i++)(function(i){window['F'+i]=function(){return F[i]}})(i);window.MOY=function(){return F.reduce(function(a,b){return a+b},0)/5};
+ var up=false,n=0;function lcd(l1,l2){$('lcd').innerHTML=(l1||'&nbsp;')+'<br>'+(l2||'&nbsp;')}
+ $('up').onclick=function(){lcd('Televersement...','');setTimeout(function(){up=true;lcd('Mesure force','pret')},900)};
+ $('mf').onclick=function(){if(!up){lcd('Pas de programme','televerser !');return}if(n>=5)return;var b=this,k=0;b.disabled=true;var tm=setInterval(function(){k++;var x=F[n]*Math.min(1,k/12);lcd('Force : '+x.toFixed(2)+' N','mesure '+(n+1));if(k>=16){clearInterval(tm);n++;$('nf').textContent=n;lcd('Force : '+F[n-1].toFixed(2)+' N','mesure '+n);b.disabled=n>=5}},70)};
+ /* modèle d'exemple : effort proportionnel à la pression, avec montée en pression du vérin */
+ var Kp=tirage('kp',0.085,0.1,3),fs=NaN;window.FS=function(){return fs};
+ $('sim').onclick=function(){var p=v('sp');if(isNaN(p))return;fs=Kp*p;var pts=[];for(var t=0;t<=2;t+=0.02){var e=t<0.3?0:fs*(1-Math.exp(-(t-0.3)/0.15));pts.push([t,e])}
+  var n2=0;(function an(){n2=Math.min(pts.length,n2+3);trace($('gs'),{x0:0,x1:2,y0:0,y1:Math.max(1,fs*1.3),xt:[0,0.5,1,1.5,2],yt:[0,1,2,3,4,5].filter(function(y){return y<=fs*1.3}),xl:'temps (s)',yl:'effort de serrage (N)',series:[{d:pts.slice(0,n2),c:'#5f2f9a'}]});if(n2<pts.length)requestAnimationFrame(an);else $('sf').textContent='palier ≈ '+fr(fs,2)+' N'})()};
+})();
+</script>
+
+<p class="src">BAC SI — entraînement à l'épreuve pratique de sciences de l'ingénieur. Les simulateurs de cette page utilisent des valeurs d'exemple : le jour de l'épreuve, seuls le dossier ressources, tes mesures sur le système et le modèle Matlab font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#bacsi" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au BAC SI</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>

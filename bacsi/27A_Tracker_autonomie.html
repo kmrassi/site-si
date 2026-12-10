@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC SI · Sujet 27A — Py-Tracker : autonomie énergétique</title>
+<link rel="stylesheet" href="pt.css">
+<script src="pt.js"></script>
+<script src="bac.js"></script>
+</head>
+<body>
+<style>
+:root{--bleu:#1e3a5f;--bleu2:#2f5d8f;--clair:#eef3f9;--fond:#f4f6f9;--txt:#1d2733;--gris:#6b7785;--ligne:#dfe5ec;--accent:#e8913a;--jaune:#fff8ec;--vert:#1f7a3d;--vertb:#e5f5ea;--rouge:#a32a39;--rougeb:#fbe4e6;--violet:#5f2f9a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:900px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--bleu),var(--bleu2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.18rem;color:var(--bleu)}
+.card h3{margin:14px 0 6px;font-size:1.03rem;color:var(--bleu2)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--vertb);border-left:5px solid var(--vert);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q{background:var(--clair);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:.9rem}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.08rem;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:6px 12px;display:inline-block;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--bleu)}
+input.r,select.r{border:0;border-bottom:2px dotted var(--bleu2);background:#f7f9fc;font:inherit;padding:2px 6px;width:110px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+button.b{border:0;background:var(--bleu);color:#fff;border-radius:99px;padding:6px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+button.b.alt{background:#fff;color:var(--bleu);border:1px solid var(--bleu2)}
+button.b:disabled{opacity:.4;cursor:default}
+.res{font-weight:700;color:var(--vert)}
+figure{margin:12px 0;text-align:center}
+figure svg,figure canvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+.player{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.player .st{font-weight:700;color:var(--bleu);min-width:90px;text-align:center}
+.etxt{min-height:3.2em;background:var(--clair);border-radius:10px;padding:10px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}.toc a{background:var(--clair);color:var(--bleu);text-decoration:none;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.nav-btns,.player,button.b{display:none!important}body{background:#fff;font-size:13px}.card{break-inside:avoid}}
+pre{background:#1d2733;color:#e6edf6;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--clair);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0;color:inherit}
+.dl{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:99px;padding:6px 16px;margin:4px 0}
+</style><div class="w"><div class="top"><span class="bacbadge">🎓 BAC SI</span><div class="k">Épreuve pratique 2025 · Sujet 27A · Tracker solaire</div><h1>Sujet 27A — Py-Tracker : autonomie énergétique</h1><p>La batterie suffit-elle à éclairer l'abri-bus pendant 3 nuits d'hiver sans soleil ? Mesure, simulation et écarts, pas à pas.</p></div>
+<div class="pr"><button onclick="window.print()">🖨️ Imprimer</button></div>
+<div class="card" style="padding:10px 18px"><span id="progtxt" class="legende"></span><div class="prog" id="progres"><div></div></div><div class="tirage">🎲 Les mesures des simulateurs sont tirées au hasard pour toi (valeurs d'exemple). <button class="btn sec" onclick="nouveauTirage()">Nouveau tirage</button></div></div>
+<div class="card consigne">Problématique : valider l'autonomie du Py-Tracker pendant la période la plus défavorable de l'année (l'hiver). Tu vas mesurer le courant de décharge de la batterie la nuit, simuler la consommation avec un modèle multiphysique, puis comparer au cahier des charges.</div>
+
+<div class="card"><h2>0. Le système et la démarche</h2>
+<p>Le Py-Tracker éclaire un abri-bus isolé : un panneau de 5 W suit le soleil, charge une batterie, et une lampe s'allume la nuit. Fais défiler les nuits sans soleil pour voir la batterie se vider.</p>
+<div class="lab"><div class="row"><button class="btn" id="anim">▶ 3 nuits sans soleil</button><label>Temps <input type="range" id="tj" min="0" max="72" step="0.25" value="0"><output id="tjv"></output></label></div>
+<svg id="abri" width="640" height="220" style="width:100%;height:auto"></svg></div>
+<figure><svg id="tri" width="640" height="270" style="width:100%;height:auto"></svg></figure>
+<script>triangle('tri')</script>
+</div>
+
+<div class="card"><h2>1. Prise en main du système</h2>
+<p>Remets les étapes de mise en marche dans l'ordre (numéros 1 à 4) :</p>
+<div class="qs ordre">
+<p><select data-ans="2"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select> Recentrer le plateau rotatif s'il est décalé.</p>
+<p><select data-ans="4"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select> Lancer le programme <code>09-MOS-Lampe.py</code> qui allume la petite lampe.</p>
+<p><select data-ans="1"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select> Vérifier la connexion USB : LED verte allumée sur la carte Arduino, batterie qui alimente la carte.</p>
+<p><select data-ans="3"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select> Placer le projecteur (le « soleil ») perpendiculairement au panneau.</p>
+<button class="btn chk" data-aide="On vérifie d'abord l'alimentation, puis la mécanique, puis la lumière, et enfin on lance le programme.">Vérifier</button> <span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>2. Performance attendue</h2>
+<table><tr><th>Mois</th><th>J</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th><th>S</th><th>O</th><th>N</th><th>D</th></tr>
+<tr><td>Nuit (h)</td><td>15,5</td><td>14</td><td>12,5</td><td>10,5</td><td>9</td><td>8</td><td>8</td><td>8,5</td><td>11</td><td>13</td><td>15</td><td>15,5</td></tr></table>
+<p class="legende">Durée moyenne de la nuit à Verneuil-sur-Avre (Normandie), d'après le dossier ressources.</p>
+<div class="calc">Durée de la nuit la plus longue : <input data-ans="15.5" data-tol="0.01"> h · le constructeur garantit t<sub>attendu</sub> = <input data-ans="3" data-tol="0.01"> jours sans recharge, soit <input data-ans="46.5" data-tol="0.05"> h d'éclairage. <button class="btn chk" data-aide="Lis le tableau (janvier et décembre), puis multiplie par le nombre de jours garantis.">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>3. Performance mesurée : le courant de décharge</h2>
+<h3>a) Le câblage</h3>
+<div class="qs">
+<p>Le multimètre qui mesure la <b>tension</b> de la batterie se branche <select data-ans="par"><option value="">—</option><option value="par">en parallèle</option><option value="ser">en série</option></select> sur le calibre <select data-ans="20V"><option value="">—</option><option value="200mV">200 mV</option><option value="20V">20 V continu</option><option value="10A">10 A continu</option></select></p>
+<p>Le multimètre qui mesure le <b>courant</b> se branche <select data-ans="ser"><option value="">—</option><option value="par">en parallèle</option><option value="ser">en série</option></select> entre la batterie et la lampe, sur le calibre <select data-ans="10A"><option value="">—</option><option value="20V">20 V continu</option><option value="10A">10 A continu</option><option value="200mA">200 mA alternatif</option></select></p>
+<button class="btn chk" data-aide="Un voltmètre se met aux bornes (parallèle), un ampèremètre est traversé par le courant (série). Le courant est continu.">Vérifier</button> <span class="aide"></span></div>
+<h3>b) Les mesures (banc virtuel)</h3>
+<div class="lab"><div class="row"><button class="btn" id="lamp">💡 Allumer la lampe</button><span class="legende">Fais vérifier ton câblage par le jury avant d'allumer !</span></div>
+<svg id="banc" width="640" height="230" style="width:100%;height:auto"></svg></div>
+<h3>c) Les calculs</h3>
+<div class="calc">Relevés : U = <input id="mu" data-ans="=MU" data-tol="0.01"> V · I = <input id="mi" data-ans="=MI" data-tol="0.0006"> A <button class="btn chk" data-aide="Allume la lampe et recopie les afficheurs (I est en ampères : 0,042 A = 42 mA).">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Puissance de décharge P = U × I = <input data-ans="=P" data-tol="0.005"> W <button class="btn chk" data-aide="P = U × I avec tes deux relevés.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Énergie consommée en une nuit de 15,5 h : E<sub>décharge</sub> = <input data-ans="=EN" data-tol="0.05"> W·h <button class="btn chk" data-aide="E (W·h) = P (W) × t (h).">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Dans le dossier ressources (diagramme des blocs internes), relève la batterie : U<sub>nom</sub> = <input id="un"> V · capacité C = <input id="cap"> A·h → énergie stockée E<sub>batterie</sub> = U<sub>nom</sub> × C = <input data-ans="=EB" data-tol="0.05"> W·h <button class="btn chk" data-aide="E (W·h) = U (V) × C (A·h). Remplis d'abord U nominale et capacité.">Vérifier</button><span class="aide"></span></div>
+<div class="calc">Autonomie mesurée : t<sub>mesuré</sub> = E<sub>batterie</sub> ÷ E<sub>décharge</sub> = <input data-ans="=TM" data-tol="0.05"> jours <button class="btn chk" data-aide="Nombre de nuits = énergie de la batterie ÷ énergie consommée par nuit.">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>4. Performance simulée : le modèle de décharge</h2>
+<p>Dans Matlab, le fichier <code>PyTrackerDechargeeleve.slx</code> se paramètre comme ci-dessous. Entraîne-toi sur ce modèle simplifié (batterie + lampe + calcul d'énergie).</p>
+<div class="lab"><div class="calc" style="margin:0">Bloc batterie : tension nominale <input id="su" value=""> V · capacité <input id="sc"> A·h<br>
+Coefficient k pour passer des joules aux W·h : <input id="sk" data-ans="3600" data-tol="0.5"> · temps de décharge (une nuit de 15,5 h) <input id="st" data-ans="55800" data-tol="1"> s
+<button class="btn chk" data-aide="1 W·h = 3600 J, donc on divise par k = 3600. 15,5 h × 3600 s.">Vérifier</button><span class="aide"></span></div>
+<div class="row"><button class="btn" id="sim">▶ Lancer la simulation</button><span>Énergie de décharge : <span class="val" id="se">—</span></span></div>
+<svg id="gs" width="640" height="220" style="width:100%;height:auto"></svg></div>
+<div class="calc">Énergie simulée pour une nuit : <input id="esim" data-ans="=ES" data-tol="0.05"> W·h · autonomie simulée t<sub>simulé</sub> = <input data-ans="=TS" data-tol="0.05"> jours <button class="btn chk" data-aide="Lance la simulation, relève l'énergie finale, puis t = E batterie (modèle) ÷ E par nuit.">Vérifier</button><span class="aide"></span></div>
+</div>
+
+<div class="card"><h2>5. Validation de la performance</h2>
+<div id="ec"></div><script>blocEcarts('ec','autonomie','jours')</script>
+<div class="q"><b class="n">✍</b>Conclus : l'autonomie de 3 jours est-elle respectée ? Quelles causes peuvent expliquer les écarts (état de charge réel de la batterie, tension qui baisse pendant la nuit, puissance réelle de la lampe, précision des multimètres…) ?<textarea></textarea></div>
+</div>
+
+<script>
+(function(){
+ var U=tirage('U',12.2,12.8,2),I=tirage('I',0.038,0.046,3),allume=false;
+ window.MU=function(){return U};window.MI=function(){return I};
+ window.P=function(){return v('mu')*v('mi')};window.EN=function(){return P()*15.5};
+ window.EB=function(){return v('un')*v('cap')};window.TM=function(){return EB()/EN()};
+ /* abri-bus animé */
+ function abri(){var t=+$('tj').value,h=t%24,nuit=(h<8.5||h>=17)?1:0,n=0,e=0;for(var k=0;k<t;k+=0.25){var hh=k%24;if(hh<8.5||hh>=17)e+=0.25}
+  var soc=Math.max(0,100-e/46.5*100);$('tjv').textContent='jour '+(1+Math.floor(t/24))+', '+Math.floor(h)+' h';
+  var s='<rect width="640" height="220" fill="'+(nuit?'#14213d':'#bcd7f2')+'"/>';if(nuit)for(var i=0;i<25;i++)s+='<circle cx="'+((i*97)%640)+'" cy="'+((i*53)%110)+'" r="1.4" fill="#fff"/>';else s+='<circle cx="560" cy="45" r="22" fill="#cfd8dc"/><text x="560" y="50" text-anchor="middle" font-size="12">☁️</text>';
+  s+='<rect y="185" width="640" height="35" fill="#7a8b6f"/><rect x="250" y="80" width="160" height="10" fill="#555"/><rect x="255" y="90" width="8" height="95" fill="#555"/><rect x="398" y="90" width="8" height="95" fill="#555"/><rect x="270" y="150" width="120" height="10" fill="#8d6e63"/>';
+  if(nuit&&soc>0)s+='<polygon points="330,92 270,185 390,185" fill="#ffe58f" opacity=".45"/><circle cx="330" cy="95" r="9" fill="#ffd43b"/>';else s+='<circle cx="330" cy="95" r="9" fill="#999"/>';
+  s+='<g transform="translate(80,110)"><rect width="70" height="34" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><rect x="70" y="11" width="6" height="12" fill="#333"/><rect x="3" y="3" width="'+(64*soc/100)+'" height="28" rx="3" fill="'+(soc>30?'#1f7a3d':'#a32a39')+'"/><text x="35" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="'+(nuit?'#fff':'#1d2733')+'">'+Math.round(soc)+' %</text></g>';
+  s+='<text x="440" y="140" font-size="13" fill="'+(nuit?'#fff':'#1d2733')+'">Éclairage cumulé : '+fr(e,1)+' h / 46,5 h</text>';
+  $('abri').setAttribute('viewBox','0 0 640 220');$('abri').innerHTML=s}
+ var tm=null;$('tj').oninput=abri;$('anim').onclick=function(){clearInterval(tm);$('tj').value=0;tm=setInterval(function(){var t=+$('tj').value+0.5;if(t>72){clearInterval(tm);return}$('tj').value=t;abri()},40)};abri();
+ /* banc de mesure */
+ function banc(){var s='<rect width="640" height="230" fill="#fff"/>';
+  s+='<g transform="translate(40,80)"><rect width="110" height="70" rx="6" fill="#263238"/><text x="55" y="40" text-anchor="middle" fill="#fff" font-weight="700">Batterie</text><text x="18" y="18" fill="#ff6b6b" font-weight="800">+</text><text x="88" y="18" fill="#9ad" font-weight="800">−</text></g>';
+  s+='<g transform="translate(520,90)"><circle cx="30" cy="25" r="22" fill="'+(allume?'#ffd43b':'#eee')+'" stroke="#333" stroke-width="2"/>'+(allume?'<circle cx="30" cy="25" r="34" fill="#ffd43b" opacity=".25"/>':'')+'<text x="30" y="70" text-anchor="middle" font-size="12">Lampe</text></g>';
+  s+='<path d="M58 80 V40 H550 V93" fill="none" stroke="#d32f2f" stroke-width="3"/><path d="M128 150 V200 H250" fill="none" stroke="#1565c0" stroke-width="3"/><path d="M370 200 H550 V137" fill="none" stroke="#1565c0" stroke-width="3"/>';
+  s+=multimetre(250,60,allume?fr(I,3):'0,000','A (calibre 10 A)','Ampèremètre','#f2c230').replace('translate(250,60)','translate(250,62) scale(.8)');
+  s+=multimetre(160,60,fr(allume?U:U+0.08,2),'V (calibre 20 V)','Voltmètre','#ffb74d').replace('translate(160,60)','translate(170,0) scale(.55)');
+  $('banc').setAttribute('viewBox','0 0 640 230');$('banc').innerHTML=s}
+ $('lamp').onclick=function(){allume=!allume;this.textContent=allume?'⏻ Éteindre la lampe':'💡 Allumer la lampe';banc()};banc();
+ /* modèle de décharge simplifié : lampe résistive de 0,5 W sous 12 V, tension qui baisse un peu avec l'état de charge */
+ var Efin=NaN;
+ window.ES=function(){return Efin};window.TS=function(){return v('su')*v('sc')/v('esim')};
+ $('sim').onclick=function(){var Un=v('su'),C=v('sc'),k=v('sk'),T=v('st');
+  if([Un,C,k,T].some(isNaN)){$('se').textContent='paramètres incomplets';return}
+  var R=144/0.5,E=0,q=0,pts=[],dt=60;for(var t=0;t<=T;t+=dt){var soc=Math.max(0,1-q/(C*3600)),u=Un*(0.97+0.08*soc),i=u/R;E+=u*i*dt;q+=i*dt;if(t%600===0)pts.push([t/3600,E/k])}
+  Efin=E/k;var n=0,tot=pts.length;$('se').textContent='calcul…';
+  (function pas(){n=Math.min(tot,n+4);trace($('gs'),{x0:0,x1:Math.max(1,T/3600),y0:0,y1:Math.max(1,Efin*1.15),xt:[0,4,8,12,16],yt:[0,2,4,6,8,10].filter(function(y){return y<=Efin*1.15}),xl:'temps (h)',yl:'énergie de décharge (W·h)',series:[{d:pts.slice(0,n),c:'#5f2f9a'}]});
+   if(n<tot)requestAnimationFrame(pas);else $('se').textContent=fr(Efin,2)+' W·h'})()};
+})();
+</script>
+
+<p class="src">BAC SI — entraînement à l'épreuve pratique de sciences de l'ingénieur. Les simulateurs de cette page utilisent des valeurs d'exemple : le jour de l'épreuve, seuls le dossier ressources, tes mesures sur le système et le modèle Matlab font foi. Tes réponses écrites sont gardées dans ce navigateur.</p>
+</div>
+<div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html#bacsi" style="background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Retour au BAC SI</a></div>
+<script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assistant-ia.js" defer></script>
+</body>
+</html>
