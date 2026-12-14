@@ -58,16 +58,37 @@ pre code{background:none;padding:0;color:inherit}
 <div class="card consigne">Réponds aux questions et utilise les boutons <b>Vérifier</b>. La partie 3 se fait d'abord sur le simulateur, puis sur la vraie maquette.</div>
 
 <div class="card"><h2>1. Découverte de la maquette (sans alimentation)</h2>
-<p>Repère chaque élément sur la maquette, puis retrouve son nom sur le schéma.</p>
-<svg id="schema" width="640" height="300" viewBox="0 0 640 300" style="width:100%;height:auto;background:#fff;border:1px solid var(--ligne);border-radius:10px"></svg>
+<p>Voici des photos de la vraie maquette. Clique sur un onglet pour changer de vue, puis sur un repère numéroté pour lire à quoi sert l'élément. Retrouve ensuite son nom dans la liste.</p>
+<div class="ph-tabs" id="phTabs"></div>
+<div class="ph-fig" id="phFig"><img id="phImg" alt="Photo de la maquette PY TRACKER"><svg id="phSvg"></svg></div>
+<div class="ph-info" id="phInfo">👆 Clique sur un repère orange.</div>
 <div class="qs"><div class="blocs">
-<div class="bloc"><div class="f">①</div><select data-ans="pan"></select></div>
-<div class="bloc"><div class="f">②</div><select data-ans="ldr"></select></div>
-<div class="bloc"><div class="f">③</div><select data-ans="pou"></select></div>
-<div class="bloc"><div class="f">④</div><select data-ans="mot"></select></div>
-<div class="bloc"><div class="f">⑤</div><select data-ans="cod"></select></div>
-<div class="bloc"><div class="f">⑥</div><select data-ans="bat"></select></div>
-</div><button class="btn chk" data-aide="Survole le schéma : la flèche orange montre la lumière, le trait gris la courroie.">Vérifier</button> <span class="aide"></span></div>
+<div class="bloc" id="b1"><div class="f">①</div><select data-ans="pan"></select></div>
+<div class="bloc" id="b2"><div class="f">②</div><select data-ans="ldr"></select></div>
+<div class="bloc" id="b3"><div class="f">③</div><select data-ans="pou"></select></div>
+<div class="bloc" id="b4"><div class="f">④</div><select data-ans="mot"></select></div>
+<div class="bloc" id="b5"><div class="f">⑤</div><select data-ans="cod"></select></div>
+<div class="bloc" id="b6"><div class="f">⑥</div><select data-ans="bat"></select></div>
+<div class="bloc" id="b7"><div class="f">⑦</div><select data-ans="cre"></select></div>
+<div class="bloc" id="b8"><div class="f">⑧</div><select data-ans="leo"></select></div>
+<div class="bloc" id="b9"><div class="f">⑨</div><select data-ans="pla"></select></div>
+</div><button class="btn chk" data-aide="Clique sur les repères : la description dit à quoi sert l'élément. Un même repère apparaît parfois sur plusieurs photos.">Vérifier</button> <span class="aide"></span></div>
+<style>
+.ph-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ph-tabs button{border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:99px;padding:5px 12px;font:600 .85rem inherit;cursor:pointer}
+.ph-tabs button.on{background:var(--bleu);color:#fff}
+.ph-fig{position:relative;margin:0 auto;max-width:560px;border-radius:10px;overflow:hidden;border:1px solid var(--ligne);background:#000}
+.ph-fig.large{max-width:760px}
+.ph-fig img{display:block;width:100%;height:auto;transition:opacity .3s}
+.ph-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-fig .rep{cursor:pointer}
+.ph-fig .rep circle.p{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.ph-fig .rep.on circle.c{fill:var(--bleu)}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.ph-info{margin:8px auto;max-width:760px;background:var(--jaune);border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;min-height:2.4em}
+.bloc.vise{box-shadow:0 0 0 3px var(--accent)}
+@media print{.ph-tabs,.ph-info{display:none}}
+</style>
 </div>
 
 <div class="card"><h2>2. Le trajet de l'énergie</h2>
@@ -117,19 +138,40 @@ pre code{background:none;padding:0;color:inherit}
 <div class="card"><h2>💾 Programmes Python</h2><p>Tous les programmes de ces TP (module <code>pytracker.py</code>, <code>config.py</code> et un script par activité) :</p><a class="dl" href="PY_TRACKER_programmes_python.zip" download>Télécharger le dossier (zip)</a><p>Décompresse le dossier sur le PC, puis ouvre-le dans Thonny. Le programme de la carte Arduino est fourni avec la maquette.</p></div>
 <script>
 (function(){
- /* schéma */
- var noms=[['pan','Panneau photovoltaïque'],['ldr','LDR et cloison'],['pou','Poulies et courroie'],['mot','Motoréducteur'],['cod','Codeur incrémental'],['bat','Batterie 12 V']];
+ /* photos de la maquette avec repères */
+ var noms=[['pan','Panneau photovoltaïque'],['ldr','LDR et cloison'],['pou','Poulies et courroie'],['mot','Motoréducteur'],['cod','Codeur incrémental'],['bat','Batterie 12 V'],['cre','Carte CREAPROJECT'],['leo','Carte Arduino Leonardo'],['pla','Plateau tournant']];
  document.querySelectorAll('.bloc select').forEach(function(s){s.innerHTML='<option value="">— choisir —</option>'+noms.slice().sort(function(a,b){return a[1]<b[1]?-1:1}).map(function(n){return '<option value="'+n[0]+'">'+n[1]+'</option>'}).join('')});
- var t=0;function schema(){t+=0.04;var s='<rect x="0" y="250" width="640" height="50" fill="#eef2f6"/>';
-  s+='<rect x="210" y="200" width="220" height="24" rx="6" fill="#9db8dc"/><rect x="300" y="110" width="40" height="92" fill="#6b7785"/>';
-  s+='<g transform="rotate('+(8*Math.sin(t))+' 320 110)"><rect x="200" y="92" width="240" height="18" rx="3" fill="#1e3a5f"/><rect x="312" y="70" width="4" height="22" fill="#a65411"/><circle cx="306" cy="86" r="5" fill="#e8913a"/><circle cx="322" cy="86" r="5" fill="#e8913a"/></g>';
-  s+='<ellipse cx="320" cy="232" rx="70" ry="10" fill="#c5d4e6"/><ellipse cx="470" cy="232" rx="18" ry="6" fill="#c5d4e6"/><path d="M320,222 L470,226 M320,242 L470,238" stroke="#6b7785" stroke-width="3"/>';
-  s+='<rect x="452" y="236" width="36" height="60" rx="5" fill="#2f5d8f"/><rect x="452" y="282" width="36" height="12" fill="#e8913a"/>';
-  s+='<rect x="60" y="230" width="90" height="56" rx="6" fill="#495057"/><text x="105" y="264" fill="#fff" font-size="13" text-anchor="middle">12 V</text>';
-  s+='<line x1="80" y1="20" x2="300" y2="85" stroke="#ffd43b" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1s" repeatCount="indefinite"/></line><circle cx="70" cy="20" r="16" fill="#ffd43b"/>';
-  [[440,95,'①'],[322,60,'②'],[395,226,'③'],[505,262,'④'],[505,290,'⑤'],[160,250,'⑥']].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="#e8913a"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">'+p[2]+'</text>'});
-  $('schema').innerHTML=s}
- setInterval(schema,60);schema();
+ var role={1:'Il reçoit la lumière du soleil et la convertit en énergie électrique (environ 5 W).',
+  2:'Deux petits capteurs de lumière séparés par une paroi : ils comparent l\'éclairement des deux côtés pour savoir où est le soleil.',
+  3:'Ils transmettent la rotation du moteur au plateau et réduisent encore la vitesse (petite poulie 12 dents, grande poulie 50 dents).',
+  4:'Il convertit l\'énergie électrique en énergie mécanique de rotation. Un réducteur intégré diminue la vitesse et augmente le couple.',
+  5:'Petit circuit fixé au bout du moteur : il envoie des impulsions quand l\'arbre tourne, ce qui permet de connaître la position.',
+  6:'Elle stocke l\'énergie électrique produite par le panneau (12 V, 2,1 Ah) et alimente la maquette.',
+  7:'Carte d\'interface alimentée par son jack 7-12 V : régulateur 5 V, commande du moteur, relais et mesures de courant et de tension.',
+  8:'Le microcontrôleur : il exécute les ordres que le programme Python lui envoie par le câble USB.',
+  9:'La partie mobile : elle porte le panneau et tourne autour de l\'axe vertical pour suivre le soleil d\'est en ouest.'};
+ var NUM='①②③④⑤⑥⑦⑧⑨';
+ /* repères : [numéro, x, y] en fraction de la photo (x de gauche à droite, y de haut en bas) */
+ var vues=[
+  {t:'Vue de face',f:'img/tp0-face.jpg',w:900,h:1200,m:[[1,.42,.45],[2,.54,.075,.7,.16]]},
+  {t:'Profil, côté moteur',f:'img/tp0-profil-moteur.jpg',w:900,h:1200,m:[[1,.62,.3],[4,.28,.52,.1,.6],[5,.28,.46,.1,.42],[3,.45,.625,.6,.72],[9,.22,.58,.3,.7]]},
+  {t:'Profil, côté carte',f:'img/tp0-profil-carte.jpg',w:900,h:1200,m:[[1,.42,.38],[6,.31,.64],[7,.6,.63],[9,.36,.72]]},
+  {t:'Électronique',f:'img/tp0-electronique.jpg',w:900,h:1200,m:[[6,.17,.5],[7,.3,.72],[8,.54,.69],[4,.83,.52,.92,.62],[5,.83,.455,.95,.38],[1,.25,.12]]},
+  {t:'Transmission',f:'img/tp0-transmission.jpg',w:1200,h:900,m:[[3,.47,.49],[4,.885,.2,.74,.36],[5,.88,.09,.74,.06],[9,.3,.25]]}];
+ var cur=0,sel=0,trouve=false;
+ vues.forEach(function(v,i){var b=document.createElement('button');b.textContent=v.t;b.onclick=function(){montre(i)};$('phTabs').appendChild(b);var im=new Image();im.src=v.f});
+ function dessine(){var v=vues[cur],svg=$('phSvg'),r=Math.min(v.w,v.h)/30,s='';svg.setAttribute('viewBox','0 0 '+v.w+' '+v.h);
+  v.m.forEach(function(m){var x=m[1]*v.w,y=m[2]*v.h,fl='';
+   if(m.length>3){fl='<line x1="'+x+'" y1="'+y+'" x2="'+m[3]*v.w+'" y2="'+m[4]*v.h+'" stroke="#fff" stroke-width="'+(r/4)+'"/><line x1="'+x+'" y1="'+y+'" x2="'+m[3]*v.w+'" y2="'+m[4]*v.h+'" stroke="#e8913a" stroke-width="'+(r/8)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(r/3)+'" fill="#e8913a" stroke="#fff" stroke-width="'+(r/10)+'"/>';x=m[3]*v.w;y=m[4]*v.h}
+   s+='<g class="rep'+(m[0]===sel?' on':'')+'" data-n="'+m[0]+'">'+fl+'<circle class="p" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e8913a"/><circle class="c" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e8913a" stroke="#fff" stroke-width="'+(r/6)+'"/><text x="'+x+'" y="'+(y+r*.4)+'" font-size="'+(r*1.15)+'" fill="#fff" text-anchor="middle" font-weight="700">'+m[0]+'</text>'+(trouve?'<text x="'+(x+r*1.3)+'" y="'+(y+r*.4)+'" font-size="'+(r*.9)+'" fill="#fff" stroke="#1e3a5f" stroke-width="'+(r/5)+'" paint-order="stroke" font-weight="700">'+noms[m[0]-1][1]+'</text>':'')+'</g>'});
+  svg.innerHTML=s}
+ function montre(i){cur=i;var v=vues[i];$('phFig').classList.toggle('large',v.w>v.h);$('phImg').src=v.f;
+  $('phTabs').querySelectorAll('button').forEach(function(b,k){b.classList.toggle('on',k===i)});dessine()}
+ $('phSvg').addEventListener('click',function(e){var g=e.target.closest('.rep');if(!g)return;sel=+g.dataset.n;
+  $('phInfo').innerHTML='<b>Repère '+NUM.charAt(sel-1)+'</b> : '+role[sel]+(trouve?' <i>('+noms[sel-1][1]+')</i>':'');
+  document.querySelectorAll('.bloc').forEach(function(b){b.classList.toggle('vise',b.id==='b'+sel)});dessine()});
+ document.querySelector('.qs .chk').addEventListener('click',function(){setTimeout(function(){trouve=!!document.querySelector('.qs .aide.ok');dessine()},0)});
+ montre(0);
  /* flux d'énergie */
  var etapes=['☀️ Soleil','🔲 Panneau','⚡ Régulation','🔋 Batterie','🎚️ Pont en H','⚙️ Moteur','🔩 Réducteur','🔄 Plateau'],ph=0;
  setInterval(function(){ph=(ph+0.015)%1;var s='';etapes.forEach(function(e,i){var x=40+i*80;s+='<rect x="'+(x-36)+'" y="50" width="72" height="44" rx="10" fill="'+(i===0?'#fff3bf':i<4?'#e5f5ea':'#e2ecfa')+'" stroke="#9db8dc"/><text x="'+x+'" y="77" font-size="11" text-anchor="middle" fill="#1e3a5f">'+e+'</text>';
