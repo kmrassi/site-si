@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test envoi devoirs</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 16px}button{font-size:1.1rem;padding:12px 20px;border:0;border-radius:8px;background:#1f4e8c;color:#fff}#r{margin-top:16px;font-weight:600}</style></head>
+<body><h2>Test de l'envoi des résultats (professeur)</h2><p>Ce bouton envoie un faux rendu « TEST Essai ». Une ligne doit apparaître dans la feuille des résultats et un mail avec l'Excel doit arriver.</p>
+<button id="b">Envoyer un rendu de test</button><div id="r"></div>
+<script src="dt_config.js"></script><script>
+document.getElementById('b').onclick=function(){var r=document.getElementById('r');r.textContent='Envoi…';
+fetch(DEVOIRS_CONFIG.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({devoir:'Devoir type 1',nom:'TEST',prenom:'Essai',classe:'Prof',tentative:1,debut:new Date().toLocaleString('fr-FR'),fin:new Date().toLocaleString('fr-FR'),duree_min:50,temps_actif_min:48,repondu_pct:100,nb_reponses:37,nb_questions:37,note20:17.5,fin_par:'test du professeur',serieux:'Oui',jeton:DEVOIRS_CONFIG.jeton})})
+.then(function(){r.textContent='✅ Envoyé. Regardez votre boîte mail dans 1 minute.'}).catch(function(e){r.textContent='❌ Erreur : '+e})};
+</script></body></html>
