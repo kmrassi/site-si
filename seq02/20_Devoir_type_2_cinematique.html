@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devoir type n°2 – Essuie-glace, trains et robot</title>
+<style>
+:root{--bleu:#1f4e8c;--rouge:#d62828;--vert:#2a9d4b;--gris:#5b6470;--fond:#f6f8fb;--bord:#d5dde8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:#1d2430;line-height:1.55}
+header{background:linear-gradient(135deg,#1f4e8c,#2f6fbf);color:#fff;padding:18px 20px 14px}
+header .tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:4px 0 2px;font-size:1.45rem}
+#barre{display:none;position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--bord);padding:8px 14px;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+#chrono{font-weight:800;font-size:1.15rem;color:var(--bleu);min-width:160px}
+#chrono.alerte{color:var(--rouge)}
+.prog{flex:1;min-width:140px;height:10px;background:#e6ecf4;border-radius:5px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--vert);transition:width .3s}
+#avance{font-size:.88rem;color:var(--gris);white-space:nowrap}
+main{max-width:920px;margin:0 auto;padding:16px 16px 90px}
+h2{color:var(--bleu);border-left:6px solid var(--bleu);padding-left:10px;margin:26px 0 12px;font-size:1.25rem}
+.card{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px 16px;margin:12px 0}
+.regles li{margin:5px 0}
+.fig{margin:12px 0;text-align:center}
+.fig canvas{width:100%;height:auto;background:#fff;border:1px solid var(--bord);border-radius:8px}
+.fig figcaption{font-size:.85rem;color:var(--gris);font-style:italic}
+.q{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q.bon{border-color:#9ed3ad;background:#f3fbf5}.q.faux{border-color:#f0b4b4;background:#fdf5f5}
+.qt b{color:var(--bleu)}
+.pts{color:var(--gris);font-size:.82rem}
+.qcm label{display:block;padding:6px 10px;border:1px solid var(--bord);border-radius:8px;margin:5px 0;cursor:pointer;background:#fff}
+.qcm label:hover{background:#f3f7fc}
+select{padding:7px;border-radius:7px;border:1px solid var(--bord);font-size:.93rem;max-width:100%;margin-top:6px;background:#fff}
+.num input{width:140px;padding:7px 9px;border:1px solid var(--bord);border-radius:7px;font-size:1rem;margin-top:6px}
+.corr{display:none}
+.corr.ok,.corr.ko{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.92rem}
+.corr.ok{background:#e3f6e8}.corr.ko{background:#fde8e8}
+.corr .exp{margin-top:4px;color:#333}
+.btn{border:none;background:var(--bleu);color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.92rem}
+.btn:disabled{background:#9aa9bd;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--bleu);border:1px solid var(--bleu)}
+.id input{width:100%;padding:9px;border:1px solid var(--bord);border-radius:8px;font-size:1rem;margin:4px 0 10px}
+#errId{color:var(--rouge);font-weight:600}
+#bilan,#msgFin{display:none}
+#bilan{background:#fff8e1;border:1px solid #f3d27a;border-radius:12px;padding:6px 16px 14px;margin:12px 0}
+#msgFin{background:#fde8e8;border:1px solid #f0b4b4;border-radius:12px;padding:12px 16px;margin:12px 0}
+#envoi{font-size:.9rem;color:var(--gris);margin:6px 0}
+#qui{font-size:.85rem;color:var(--gris)}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Spécialité SI · 1re · Séquence 2 · Cinématique · Devoir type chronométré</div>
+  <h1>Devoir type n°2 – Essuie-glace, trains et robot</h1>
+</header>
+
+<div id="barre">
+  <span id="chrono">2 h 00 min 00 s</span>
+  <div class="prog"><span id="prog"></span></div>
+  <span id="avance"></span>
+  <button class="btn" id="btnRendre" disabled>Rendre</button>
+</div>
+
+<main>
+  <div id="accueil" style="display:none">
+    <div class="card regles">
+      <b>Avant de commencer, lis bien les règles :</b>
+      <ul>
+        <li>⏱ Tu as <b>2 heures</b>. Le chrono démarre quand tu cliques sur « Commencer » et <b>continue même si tu fermes la page</b>.</li>
+        <li>📝 Le devoir compte <b>33 questions</b> (sur 20 points). Tes réponses sont gardées sur cet ordinateur au fur et à mesure.</li>
+        <li>✅ Tu pourras <b>rendre ton devoir</b> quand tu auras répondu à <b>au moins 90 % des questions</b>. La correction s'affiche alors.</li>
+        <li>⌛ À la fin des 2 heures, le devoir est rendu automatiquement.</li>
+        <li>📨 Ta note, ton temps de travail et ton nombre de réponses sont envoyés à ton professeur.</li>
+        <li>✏️ Prépare une feuille de brouillon et ta calculatrice. Les nombres décimaux s'écrivent avec une virgule ou un point.</li>
+      </ul>
+    </div>
+    <div class="card id">
+      <label>Nom<input id="iNom" autocomplete="family-name"></label>
+      <label>Prénom<input id="iPrenom" autocomplete="given-name"></label>
+      <label>Classe<input id="iClasse" placeholder="ex. 1re3"></label>
+      <div id="errId"></div>
+      <button class="btn" id="btnGo">▶ Commencer le devoir (lance le chrono de 2 h)</button>
+    </div>
+  </div>
+
+  <div id="epreuve" style="display:none">
+    <div id="qui"></div>
+    <div id="envoi"></div>
+    <div id="msgFin"></div>
+    <div id="bilan"></div>
+    <div id="sujet"></div>
+    <div class="card">Quand tu as fini, clique sur le bouton « Rendre » en haut de la page.</div>
+  </div>
+</main>
+
+<script>window.DEVOIR={"id": "DT2", "titre": "Devoir type n°2 – Essuie-glace, trains et robot", "titreCourt": "Devoir type 2", "sections": [{"titre": "Partie A – Questions de cours (4 points)", "questions": [{"id": "A1", "type": "qcm", "q": "Un référentiel est constitué…", "opts": ["d'un repère d'espace et d'un repère de temps", "d'un repère d'espace seulement", "d'une vitesse et d'une accélération", "du solide étudié et de sa trajectoire"], "pts": 0.5}, {"id": "A2", "type": "qcm", "q": "Un mouvement est dit absolu quand il est décrit…", "opts": ["par rapport à un référentiel lui-même en mouvement", "par rapport à un référentiel considéré comme fixe (la Terre, galiléen)", "par rapport au solide étudié", "sans aucun repère"], "pts": 0.5}, {"id": "A3", "type": "qcm", "q": "Dans une translation circulaire, les points du solide décrivent…", "opts": ["des cercles de même centre", "des cercles de même rayon mais de centres différents", "des segments parallèles", "un seul et même cercle"], "pts": 0.5}, {"id": "A4", "type": "qcm", "q": "Hypothèse du solide indéformable : pour deux points A et B du solide…", "opts": ["A et B ne bougent pas", "la distance AB reste constante au cours du temps", "A et B ont la même trajectoire", "A et B ont la même vitesse"], "pts": 0.5}, {"id": "A5", "type": "qcm", "q": "Le graphe v(t) est une droite horizontale (v ≠ 0). Le mouvement est…", "opts": ["uniforme (MRU)", "uniformément accéléré", "uniformément freiné", "à l'arrêt"], "pts": 0.5}, {"id": "A6", "type": "qcm", "q": "L'accélération et la vitesse sont de signes opposés. Le mobile…", "opts": ["accélère", "ralentit (freine)", "va à vitesse constante", "recule forcément"], "pts": 0.5}, {"id": "A7", "type": "num", "q": "Convertir 54 km/h en m/s.", "unite": "m/s", "pts": 0.5}, {"id": "A8", "type": "num", "q": "Convertir 3000 tr/min en rad/s.", "unite": "rad/s", "pts": 0.5}]}, {"titre": "Partie B – Essuie-glace de la Renault Scénic II (6 points)", "intro": "Le moteur fait tourner en continu la <b>manivelle 4</b> autour de <b>O1</b> (pivot avec le châssis <b>1</b>). La <b>bielle 6</b> est articulée sur 4 en <b>A</b> et sur le <b>grand levier 7</b> en <b>B</b>. Le grand levier 7 est en pivot avec le châssis en <b>O2</b> ; le bras et le balai sont fixés sur 7. Dans le plan, les rotules sont traitées comme des articulations d'axe z.", "figs": [{"type": "essuie", "h": 420, "legende": "Figure 4 – Mécanisme bielle-manivelle de l'essuie-glace"}], "questions": [{"id": "B1", "type": "select", "q": "Nature du mouvement M 4/1 :", "opts": ["Rotation continue d'axe (O1, z)", "Rotation alternative d'axe (O2, z)", "Translation rectiligne", "Mouvement plan"], "pts": 0.6}, {"id": "B2", "type": "select", "q": "Nature du mouvement M 7/1 :", "opts": ["Rotation continue d'axe (O1, z)", "Rotation alternative d'axe (O2, z)", "Translation circulaire", "Mouvement plan"], "pts": 0.6}, {"id": "B3", "type": "select", "q": "Nature du mouvement M 6/1 :", "opts": ["Rotation d'axe (O1, z)", "Rotation d'axe (O2, z)", "Translation rectiligne", "Mouvement plan"], "pts": 0.6}, {"id": "B4", "type": "select", "q": "Nature de la trajectoire T A∈4/1 :", "opts": ["Cercle de centre O1, de rayon O1A", "Arc de cercle de centre O2, de rayon O2B", "Segment de droite", "Courbe quelconque"], "pts": 0.6}, {"id": "B5", "type": "select", "q": "Nature de la trajectoire T B∈7/1 :", "opts": ["Cercle de centre O1, de rayon O1A", "Arc de cercle de centre O2, de rayon O2B", "Segment de droite", "Courbe quelconque"], "pts": 0.6}, {"id": "B6", "type": "qcm", "q": "Pourquoi T A∈6/1 = T A∈4/1 ?", "opts": ["Parce que 4 et 6 ont le même mouvement par rapport au châssis", "Parce que A est le centre de l'articulation entre 4 et 6 : il appartient aux deux pièces", "Parce que la bielle 6 est en rotation autour de O1", "Parce que A ne bouge pas"], "pts": 0.6}, {"id": "B7", "type": "num", "q": "L'essuie-glace fait 31 cycles par minute : la manivelle 4 tourne à 31 tr/min. Calculer ω 4/1.", "unite": "rad/s", "pts": 0.6}, {"id": "B8", "type": "num", "q": "O1A = 40 mm. Calculer ‖V A∈4/1‖.", "unite": "m/s", "pts": 0.6}, {"id": "B9", "type": "num", "q": "À un instant donné, ω 7/1 = 1,8 rad/s. Le bout du balai G est à 0,50 m de O2. Calculer ‖V G∈7/1‖.", "unite": "m/s", "pts": 0.6}, {"id": "B10", "type": "select", "q": "Le bras passager du Scénic a un mouvement « à extension » : il est guidé par deux bielles, sans pivot fixe avec le châssis. La trajectoire de l'extrémité I de son balai est…", "opts": ["Un cercle", "Un arc de cercle", "Un segment de droite", "Une courbe quelconque, tracée point par point"], "pts": 0.6}]}, {"titre": "Partie C – Deux trains entre Lille et Arras (5 points)", "intro": "Lille et Arras sont distantes de <b>50 km</b>. Origine des distances à <b>Lille</b>, axe orienté vers Arras. Origine des temps <b>t = 0 à 9 h 00</b>. t en heures, x en km.<br>• Le train A part de <b>Lille à 9 h 00</b> vers Arras, à <b>120 km/h</b>, sans arrêt.<br>• Le train B part d'<b>Arras à 9 h 10</b> vers Lille, à <b>100 km/h</b>, sans arrêt.", "questions": [{"id": "C1", "type": "select", "q": "Équation horaire du train A :", "opts": ["x_A(t) = 120·t", "x_A(t) = −120·t + 50", "x_A(t) = 120·(t − 0,25)", "x_A(t) = 50·t"], "pts": 0.5}, {"id": "C2", "type": "select", "q": "Équation horaire du train B :", "opts": ["x_B(t) = −100·(t − 1/6) + 50", "x_B(t) = 100·(t − 1/6)", "x_B(t) = −100·t + 50", "x_B(t) = −100·(t + 1/6) + 50"], "pts": 0.75}, {"id": "C3", "type": "num", "q": "Combien de minutes après 9 h 00 les deux trains se croisent-ils ?", "unite": "min", "pts": 1}, {"id": "C4", "type": "num", "q": "À quelle distance de Lille se croisent-ils ?", "unite": "km", "pts": 0.75}, {"id": "C5", "type": "num", "q": "Combien de minutes après 9 h 00 le train A arrive-t-il à Arras ?", "unite": "min", "pts": 0.75}, {"id": "C6", "type": "num", "q": "Combien de minutes après 9 h 00 le train B arrive-t-il à Lille ?", "unite": "min", "pts": 0.75}, {"id": "C7", "type": "qcm", "q": "Pourquoi faut-il vérifier que l'instant trouvé est dans l'intervalle de validité des équations ?", "opts": ["Parce qu'une équation n'est valable que pendant la phase où le train roule (B n'existe pas sur la ligne avant 9 h 10)", "Parce que la calculatrice peut se tromper", "Parce que la vitesse change toujours en cours de route", "Ce n'est pas nécessaire"], "pts": 0.5}]}, {"titre": "Partie D – Bras de robot : profil de vitesse en trapèze (5 points)", "intro": "Comme le robot Dobot du TP, un bras déplace son outil P en ligne droite. Le graphe donne la vitesse v(t) de l'outil : il accélère, roule à vitesse constante, puis freine jusqu'à l'arrêt. On prend x = 0 et t = 0 au départ.", "figs": [{"type": "robot", "h": 230, "legende": "Figure 5 – Déplacement de l'outil"}, {"type": "graphe", "h": 360, "xmin": 0, "xmax": 2, "xstep": 0.2, "ymin": 0, "ymax": 0.25, "ystep": 0.05, "xlabel": "t (s)", "ylabel": "v (m/s)", "pts": [[0, 0], [0.4, 0.2], [1.4, 0.2], [1.8, 0]], "legende": "Figure 6 – v(t) de l'outil P"}], "questions": [{"id": "D1", "type": "num", "q": "Accélération a₁ entre 0 et 0,4 s.", "unite": "m/s²", "pts": 0.625}, {"id": "D2", "type": "num", "q": "Accélération a₃ entre 1,4 s et 1,8 s.", "unite": "m/s²", "pts": 0.625}, {"id": "D3", "type": "num", "q": "Distance parcourue pendant la phase 1, en mm.", "unite": "mm", "pts": 0.625}, {"id": "D4", "type": "num", "q": "Distance parcourue pendant la phase 2, en mm.", "unite": "mm", "pts": 0.625}, {"id": "D5", "type": "num", "q": "Course totale de l'outil, en mm.", "unite": "mm", "pts": 0.625}, {"id": "D6", "type": "select", "q": "Équation de la position pendant la phase 1 :", "opts": ["x₁(t) = 0,25·t²", "x₁(t) = 0,5·t²", "x₁(t) = 0,2·t", "x₁(t) = 0,25·t"], "pts": 0.625}, {"id": "D7", "type": "select", "q": "Pendant la phase 2, la courbe x(t) est…", "opts": ["une droite", "une parabole", "une horizontale", "un arc de cercle"], "pts": 0.625}, {"id": "D8", "type": "num", "q": "On règle le robot avec une accélération de 1 m/s² (et −1 m/s² au freinage), même vitesse maxi 0,2 m/s et même course de 280 mm. Durée totale du déplacement ?", "unite": "s", "pts": 0.625}]}], "c": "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", "duree": 7200};</script>
+<script src="dt_config.js"></script>
+<script src="dt_figures.js"></script>
+<script src="dt_moteur.js"></script>
+<a href="../index.html" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Sommaire</a><script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
