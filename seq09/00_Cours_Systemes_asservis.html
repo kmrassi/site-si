@@ -213,6 +213,35 @@ nav .cnt{font-size:.85rem;color:var(--muted);min-width:56px;text-align:center}
  </div>
 </div></section>
 
+<!-- 1bis VIDÉOS D'INTRODUCTION -->
+<section class="slide" id="svid" data-title="Vidéos d'introduction"><div class="inner">
+ <div class="kicker reveal">Pour commencer</div>
+ <h2 class="reveal" style="--i:1">Découvrir l'asservissement en vidéo</h2>
+ <p class="lead reveal" style="--i:2">Regarde d'abord la vidéo 1, puis les vidéos 2 et 3. La vidéo 4 sera utile plus tard, quand on parlera de la <b>précision</b>.</p>
+ <div class="g2">
+  <div class="card reveal" style="--i:3">
+   <h3 style="margin-bottom:8px">1 · Découverte des systèmes asservis</h3>
+   <iframe loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000" src="https://www.youtube-nocookie.com/embed/b-z5XEWRIH0" title="Découverte des systèmes asservis" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+   <p class="small" style="margin-top:6px">Tout-ou-rien, boucle ouverte / boucle fermée, correction proportionnelle · <a href="https://www.youtube.com/watch?v=b-z5XEWRIH0" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>
+  </div>
+  <div class="card reveal" style="--i:4">
+   <h3 style="margin-bottom:8px">2 · Boucle ouverte et boucle fermée</h3>
+   <iframe loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000" src="https://www.youtube-nocookie.com/embed/wnBZD8bgqgs" title="L'asservissement, partie 1" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+   <p class="small" style="margin-top:6px">Introduction et comparaison des deux modes de commande · <a href="https://www.youtube.com/watch?v=wnBZD8bgqgs" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>
+  </div>
+  <div class="card reveal" style="--i:5">
+   <h3 style="margin-bottom:8px">3 · Exemple : un réservoir d'eau</h3>
+   <iframe loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000" src="https://www.youtube-nocookie.com/embed/G9RWOjs-r5E" title="L'asservissement, partie 2" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+   <p class="small" style="margin-top:6px">Structure d'une commande en boucle fermée sur un cas simulé · <a href="https://www.youtube.com/watch?v=G9RWOjs-r5E" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>
+  </div>
+  <div class="card reveal" style="--i:6">
+   <h3 style="margin-bottom:8px">4 · Pour aller plus loin : la précision</h3>
+   <iframe loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000" src="https://www.youtube-nocookie.com/embed/hjBaDmkIPqs" title="Précision d'un asservissement" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+   <p class="small" style="margin-top:6px">Erreur statique et erreur de traînage · <a href="https://www.youtube.com/watch?v=hjBaDmkIPqs" target="_blank" rel="noopener">Ouvrir sur YouTube</a></p>
+  </div>
+ </div>
+</div></section>
+
 <!-- 2 BO / BF -->
 <section class="slide" id="s2" data-title="Boucle ouverte / boucle fermée"><div class="inner">
  <div class="kicker reveal">1 · Pourquoi asservir ?</div>
@@ -1030,6 +1059,7 @@ function bind(id,cb,f=v=>fmt(v,v%1?(Math.abs(v*10%1)>1e-9?2:1):0)){const el=$('#
  $('#qreset').onclick=render;render();
 })();
 
+hooks.svid={leave(){$$('#svid iframe').forEach(f=>{const u=f.src;f.src='about:blank';f.src=u})}};
 go(0);
 </script>
 <div class="nav-btns" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;flex-wrap:wrap"><a href="../index.html" style="z-index:99999;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Sommaire</a><a class="btn-precedent" href="../index.html#seq09" onclick="if(history.length>1){history.back();return false}" style="z-index:99999;background:#2e6da4;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">↩ Page précédente</a></div><script data-goatcounter="https://mrassi-si.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
