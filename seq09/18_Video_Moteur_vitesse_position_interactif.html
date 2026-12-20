@@ -119,6 +119,76 @@ ul.ret{padding-left:20px}ul.ret li{margin-bottom:6px}
  <h2>Le système du 2<sup>e</sup> ordre : H0, z et ωn <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=112s">▶ 1:52</a></h2>
  <p class="lead">Le moteur peut être modélisé par une fonction de transfert du 2<sup>e</sup> ordre (la plus grande puissance de p au dénominateur est 2). On envoie un échelon E = 1 et on regarde la sortie s(t) : c'est la <b>réponse indicielle</b>.</p>
  <div class="formula">H(p) = <span class="frac"><span>H<sub>0</sub></span><span>1 + <span style="font-style:italic">2z</span>·p/ω<sub>n</sub> + p²/ω<sub>n</sub>²</span></span></div>
+ <div class="card" style="margin:12px 0;border-left:5px solid #7c3aed" id="rappelMCC">
+  <div class="kicker" style="background:var(--violet2);color:var(--violet)">Rappel</div>
+  <h3 style="font-size:1.2rem">Le moteur à courant continu (MCC)</h3>
+  <div class="g2" style="margin-top:8px">
+   <div>
+    <svg viewBox="0 0 360 250" style="width:100%">
+     <path d="M261.9 72.6 A100 100 0 0 0 98.1 72.6 L121.0 88.7 A72 72 0 0 1 239.0 88.7Z" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+     <path d="M98.1 187.4 A100 100 0 0 0 261.9 187.4 L239.0 171.3 A72 72 0 0 1 121.0 171.3Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+     <text x="180" y="52" text-anchor="middle" font-size="18" font-weight="800" fill="#b91c1c">N</text>
+     <text x="180" y="222" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">S</text>
+     <g id="rotor"><circle cx="180" cy="130" r="58" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+      <path d="M140 105h80M140 130h80M140 155h80" stroke="#b45309" stroke-width="3"/></g>
+     <circle cx="180" cy="130" r="8" fill="#16233a"/>
+     <text x="180" y="248" text-anchor="middle" font-size="12" fill="#b45309">au centre : rotor bobiné (induit)</text>
+     <text x="14" y="130" font-size="12" fill="#5b6b82">stator</text><text x="14" y="145" font-size="12" fill="#5b6b82">(aimants)</text>
+     <rect x="290" y="118" width="40" height="24" rx="4" fill="#475569"/><text x="310" y="160" text-anchor="middle" font-size="11" fill="#5b6b82">balais +</text><text x="310" y="173" text-anchor="middle" font-size="11" fill="#5b6b82">collecteur</text>
+    </svg>
+    <p style="font-size:.9rem;color:var(--muted)">Le courant i dans le rotor, placé dans le champ des aimants, crée un <b>couple</b> qui le fait tourner. En tournant, le rotor crée une tension qui s'oppose à u : la <b>force contre-électromotrice</b> e.</p>
+   </div>
+   <div>
+    <p style="font-weight:700;margin-bottom:6px">Les 4 équations à connaître</p>
+    <table class="calc" style="text-align:left">
+     <tr><td style="text-align:left">⚡ Électrique (maille)</td><td style="text-align:left"><b>u = R·i + L·di/dt + e</b></td></tr>
+     <tr><td style="text-align:left">🔄 Force contre-électromotrice</td><td style="text-align:left"><b>e = k·ω</b></td></tr>
+     <tr><td style="text-align:left">💪 Couple moteur</td><td style="text-align:left"><b>C<sub>m</sub> = k·i</b></td></tr>
+     <tr><td style="text-align:left">⚙️ Mécanique (PFD)</td><td style="text-align:left"><b>J·dω/dt = C<sub>m</sub> − f·ω − C<sub>r</sub></b></td></tr>
+    </table>
+    <div class="info">💡 C'est la <b>même constante k</b> dans e = k·ω et C<sub>m</sub> = k·i (en unités SI). Ici, on prend un couple résistant C<sub>r</sub> = 0.</div>
+    <div class="note">En régime permanent (tout est stabilisé) : di/dt = 0 et dω/dt = 0, donc <b>u = R·i + k·ω</b> et <b>k·i = f·ω</b>.</div>
+   </div>
+  </div>
+  <h3 style="margin-top:14px">Les paramètres et comment les trouver</h3>
+  <div style="overflow-x:auto"><table class="calc">
+   <thead><tr><th>Paramètre</th><th>Ce que c'est</th><th>Unité</th><th>Comment le trouver</th></tr></thead>
+   <tbody>
+    <tr><td><b>R</b></td><td style="text-align:left">Résistance du bobinage</td><td>Ω</td><td style="text-align:left">Moteur à l'arrêt (rotor bloqué, donc e = 0) : <b>R = U / I</b>. Ou à l'ohmmètre entre les bornes.</td></tr>
+    <tr><td><b>L</b></td><td style="text-align:left">Inductance du bobinage</td><td>H</td><td style="text-align:left">RLC-mètre, ou rotor bloqué : on mesure la constante de temps du courant τ<sub>e</sub> = L / R, donc <b>L = R·τ<sub>e</sub></b>.</td></tr>
+    <tr><td><b>k</b></td><td style="text-align:left">Constante du moteur (de couple = de f.c.é.m.)</td><td>V·s/rad = N·m/A</td><td style="text-align:left">Essai à vide en régime permanent : <b>k = (U − R·I) / ω</b>. Ou on entraîne le moteur et on mesure e à vide : k = e / ω.</td></tr>
+    <tr><td><b>J</b></td><td style="text-align:left">Moment d'inertie du rotor (+ charge)</td><td>kg·m²</td><td style="text-align:left">Documentation constructeur, ou calcul (cylindre plein : J = ½·m·r²), ou logiciel de CAO.</td></tr>
+    <tr><td><b>f</b></td><td style="text-align:left">Frottement visqueux</td><td>N·m·s/rad</td><td style="text-align:left">Essai à vide en régime permanent : k·I = f·ω, donc <b>f = k·I / ω</b>.</td></tr>
+   </tbody>
+  </table></div>
+  <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Rappel : ω (rad/s) = N (tr/min) × 2π / 60.</p>
+
+  <div class="g2" style="margin-top:14px">
+   <div class="card" style="box-shadow:none">
+    <h3>🧪 À toi : exploiter un essai à vide</h3>
+    <p style="font-size:.9rem;color:var(--muted)">On a mesuré R au rotor bloqué, puis on alimente le moteur à vide et on attend le régime permanent.</p>
+    <div class="ctrl"><label>R mesurée <span id="evRv">2,0 Ω</span></label><input type="range" id="evR" min="0.5" max="5" step="0.1" value="2"></div>
+    <div class="ctrl"><label>Tension U <span id="evUv">12,0 V</span></label><input type="range" id="evU" min="3" max="24" step="0.5" value="12"></div>
+    <div class="ctrl"><label>Courant à vide I <span id="evIv">0,10 A</span></label><input type="range" id="evI" min="0.02" max="0.5" step="0.01" value="0.1"></div>
+    <div class="ctrl"><label>Vitesse à vide N <span id="evNv">5 600 tr/min</span></label><input type="range" id="evN" min="1000" max="10000" step="100" value="5600"></div>
+    <div id="evOut" style="font-size:.93rem"></div>
+    <button class="btn small" id="evUse" style="margin-top:8px">Utiliser k et f dans le calcul à droite →</button>
+   </div>
+   <div class="card" style="box-shadow:none">
+    <h3>🧮 Des paramètres du moteur à H0, z et ωn</h3>
+    <div class="g2" style="gap:8px">
+     <div class="ctrl"><label>R (Ω)</label><input type="number" id="mR" value="2" step="0.1" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+     <div class="ctrl"><label>L (mH)</label><input type="number" id="mL" value="1" step="0.1" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+     <div class="ctrl"><label>k (V·s/rad)</label><input type="number" id="mk" value="0.02" step="0.001" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+     <div class="ctrl"><label>J (×10⁻⁶ kg·m²)</label><input type="number" id="mJ" value="20" step="1" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+     <div class="ctrl"><label>f (×10⁻⁶ N·m·s/rad)</label><input type="number" id="mf" value="1" step="0.1" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+     <div class="ctrl"><label>Échelon U (V)</label><input type="number" id="mU" value="12" step="1" style="width:100%;padding:6px;border:1px solid var(--line);border-radius:8px"></div>
+    </div>
+    <div id="mOut" style="font-size:.93rem"></div>
+    <canvas class="cv sm" id="mCv" style="height:170px"></canvas>
+   </div>
+  </div>
+ </div>
  <div class="card" style="margin:12px 0">
   <h3>D'où vient cette fonction de transfert ? <span style="font-weight:500;color:var(--muted);font-size:.9rem">L'exemple du moteur à courant continu</span></h3>
   <p style="font-size:.93rem;color:var(--muted)">La vidéo dit que la fonction de transfert du moteur « inclut la modélisation électrique et la modélisation mécanique du moteur » <a class="vid" style="margin:0" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=391s">▶ 6:31</a>. Voici comment on l'obtient, étape par étape.</p>
@@ -390,6 +460,27 @@ const OR=[
   <p style="margin-top:6px">C'est un 2<sup>e</sup> ordre : la plus grande puissance de p au dénominateur est <b>2</b>.</p>`];
 function orShow(i){$$('#orSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));$('#orTxt').innerHTML=OR[i]}
 $$('#orSeg button').forEach(b=>b.onclick=()=>orShow(+b.dataset.s));orShow(0);
+
+/* ---------- rappel MCC ---------- */
+function evCalc(){const R=+$('#evR').value,U=+$('#evU').value,I=+$('#evI').value,N=+$('#evN').value,w=N*2*Math.PI/60;
+  $('#evRv').textContent=fr(R)+' Ω';$('#evUv').textContent=fr(U)+' V';$('#evIv').textContent=fr(I,2)+' A';$('#evNv').textContent=N.toLocaleString('fr-FR')+' tr/min';
+  const e=U-R*I,k=e/w,f=k*I/w;evCalc.k=k;evCalc.f=f;evCalc.R=R;
+  $('#evOut').innerHTML=`<ol style="padding-left:20px;margin-top:4px">
+   <li>ω = ${N.toLocaleString('fr-FR')} × 2π / 60 = <b>${fr(w,1)} rad/s</b></li>
+   <li>e = U − R·I = ${fr(U)} − ${fr(R)} × ${fr(I,2)} = <b>${fr(e,2)} V</b></li>
+   <li>k = e / ω = <b>${fr(k,4)} V·s/rad</b></li>
+   <li>f = k·I / ω = <b>${fr(f*1e6,2)} × 10⁻⁶ N·m·s/rad</b></li></ol>`}
+['#evR','#evU','#evI','#evN'].forEach(id=>$(id).oninput=evCalc);
+$('#evUse').onclick=()=>{$('#mR').value=evCalc.R;$('#mk').value=+evCalc.k.toFixed(4);$('#mf').value=+(evCalc.f*1e6).toFixed(2);mCalc();$('#mOut').scrollIntoView({behavior:'smooth',block:'center'})};
+function mCalc(){const R=+$('#mR').value,L=+$('#mL').value*1e-3,k=+$('#mk').value,J=+$('#mJ').value*1e-6,f=+$('#mf').value*1e-6,U=+$('#mU').value;
+  if(!(R>0&&L>0&&k>0&&J>0&&f>=0)){$('#mOut').innerHTML='<div class="note">Toutes les valeurs doivent être positives.</div>';return}
+  const D=R*f+k*k,H0=k/D,wn=Math.sqrt(D/(L*J)),z=(R*J+L*f)/D*wn/2;
+  $('#mOut').innerHTML=`<div class="pill">H0 = ${fr(H0,1)} rad/s par V</div><div class="pill">ωn = ${fr(wn,0)} rad/s</div><div class="pill">z = ${fr(z,2)}</div>
+   <div style="font-size:.88rem;color:var(--muted);margin-top:4px">Vitesse finale pour U = ${fr(U,0)} V : ${fr(H0*U,0)} rad/s ≈ ${Math.round(H0*U*60/(2*Math.PI)).toLocaleString('fr-FR')} tr/min · ${z>=1?'z ≥ 1 : pas de dépassement (cas courant pour un MCC).':'z < 1 : réponse avec dépassement.'}</div>`;
+  const T=Math.min(z>1?5*2*z/wn:8/(z*wn),5),s=sim2({H0,z,wn,T,n:4000,ctrl:{type:'step',u:U}});
+  plot($('#mCv'),{tmax:+T.toPrecision(2),nx:4,ymin:0,ymax:Math.max(...s.Y)*1.15||1,ny:3,ylabel:'ω (rad/s)',series:[{t:s.t,y:s.Y,color:'#7c3aed'}]})}
+['#mR','#mL','#mk','#mJ','#mf','#mU'].forEach(id=>$(id).oninput=mCalc);
+evCalc();
 /* ---------- voiture animée ---------- */
 let carRaf=null;
 function carAnim(s,ms){cancelAnimationFrame(carRaf);const cv=$('#carCv'),t0=performance.now();let x=0,last=t0;
@@ -464,7 +555,7 @@ $('#thc').oninput=()=>$('#thcV').textContent=$('#thc').value+'°';$('#kpos').oni
 $('#posRun').onclick=posRun;
 
 /* ---------- init ---------- */
-function initAll(){perfShow('ok');soDraw();
+function initAll(){perfShow('ok');soDraw();mCalc();
   plot($('#boCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}]});
   carAnim({t:[0],Y:[0]},1);
   plot($('#pCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}]});
