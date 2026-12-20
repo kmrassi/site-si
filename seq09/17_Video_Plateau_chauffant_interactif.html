@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découverte des systèmes asservis – la vidéo en interactif</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fa;--card:#fff;--ink:#16233a;--muted:#5b6b82;--line:#d9e2ef;--blue:#2563eb;--blue2:#e0eaff;--red:#e11d48;--red2:#ffe4ea;--green:#059669;--green2:#dcfce7;--amber:#d97706;--amber2:#fef3c7;--violet:#7c3aed;--violet2:#ede9fe;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--ink);color:#fff}
+.top .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:grid;place-items:center;font-weight:800}
+.top .t{font-weight:800}.top .s{opacity:.65;font-size:.85rem}.top .sp{flex:1}
+.tbtn{background:#22324d;border:1px solid #33476a;color:#fff;border-radius:10px;padding:6px 12px;font-size:.9rem;text-decoration:none}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:16px auto 0;padding:0 20px}
+nav.steps a{font-size:.85rem;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);padding:4px 10px;border-radius:99px}
+nav.steps a:hover{background:var(--blue2)}
+main{max-width:1120px;margin:0 auto;padding:16px 20px 60px}
+section{margin-top:26px;scroll-margin-top:70px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);background:var(--blue2);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+h1{font-size:1.9rem;line-height:1.2;font-weight:800;margin-bottom:6px}
+h2{font-size:1.5rem;line-height:1.2;margin-bottom:6px;font-weight:800}
+h3{font-size:1.05rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:14px;max-width:900px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(22,35,58,.06),0 6px 20px rgba(22,35,58,.06);border:1px solid var(--line)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wide{display:grid;grid-template-columns:320px 1fr;gap:16px}
+@media(max-width:860px){.g2,.wide,.g3{grid-template-columns:1fr}}
+.vid{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;background:var(--red2);color:var(--red);padding:3px 10px;border-radius:99px;text-decoration:none;margin-left:6px;vertical-align:middle}
+.ctrl{margin-bottom:12px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.ctrl label span{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:4px 10px;font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:.92rem;margin:6px 0}
+canvas.cv{width:100%;height:280px;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+canvas.cv.sm{height:150px;margin-top:8px}
+.pill{display:inline-block;background:var(--blue2);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:.88rem;margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.meas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.meas{grid-template-columns:repeat(2,1fr)}}
+.m{background:#f6f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.m .k{font-size:.78rem;color:var(--muted)}.m .v{font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cdc{list-style:none;margin-top:10px}
+.cdc li{padding:6px 10px;border-radius:10px;margin-bottom:6px;background:#f6f9fd;border:1px solid var(--line);font-size:.93rem}
+.cdc li.ok{background:var(--green2);border-color:#a7e3c5}.cdc li.ko{background:var(--red2);border-color:#f7b6c5}
+.note{background:var(--amber2);border:1px solid #f3d38a;border-radius:12px;padding:10px 12px;font-size:.93rem;margin-top:10px}
+.info{background:var(--blue2);border:1px solid #bcd0fb;border-radius:12px;padding:10px 12px;font-size:.93rem;margin-top:10px}
+.hidden{display:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+table.calc{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px;font-variant-numeric:tabular-nums}
+table.calc th,table.calc td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+table.calc th{background:#f6f9fd;font-weight:600}
+td.sat{color:var(--red);font-weight:700}
+ul.ret{padding-left:20px}ul.ret li{margin-bottom:6px}
+.big{font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="logo">▶</div>
+ <div><div class="t">La vidéo en interactif</div><div class="s">Terminale SI · Découverte des systèmes asservis</div></div>
+ <div class="sp"></div>
+ <a class="tbtn" href="00_Cours_Systemes_asservis.html">← Retour au cours</a>
+</div>
+
+<nav class="steps">
+ <a href="#p1">1 · Le problème</a><a href="#p2">2 · Boucle ouverte</a><a href="#p3">3 · Tout ou rien</a><a href="#p4">4 · Le flotteur</a><a href="#p5">5 · Schéma-bloc</a><a href="#p6">6 · Correction proportionnelle</a><a href="#p7">7 · Le robot</a><a href="#p8">8 · À retenir</a>
+</nav>
+
+<main>
+<div class="card">
+ <div class="kicker">Vidéo 1 · Atelier Vectoriel</div>
+ <h1>Découverte des systèmes asservis</h1>
+ <p class="lead" style="margin-bottom:0">Cette page reprend les exemples de la vidéo, dans l'ordre. À chaque étape, c'est <b>toi</b> qui changes les réglages pour voir l'effet. Les boutons <span class="vid" style="margin:0">▶ 0:31</span> ouvrent la vidéo au bon moment. Les simulations sont <b>accélérées</b> et utilisent un modèle simplifié de la plaque : les valeurs sont proches de celles de la vidéo, pas identiques.</p>
+</div>
+
+<!-- 1 -->
+<section id="p1">
+ <div class="kicker">Étape 1</div>
+ <h2>Le problème : le plateau chauffant d'une imprimante 3D <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=31s">▶ 0:31</a></h2>
+ <p class="lead">Sur une imprimante 3D, le plateau est chauffé pour que la pièce en plastique colle bien et ne se déforme pas. Une nappe chauffante (une résistance) est alimentée par une tension <b>U</b> entre 0 et 12 V. Une <b>thermistance</b> mesure la température.</p>
+ <div class="g2">
+  <div class="card">
+   <svg viewBox="0 0 460 230" style="width:100%">
+    <rect x="40" y="70" width="380" height="26" rx="4" fill="#94a3b8"/>
+    <text x="230" y="88" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">plaque rigide</text>
+    <rect x="40" y="96" width="380" height="14" fill="#f59e0b"/>
+    <path d="M50 103h20v-4h20v8h20v-8h20v8h20v-8h20v8h20v-8h20v8h20v-8h20v8h20v-8h20v8h20v-8h20v8h20v-8h20v4h20" stroke="#b45309" stroke-width="2" fill="none"/>
+    <text x="230" y="130" text-anchor="middle" font-size="13" fill="#b45309" font-weight="600">nappe chauffante (résistance)</text>
+    <circle cx="380" cy="64" r="6" fill="#7c3aed"/><text x="392" y="50" font-size="13" fill="#7c3aed" font-weight="600">thermistance</text>
+    <g fill="none" stroke="#16233a" stroke-width="2"><path d="M60 110v60h40"/><path d="M400 110v60h-40"/></g>
+    <rect x="100" y="152" width="260" height="40" rx="10" fill="#e0eaff" stroke="#2563eb" stroke-width="2"/>
+    <text x="230" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#16233a">Alimentation U : 0 à 12 V</text>
+    <g id="heat" fill="#ef4444" opacity=".7"><path d="M120 60q-8-12 0-24q8-12 0-24" stroke="#ef4444" stroke-width="3" fill="none"/><path d="M230 60q-8-12 0-24q8-12 0-24" stroke="#ef4444" stroke-width="3" fill="none"/><path d="M340 60q-8-12 0-24q8-12 0-24" stroke="#ef4444" stroke-width="3" fill="none"/></g>
+   </svg>
+   <p style="font-size:.92rem;color:var(--muted)">Le courant I traverse la résistance : la puissance <b>P = U × I</b> chauffe la plaque par effet Joule.</p>
+  </div>
+  <div class="card">
+   <h3>Le cahier des charges</h3>
+   <ul class="cdc">
+    <li>🎯 Garder la surface à <b>55 °C</b>, à <b>1 °C près</b> (précision)</li>
+    <li>⏱️ Atteindre 95 % de la température finale en <b>moins de 4 minutes</b> (rapidité)</li>
+    <li>🚫 <b>Aucun dépassement</b> des 55 °C</li>
+   </ul>
+   <div class="info">Au départ, la plaque est à <b>30 °C</b>. On cherche la tension U qui permet d'arriver à 55 °C.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section id="p2">
+ <div class="kicker">Étape 2</div>
+ <h2>Essais en boucle ouverte <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=87s">▶ 1:27</a></h2>
+ <p class="lead">Comme dans la vidéo, cherche la bonne tension <b>par essais et erreurs</b>. Commence par les valeurs essayées dans la vidéo, puis cherche toi-même. Les essais précédents restent affichés en gris.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="ctrl"><label>Tension U <span id="boUv">3,7 V</span></label><input type="range" id="boU" min="0" max="12" step="0.1" value="3.7"></div>
+   <div class="row" style="margin-bottom:10px"><span style="font-size:.85rem;color:var(--muted)">Valeurs de la vidéo :</span><button class="btn ghost small" data-u="3.7">3,7 V</button><button class="btn ghost small" data-u="2.8">2,8 V</button><button class="btn ghost small" data-u="2.5">2,5 V</button></div>
+   <div class="pill">I = <span id="boI">2,6</span> A</div><div class="pill">P = U × I = <span id="boP">9,6</span> W</div>
+   <label class="chk"><input type="checkbox" id="boFan"> Allumer le ventilateur à t = 15 min (perturbation) <a class="vid" style="margin:0" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=224s">▶ 3:44</a></label>
+   <div class="row" style="margin-top:8px"><button class="btn" id="boRun">▶ Lancer l'essai</button><button class="btn ghost" id="boClr">Effacer</button></div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="boCv"></canvas>
+   <div class="legend"><span><i style="background:#2563eb"></i>Température</span><span><i style="background:#e11d48"></i>Consigne 55 °C</span><span><i style="background:#86efac;height:8px"></i>Zone 55 °C ± 1 °C</span></div>
+   <div class="meas"><div class="m"><div class="k">Température finale</div><div class="v" id="boTf">–</div></div><div class="m"><div class="k">Écart avec 55 °C</div><div class="v" id="boEs">–</div></div><div class="m"><div class="k">Temps de réponse à 5 %</div><div class="v" id="boTr">–</div></div><div class="m"><div class="k">Avec ventilateur</div><div class="v" id="boTp">–</div></div></div>
+  </div>
+ </div>
+ <div class="card hidden" id="boConc" style="margin-top:14px">
+  <h3>Ce qu'il faut voir <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=168s">▶ 2:48</a></h3>
+  <p>Chaque courbe a deux parties : d'abord la température <b>varie</b>, c'est le <b>régime transitoire</b>. Ensuite elle se stabilise à une valeur finale, c'est le <b>régime permanent</b>. Avec <b>2,5 V</b>, on arrive presque à 55 °C : on a réglé la tension « à la main ». C'est une <b>commande en boucle ouverte</b>.</p>
+  <div class="note"><b>Deux gros problèmes :</b> on a dû faire plusieurs essais, et si on allume le <b>ventilateur</b> (une <b>perturbation</b>), la température chute d'environ 5 °C et rien ne la corrige. En boucle ouverte, la sortie n'a <b>aucune influence</b> sur l'entrée.</div>
+  <p style="font-size:.88rem;color:var(--muted);margin-top:8px">Remarque : dans ce modèle, la boucle ouverte met aussi plus de 4 min à chauffer. La vidéo n'en parle pas, mais la boucle fermée fera mieux sur ce point aussi.</p>
+ </div>
+</section>
+
+<!-- 3 -->
+<section id="p3">
+ <div class="kicker">Étape 3</div>
+ <h2>Première idée : la commande tout ou rien <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=271s">▶ 4:31</a></h2>
+ <p class="lead">On mesure la température et on la compare à 55 °C. <b>Tant qu'on est en dessous</b> : on chauffe à fond, U = 12 V. <b>Dès qu'on atteint 55 °C</b> : on coupe tout, U = 0 V. C'est le principe du <b>thermostat</b>. Une carte Arduino s'en charge.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="row"><button class="btn" id="torRun">▶ Lancer</button></div>
+   <div id="torState" style="margin-top:14px;font-size:1.05rem"></div>
+   <div class="card hidden" id="torConc" style="margin-top:12px;padding:12px;box-shadow:none">
+    <p style="font-size:.93rem">On n'a plus à régler la tension soi-même : ça marche mieux. Mais la température <b>dépasse 55 °C</b> puis oscille autour. Le cahier des charges interdit tout dépassement.</p>
+    <div class="note"><b>Pourquoi ?</b> La plaque a une <b>inertie thermique</b> : quand on coupe à 55 °C, il est déjà trop tard, la chaleur continue de monter un peu. Le passage de 12 V à 0 V est <b>trop brutal</b>. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=340s">▶ 5:40</a></div>
+   </div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="torCv"></canvas>
+   <canvas class="cv sm" id="torCvU"></canvas>
+   <div class="legend"><span><i style="background:#2563eb"></i>Température (°C)</span><span><i style="background:#d97706"></i>Tension U (V)</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section id="p4">
+ <div class="kicker">Étape 4</div>
+ <h2>La bonne idée, vue sur un flotteur <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=412s">▶ 6:52</a></h2>
+ <p class="lead">Une chasse d'eau se remplit toujours jusqu'au même niveau : c'est une <b>consigne de hauteur</b>, ici h<sub>c</sub> = 9 cm. Plus l'eau est basse, plus le flotteur ouvre l'arrivée d'eau. Plus elle se rapproche de 9 cm, plus il la referme. C'est une <b>boucle de rétroaction négative</b>.</p>
+ <div class="g2">
+  <div class="card">
+   <svg id="tank" viewBox="0 0 470 300" style="width:100%">
+    <path d="M30 40h70v20h-50v20" fill="none" stroke="#64748b" stroke-width="10"/>
+    <rect x="40" y="60" width="20" height="24" fill="#64748b"/>
+    <rect id="flow" x="45" y="84" width="10" height="190" fill="#60a5fa" opacity=".8"/>
+    <rect x="20" y="80" width="300" height="200" fill="none" stroke="#16233a" stroke-width="4"/>
+    <rect id="water" x="22" y="280" width="296" height="0" fill="#93c5fd"/>
+    <line id="hcLine" x1="20" x2="340" y1="100" y2="100" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 5"/>
+    <text id="hcTxt" x="344" y="104" font-size="13" fill="#e11d48" font-weight="700">hc = 9 cm</text>
+    <line id="arm" x1="60" y1="70" x2="230" y2="200" stroke="#16233a" stroke-width="4"/>
+    <circle id="ball" cx="230" cy="200" r="22" fill="#cbd5e1" stroke="#16233a" stroke-width="3"/>
+    <text x="355" y="270" font-size="13" fill="#5b6b82">h = <tspan id="hTxt" font-weight="700" fill="#16233a">0,0</tspan> cm</text>
+    <text x="355" y="250" font-size="13" fill="#5b6b82">débit : <tspan id="qTxt" font-weight="700" fill="#2563eb">max</tspan></text>
+   </svg>
+   <div class="row"><button class="btn" id="flushBtn">🚽 Tirer la chasse</button></div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="tankCv"></canvas>
+   <div class="info">La courbe a une allure <b>asymptotique</b> : plus on se rapproche de la consigne, plus l'écart est petit, donc plus le débit est faible et plus la cuve se remplit lentement. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=542s">▶ 9:02</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section id="p5">
+ <div class="kicker">Étape 5</div>
+ <h2>Le schéma-bloc de la boucle fermée <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=566s">▶ 9:26</a></h2>
+ <p class="lead">On applique la même idée au plateau. La thermistance mesure la température, on la <b>compare</b> à la consigne, et le <b>correcteur</b> (programmé dans l'Arduino) transforme l'écart en tension. Comme on compare deux grandeurs de même nature (deux températures) mesurées par un capteur, on parle d'<b>asservissement</b>.</p>
+ <div class="card">
+  <svg viewBox="0 0 900 230" style="width:100%">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16233a"/></marker></defs>
+   <g fill="none" stroke="#16233a" stroke-width="2.2" marker-end="url(#ar)">
+    <path d="M10 80H112"/><path d="M168 80H222"/><path d="M372 80H432"/><path d="M582 80H642"/><path d="M792 80H890"/>
+    <path d="M840 80V180H612"/><path d="M462 180H140V110"/>
+   </g>
+   <circle cx="140" cy="80" r="27" fill="#fff" stroke="#16233a" stroke-width="2"/><path d="M121 61L159 99M159 61L121 99" stroke="#16233a" stroke-width="2"/>
+   <text x="114" y="62" font-size="16" font-weight="700">+</text><text x="150" y="122" font-size="18" font-weight="700">−</text>
+   <rect x="222" y="50" width="150" height="60" rx="12" fill="#e0eaff" stroke="#2563eb" stroke-width="2"/><text x="297" y="78" text-anchor="middle" font-size="15" font-weight="700">Correcteur</text><text x="297" y="98" text-anchor="middle" font-size="13" fill="#2563eb">U = Kp × écart</text>
+   <rect x="432" y="50" width="150" height="60" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="507" y="78" text-anchor="middle" font-size="15" font-weight="700">Saturation</text><text x="507" y="98" text-anchor="middle" font-size="13" fill="#7c3aed">entre 0 et 12 V</text>
+   <rect x="642" y="50" width="150" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="717" y="85" text-anchor="middle" font-size="15" font-weight="700">Tapis chauffant</text>
+   <rect x="462" y="152" width="150" height="56" rx="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="537" y="178" text-anchor="middle" font-size="15" font-weight="700">Thermistance</text><text x="537" y="196" text-anchor="middle" font-size="12" fill="#059669">capteur</text>
+   <text x="12" y="68" font-size="13" fill="#5b6b82">consigne Tc</text><text x="172" y="68" font-size="13" fill="#5b6b82">écart</text><text x="380" y="68" font-size="13" fill="#5b6b82">tension</text><text x="800" y="68" font-size="13" fill="#5b6b82">température T</text><text x="250" y="198" font-size="13" fill="#5b6b82">température mesurée</text>
+  </svg>
+  <div class="info">La correction la plus simple est <b>proportionnelle</b> : U = Kp × écart. Si l'écart est nul, U = 0. Plus l'écart est grand, plus U est grand. Mais U ne peut pas être <b>négative</b> (on ne refroidit pas) ni dépasser <b>12 V</b> : c'est la <b>saturation</b>. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=705s">▶ 11:45</a></div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section id="p6">
+ <div class="kicker">Étape 6</div>
+ <h2>Correction proportionnelle : à toi de régler Kp <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=812s">▶ 13:32</a></h2>
+ <p class="lead">Essaie d'abord <b>Kp = 0,4</b>, puis <b>Kp = 3,5</b>, comme dans la vidéo. Regarde l'écart statique, le temps de réponse à 5 % et le dépassement, puis compare avec le cahier des charges.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="ctrl"><label>Coefficient Kp <span id="pKv">0,4</span></label><input type="range" id="pK" min="0.1" max="10" step="0.1" value="0.4"></div>
+   <div class="row" style="margin-bottom:10px"><span style="font-size:.85rem;color:var(--muted)">Vidéo :</span><button class="btn ghost small" data-k="0.4">Kp = 0,4</button><button class="btn ghost small" data-k="3.5">Kp = 3,5</button></div>
+   <div class="ctrl"><label>Consigne Tc <span id="pCv">55 °C</span></label><input type="range" id="pC" min="40" max="60" step="1" value="55"></div>
+   <div class="row" style="margin-bottom:6px"><button class="btn ghost small" data-c="55">55 °C</button><button class="btn ghost small" data-c="45">45 °C <span style="font-size:.75rem">(nouvelle consigne, 19:10)</span></button></div>
+   <label class="chk"><input type="checkbox" id="pFan"> Ventilateur à t = 6 min (perturbation)</label>
+   <div class="row" style="margin-top:8px"><button class="btn" id="pRun">▶ Lancer</button></div>
+   <ul class="cdc" id="pCdc"></ul>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="pCv1"></canvas>
+   <canvas class="cv sm" id="pCv2"></canvas>
+   <div class="legend"><span><i style="background:#2563eb"></i>Température</span><span><i style="background:#e11d48"></i>Consigne</span><span><i style="background:#059669"></i>95 % de la valeur finale</span><span><i style="background:#d97706"></i>Tension U</span><span><i style="background:#7c3aed"></i>Saturation 12 V</span></div>
+   <div class="meas"><div class="m"><div class="k">T en régime permanent</div><div class="v" id="pTf">–</div></div><div class="m"><div class="k">Écart statique εs</div><div class="v" id="pEs">–</div></div><div class="m"><div class="k">Temps de réponse à 5 %</div><div class="v" id="pTr">–</div></div><div class="m"><div class="k">U en régime permanent</div><div class="v" id="pUf">–</div></div></div>
+  </div>
+ </div>
+ <div class="g2" style="margin-top:14px">
+  <div class="card">
+   <h3>Le calcul pas à pas <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=930s">▶ 15:30</a></h3>
+   <p style="font-size:.93rem;color:var(--muted)">Pour Kp = <b id="calcK">0,4</b> et Tc = <b id="calcC">55</b> °C : U = Kp × (Tc − T), limitée entre 0 et 12 V.</p>
+   <table class="calc"><thead><tr><th>T mesurée</th><th>Écart</th><th>Kp × écart</th><th>U appliquée</th></tr></thead><tbody id="calcB"></tbody></table>
+  </div>
+  <div class="card">
+   <h3>Pourquoi Kp = 0,4 ne suffit pas</h3>
+   <p style="font-size:.93rem">Sans perturbation, la plaque a besoin d'environ <b>2 V</b> pour rester à 50 °C et de <b>2,5 V</b> pour rester à 55 °C (on l'a trouvé en boucle ouverte). Avec Kp = 0,4, à 50 °C l'écart vaut 5 °C, donc U = 0,4 × 5 = <b>2 V</b> : juste assez pour rester à 50 °C. Le système s'arrête là, avec un écart statique de 5 °C.</p>
+   <p style="font-size:.93rem;margin-top:8px">Avec Kp = 3,5, un petit écart suffit : 0,7 °C × 3,5 ≈ <b>2,5 V</b>. La boucle a trouvé <b>toute seule</b> la tension qu'on cherchait à la main. Et si le ventilateur s'allume, l'écart augmente un peu, donc U augmente (vers 3 V) : le système <b>s'adapte</b>. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=1093s">▶ 18:13</a></p>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section id="p7">
+ <div class="kicker">Étape 7</div>
+ <h2>Quand la correction proportionnelle ne suffit pas : le robot <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=1200s">▶ 20:00</a></h2>
+ <p class="lead">Un petit robot sur deux roues doit rester droit : la consigne est un angle θ = 0°. Une centrale inertielle (gyroscope + accéléromètre) mesure l'angle, et le correcteur règle la tension des moteurs (positive ou négative selon le sens). On le pousse légèrement au départ. Essaie les réglages de la vidéo.</p>
+ <div class="g2">
+  <div class="card">
+   <div class="row" style="margin-bottom:10px"><button class="btn ghost" data-r="9">Kp = 9</button><button class="btn ghost" data-r="3">Kp = 3</button><button class="btn ghost" data-r="15">Kp = 15</button><button class="btn" data-r="pid">Correcteur PID</button></div>
+   <canvas class="cv" id="robCv" style="height:260px"></canvas>
+   <div id="robMsg" class="info">Choisis un réglage. L'animation est au ralenti.</div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="robCv2"></canvas>
+   <div class="legend"><span><i style="background:#2563eb"></i>Angle θ du robot (°)</span><span><i style="background:#e11d48"></i>Consigne θ = 0°</span></div>
+   <div class="note">Avec un simple Kp, l'angle ne converge pas : il <b>oscille de plus en plus</b> jusqu'à la chute. C'est un problème de <b>stabilité</b>. Il faut un correcteur plus évolué, le <b>PID</b> (Proportionnel, Intégral, Dérivé), qu'on étudiera plus tard. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=b-z5XEWRIH0&t=1323s">▶ 22:03</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section id="p8">
+ <div class="kicker">Étape 8</div>
+ <h2>À retenir</h2>
+ <div class="card">
+  <ul class="ret big">
+   <li><b>Boucle ouverte</b> : on règle l'entrée à la main, la sortie n'influence pas l'entrée. Elle ne corrige pas les <b>perturbations</b>.</li>
+   <li><b>Boucle fermée</b> : un <b>capteur</b> mesure la sortie, on la <b>compare</b> à la consigne, et un <b>correcteur</b> agit sur l'entrée en fonction de l'<b>écart</b>.</li>
+   <li>Une réponse a un <b>régime transitoire</b> (la grandeur varie) puis un <b>régime permanent</b> (elle est stabilisée).</li>
+   <li><b>Écart statique</b> εs = consigne − valeur en régime permanent (précision).</li>
+   <li><b>Temps de réponse à 5 %</b> : temps pour atteindre 95 % de la valeur finale et y rester (rapidité).</li>
+   <li><b>Correction proportionnelle</b> : U = Kp × écart. Augmenter Kp réduit l'écart statique et accélère, dans les limites de la <b>saturation</b>.</li>
+   <li>Pour certains systèmes, un simple Kp rend le système <b>instable</b> : il faut un correcteur <b>PID</b>.</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',');
+const fmtT=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`};
+
+/* ---------- modèle de la plaque ----------
+   Gain 10 °C/V, température ambiante 30 °C, deux constantes de temps (4 s et 240 s).
+   Ventilateur : −5 °C en régime permanent. Choisi pour retrouver les valeurs de la vidéo :
+   2 V → 50 °C, 2,5 V → 55 °C, Kp = 0,4 → 50 °C, Kp = 3,5 → 54,3 °C. */
+const R=1.42, DT=0.5;
+function simPlate({mode,U=0,Kp=1,Tc=55,dur=900,fanAt=null}){
+  let x1=0,x2=0,u=0,heat=false,lastSample=-1e9;const t=[],T=[],Us=[];
+  for(let k=0;k<=dur/DT;k++){
+    const time=k*DT,Tm=30+x2;
+    if(mode==='bo')u=U;
+    else if(mode==='tor'){ if(time-lastSample>=5){lastSample=time;heat=Tm<Tc} u=heat?12:0 }
+    else u=Math.min(12,Math.max(0,Kp*(Tc-Tm)));
+    const p=(fanAt!==null&&time>=fanAt)?5:0;
+    t.push(time);T.push(Tm);Us.push(u);
+    x1+=DT*(10*u-p-x1)/4; x2+=DT*(x1-x2)/240;
+  }
+  return {t,T,U:Us};
+}
+/* temps de réponse à 5 % : définition de la vidéo (95 % de la valeur finale) */
+function tr5(t,T,iEnd){const f=T[iEnd];for(let i=iEnd;i>=0;i--){if(Math.abs(T[i]-f)>0.05*f)return t[i+1]}return 0}
+
+/* ---------- tracé ---------- */
+function setup(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w:r.width,h:r.height}}
+function plot(cv,o){
+  const {c,w,h}=setup(cv),L=46,Rm=28,Tp=12,B=30,W=w-L-Rm,H=h-Tp-B;
+  const X=v=>L+v/o.tmax*W,Y=v=>Tp+H-(v-o.ymin)/(o.ymax-o.ymin)*H;
+  c.clearRect(0,0,w,h);c.font='11px Inter,sans-serif';c.fillStyle='#5b6b82';c.strokeStyle='#e6edf6';c.lineWidth=1;
+  for(let i=0;i<=o.ny;i++){const v=o.ymin+i*(o.ymax-o.ymin)/o.ny;c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+W,Y(v));c.stroke();c.textAlign='right';c.fillText(fr(v,o.yd||0),L-6,Y(v)+4)}
+  for(let i=0;i<=o.nx;i++){const v=i*o.tmax/o.nx;c.beginPath();c.moveTo(X(v),Tp);c.lineTo(X(v),Tp+H);c.stroke();c.textAlign='center';c.fillText(o.tunit==='min'?(v/60)+' min':v+' s',X(v),h-10)}
+  c.textAlign='left';c.fillText(o.ylabel||'',L+4,Tp+12);
+  (o.bands||[]).forEach(b=>{c.fillStyle=b.color;c.fillRect(L,Y(b.hi),W,Y(b.lo)-Y(b.hi))});
+  (o.hlines||[]).forEach(l=>{c.strokeStyle=l.color;c.lineWidth=1.6;c.setLineDash(l.dash||[6,5]);c.beginPath();c.moveTo(L,Y(l.v));c.lineTo(L+W,Y(l.v));c.stroke();c.setLineDash([]);if(l.label){c.fillStyle=l.color;c.textAlign='left';c.fillText(l.label,L+W*0.42,Y(l.v)-5)}});
+  (o.vlines||[]).forEach(l=>{c.strokeStyle=l.color;c.lineWidth=1.4;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(l.v),Tp);c.lineTo(X(l.v),Tp+H);c.stroke();c.setLineDash([]);if(l.label){c.fillStyle=l.color;c.textAlign='left';c.fillText(l.label,X(l.v)+4,Tp+(l.y||28))}});
+  (o.series||[]).forEach(s=>{const n=s.n??s.t.length;c.strokeStyle=s.color;c.lineWidth=s.lw||2.4;c.beginPath();for(let i=0;i<n;i++){const x=X(s.t[i]),y=Y(Math.max(o.ymin,Math.min(o.ymax,s.y[i])));i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+    if(s.label&&n){c.fillStyle=s.color;c.textAlign='left';c.fillText(s.label,X(s.t[n-1])+4>L+W-40?L+W-40:X(s.t[n-1])+4,Y(s.y[n-1])-6)}});
+  (o.texts||[]).forEach(s=>{c.fillStyle=s.color||'#16233a';c.font='600 12px Inter,sans-serif';c.textAlign=s.align||'center';c.fillText(s.txt,X(s.t),Y(s.v))});
+}
+function animate(total,ms,step,done){const t0=performance.now();let raf;function f(now){const k=Math.min(1,(now-t0)/ms);step(Math.max(1,Math.round(k*total)));if(k<1)raf=requestAnimationFrame(f);else done&&done()}raf=requestAnimationFrame(f);return ()=>cancelAnimationFrame(raf)}
+
+/* ---------- 2 · boucle ouverte ---------- */
+const bo={runs:[],cur:null,stop:null};
+function boInfo(){const u=+$('#boU').value;$('#boUv').textContent=fr(u)+' V';$('#boI').textContent=fr(u/R);$('#boP').textContent=fr(u*u/R)}
+function boDraw(n){
+  const series=bo.runs.map(r=>({t:r.t,y:r.T,color:'#cbd5e1',lw:1.6,label:fr(r.u)+' V'}));
+  const bands=[{lo:54,hi:56,color:'rgba(134,239,172,.35)'}],texts=[];
+  if(bo.cur){series.push({t:bo.cur.t,y:bo.cur.T,color:'#2563eb',n,label:fr(bo.cur.u)+' V'});
+    if(n>=bo.cur.t.length&&bo.cur.tr){texts.push({t:bo.cur.tr/2,v:33,txt:'régime transitoire',color:'#2563eb'},{t:Math.min(bo.cur.tr+(1200-bo.cur.tr)/2,1080),v:33,txt:'régime permanent',color:'#059669'})}}
+  plot($('#boCv'),{tmax:1200,nx:4,tunit:'min',ymin:25,ymax:75,ny:5,ylabel:'°C',bands,hlines:[{v:55,color:'#e11d48',label:'consigne 55 °C'}],vlines:bo.cur&&n>=bo.cur.t.length&&bo.cur.tr?[{v:bo.cur.tr,color:'#059669',label:'tr5%'}]:[],series,texts});
+}
+function boRun(){
+  bo.stop&&bo.stop();if(bo.cur)bo.runs.push(bo.cur);if(bo.runs.length>4)bo.runs.shift();
+  const u=+$('#boU').value,fan=$('#boFan').checked,s=simPlate({mode:'bo',U:u,dur:1200,fanAt:fan?900:null});
+  const iEnd=fan?Math.round(899/DT):s.t.length-1,tr=u>0?tr5(s.t,s.T,iEnd):0;
+  bo.cur={...s,u,tr};
+  ['#boTf','#boEs','#boTr','#boTp'].forEach(id=>$(id).textContent='…');
+  bo.stop=animate(s.t.length,4500,boDraw,()=>{
+    const Tf=s.T[iEnd];$('#boTf').textContent=fr(Tf)+' °C';$('#boEs').textContent=fr(55-Tf)+' °C';$('#boTr').textContent=u>0?fmtT(tr):'–';
+    $('#boTp').textContent=fan?fr(s.T[s.T.length-1])+' °C':'–';$('#boConc').classList.remove('hidden')});
+}
+$('#boU').oninput=boInfo;$$('[data-u]').forEach(b=>b.onclick=()=>{$('#boU').value=b.dataset.u;boInfo();boRun()});
+$('#boRun').onclick=boRun;$('#boClr').onclick=()=>{bo.stop&&bo.stop();bo.runs=[];bo.cur=null;boDraw(0)};
+
+/* ---------- 3 · tout ou rien ---------- */
+let torStop=null;
+function torDraw(s,n){
+  plot($('#torCv'),{tmax:600,nx:5,tunit:'min',ymin:25,ymax:60,ny:7,ylabel:'°C',hlines:[{v:55,color:'#e11d48',label:'55 °C'}],series:s?[{t:s.t,y:s.T,color:'#2563eb',n}]:[]});
+  plot($('#torCvU'),{tmax:600,nx:5,tunit:'min',ymin:0,ymax:12,ny:2,ylabel:'V',series:s?[{t:s.t,y:s.U,color:'#d97706',n,lw:2}]:[]});
+  if(s){const i=Math.min(n,s.t.length)-1;$('#torState').innerHTML=`T = <b>${fr(s.T[i])} °C</b> &nbsp; U = <b style="color:#d97706">${s.U[i]} V</b> ${s.U[i]?'🔥 on chauffe':'❄️ on coupe'}`}
+}
+$('#torRun').onclick=()=>{torStop&&torStop();const s=simPlate({mode:'tor',dur:600});torStop=animate(s.t.length,5000,n=>torDraw(s,n),()=>{
+  const mx=Math.max(...s.T);$('#torState').innerHTML+=`<br><span class="pill" style="background:var(--red2)">Maximum : ${fr(mx)} °C → dépassement de ${fr(mx-55)} °C</span>`;$('#torConc').classList.remove('hidden')})};
+
+/* ---------- 4 · flotteur ---------- */
+const tk={h:0,run:false,t:0,hist:[],hc:9};
+function tankStep(dt){const e=tk.hc-tk.h,open=Math.max(0,Math.min(1,e/3));tk.h+=dt*open*0.9;return open}
+function tankDraw(open){
+  const py=h=>280-h/12*200,hy=py(tk.h);
+  $('#water').setAttribute('y',hy);$('#water').setAttribute('height',280-hy);
+  $('#hcLine').setAttribute('y1',py(tk.hc));$('#hcLine').setAttribute('y2',py(tk.hc));$('#hcTxt').setAttribute('y',py(tk.hc)+4);
+  const by=hy-14;$('#ball').setAttribute('cy',Math.min(258,by));$('#arm').setAttribute('y2',Math.min(258,by));
+  $('#flow').setAttribute('width',Math.max(0,10*open));$('#flow').setAttribute('x',50-5*open);$('#flow').setAttribute('height',Math.max(0,hy-84));
+  $('#hTxt').textContent=fr(tk.h);$('#qTxt').textContent=open>0.98?'max':open<0.02?'0 (fermé)':Math.round(open*100)+' %';
+  plot($('#tankCv'),{tmax:30,nx:6,ymin:0,ymax:12,ny:6,ylabel:'h (cm)',hlines:[{v:tk.hc,color:'#e11d48',label:'hc = 9 cm'}],series:[{t:tk.hist.map(p=>p[0]),y:tk.hist.map(p=>p[1]),color:'#2563eb'}]});
+}
+let tkRaf=null,tkLast=0;
+$('#flushBtn').onclick=()=>{tk.h=0;tk.t=0;tk.hist=[[0,0]];cancelAnimationFrame(tkRaf);tkLast=performance.now();
+  const loop=now=>{const dt=Math.min(.05,(now-tkLast)/1000)*3;tkLast=now;let open=0;for(let i=0;i<10;i++)open=tankStep(dt/10);tk.t+=dt;tk.hist.push([tk.t,tk.h]);tankDraw(open);if(tk.t<30)tkRaf=requestAnimationFrame(loop)};tkRaf=requestAnimationFrame(loop)};
+
+/* ---------- 6 · correction proportionnelle ---------- */
+let pStop=null;
+function pInfo(){const k=+$('#pK').value,c=+$('#pC').value;$('#pKv').textContent=fr(k);$('#pCv').textContent=c+' °C';$('#calcK').textContent=fr(k);$('#calcC').textContent=c;
+  const rows=[30,40,45,50,54].filter(T=>T<c);
+  $('#calcB').innerHTML=rows.map(T=>{const e=c-T,raw=k*e,u=Math.min(12,raw);return `<tr><td>${T} °C</td><td>${fr(e,0)} °C</td><td>${fr(raw)} V</td><td class="${raw>12?'sat':''}">${fr(u)} V${raw>12?' (saturé)':''}</td></tr>`}).join('')}
+function pRun(){
+  pStop&&pStop();const k=+$('#pK').value,c=+$('#pC').value,fan=$('#pFan').checked;
+  const s=simPlate({mode:'p',Kp:k,Tc:c,dur:600,fanAt:fan?360:null});
+  const iEnd=fan?Math.round(359/DT):s.t.length-1,Tf=s.T[iEnd],tr=tr5(s.t,s.T,iEnd),mx=Math.max(...s.T.slice(0,iEnd+1)),es=c-Tf;
+  ['#pTf','#pEs','#pTr','#pUf'].forEach(id=>$(id).textContent='…');$('#pCdc').innerHTML='';
+  const draw=(n,end)=>{
+    plot($('#pCv1'),{tmax:600,nx:5,tunit:'min',ymin:25,ymax:65,ny:8,ylabel:'°C',bands:[{lo:c-1,hi:c+1,color:'rgba(134,239,172,.35)'}],
+      hlines:[{v:c,color:'#e11d48',label:'consigne '+c+' °C'}].concat(end?[{v:0.95*Tf,color:'#059669',label:'95 % de '+fr(Tf)+' = '+fr(0.95*Tf)+' °C',dash:[3,4]}]:[]),
+      vlines:end?[{v:tr,color:'#059669',label:'tr5% ≈ '+fmtT(tr)}].concat(fan?[{v:360,color:'#64748b',label:'ventilateur',y:44}]:[]):[],
+      series:[{t:s.t,y:s.T,color:'#2563eb',n}]});
+    plot($('#pCv2'),{tmax:600,nx:5,tunit:'min',ymin:0,ymax:13,ny:2,ylabel:'U (V)',hlines:[{v:12,color:'#7c3aed',label:'saturation 12 V',dash:[2,3]}],series:[{t:s.t,y:s.U,color:'#d97706',n,lw:2}]});
+  };
+  pStop=animate(s.t.length,4000,n=>draw(n,false),()=>{draw(s.t.length,true);
+    $('#pTf').textContent=fr(Tf)+' °C';$('#pEs').textContent=fr(es)+' °C';$('#pTr').textContent=fmtT(tr);$('#pUf').textContent=fr(s.U[iEnd])+' V'+(fan?' → '+fr(s.U[s.U.length-1])+' V':'');
+    const crit=[[Math.abs(es)<=1,`Précision : écart statique ${fr(es)} °C ${Math.abs(es)<=1?'≤':'>'} 1 °C`],[tr<=240,`Rapidité : tr5% ≈ ${fmtT(tr)} ${tr<=240?'<':'>'} 4 min`],[mx<=c,mx<=c?'Aucun dépassement de la consigne':`Dépassement : maximum ${fr(mx)} °C`]];
+    $('#pCdc').innerHTML=crit.map(([ok,t])=>`<li class="${ok?'ok':'ko'}">${ok?'✅':'❌'} ${t}</li>`).join('')+`<li class="${crit.every(x=>x[0])?'ok':'ko'}"><b>${crit.every(x=>x[0])?'Cahier des charges validé':'Cahier des charges non validé'}</b></li>`});
+}
+$('#pK').oninput=pInfo;$('#pC').oninput=pInfo;$('#pRun').onclick=pRun;
+$$('[data-k]').forEach(b=>b.onclick=()=>{$('#pK').value=b.dataset.k;pInfo();pRun()});
+$$('[data-c]').forEach(b=>b.onclick=()=>{$('#pC').value=b.dataset.c;pInfo();pRun()});
+
+/* ---------- 7 · robot ---------- */
+let robRaf=null;
+function simRobot(mode){const dt=0.001,res=[];let th=0.5/57.3,w=0,um=0,I=0,fell=null;
+  const Kp=mode==='pid'?15:+mode,Kd=mode==='pid'?0.8:0,Ki=mode==='pid'?5:0;
+  for(let k=0;k<=(mode==='pid'?4000:8000);k++){const e=-th*57.3;I+=e*dt;let u=Kp*e-Kd*w*57.3+Ki*I;u=Math.max(-12,Math.min(12,u));um+=dt*(u-um)/0.05;
+    w+=dt*(60*th+0.3*um);th+=w*dt;if(k%20===0)res.push([k*dt,th*57.3]);if(Math.abs(th*57.3)>40){fell=k*dt;res.push([k*dt,Math.sign(th)*40]);break}}
+  return {res,fell}}
+function robDraw(ang,wheelX,msg){
+  const cv=$('#robCv'),{c,w,h}=setup(cv);c.clearRect(0,0,w,h);const gy=h-30,cx=w/2+wheelX;
+  c.fillStyle='#e2e8f0';c.fillRect(0,gy,w,30);
+  c.save();c.translate(cx,gy-22);c.rotate(ang*Math.PI/180);
+  c.fillStyle='#2563eb';c.fillRect(-18,-150,36,140);c.fillStyle='#1e3a8a';c.fillRect(-14,-150,28,28);
+  c.fillStyle='#fbbf24';c.beginPath();c.arc(0,-136,5,0,7);c.fill();c.restore();
+  c.fillStyle='#16233a';c.beginPath();c.arc(cx,gy-22,22,0,7);c.fill();c.fillStyle='#94a3b8';c.beginPath();c.arc(cx,gy-22,6,0,7);c.fill();
+  c.strokeStyle='#e11d48';c.setLineDash([5,5]);c.beginPath();c.moveTo(cx,gy-40);c.lineTo(cx,gy-190);c.stroke();c.setLineDash([]);
+  c.fillStyle='#16233a';c.font='600 14px Inter,sans-serif';c.fillText('θ = '+fr(ang)+'°',12,22);
+}
+$$('[data-r]').forEach(b=>b.onclick=()=>{cancelAnimationFrame(robRaf);const m=b.dataset.r,{res,fell}=simRobot(m);const t0=performance.now(),slow=3,tEnd=res[res.length-1][0];
+  $('#robMsg').textContent='…';
+  const loop=now=>{const ts=(now-t0)/1000/slow;let i=res.findIndex(p=>p[0]>=ts);if(i<0)i=res.length-1;
+    robDraw(res[i][1],-res[i][1]*1.5);
+    plot($('#robCv2'),{tmax:Math.max(2,Math.ceil(Math.min(8,tEnd))),nx:4,ymin:-40,ymax:40,ny:4,ylabel:'θ (°)',hlines:[{v:0,color:'#e11d48'}],series:[{t:res.map(p=>p[0]),y:res.map(p=>p[1]),color:'#2563eb',n:i+1}]});
+    if(ts<tEnd)robRaf=requestAnimationFrame(loop);
+    else $('#robMsg').innerHTML=fell!==null?(m==='3'?'💥 Kp = 3 : le robot réagit trop mollement, il tombe.':`💥 Kp = ${m} : le robot réagit, mais il <b>oscille de plus en plus</b> et finit par tomber. C'est <b>instable</b>.`):'✅ Avec le correcteur PID (réglé au préalable), le robot tient en équilibre.'};
+  robRaf=requestAnimationFrame(loop)});
+
+/* ---------- init ---------- */
+function initAll(){boInfo();boDraw(0);torDraw(null,0);tankDraw(1);pInfo();
+  plot($('#pCv1'),{tmax:600,nx:5,tunit:'min',ymin:25,ymax:65,ny:8,ylabel:'°C',hlines:[{v:55,color:'#e11d48',label:'consigne 55 °C'}]});
+  plot($('#pCv2'),{tmax:600,nx:5,tunit:'min',ymin:0,ymax:13,ny:2,ylabel:'U (V)',hlines:[{v:12,color:'#7c3aed',label:'saturation 12 V',dash:[2,3]}]});
+  robDraw(0.5,0);plot($('#robCv2'),{tmax:4,nx:4,ymin:-40,ymax:40,ny:4,ylabel:'θ (°)',hlines:[{v:0,color:'#e11d48'}]})}
+initAll();
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(initAll,200)});
+</script>
+</body>
+</html>
