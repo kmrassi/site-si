@@ -119,6 +119,53 @@ ul.ret{padding-left:20px}ul.ret li{margin-bottom:6px}
  <h2>Le système du 2<sup>e</sup> ordre : H0, z et ωn <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=112s">▶ 1:52</a></h2>
  <p class="lead">Le moteur peut être modélisé par une fonction de transfert du 2<sup>e</sup> ordre (la plus grande puissance de p au dénominateur est 2). On envoie un échelon E = 1 et on regarde la sortie s(t) : c'est la <b>réponse indicielle</b>.</p>
  <div class="formula">H(p) = <span class="frac"><span>H<sub>0</sub></span><span>1 + <span style="font-style:italic">2z</span>·p/ω<sub>n</sub> + p²/ω<sub>n</sub>²</span></span></div>
+ <div class="card" style="margin:12px 0">
+  <h3>D'où vient cette fonction de transfert ? <span style="font-weight:500;color:var(--muted);font-size:.9rem">L'exemple du moteur à courant continu</span></h3>
+  <p style="font-size:.93rem;color:var(--muted)">La vidéo dit que la fonction de transfert du moteur « inclut la modélisation électrique et la modélisation mécanique du moteur » <a class="vid" style="margin:0" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=391s">▶ 6:31</a>. Voici comment on l'obtient, étape par étape.</p>
+  <div class="seg" id="orSeg" style="margin:10px 0"><button data-s="0" class="on">1 · Électrique</button><button data-s="1">2 · Mécanique</button><button data-s="2">3 · Laplace</button><button data-s="3">4 · Forme canonique</button></div>
+  <div class="g2">
+   <div>
+    <svg viewBox="0 0 420 200" style="width:100%" id="orSvg">
+     <g fill="none" stroke="#16233a" stroke-width="2">
+      <path d="M30 40H90"/><rect x="90" y="30" width="50" height="20" fill="#fff"/><path d="M140 40H170"/>
+      <path d="M170 40q8-14 16 0q8-14 16 0q8-14 16 0"/><path d="M218 40H260V70"/>
+      <circle cx="260" cy="95" r="25" fill="#fef3c7" stroke="#d97706"/><path d="M260 120V160H30V40"/>
+      <path d="M285 95H360" stroke-width="5" stroke="#64748b"/><circle cx="380" cy="95" r="22" fill="#e2e8f0" stroke="#64748b"/>
+     </g>
+     <text x="115" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">R</text>
+     <text x="194" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">L</text>
+     <text x="260" y="100" text-anchor="middle" font-size="13" font-weight="700">M</text>
+     <text x="12" y="105" font-size="14" font-weight="700" fill="#2563eb">u</text>
+     <text x="232" y="64" font-size="13" fill="#2563eb">i →</text>
+     <text x="296" y="84" font-size="13" fill="#7c3aed" font-weight="700">e = k·ω</text>
+     <text x="380" y="135" text-anchor="middle" font-size="13" fill="#059669" font-weight="700">ω (inertie J)</text>
+     <text x="380" y="153" text-anchor="middle" font-size="12" fill="#059669">frottement f</text>
+    </svg>
+   </div>
+   <div id="orTxt" style="font-size:.95rem"></div>
+  </div>
+ </div>
+ <div class="g3" style="margin-bottom:12px">
+  <div class="card" style="border-top:4px solid #2563eb">
+   <h3>H0 : gain statique</h3>
+   <p style="font-size:.92rem"><b>Ce que c'est :</b> le rapport entre la sortie et l'entrée quand tout est stabilisé : s(∞) = H0 × E.</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Unité :</b> unité de la sortie / unité de l'entrée (ici rad/s par volt).</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Sur la courbe :</b> il fixe la <b>valeur finale</b>. Si H0 = 1, la sortie finale est égale à l'entrée E. Si H0 ≠ 1, elle est différente de E : on parle d'erreur statique (vidéo, 5:22).</p>
+  </div>
+  <div class="card" style="border-top:4px solid #d97706">
+   <h3>z : coefficient d'amortissement</h3>
+   <p style="font-size:.92rem"><b>Ce que c'est :</b> il indique à quel point le système est « freiné ».</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Unité :</b> aucune (sans dimension).</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Sur la courbe :</b> il règle le <b>dépassement</b>. z &lt; 1 : oscillations et dépassement, d'autant plus grands que z est petit. z ≥ 1 : aucun dépassement. Vers z ≈ 0,7, on obtient la réponse la plus rapide.</p>
+  </div>
+  <div class="card" style="border-top:4px solid #059669">
+   <h3>ωn : pulsation propre</h3>
+   <p style="font-size:.92rem"><b>Ce que c'est :</b> la « vitesse naturelle » du système, la pulsation à laquelle il oscillerait s'il n'y avait aucun amortissement.</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Unité :</b> rad/s.</p>
+   <p style="font-size:.92rem;margin-top:6px"><b>Sur la courbe :</b> il règle la <b>rapidité</b>. Plus ωn est grand, plus la réponse est rapide et plus les oscillations sont serrées (pseudo-période Tp plus petite).</p>
+  </div>
+ </div>
+
  <div class="wide">
   <div class="card">
    <div class="ctrl"><label>Gain statique H0 <span id="h0v">1</span></label><input type="range" id="h0" min="0.5" max="1.5" step="0.05" value="1"></div>
@@ -324,6 +371,25 @@ function soDraw(){const H0=+$('#h0').value,z=+$('#zz').value,wn=+$('#wn').value;
 ['#h0','#zz','#wn'].forEach(id=>$(id).oninput=soDraw);
 $('#z12').onclick=()=>{$('#h0').value=1;$('#zz').value=1.2;soDraw()};$('#z03').onclick=()=>{$('#zz').value=0.3;soDraw()};
 
+
+/* ---------- 2 · origine de la fonction de transfert ---------- */
+const OR=[
+ `<p><b>Côté électrique</b> : le moteur est une résistance R, une bobine L et une force électromotrice e (loi des mailles) :</p>
+  <div class="formula" style="font-size:1.05rem">u(t) = R·i(t) + L·<span class="frac"><span>di</span><span>dt</span></span> + e(t)</div>
+  <p>La force électromotrice est proportionnelle à la vitesse : <b>e = k·ω</b>, et le couple moteur au courant : <b>C = k·i</b> (k : constante du moteur).</p>`,
+ `<p><b>Côté mécanique</b> : principe fondamental de la dynamique en rotation, avec l'inertie J et un frottement visqueux f :</p>
+  <div class="formula" style="font-size:1.05rem">J·<span class="frac"><span>dω</span><span>dt</span></span> = k·i(t) − f·ω(t)</div>
+  <p>On a deux équations différentielles du 1<sup>er</sup> ordre <b>couplées</b> : l'une en i, l'autre en ω. Ensemble, elles donnent un système du <b>2<sup>e</sup> ordre</b>.</p>`,
+ `<p><b>Transformée de Laplace</b> (conditions initiales nulles) : dériver revient à <b>multiplier par p</b>.</p>
+  <div class="formula" style="font-size:1rem">U(p) = (R + L·p)·I(p) + k·Ω(p)<br>J·p·Ω(p) = k·I(p) − f·Ω(p)</div>
+  <p>On tire I(p) de la 2<sup>e</sup> équation, on la remplace dans la 1<sup>re</sup>, et on obtient :</p>
+  <div class="formula" style="font-size:1rem">H(p) = <span class="frac"><span>Ω(p)</span><span>U(p)</span></span> = <span class="frac"><span>k</span><span>(R + L·p)(f + J·p) + k²</span></span></div>`,
+ `<p><b>Forme canonique</b> : on divise tout par (R·f + k²) pour avoir un « 1 » au début du dénominateur, puis on identifie :</p>
+  <div class="formula" style="font-size:1rem">H(p) = <span class="frac"><span>H<sub>0</sub></span><span>1 + <i>2z</i>·p/ω<sub>n</sub> + p²/ω<sub>n</sub>²</span></span></div>
+  <ul class="ret" style="font-size:.93rem"><li><b>H0</b> = k / (R·f + k²)</li><li><b>1/ωn²</b> = L·J / (R·f + k²), donc ωn = √((R·f + k²) / (L·J))</li><li><b>2z/ωn</b> = (R·J + L·f) / (R·f + k²)</li></ul>
+  <p style="margin-top:6px">C'est un 2<sup>e</sup> ordre : la plus grande puissance de p au dénominateur est <b>2</b>.</p>`];
+function orShow(i){$$('#orSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));$('#orTxt').innerHTML=OR[i]}
+$$('#orSeg button').forEach(b=>b.onclick=()=>orShow(+b.dataset.s));orShow(0);
 /* ---------- voiture animée ---------- */
 let carRaf=null;
 function carAnim(s,ms){cancelAnimationFrame(carRaf);const cv=$('#carCv'),t0=performance.now();let x=0,last=t0;
