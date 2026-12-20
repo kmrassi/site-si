@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitesse et position d'un moteur – la vidéo en interactif</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fa;--card:#fff;--ink:#16233a;--muted:#5b6b82;--line:#d9e2ef;--blue:#2563eb;--blue2:#e0eaff;--red:#e11d48;--red2:#ffe4ea;--green:#059669;--green2:#dcfce7;--amber:#d97706;--amber2:#fef3c7;--violet:#7c3aed;--violet2:#ede9fe;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--ink);color:#fff}
+.top .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:grid;place-items:center;font-weight:800}
+.top .t{font-weight:800}.top .s{opacity:.65;font-size:.85rem}.top .sp{flex:1}
+.tbtn{background:#22324d;border:1px solid #33476a;color:#fff;border-radius:10px;padding:6px 12px;font-size:.9rem;text-decoration:none}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:16px auto 0;padding:0 20px}
+nav.steps a{font-size:.85rem;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);padding:4px 10px;border-radius:99px}
+nav.steps a:hover{background:var(--blue2)}
+main{max-width:1120px;margin:0 auto;padding:16px 20px 60px}
+section{margin-top:26px;scroll-margin-top:70px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);background:var(--blue2);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+h1{font-size:1.9rem;line-height:1.2;font-weight:800;margin-bottom:6px}
+h2{font-size:1.5rem;line-height:1.2;margin-bottom:6px;font-weight:800}
+h3{font-size:1.05rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:14px;max-width:900px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(22,35,58,.06),0 6px 20px rgba(22,35,58,.06);border:1px solid var(--line)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wide{display:grid;grid-template-columns:320px 1fr;gap:16px}
+@media(max-width:860px){.g2,.wide,.g3{grid-template-columns:1fr}}
+.vid{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;background:var(--red2);color:var(--red);padding:3px 10px;border-radius:99px;text-decoration:none;margin-left:6px;vertical-align:middle}
+.ctrl{margin-bottom:12px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.ctrl label span{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:4px 10px;font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:.92rem;margin:6px 0}
+canvas.cv{width:100%;height:280px;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+canvas.cv.sm{height:150px;margin-top:8px}
+.pill{display:inline-block;background:var(--blue2);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:.88rem;margin:2px 4px 2px 0;font-variant-numeric:tabular-nums}
+.meas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:600px){.meas{grid-template-columns:repeat(2,1fr)}}
+.m{background:#f6f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.m .k{font-size:.78rem;color:var(--muted)}.m .v{font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cdc{list-style:none;margin-top:10px}
+.cdc li{padding:6px 10px;border-radius:10px;margin-bottom:6px;background:#f6f9fd;border:1px solid var(--line);font-size:.93rem}
+.cdc li.ok{background:var(--green2);border-color:#a7e3c5}.cdc li.ko{background:var(--red2);border-color:#f7b6c5}
+.note{background:var(--amber2);border:1px solid #f3d38a;border-radius:12px;padding:10px 12px;font-size:.93rem;margin-top:10px}
+.info{background:var(--blue2);border:1px solid #bcd0fb;border-radius:12px;padding:10px 12px;font-size:.93rem;margin-top:10px}
+.hidden{display:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+table.calc{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px;font-variant-numeric:tabular-nums}
+table.calc th,table.calc td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+table.calc th{background:#f6f9fd;font-weight:600}
+td.sat{color:var(--red);font-weight:700}
+ul.ret{padding-left:20px}ul.ret li{margin-bottom:6px}
+.big{font-size:1.05rem}
+</style>
+<style>
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:1.25rem;text-align:center;padding:10px;background:#f6f9fd;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}
+.frac>span:first-child{border-bottom:1.5px solid var(--ink);padding:0 6px}
+.seg{display:inline-flex;background:#eef3fa;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="logo">▶</div>
+ <div><div class="t">La vidéo 2 en interactif</div><div class="s">Terminale SI · Vitesse et position d'un moteur</div></div>
+ <div class="sp"></div>
+ <a class="tbtn" href="00_Cours_Systemes_asservis.html">← Retour au cours</a>
+</div>
+
+<nav class="steps">
+ <a href="#q1">1 · Les 3 performances</a><a href="#q2">2 · Le 2e ordre</a><a href="#q3">3 · Vitesse en BO</a><a href="#q4">4 · Le comparateur</a><a href="#q5">5 · Correcteur P</a><a href="#q6">6 · Correcteur PI</a><a href="#q7">7 · La position</a><a href="#q8">8 · À retenir</a>
+</nav>
+
+<main>
+<div class="card">
+ <div class="kicker">Vidéo 2</div>
+ <h1>Vitesse et position d'un moteur, en boucle ouverte et fermée</h1>
+ <p class="lead" style="margin-bottom:0">Cette page reprend la vidéo dans l'ordre. À chaque étape, c'est <b>toi</b> qui règles les paramètres. Les boutons <span class="vid" style="margin:0">▶ 1:52</span> ouvrent la vidéo au bon moment. Les courbes viennent d'un modèle simplifié : elles ont la même allure que dans la vidéo, mais les valeurs ne sont pas exactement les mêmes.</p>
+</div>
+
+<!-- 1 -->
+<section id="q1">
+ <div class="kicker">Étape 1</div>
+ <h2>Une voiture qui doit rouler à 50 km/h <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=0s">▶ 0:00</a></h2>
+ <p class="lead">Au feu vert, le conducteur demande 50 km/h d'un coup : c'est un <b>échelon</b>. La voiture ne peut pas passer de 0 à 50 km/h instantanément : sa vitesse monte petit à petit. Clique sur chaque cas pour voir les trois performances qu'on regarde sur une courbe.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="seg" id="perfSeg" style="display:flex;flex-direction:column;align-items:stretch">
+    <button data-p="ok" class="on">✅ Réponse correcte</button>
+    <button data-p="prec">🎯 Imprécise</button>
+    <button data-p="rap">🐢 Trop lente</button>
+    <button data-p="dep">📈 Avec dépassement</button>
+   </div>
+   <div class="info" id="perfTxt" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="perfCv"></canvas>
+   <div class="legend"><span><i style="background:#e11d48"></i>Consigne 50 km/h</span><span><i style="background:#2563eb"></i>Vitesse de la voiture</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section id="q2">
+ <div class="kicker">Étape 2</div>
+ <h2>Le système du 2<sup>e</sup> ordre : H0, z et ωn <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=112s">▶ 1:52</a></h2>
+ <p class="lead">Le moteur peut être modélisé par une fonction de transfert du 2<sup>e</sup> ordre (la plus grande puissance de p au dénominateur est 2). On envoie un échelon E = 1 et on regarde la sortie s(t) : c'est la <b>réponse indicielle</b>.</p>
+ <div class="formula">H(p) = <span class="frac"><span>H<sub>0</sub></span><span>1 + <span style="font-style:italic">2z</span>·p/ω<sub>n</sub> + p²/ω<sub>n</sub>²</span></span></div>
+ <div class="wide">
+  <div class="card">
+   <div class="ctrl"><label>Gain statique H0 <span id="h0v">1</span></label><input type="range" id="h0" min="0.5" max="1.5" step="0.05" value="1"></div>
+   <div class="ctrl"><label>Coefficient d'amortissement z <span id="zv">0,3</span></label><input type="range" id="zz" min="0.1" max="2" step="0.05" value="0.3"></div>
+   <div class="ctrl"><label>Pulsation propre ωn <span id="wnv">150 rad/s</span></label><input type="range" id="wn" min="50" max="300" step="5" value="150"></div>
+   <div class="row"><button class="btn ghost small" id="z12">Exemple de la vidéo : H0 = 1, z = 1,2</button><button class="btn ghost small" id="z03">Revenir à z = 0,3</button></div>
+   <div class="note" style="margin-top:10px">👉 <b>z</b> agit sur le <b>dépassement</b>, <b>ωn</b> sur la <b>rapidité</b> (pseudo-période), <b>H0</b> sur la <b>valeur finale</b>.</div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="soCv"></canvas>
+   <div class="legend"><span><i style="background:#e11d48"></i>Échelon E = 1</span><span><i style="background:#2563eb"></i>Sortie s(t)</span><span><i style="background:#86efac;height:8px"></i>Tunnel ± 5 % de s(∞)</span></div>
+   <div class="meas"><div class="m"><div class="k">Valeur finale s(∞)</div><div class="v" id="soF">–</div></div><div class="m"><div class="k">1er dépassement</div><div class="v" id="soD">–</div></div><div class="m"><div class="k">Temps de réponse à 5 %</div><div class="v" id="soT">–</div></div><div class="m"><div class="k">Pseudo-période Tp</div><div class="v" id="soP">–</div></div></div>
+  </div>
+ </div>
+ <div class="info" style="margin-top:12px">Le <b>tr5%</b> est le temps au bout duquel la sortie reste <b>définitivement</b> entre 95 % et 105 % de <b>sa propre valeur finale</b> s(∞), et pas de la consigne : un système imprécis n'atteint jamais la consigne. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=238s">▶ 3:58</a></div>
+</section>
+
+<!-- 3 -->
+<section id="q3">
+ <div class="kicker">Étape 3</div>
+ <h2>La vitesse en boucle ouverte <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=369s">▶ 6:09</a></h2>
+ <p class="lead">On envoie directement au moteur la tension qui correspond à 50 km/h. Il n'y a <b>ni retour ni comparaison</b> : c'est la boucle ouverte.</p>
+ <div class="g2">
+  <div class="card">
+   <svg viewBox="0 0 560 120" style="width:100%">
+    <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16233a"/></marker></defs>
+    <g stroke="#16233a" stroke-width="2.2" fill="none" marker-end="url(#m3)"><path d="M20 60H200"/><path d="M360 60H540"/></g>
+    <rect x="200" y="30" width="160" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="280" y="58" text-anchor="middle" font-size="15" font-weight="700">Moteur</text><text x="280" y="77" text-anchor="middle" font-size="12" fill="#b45309">2e ordre</text>
+    <text x="24" y="48" font-size="13" fill="#5b6b82">tension U(p)</text><text x="366" y="48" font-size="13" fill="#5b6b82">vitesse Ω(p)</text>
+   </svg>
+   <div class="row" style="margin-top:6px"><button class="btn" id="boRun">▶ Appuyer sur l'accélérateur</button></div>
+   <canvas class="cv sm" id="carCv" style="height:120px"></canvas>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="boCv"></canvas>
+   <div class="note hidden" id="boTxt">La vitesse n'atteint que <b>18 km/h</b> au lieu de 50 km/h : le système est beaucoup trop <b>imprécis</b>. Il faut modifier le schéma-bloc. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=420s">▶ 7:00</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section id="q4">
+ <div class="kicker">Étape 4</div>
+ <h2>Boucler le système : le comparateur <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=437s">▶ 7:17</a></h2>
+ <p class="lead">On mesure la vitesse et on la compare à la consigne. La vitesse est en rad/s et la consigne en volts : un <b>capteur</b> convertit la vitesse en tension M(p). Le <b>comparateur</b> calcule l'écart ε(p) = U(p) − M(p). Clique sur les blocs pour en savoir plus.</p>
+ <div class="card">
+  <svg viewBox="0 0 900 220" style="width:100%" id="bfSvg">
+   <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16233a"/></marker></defs>
+   <g stroke="#16233a" stroke-width="2.2" fill="none" marker-end="url(#m4)"><path d="M10 80H122"/><path d="M178 80H260"/><path d="M420 80H510"/><path d="M670 80H890"/><path d="M780 80V175H670"/><path d="M510 175H150V110"/></g>
+   <g class="blk" data-b="comp" style="cursor:pointer"><circle cx="150" cy="80" r="27" fill="#fff" stroke="#16233a" stroke-width="2.5"/><path d="M131 61L169 99M169 61L131 99" stroke="#16233a" stroke-width="2"/><text x="124" y="62" font-size="16" font-weight="700">+</text><text x="160" y="122" font-size="18" font-weight="700">−</text></g>
+   <g class="blk" data-b="corr" style="cursor:pointer"><rect x="260" y="50" width="160" height="60" rx="12" fill="#e0eaff" stroke="#2563eb" stroke-width="2"/><text x="340" y="78" text-anchor="middle" font-size="15" font-weight="700">Correcteur</text><text x="340" y="98" text-anchor="middle" font-size="13" fill="#2563eb" id="corrTxt">P : gain K</text></g>
+   <g class="blk" data-b="mot" style="cursor:pointer"><rect x="510" y="50" width="160" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="590" y="85" text-anchor="middle" font-size="15" font-weight="700">Moteur</text></g>
+   <g class="blk" data-b="capt" style="cursor:pointer"><rect x="510" y="148" width="160" height="56" rx="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="590" y="172" text-anchor="middle" font-size="15" font-weight="700">Capteur</text><text x="590" y="192" text-anchor="middle" font-size="12" fill="#059669">vitesse → tension</text></g>
+   <text x="14" y="68" font-size="13" fill="#5b6b82">consigne U(p)</text><text x="186" y="68" font-size="13" fill="#5b6b82">écart ε(p)</text><text x="700" y="68" font-size="13" fill="#5b6b82">vitesse Ω(p)</text><text x="230" y="196" font-size="13" fill="#5b6b82">mesure M(p)</text>
+  </svg>
+  <div class="info" id="blkTxt">👆 Clique sur un bloc.</div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section id="q5">
+ <div class="kicker">Étape 5</div>
+ <h2>Boucle fermée avec un correcteur proportionnel <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=515s">▶ 8:35</a></h2>
+ <p class="lead">Le correcteur P amplifie l'écart d'un gain K. Augmente K et observe l'erreur statique et le dépassement.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="ctrl"><label>Gain K <span id="kPv">3</span></label><input type="range" id="kP" min="1" max="12" step="0.5" value="3"></div>
+   <div class="row"><button class="btn" id="pRun">▶ Lancer</button><button class="btn ghost small" data-kp="3">K = 3</button><button class="btn ghost small" data-kp="10">K = 10</button></div>
+   <label class="chk"><input type="checkbox" id="pShowBO" checked> Afficher aussi la boucle ouverte</label>
+   <div class="note hidden" id="pTxt" style="margin-top:10px">L'erreur diminue quand K augmente, mais elle ne s'annule <b>jamais</b>, et un <b>dépassement</b> apparaît. Ce système est de <b>classe 0</b> (pas d'intégrateur) : un correcteur P ne suffit pas à annuler l'erreur statique. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=554s">▶ 9:14</a></div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="pCv"></canvas>
+   <div class="legend"><span><i style="background:#e11d48"></i>Consigne</span><span><i style="background:#cbd5e1"></i>Boucle ouverte</span><span><i style="background:#2563eb"></i>Boucle fermée, correcteur P</span></div>
+   <div class="meas"><div class="m"><div class="k">Vitesse finale</div><div class="v" id="pF">–</div></div><div class="m"><div class="k">Erreur statique</div><div class="v" id="pE">–</div></div><div class="m"><div class="k">Dépassement</div><div class="v" id="pD">–</div></div><div class="m"><div class="k">tr5%</div><div class="v" id="pT">–</div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section id="q6">
+ <div class="kicker">Étape 6</div>
+ <h2>Correcteur proportionnel intégral (PI) <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=582s">▶ 9:42</a></h2>
+ <p class="lead">On ajoute une action <b>intégrale</b> : tant qu'il reste un écart, le correcteur augmente la commande. L'erreur statique disparaît. Essaie ensuite d'augmenter Kp pour aller plus vite.</p>
+ <div class="wide">
+  <div class="card">
+   <div class="ctrl"><label>Gain proportionnel Kp <span id="kpiV">2</span></label><input type="range" id="kpi" min="0.5" max="8" step="0.5" value="2"></div>
+   <div class="ctrl"><label>Constante d'intégration Ti <span id="tiV">1,5 s</span></label><input type="range" id="ti" min="0.5" max="4" step="0.1" value="1.5"></div>
+   <div class="row"><button class="btn" id="piRun">▶ Lancer</button><button class="btn ghost small" data-pi="2,1.5">Réglage doux</button><button class="btn ghost small" data-pi="5,1">Kp plus grand</button></div>
+   <div class="note hidden" id="piTxt" style="margin-top:10px">L'erreur statique est <b>nulle</b> : on demande 50 km/h, on obtient 50 km/h. Mais si on augmente Kp, le système est plus rapide et le <b>dépassement</b> augmente. Il faudrait une action <b>dérivée</b> en plus : c'est le correcteur <b>PID</b>. <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=631s">▶ 10:31</a></div>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="piCv"></canvas>
+   <div class="legend"><span><i style="background:#e11d48"></i>Consigne</span><span><i style="background:#cbd5e1"></i>Correcteur P (K = 3)</span><span><i style="background:#059669"></i>Correcteur PI</span></div>
+   <div class="meas"><div class="m"><div class="k">Vitesse finale</div><div class="v" id="piF">–</div></div><div class="m"><div class="k">Erreur statique</div><div class="v" id="piE">–</div></div><div class="m"><div class="k">Dépassement</div><div class="v" id="piD">–</div></div><div class="m"><div class="k">tr5%</div><div class="v" id="piT">–</div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section id="q7">
+ <div class="kicker">Étape 7</div>
+ <h2>Et la position ? <a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=48-WX0-cc5g&t=653s">▶ 10:53</a></h2>
+ <p class="lead">Pour orienter une antenne satellite, on ne veut pas une vitesse mais une <b>position</b> : la roue doit s'arrêter sur un angle précis. La position est l'<b>intégrale</b> de la vitesse : on ajoute un bloc <b>1/p</b> après le moteur.</p>
+ <div class="g2">
+  <div class="card">
+   <div class="seg" id="posSeg"><button data-m="bo" class="on">Boucle ouverte</button><button data-m="bf">Boucle fermée, correcteur P</button></div>
+   <div class="row" style="margin-top:10px" id="posCtl">
+    <div class="ctrl" style="flex:1;min-width:180px;margin:0"><label>Consigne θc <span id="thcV">90°</span></label><input type="range" id="thc" min="30" max="300" step="10" value="90"></div>
+    <div class="ctrl" style="flex:1;min-width:180px;margin:0"><label>Gain K <span id="kposV">0,02</span></label><input type="range" id="kpos" min="0.005" max="0.08" step="0.005" value="0.02"></div>
+   </div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="posRun">▶ Lancer</button></div>
+   <canvas class="cv" id="wheelCv" style="height:230px;margin-top:10px"></canvas>
+  </div>
+  <div class="card">
+   <canvas class="cv" id="posCv"></canvas>
+   <div class="legend"><span><i style="background:#2563eb"></i>Position θ(t) du repère (°)</span><span><i style="background:#e11d48"></i>Consigne θc</span></div>
+   <div class="info" id="posTxt" style="margin-top:10px"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section id="q8">
+ <div class="kicker">Étape 8</div>
+ <h2>À retenir</h2>
+ <div class="card">
+  <ul class="ret big">
+   <li>On juge une réponse sur trois performances : <b>précision</b> (erreur statique), <b>rapidité</b> (tr5%) et <b>dépassement</b>.</li>
+   <li>Pour un 2<sup>e</sup> ordre : <b>H0</b> fixe la valeur finale, <b>z</b> le dépassement (z ≥ 1 : pas de dépassement), <b>ωn</b> la rapidité.</li>
+   <li>En <b>boucle ouverte</b>, rien ne corrige l'écart : la voiture n'atteint pas 50 km/h.</li>
+   <li>En <b>boucle fermée</b>, un capteur mesure la sortie et un <b>comparateur</b> calcule l'écart ε = consigne − mesure.</li>
+   <li>Système de <b>classe 0</b> (sans intégrateur) : un correcteur <b>P</b> réduit l'erreur mais ne l'annule pas. Un <b>PI</b> l'annule.</li>
+   <li>En <b>position</b>, la boucle contient déjà un intégrateur (1/p) : le système est de <b>classe 1</b>, et un simple <b>P</b> suffit pour annuler l'erreur statique.</li>
+   <li>Pour réduire le dépassement, on ajoute une action <b>dérivée</b> : correcteur <b>PID</b>.</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',');
+const fmtT=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`};
+
+/* ---------- tracé ---------- */
+function setup(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w:r.width,h:r.height}}
+function plot(cv,o){
+  const {c,w,h}=setup(cv),L=46,Rm=28,Tp=12,B=30,W=w-L-Rm,H=h-Tp-B;
+  const X=v=>L+v/o.tmax*W,Y=v=>Tp+H-(v-o.ymin)/(o.ymax-o.ymin)*H;
+  c.clearRect(0,0,w,h);c.font='11px Inter,sans-serif';c.fillStyle='#5b6b82';c.strokeStyle='#e6edf6';c.lineWidth=1;
+  for(let i=0;i<=o.ny;i++){const v=o.ymin+i*(o.ymax-o.ymin)/o.ny;c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+W,Y(v));c.stroke();c.textAlign='right';c.fillText(fr(v,o.yd||0),L-6,Y(v)+4)}
+  for(let i=0;i<=o.nx;i++){const v=i*o.tmax/o.nx;c.beginPath();c.moveTo(X(v),Tp);c.lineTo(X(v),Tp+H);c.stroke();c.textAlign='center';c.fillText(o.tunit==='min'?(v/60)+' min':String(+v.toFixed(3)).replace('.',',')+' s',X(v),h-10)}
+  c.textAlign='left';c.fillText(o.ylabel||'',L+4,Tp+12);
+  (o.bands||[]).forEach(b=>{c.fillStyle=b.color;c.fillRect(L,Y(b.hi),W,Y(b.lo)-Y(b.hi))});
+  (o.hlines||[]).forEach(l=>{c.strokeStyle=l.color;c.lineWidth=1.6;c.setLineDash(l.dash||[6,5]);c.beginPath();c.moveTo(L,Y(l.v));c.lineTo(L+W,Y(l.v));c.stroke();c.setLineDash([]);if(l.label){c.fillStyle=l.color;c.textAlign='left';c.fillText(l.label,L+W*0.42,Y(l.v)-5)}});
+  (o.vlines||[]).forEach(l=>{c.strokeStyle=l.color;c.lineWidth=1.4;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(l.v),Tp);c.lineTo(X(l.v),Tp+H);c.stroke();c.setLineDash([]);if(l.label){c.fillStyle=l.color;c.textAlign='left';c.fillText(l.label,X(l.v)+4,Tp+(l.y||28))}});
+  (o.series||[]).forEach(s=>{const n=s.n??s.t.length;c.strokeStyle=s.color;c.lineWidth=s.lw||2.4;c.beginPath();for(let i=0;i<n;i++){const x=X(s.t[i]),y=Y(Math.max(o.ymin,Math.min(o.ymax,s.y[i])));i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+    if(s.label&&n){c.fillStyle=s.color;c.textAlign='left';c.fillText(s.label,X(s.t[n-1])+4>L+W-40?L+W-40:X(s.t[n-1])+4,Y(s.y[n-1])-6)}});
+  (o.texts||[]).forEach(s=>{c.fillStyle=s.color||'#16233a';c.font='600 12px Inter,sans-serif';c.textAlign=s.align||'center';c.fillText(s.txt,X(s.t),Y(s.v))});
+}
+function animate(total,ms,step,done){const t0=performance.now();let raf;function f(now){const k=Math.min(1,(now-t0)/ms);step(Math.max(1,Math.round(k*total)));if(k<1)raf=requestAnimationFrame(f);else done&&done()}raf=requestAnimationFrame(f);return ()=>cancelAnimationFrame(raf)}
+
+
+/* ---------- simulation générique d'un 2e ordre (moteur) ----------
+   y'' = ωn²(H0·u − y) − 2zωn·y'  ;  θ' = y  (position)  */
+function sim2({H0,z,wn,T,n=3000,ctrl,c=1,integ=false}){
+  const dt=T/n;let y=0,yd=0,I=0,th=0;const t=[],Y=[];
+  for(let k=0;k<=n;k++){const meas=integ?th:y,e=c-meas;let u;
+    if(ctrl.type==='step')u=ctrl.u;else if(ctrl.type==='p')u=ctrl.K*e;else{I+=e*dt;u=ctrl.K*(e+I/ctrl.Ti)}
+    t.push(k*dt);Y.push(integ?th:y);
+    const sub=4,h=dt/sub;for(let j=0;j<sub;j++){const ydd=wn*wn*(H0*u-y)-2*z*wn*yd;yd+=ydd*h;y+=yd*h;th+=y*h}}
+  return {t,Y};
+}
+function perf(t,Y){const f=Y[Y.length-1],mx=Math.max(...Y);let tr=0;for(let i=Y.length-1;i>=0;i--){if(Math.abs(Y[i]-f)>0.05*Math.abs(f)){tr=t[Math.min(i+1,t.length-1)];break}}
+  return {f,D:f?Math.max(0,(mx-f)/Math.abs(f)*100):0,tr}}
+const CAR={H0:0.36,z:1.3,wn:1.2}; /* voiture : en boucle ouverte, 50 demandé → 18 km/h */
+
+/* ---------- 1 · performances ---------- */
+const PERF={ok:{H0:1,z:0.9,wn:1.6,txt:"La vitesse monte puis se stabilise à <b>50 km/h</b> assez vite, sans dépasser. C'est ce qu'on veut."},
+ prec:{H0:0.8,z:0.9,wn:1.6,txt:"<b>Précision</b> : en régime permanent, la vitesse se stabilise à 40 km/h et non à 50 km/h. Le système est <b>imprécis</b>."},
+ rap:{H0:1,z:1.5,wn:0.35,txt:"<b>Rapidité</b> : la voiture finit par atteindre 50 km/h, mais beaucoup trop lentement."},
+ dep:{H0:1,z:0.3,wn:1.6,txt:"<b>Dépassement</b> : la vitesse dépasse 50 km/h avant de revenir. Ici, le conducteur roulerait un moment trop vite."}};
+let perfStop=null;
+function perfShow(k){$$('#perfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));$('#perfTxt').innerHTML=PERF[k].txt;
+  const p=PERF[k],s=sim2({...p,T:14,ctrl:{type:'step',u:50}});perfStop&&perfStop();
+  perfStop=animate(s.t.length,1800,n=>plot($('#perfCv'),{tmax:14,nx:7,ymin:0,ymax:75,ny:5,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}],series:[{t:s.t,y:s.Y,color:'#2563eb',n}]}))}
+$$('#perfSeg button').forEach(b=>b.onclick=()=>perfShow(b.dataset.p));
+
+/* ---------- 2 · 2e ordre ---------- */
+function soDraw(){const H0=+$('#h0').value,z=+$('#zz').value,wn=+$('#wn').value;
+  $('#h0v').textContent=fr(H0,2);$('#zv').textContent=fr(z,2);$('#wnv').textContent=wn+' rad/s';
+  const s=sim2({H0,z,wn,T:0.5,n:5000,ctrl:{type:'step',u:1}}),p=perf(s.t,s.Y);
+  const peaks=[];for(let i=1;i<s.Y.length-1;i++)if(s.Y[i]>s.Y[i-1]&&s.Y[i]>=s.Y[i+1]&&s.Y[i]>p.f*1.001)peaks.push(s.t[i]);
+  const Tp=z<1?2*Math.PI/(wn*Math.sqrt(1-z*z)):null;
+  plot($('#soCv'),{tmax:0.3,nx:6,ymin:0,ymax:2.4,ny:6,yd:1,ylabel:'s(t)',bands:[{lo:0.95*p.f,hi:1.05*p.f,color:'rgba(134,239,172,.35)'}],
+    hlines:[{v:1,color:'#e11d48',label:'E = 1'}],vlines:p.tr<=0.3?[{v:p.tr,color:'#059669',label:'tr5%'}]:[],
+    series:[{t:s.t,y:s.Y,color:'#2563eb'}]});
+  $('#soF').textContent=fr(p.f,2);$('#soD').textContent=p.D>0.5?fr(p.D,0)+' %':'aucun';
+  $('#soT').textContent=p.tr>0.3?'> 0,3 s':fr(p.tr*1000,0)+' ms';$('#soP').textContent=Tp&&p.D>0.5?fr(Tp*1000,0)+' ms':'–';
+}
+['#h0','#zz','#wn'].forEach(id=>$(id).oninput=soDraw);
+$('#z12').onclick=()=>{$('#h0').value=1;$('#zz').value=1.2;soDraw()};$('#z03').onclick=()=>{$('#zz').value=0.3;soDraw()};
+
+/* ---------- voiture animée ---------- */
+let carRaf=null;
+function carAnim(s,ms){cancelAnimationFrame(carRaf);const cv=$('#carCv'),t0=performance.now();let x=0,last=t0;
+  const loop=now=>{const k=Math.min(1,(now-t0)/ms),i=Math.round(k*(s.t.length-1)),v=s.Y[i];x+=v*(now-last)/1000*4;last=now;
+    const {c,w,h}=setup(cv);c.clearRect(0,0,w,h);c.fillStyle='#e2e8f0';c.fillRect(0,h-24,w,24);
+    c.strokeStyle='#fff';c.lineWidth=3;c.setLineDash([24,18]);c.lineDashOffset=x;c.beginPath();c.moveTo(0,h-12);c.lineTo(w,h-12);c.stroke();c.setLineDash([]);
+    const cx=w/2-50,cy=h-30;c.fillStyle='#2563eb';c.beginPath();c.roundRect(cx,cy-30,100,26,8);c.fill();c.beginPath();c.roundRect(cx+20,cy-48,56,22,8);c.fill();
+    c.fillStyle='#bfdbfe';c.fillRect(cx+26,cy-44,20,14);c.fillRect(cx+50,cy-44,20,14);
+    [cx+22,cx+78].forEach(wx=>{c.fillStyle='#16233a';c.beginPath();c.arc(wx,cy-4,11,0,7);c.fill();c.strokeStyle='#94a3b8';c.lineWidth=2;c.beginPath();const a=x/11;c.moveTo(wx+Math.cos(a)*8,cy-4+Math.sin(a)*8);c.lineTo(wx-Math.cos(a)*8,cy-4-Math.sin(a)*8);c.stroke()});
+    c.fillStyle='#16233a';c.font='700 15px Inter,sans-serif';c.textAlign='left';c.fillText('🚗 '+fr(v,0)+' km/h',12,22);c.font='12px Inter,sans-serif';c.fillStyle='#5b6b82';c.fillText('demandé : 50 km/h',12,40);
+    if(k<1)carRaf=requestAnimationFrame(loop)};carRaf=requestAnimationFrame(loop)}
+
+/* ---------- 3 · boucle ouverte ---------- */
+const BO=sim2({...CAR,T:14,ctrl:{type:'step',u:50}});
+let boStop=null;
+$('#boRun').onclick=()=>{boStop&&boStop();carAnim(BO,4000);boStop=animate(BO.t.length,4000,n=>plot($('#boCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}],series:[{t:BO.t,y:BO.Y,color:'#2563eb',n}]}),()=>$('#boTxt').classList.remove('hidden'))};
+
+/* ---------- 4 · comparateur ---------- */
+const BLK={comp:"<b>Comparateur</b> : il calcule ε(p) = U(p) − M(p) d'après les signes + et − du cercle. Si ε = 0, la mesure est égale à la consigne : c'est ce qu'on veut. Il peut être réalisé par un montage <b>soustracteur</b> à amplificateur opérationnel.",
+ corr:"<b>Correcteur</b> : il transforme l'écart en commande pour le moteur. Le plus simple est le correcteur <b>proportionnel</b> P : il multiplie l'écart par un gain K (montage amplificateur non inverseur à AOP).",
+ mot:"<b>Moteur</b> : actionneur électromécanique. Il reçoit une tension et fournit une vitesse de rotation. Son modèle est un 2<sup>e</sup> ordre.",
+ capt:"<b>Capteur</b> : il mesure la vitesse (en rad/s) et la convertit en tension M(p), pour pouvoir la comparer à la consigne, elle aussi en volts."};
+$$('.blk').forEach(g=>g.onclick=()=>$('#blkTxt').innerHTML=BLK[g.dataset.b]);
+
+/* ---------- 5 · correcteur P ---------- */
+let pStop=null;
+function pRun(){const K=+$('#kP').value;$('#kPv').textContent=fr(K,1);
+  const s=sim2({...CAR,T:14,ctrl:{type:'p',K},c:50}),p=perf(s.t,s.Y);pStop&&pStop();
+  ['#pF','#pE','#pD','#pT'].forEach(id=>$(id).textContent='…');
+  pStop=animate(s.t.length,3000,n=>plot($('#pCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}],
+    series:($('#pShowBO').checked?[{t:BO.t,y:BO.Y,color:'#cbd5e1',label:'BO'}]:[]).concat([{t:s.t,y:s.Y,color:'#2563eb',n,label:'K = '+fr(K,1)}])}),()=>{
+    $('#pF').textContent=fr(p.f,1)+' km/h';$('#pE').textContent=fr(50-p.f,1)+' km/h';$('#pD').textContent=p.D>0.5?fr(p.D,0)+' %':'aucun';$('#pT').textContent=fr(p.tr,1)+' s';$('#pTxt').classList.remove('hidden')})}
+$('#kP').oninput=()=>$('#kPv').textContent=fr(+$('#kP').value,1);$('#pRun').onclick=pRun;
+$$('[data-kp]').forEach(b=>b.onclick=()=>{$('#kP').value=b.dataset.kp;pRun()});
+
+/* ---------- 6 · correcteur PI ---------- */
+const P3=sim2({...CAR,T:14,ctrl:{type:'p',K:3},c:50});
+let piStop=null;
+function piRun(){const K=+$('#kpi').value,Ti=+$('#ti').value;$('#kpiV').textContent=fr(K,1);$('#tiV').textContent=fr(Ti,1)+' s';
+  const s=sim2({...CAR,T:14,ctrl:{type:'pi',K,Ti},c:50}),p=perf(s.t,s.Y);piStop&&piStop();
+  ['#piF','#piE','#piD','#piT'].forEach(id=>$(id).textContent='…');
+  piStop=animate(s.t.length,3000,n=>plot($('#piCv'),{tmax:14,nx:7,ymin:0,ymax:70,ny:7,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}],
+    series:[{t:P3.t,y:P3.Y,color:'#cbd5e1',label:'P'},{t:s.t,y:s.Y,color:'#059669',n,label:'PI'}]}),()=>{
+    $('#piF').textContent=fr(p.f,1)+' km/h';$('#piE').textContent=fr(Math.abs(50-p.f)<0.05?0:50-p.f,1)+' km/h';$('#piD').textContent=p.D>0.5?fr(p.D,0)+' %':'aucun';$('#piT').textContent=fr(p.tr,1)+' s';$('#piTxt').classList.remove('hidden')})}
+$('#kpi').oninput=$('#ti').oninput=()=>{$('#kpiV').textContent=fr(+$('#kpi').value,1);$('#tiV').textContent=fr(+$('#ti').value,1)+' s'};
+$('#piRun').onclick=piRun;$$('[data-pi]').forEach(b=>b.onclick=()=>{const [k,t]=b.dataset.pi.split(',');$('#kpi').value=k;$('#ti').value=t;piRun()});
+
+/* ---------- 7 · position ---------- */
+const MOT={H0:100,z:1.3,wn:8}; /* moteur : 100 °/s par volt */
+let posMode='bo',posRaf=null;
+function wheel(th,thc){const cv=$('#wheelCv'),{c,w,h}=setup(cv);c.clearRect(0,0,w,h);const cx=w/2,cy=h/2+5,R=Math.min(w,h)/2-24;
+  c.fillStyle='#16233a';c.beginPath();c.arc(cx,cy,R,0,7);c.fill();c.fillStyle='#475569';c.beginPath();c.arc(cx,cy,R-12,0,7);c.fill();
+  c.strokeStyle='#94a3b8';c.lineWidth=3;for(let i=0;i<6;i++){const a=(th+i*60)*Math.PI/180;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(-a+Math.PI/2)*(R-14),cy-Math.sin(-a+Math.PI/2)*(R-14));c.stroke()}
+  c.fillStyle='#cbd5e1';c.beginPath();c.arc(cx,cy,9,0,7);c.fill();
+  if(thc!=null){const a=thc*Math.PI/180;c.strokeStyle='#e11d48';c.setLineDash([5,4]);c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.sin(a)*(R+16),cy-Math.cos(a)*(R+16));c.stroke();c.setLineDash([])}
+  const a=th*Math.PI/180;c.fillStyle='#fbbf24';c.beginPath();c.arc(cx+Math.sin(a)*(R-6),cy-Math.cos(a)*(R-6),9,0,7);c.fill();
+  c.fillStyle='#16233a';c.font='600 13px Inter,sans-serif';c.textAlign='left';c.fillText('θ = '+fr(((th%360)+360)%360,0)+'°',10,20);if(thc!=null){c.fillStyle='#e11d48';c.fillText('consigne '+thc+'°',10,38)}}
+function posRun(){cancelAnimationFrame(posRaf);const thc=+$('#thc').value,K=+$('#kpos').value;
+  let s,label;
+  if(posMode==='bo'){s=sim2({...MOT,T:8,n:4000,ctrl:{type:'step',u:1}});s.Y=s.Y.map(()=>0);let th=0;const r=sim2({...MOT,T:8,n:4000,ctrl:{type:'step',u:1}});
+    /* position = intégrale de la vitesse */ for(let i=1;i<r.t.length;i++){th+=r.Y[i]*(r.t[i]-r.t[i-1]);s.Y[i]=th}}
+  else s=sim2({...MOT,T:4,n:4000,ctrl:{type:'p',K},c:thc,integ:true});
+  const disp=posMode==='bo'?s.Y.map(v=>v%360):s.Y,tmax=s.t[s.t.length-1],t0=performance.now(),ms=posMode==='bo'?6000:4000;
+  const loop=now=>{const k=Math.min(1,(now-t0)/ms),i=Math.round(k*(s.t.length-1));wheel(s.Y[i],posMode==='bf'?thc:null);
+    plot($('#posCv'),{tmax,nx:4,ymin:0,ymax:posMode==='bo'?360:Math.max(360,thc*1.5),ny:4,ylabel:'θ (°)',hlines:posMode==='bf'?[{v:thc,color:'#e11d48',label:'θc = '+thc+'°'}]:[],series:[{t:s.t,y:disp,color:'#2563eb',n:i+1}]});
+    if(k<1)posRaf=requestAnimationFrame(loop);else{
+      if(posMode==='bo')$('#posTxt').innerHTML="Avec une tension constante, la vitesse est constante : la position augmente <b>linéairement</b>, et elle repart à zéro à chaque tour (courbe périodique). La roue ne s'arrête <b>jamais</b> sur la position voulue. <a class='vid' target='_blank' rel='noopener' href='https://www.youtube.com/watch?v=48-WX0-cc5g&t=740s'>▶ 12:20</a>";
+      else{const p=perf(s.t,s.Y);$('#posTxt').innerHTML=`Position finale : <b>${fr(p.f,1)}°</b> pour ${thc}° demandés : l'erreur statique est <b>nulle</b> avec un simple correcteur P ! Dépassement : ${p.D>0.5?fr(p.D,0)+' %':'aucun'}. Le bloc 1/p de la boucle est un <b>intégrateur</b> : le système est de <b>classe 1</b>. <a class='vid' target='_blank' rel='noopener' href='https://www.youtube.com/watch?v=48-WX0-cc5g&t=827s'>▶ 13:47</a>`}}};
+  $('#posTxt').textContent='…';posRaf=requestAnimationFrame(loop)}
+$$('#posSeg button').forEach(b=>b.onclick=()=>{posMode=b.dataset.m;$$('#posSeg button').forEach(x=>x.classList.toggle('on',x===b));$('#posCtl').style.opacity=posMode==='bf'?1:.4;posRun()});
+$('#thc').oninput=()=>$('#thcV').textContent=$('#thc').value+'°';$('#kpos').oninput=()=>$('#kposV').textContent=fr(+$('#kpos').value,3);
+$('#posRun').onclick=posRun;
+
+/* ---------- init ---------- */
+function initAll(){perfShow('ok');soDraw();
+  plot($('#boCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}]});
+  carAnim({t:[0],Y:[0]},1);
+  plot($('#pCv'),{tmax:14,nx:7,ymin:0,ymax:60,ny:6,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}]});
+  plot($('#piCv'),{tmax:14,nx:7,ymin:0,ymax:70,ny:7,ylabel:'km/h',hlines:[{v:50,color:'#e11d48',label:'consigne 50 km/h'}]});
+  wheel(0,null);$('#posCtl').style.opacity=.4;plot($('#posCv'),{tmax:8,nx:4,ymin:0,ymax:360,ny:4,ylabel:'θ (°)'});$('#posTxt').textContent='Choisis un mode puis lance.'}
+initAll();
+let rz,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(initAll,200)});
+</script>
+</body>
+</html>
